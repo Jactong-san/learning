@@ -1733,16 +1733,16 @@
 
       /* Spelling Trainer */
       const SPELLING_DRILLS = [
-        { id: "sd-1", english: "in spring", french: "au printemps", hint: "au + printemps" },
-        { id: "sd-2", english: "in summer", french: "en été", hint: "en + été" },
-        { id: "sd-3", english: "in autumn", french: "en automne", hint: "en + automne" },
-        { id: "sd-4", english: "in winter", french: "en hiver", hint: "en + hiver" },
-        { id: "sd-5", english: "it is sunny and warm", french: "il fait beau et chaud", hint: "il fait beau et chaud" },
-        { id: "sd-6", english: "it is too humid", french: "il fait trop humide", hint: "il fait trop humide" },
-        { id: "sd-7", english: "I have to stay home", french: "il faut rester à la maison", hint: "il faut rester à la maison" },
-        { id: "sd-8", english: "my big green coat", french: "mon gros manteau vert", hint: "mon gros manteau vert" },
-        { id: "sd-9", english: "my green boots", french: "mes bottes vertes", hint: "mes bottes vertes" },
-        { id: "sd-10", english: "my pretty white cap", french: "ma belle casquette blanche", hint: "ma belle casquette blanche" }
+        { id: "sd-1", english: "in spring", french: "au printemps" },
+        { id: "sd-2", english: "in summer", french: "en été" },
+        { id: "sd-3", english: "in autumn", french: "en automne" },
+        { id: "sd-4", english: "in winter", french: "en hiver" },
+        { id: "sd-5", english: "it is sunny and warm", french: "il fait beau et chaud" },
+        { id: "sd-6", english: "it is too humid", french: "il fait trop humide", },
+        { id: "sd-7", english: "I have to stay home", french: "il faut rester à la maison" },
+        { id: "sd-8", english: "my big green coat", french: "mon gros manteau vert" },
+        { id: "sd-9", english: "my green boots", french: "mes bottes vertes" },
+        { id: "sd-10", english: "my pretty white cap", french: "ma belle casquette blanche" }
       ];
 
       /* Word Rearrange (with 1-3 distractors) */
@@ -2494,7 +2494,7 @@
             <div>
               <div style="font-size:11px;font-weight:700;text-transform:uppercase;color:var(--ink-soft);">Type in French</div>
               <div style="font-size:20px;font-weight:800;margin-top:2px;">"${esc(item.english)}"</div>
-              <div style="font-size:12px;color:var(--ink-muted);margin-top:2px;">Hint: ${esc(item.hint)}</div>
+              <div style="font-size:12px;color:var(--ink-muted);margin-top:2px;"></div>
             </div>
 
             <div style="display:flex;flex-wrap:wrap;gap:6px;">
