@@ -1,0 +1,3557 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hugo French Studio — Unité 1 &amp; Devoir Stade (1er déc.)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    .font-zh {
+      font-family: 'Noto Serif TC', 'Inter', sans-serif;
+    }
+    /* 3D Flip Card Helpers */
+    .perspective-1000 {
+      perspective: 1000px;
+    }
+    .transform-style-3d {
+      transform-style: preserve-3d;
+      transition: transform 0.55s cubic-bezier(0.4, 0.2, 0.2, 1);
+    }
+    .rotate-y-180 {
+      transform: rotateY(180deg);
+    }
+    .backface-hidden {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    /* Smooth UI Reveal */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+      animation: fadeIn 0.22s ease-out forwards;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+  <!-- Toast Notification Banner -->
+  <div id="toastBanner" role="status" aria-live="polite" class="fixed top-16 right-4 z-50 transform -translate-y-32 opacity-0 transition-all duration-300 bg-slate-900 text-white px-4 py-2.5 rounded-2xl shadow-xl flex items-center gap-2 text-xs sm:text-sm font-semibold pointer-events-none">
+    <span id="toastEmoji">🇫🇷</span>
+    <span id="toastText">Saved</span>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 1. COMPACT SINGLE-LINE STICKY HEADER (HUGO DEDICATED)                 -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-2.5 sm:px-4 py-2 flex flex-wrap items-center justify-between gap-2">
+
+      <!-- Left: FR Badge + Hugo App Title -->
+      <div class="flex items-center gap-2 shrink-0">
+        <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-700 text-white font-extrabold text-xs flex items-center justify-center shadow-sm">
+          FR
+        </div>
+        <div class="leading-tight">
+          <span class="font-extrabold text-xs sm:text-sm text-slate-900 block whitespace-nowrap">Hugo French Studio</span>
+          <span class="text-[10px] text-slate-500 hidden md:block whitespace-nowrap">Y6 Unité 1 &amp; Stade (1er déc.)</span>
+        </div>
+      </div>
+
+      <!-- Right: Directory Button -->
+      <a href="https://jactong-san.github.io/learning/" class="bg-slate-800 hover:bg-slate-900 text-white px-2.5 py-1.5 rounded-xl text-[11px] font-bold flex items-center gap-1 shrink-0 transition whitespace-nowrap">
+        <span>🏠</span>
+        <span>Directory</span>
+      </a>
+
+      <!-- Second Row on iPhone / Mobile: Mode Tabs (Wraps cleanly so nothing clips off-screen) -->
+      <nav aria-label="Study Modes" class="w-full lg:w-auto order-3 lg:order-none flex flex-wrap items-center gap-1 bg-slate-100 p-1 rounded-xl border border-slate-200">
+        <button id="nav-flashcards" type="button" onclick="switchTab('flashcards')" class="px-2.5 py-1.5 rounded-lg text-[11px] font-extrabold bg-white text-indigo-700 shadow-sm transition cursor-pointer whitespace-nowrap">
+          🃏 Flashcards (24)
+        </button>
+        <button id="nav-chunks" type="button" onclick="switchTab('chunks')" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer whitespace-nowrap">
+          🧩 Chunks
+        </button>
+        <button id="nav-conjugation" type="button" onclick="switchTab('conjugation')" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer whitespace-nowrap">
+          ⚡ Conjugation
+        </button>
+        <button id="nav-lab" type="button" onclick="switchTab('lab')" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer whitespace-nowrap">
+          🧪 Practice Lab
+        </button>
+        <button id="nav-missed" type="button" onclick="switchTab('missed')" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer whitespace-nowrap">
+          📌 Missed (<span id="headerMissedCount">0</span>)
+        </button>
+        <button id="nav-skills" type="button" onclick="switchTab('skills')" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer whitespace-nowrap">
+          📊 Skills
+        </button>
+        <button id="nav-parent" type="button" onclick="switchTab('parent')" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer whitespace-nowrap">
+          👨‍👩‍👧 Parent Summary
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Active Status & Audio Bar -->
+  <div class="bg-indigo-50/80 border-b border-indigo-100">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
+      <div class="flex items-center gap-2 flex-wrap">
+        <span class="px-2 py-0.5 rounded-md bg-indigo-600 text-white font-extrabold text-[11px]" id="activeLearnerBadge">Hugo • Year 6</span>
+        <span class="text-slate-700 font-medium" id="activeLearnerSummary">Progress: 0/3 Quiz Rounds Done • 0 Missed to Review</span>
+      </div>
+      <div class="flex items-center gap-2 text-[11px] text-indigo-900 font-semibold">
+        <span id="voiceIndicator">🇫🇷 Voice: fr-FR</span>
+        <button type="button" onclick="openParentSummaryModal()" class="px-2.5 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-300 font-bold transition cursor-pointer">
+          👨‍👩‍👧 Quick Parent View
+        </button>
+        <button type="button" onclick="speakFr('Bonjour Hugo ! Prêt pour le français ?', 0.9)" class="px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-bold transition cursor-pointer">
+          🔊 Test Audio
+        </button>
+        <button type="button" onclick="toggleAutoAudio()" id="globalAutoAudioBtn" class="px-2.5 py-1 rounded-lg bg-white border border-indigo-200 text-indigo-800 font-bold hover:bg-indigo-100/60 transition cursor-pointer">
+          🔊 Auto-Audio: ON
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Parent Quick Summary Modal -->
+  <div id="parentSummaryModal" role="dialog" aria-modal="true" aria-labelledby="parentModalTitle" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-xs p-3 sm:p-6 flex items-center justify-center overflow-y-auto">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-2xl w-full p-5 sm:p-6 space-y-4 animate-fade-in">
+      <div class="flex items-center justify-between gap-2 border-b border-slate-100 pb-3">
+        <div>
+          <span class="text-[11px] font-extrabold uppercase tracking-wider text-amber-700">Parent Snapshot • Hugo (Year 6)</span>
+          <h3 id="parentModalTitle" class="text-lg font-extrabold text-slate-900">Unité 1 &amp; Devoir Stade Progress Summary</h3>
+        </div>
+        <button type="button" onclick="closeParentSummaryModal()" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-extrabold cursor-pointer">
+          ✕ Close
+        </button>
+      </div>
+      <div id="parentSummaryModalBody" class="space-y-4 text-xs sm:text-sm text-slate-700"></div>
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100">
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" onclick="sendParentSummaryToPhone()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold cursor-pointer">
+            📲 Send to Phone
+          </button>
+          <button type="button" onclick="closeParentSummaryModal(); switchTab('skills');" class="px-4 py-2 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-xs font-extrabold cursor-pointer">
+            📊 Skills Tracker
+          </button>
+          <button type="button" onclick="closeParentSummaryModal(); switchTab('parent');" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold cursor-pointer">
+            Open Full Parent Summary Tab →
+          </button>
+        </div>
+        <button type="button" onclick="closeParentSummaryModal()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold cursor-pointer">
+          Done
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Workspace -->
+  <main id="mainWorkspace" class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-6 py-5 sm:py-7 space-y-6">
+    <!-- Dynamically rendered by JavaScript -->
+  </main>
+
+  <footer class="bg-white border-t border-slate-200 mt-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <span>Hugo French Studio • Year 6 Unité 1 (27 Nov) &amp; Devoir Stade (1er déc.)</span>
+      <span>Saved automatically in <code class="font-semibold">localStorage</code></span>
+    </div>
+  </footer>
+
+  <script>
+    // =======================================================================
+    // DATA LAYER: 24 GRANULAR FLASHCARDS, CHUNKS, CONJUGATIONS, 60-Q QUIZ,
+    // ACCENT MC, SPELLING, EN->FR WORD ORDER, 2x24 OPEN WRITING & SKILLS
+    // =======================================================================
+
+    const SKILLS_CATALOG = [
+      {
+        id: 'skill-relatives',
+        title: 'Qui (+ verbe) vs. Que (+ sujet) & Rien',
+        badge: 'Unité 1 • IMG_0177',
+        rule: 'Use "qui" right before a verb ("qui fournissent", "qui respectent", "qui apprennent", "qui sont polluées", "qui nous entoure"); use "que" before a subject pronoun/noun ("que nous soutenons", "que nous devons sauver"); use "rien" for nothing ("Rien n’est plus beau...").',
+        sampleFr: 'Rien n’est plus beau que la nature qui nous entoure et les espèces que nous devons sauver.',
+        sampleEn: 'Nothing is more beautiful than the nature that surrounds us and the species that we must save.',
+        matchFn: (cat) => /qui vs\. que|rien & qui|rien/i.test(cat),
+        targetTab: 'conjugation'
+      },
+      {
+        id: 'skill-agreement',
+        title: 'Tous vs. Toutes, Gender & Plural Agreement',
+        badge: 'Worksheet Fix • IMG_0175 & 0177',
+        rule: 'Match gender and number: "Tous les membres" (masculine plural "le membre", NOT "toutes"), "Toutes les initiatives" (feminine plural), "le mois dernier" (masculine singular, NOT "la mois derniere"), and plural "-s / -ent" ("les centres de données", "ramassent").',
+        sampleFr: 'Le mois dernier, tous les membres ont soutenu les initiatives et mon frère et mon père ramassent les déchets.',
+        sampleEn: 'Last month, all members supported the initiatives, and my brother and dad pick up the rubbish.',
+        matchFn: (cat) => /tous|gender|accord|pluriel|synthèse/i.test(cat),
+        targetTab: 'flashcards'
+      },
+      {
+        id: 'skill-passe-compose',
+        title: 'Passé Composé vs. Infinitive (ont jeté, a ouvert, a mis)',
+        badge: 'IMG_0174 & 0175',
+        rule: 'Use real past participles in past stories: "ont jeté" (not "jetter"), "a ouvert" (not "se ouverte"), "a mis" (not "mette"), "ont ramassé", and "je suis allé au stade" (with "être").',
+        sampleFr: 'Hier, un homme a ouvert un paquet, a mis son emballage, et des gens ont jeté leurs papiers par terre.',
+        sampleEn: 'Yesterday, a man opened a packet, put his wrapper, and people threw their papers on the ground.',
+        matchFn: (cat) => /passé composé|jeté|ouvert|mis|aller/i.test(cat),
+        targetTab: 'conjugation'
+      },
+      {
+        id: 'skill-gerund-preps',
+        title: 'Gerund (en + -ant), Accents & Location Prepositions',
+        badge: 'Spelling & Accents • IMG_0174 & 0175',
+        rule: 'Use "en réchauffant" (-ant after "en", not "réchauffent"), "sur la plage" (not "dans la plage"), "près de chez nous à Lamma" (grave accent è, not "prés"), and "et" ("and", not "est"), plus accurate "beaucoup".',
+        sampleFr: 'Les centres de données polluent beaucoup en réchauffant l’air, près de la plage à Lamma et du sentier de Mui Wo.',
+        sampleEn: 'Data centres pollute a lot by warming the air, near the beach in Lamma and the Mui Wo trail.',
+        matchFn: (cat) => /gérondif|préposition|conjonction|accent|orthographe|marqueur/i.test(cat),
+        targetTab: 'chunks'
+      },
+      {
+        id: 'skill-negation-freq',
+        title: 'Frequency & Negation (Toujours / Ne ... Jamais)',
+        badge: 'Unité 1 • IMG_0177',
+        rule: 'Use "toujours" for positive recycling habits ("On devrait toujours recycler les matériaux pour réduire les déchets") and "ne ... jamais" for never ("Il ne faut jamais oublier d’éteindre les appareils inutilisés").',
+        sampleFr: 'On devrait toujours recycler les matériaux, et il ne faut jamais oublier d’éteindre les appareils.',
+        sampleEn: 'We should always recycle materials, and we must never forget to turn off devices.',
+        matchFn: (cat) => /toujours|jamais|negation/i.test(cat),
+        targetTab: 'chunks'
+      },
+      {
+        id: 'skill-devoir-stade',
+        title: 'Devoir Stade (~8 Lines: Liked, Disliked & Why)',
+        badge: 'Due 1er déc. • IMG_0176',
+        rule: 'Write ~8 lines to a friend recounting the stadium trip ("je suis allé au stade" / "au stade" = à + le): describe the stadium & activities, what you liked + why ("parce que"), and what you disliked (rain) + why.',
+        sampleFr: 'Le week-end dernier, je suis allé au stade avec mes amis. J’ai aimé jouer au foot, mais je n’ai pas aimé la pluie.',
+        sampleEn: 'Last weekend, I went to the stadium with my friends. I liked playing football, but I didn’t like the rain.',
+        matchFn: (cat) => /devoir stade|à \+ le|opinion|activités|connecteur|raconter|pourquoi|longueur/i.test(cat),
+        targetTab: 'lab'
+      }
+    ];
+
+    const FLASHCARDS_DATA = [
+      {
+        id: 'fc-01',
+        category: 'Unité 1 • Agreement & Phrase',
+        french: 'tous les membres',
+        ipa: '[tu le mɑ̃bʁ]',
+        type: 'déterminant + nom (m. pl.)',
+        english: 'all the members',
+        chinese: '所有的成員（陽性複數）',
+        exampleFr: 'Tous les membres de la communauté doivent s’engager dans la protection de l’environnement.',
+        exampleEn: 'All members of the community must get involved in protecting the environment.',
+        note: 'Why "tous" and NOT "toutes"? Because "un membre" is MASCULINE ("le membre"), so plural "les membres" requires masculine plural "tous" (pronounced [tu] before a consonant). Use "toutes" only for feminine plural nouns (e.g., "toutes les initiatives").'
+      },
+      {
+        id: 'fc-02',
+        category: 'Unité 1 • Vocabulary',
+        french: 'la communauté',
+        ipa: '[la kɔ.my.no.te]',
+        type: 'nom féminin',
+        english: 'the community',
+        chinese: '社區 / 社群',
+        exampleFr: 'Tous les membres de la communauté travaillent ensemble pour nettoyer le quartier.',
+        exampleEn: 'All members of the community work together to clean the neighbourhood.',
+        note: 'Feminine noun ("la communauté"). Remember the acute accent "é" on the final "-té" (most French nouns ending in "-té" are feminine!).'
+      },
+      {
+        id: 'fc-03',
+        category: 'Unité 1 • Reflexive Verb',
+        french: 's’engager (dans)',
+        ipa: '[s‿ɑ̃.ɡa.ʒe]',
+        type: 'verbe pronominal',
+        english: 'to get involved / to commit (to)',
+        chinese: '參與 / 致力於',
+        exampleFr: 'Les jeunes doivent s’engager dans la protection de l’environnement.',
+        exampleEn: 'Young people must get involved in protecting the environment.',
+        note: 'Reflexive verb ("s’engager"): after a conjugated verb like "doivent", keep the infinitive with reflexive pronoun "s’" ("doivent s’engager").'
+      },
+      {
+        id: 'fc-04',
+        category: 'Unité 1 • Key Expression',
+        french: 'la protection de l’environnement',
+        ipa: '[la pʁɔ.tɛk.sjɔ̃ də l‿ɑ̃.vi.ʁɔn.mɑ̃]',
+        type: 'groupe nominal (f.)',
+        english: 'environmental protection / protecting the environment',
+        chinese: '環境保護',
+        exampleFr: 'Mes cousins ont manifesté avec des pancartes pour encourager la protection de l’environnement.',
+        exampleEn: 'My cousins demonstrated with placards to encourage environmental protection.',
+        note: 'Notice the spelling of "environnement" (two "n"s: e-n-v-i-r-o-n-n-e-m-e-n-t) and elision "l’environnement".'
+      },
+      {
+        id: 'fc-05',
+        category: 'Unité 1 • Vocabulary',
+        french: 'fournir de l’oxygène',
+        ipa: '[fuʁ.niʁ də l‿ɔk.si.ʒɛn]',
+        type: 'verbe + nom',
+        english: 'to provide oxygen',
+        chinese: '提供氧氣',
+        exampleFr: 'Les arbres, qui fournissent de l’oxygène, sont essentiels à notre survie.',
+        exampleEn: 'Trees, which provide oxygen, are essential to our survival.',
+        note: '"Fournir" is a regular -ir verb like "finir" ("ils fournissent" with "-issent" in the 3rd person plural present).'
+      },
+      {
+        id: 'fc-06',
+        category: 'Unité 1 • Vocabulary',
+        french: 'essentiels à notre survie',
+        ipa: '[e.sɑ̃.sjɛl a nɔtʁ syʁ.vi]',
+        type: 'adjectif + nom (f.)',
+        english: 'essential to our survival',
+        chinese: '對我們的生存至關重要',
+        exampleFr: 'L’eau propre et les arbres sont essentiels à notre survie.',
+        exampleEn: 'Clean water and trees are essential to our survival.',
+        note: 'Masculine plural "essentiels" agrees with "les arbres". "La survie" is a feminine noun meaning "survival".'
+      },
+      {
+        id: 'fc-07',
+        category: 'Unité 1 • Vocabulary',
+        french: 'les initiatives écologiques',
+        ipa: '[le.z‿i.ni.sja.tiv e.kɔ.lɔ.ʒik]',
+        type: 'nom féminin pluriel',
+        english: 'ecological / green initiatives',
+        chinese: '環保倡議 / 綠色行動',
+        exampleFr: 'Les initiatives écologiques que nous soutenons peuvent faire une grande différence.',
+        exampleEn: 'The ecological initiatives that we support can make a big difference.',
+        note: 'Feminine plural ("une initiative écologique"). Followed by "que" when a subject ("nous") comes next.'
+      },
+      {
+        id: 'fc-08',
+        category: 'Unité 1 • Verb & Expression',
+        french: 'soutenir / faire une différence',
+        ipa: '[sut.niʁ / fɛʁ yn di.fe.ʁɑ̃s]',
+        type: 'verbe + locution',
+        english: 'to support / to make a difference',
+        chinese: '支持 / 帶來改變',
+        exampleFr: 'Nous soutenons les projets verts qui font une grande différence.',
+        exampleEn: 'We support green projects that make a big difference.',
+        note: '"Soutenir" conjugates like "venir": "je soutiens, nous soutenons, ils soutiennent".'
+      },
+      {
+        id: 'fc-09',
+        category: 'Unité 1 • Vocabulary',
+        french: 'réduire les déchets',
+        ipa: '[ʁe.dɥiʁ le de.ʃɛ]',
+        type: 'verbe + nom (m. pl.)',
+        english: 'to reduce waste / rubbish',
+        chinese: '減少垃圾',
+        exampleFr: 'On devrait toujours recycler les matériaux pour réduire les déchets.',
+        exampleEn: 'We should always recycle materials to reduce waste.',
+        note: '"Réduire" has an acute accent "é". "Les déchets" (masculine plural) has a silent final "-t" before "-s".'
+      },
+      {
+        id: 'fc-10',
+        category: 'Unité 1 • Vocabulary',
+        french: 'éteindre les appareils inutilisés',
+        ipa: '[e.tɛ̃dʁ le.z‿a.pa.ʁɛj i.ny.ti.li.ze]',
+        type: 'verbe + nom (m. pl.)',
+        english: 'to turn off unused devices',
+        chinese: '關掉未使用的電子設備',
+        exampleFr: 'Il ne faut jamais oublier d’éteindre les appareils électroniques inutilisés.',
+        exampleEn: 'We must never forget to turn off unused electronic devices.',
+        note: '"Oublier de + infinitive" contracts to "oublier d’éteindre" before a vowel. "Appareils" is masculine plural.'
+      },
+      {
+        id: 'fc-11',
+        category: 'Unité 1 • Vocabulary',
+        french: 'les rivières polluées',
+        ipa: '[le ʁi.vjɛʁ pɔ.lɥe]',
+        type: 'nom féminin pluriel',
+        english: 'polluted rivers',
+        chinese: '受污染的河流',
+        exampleFr: 'Les rivières, qui sont polluées, nécessitent une attention particulière.',
+        exampleEn: 'Rivers, which are polluted, require special attention.',
+        note: 'Feminine plural ("une rivière"), so "polluées" takes "-es". Remember IMG_0177 #7: use "qui" before "sont polluées"!'
+      },
+      {
+        id: 'fc-12',
+        category: 'Unité 1 • Vocabulary',
+        french: 'les espèces menacées',
+        ipa: '[le.z‿ɛs.pɛs mə.na.se]',
+        type: 'nom féminin pluriel',
+        english: 'endangered species',
+        chinese: '瀕危物種',
+        exampleFr: 'Les espèces menacées, que nous devons sauver, jouent un rôle crucial dans l’écosystème.',
+        exampleEn: 'Endangered species, which we must save, play a crucial role in the ecosystem.',
+        note: '"Une espèce" is feminine plural ("les espèces menacées"). Remember IMG_0177 #9: use "que" before "nous devons sauver"!'
+      },
+      {
+        id: 'fc-13',
+        category: 'Unité 1 • Vocabulary',
+        french: 'jouer un rôle crucial',
+        ipa: '[ʒwe œ̃ ʁol kʁy.sjal]',
+        type: 'locution verbale',
+        english: 'to play a crucial role',
+        chinese: '扮演關鍵角色',
+        exampleFr: 'Chaque animal joue un rôle crucial dans l’écosystème.',
+        exampleEn: 'Every animal plays a crucial role in the ecosystem.',
+        note: '"Un rôle" has a circumflex accent (ô). "Dans l’écosystème" = "in the ecosystem".'
+      },
+      {
+        id: 'fc-14',
+        category: 'Unité 1 • Negation & Relative',
+        french: 'Rien n’est plus beau que...',
+        ipa: '[ʁjɛ̃ n‿ɛ ply bo kə]',
+        type: 'structure comparative négative',
+        english: 'Nothing is more beautiful than...',
+        chinese: '沒有什麼比……更美麗',
+        exampleFr: 'Rien n’est plus beau que la nature qui nous entoure.',
+        exampleEn: 'Nothing is more beautiful than the nature that surrounds us.',
+        note: 'Remember IMG_0177 #10: start with "Rien" ("Nothing") and use "qui" before "nous entoure" ("surrounds us").'
+      },
+      {
+        id: 'fc-15',
+        category: 'Unité 1 • Relative Pronoun Rule',
+        french: 'qui (+ verbe) vs. que (+ sujet)',
+        ipa: '[ki / kə]',
+        type: 'pronoms relatifs',
+        english: 'who / which / that (subject vs. object)',
+        chinese: '關係代名詞（主詞用 qui / 受詞用 que）',
+        exampleFr: 'Les enfants, qui apprennent à protéger la planète, aiment la nature que nous protégeons.',
+        exampleEn: 'Children, who learn to protect the planet, love the nature that we protect.',
+        note: 'Quick check: look right after the blank! Verb next → "qui". Subject pronoun/noun next ("nous", "tu", "je") → "que".'
+      },
+      {
+        id: 'fc-16',
+        category: 'Worksheet Fix • Gender & Time',
+        french: 'le mois dernier',
+        ipa: '[lə mwa dɛʁ.nje]',
+        type: 'marqueur de temps (m. sg.)',
+        english: 'last month',
+        chinese: '上個月（陽性單數）',
+        exampleFr: 'Le mois dernier, ma sœur et moi avons nettoyé la plage qui est près de chez nous à Lamma.',
+        exampleEn: 'Last month, my sister and I cleaned the beach that is near our home in Lamma.',
+        note: 'From IMG_0175: "mois" is masculine singular ("le mois"), so write "Le mois dernier" (NOT *"La mois derniere"*).'
+      },
+      {
+        id: 'fc-17',
+        category: 'Worksheet Fix • Accent Grave',
+        french: 'près de chez nous',
+        ipa: '[pʁɛ də ʃe nu]',
+        type: 'préposition de lieu',
+        english: 'near our home',
+        chinese: '在我們家附近',
+        exampleFr: 'Nous avons nettoyé la plage qui est près de chez nous à Lamma.',
+        exampleEn: 'We cleaned the beach that is near our home in Lamma.',
+        note: 'From IMG_0175: spell "près" with a grave accent (è), never acute *"prés"*.'
+      },
+      {
+        id: 'fc-18',
+        category: 'Worksheet Fix • Passé Composé',
+        french: 'ont jeté (≠ jetter)',
+        ipa: '[ɔ̃ ʒə.te]',
+        type: 'passé composé (jeter)',
+        english: 'threw / have thrown',
+        chinese: '丟了（複合過去式）',
+        exampleFr: 'Hier, j’ai vu des gens qui ont jeté leurs papiers par terre.',
+        exampleEn: 'Yesterday, I saw people who threw their papers on the ground.',
+        note: 'From IMG_0175 #5: use auxiliary "ont" + past participle "jeté" (one "t", acute "-é"), never infinitive *"jetter"*.'
+      },
+      {
+        id: 'fc-19',
+        category: 'Worksheet Fix • Plural & Gerund',
+        french: 'les centres de données • en réchauffant',
+        ipa: '[le sɑ̃tʁ də dɔ.ne / ɑ̃ ʁe.ʃo.fɑ̃]',
+        type: 'nom pl. + gérondif',
+        english: 'data centres / by warming',
+        chinese: '資料中心 / 藉由使……暖化',
+        exampleFr: 'Les centres de données ont pollué beaucoup l’environnement en réchauffant l’atmosphère.',
+        exampleEn: 'Data centres polluted the environment a lot by warming the atmosphere.',
+        note: 'From IMG_0175 #6: keep plural "-s" on "centres" and "données", spell "beaucoup" accurately, and use "en réchauffant" (-ant).'
+      },
+      {
+        id: 'fc-20',
+        category: 'Worksheet Fix • Story Verbs (IMG_0174)',
+        french: 'a ouvert • a mis • sur la plage • et',
+        ipa: '[a u.vɛʁ / a mi / syʁ la plaʒ / e]',
+        type: 'verbes & prépositions',
+        english: 'opened / put / on the beach / and',
+        chinese: '打開了 / 放了 / 在海灘上 / 和',
+        exampleFr: 'Un homme a ouvert un paquet, a mis son emballage sur la plage, et Litterbug est arrivé.',
+        exampleEn: 'A man opened a packet, put his wrapper on the beach, and Litterbug arrived.',
+        note: 'From IMG_0174: write "a ouvert" (not *"se ouverte"*), "a mis" (not *"mette"*), "sur la plage" (not *"dans la plage"*), and "et" (and, not *"est"*).'
+      },
+      {
+        id: 'fc-21',
+        category: 'Devoir Stade • Greeting & Arrival',
+        french: 'aller au stade avec mes amis',
+        ipa: '[a.le o stad a.vɛk me.z‿a.mi]',
+        type: 'locution passé composé',
+        english: 'to go to the stadium with my friends',
+        chinese: '和朋友們一起去體育場',
+        exampleFr: 'Le week-end dernier, je suis allé au stade avec mes amis.',
+        exampleEn: 'Last weekend, I went to the stadium with my friends.',
+        note: '"Aller" uses "être" in the passé composé: "je suis allé" (for Hugo). "À + le" contracts to "au stade".'
+      },
+      {
+        id: 'fc-22',
+        category: 'Devoir Stade • Description',
+        french: 'grand, moderne et très animé',
+        ipa: '[ɡʁɑ̃ mɔ.dɛʁn e tʁɛ.z‿a.ni.me]',
+        type: 'adjectifs descriptifs',
+        english: 'big, modern and very lively',
+        chinese: '又大、現代化又非常熱鬧',
+        exampleFr: 'Le stade était grand, moderne et très animé.',
+        exampleEn: 'The stadium was big, modern and very lively.',
+        note: 'Use the imparfait "était" ("was") to describe what the stadium looked and felt like.'
+      },
+      {
+        id: 'fc-23',
+        category: 'Devoir Stade • Liked & Why',
+        french: 'J’ai adoré ... parce que c’était...',
+        ipa: '[ʒ‿e a.dɔ.ʁe ... paʁ.sə kə s‿e.tɛ]',
+        type: 'opinion positive + cause',
+        english: 'I loved ... because it was...',
+        chinese: '我超喜歡……因為……',
+        exampleFr: 'J’ai adoré jouer au foot sous le soleil parce que l’ambiance était géniale.',
+        exampleEn: 'I loved playing football in the sun because the atmosphere was awesome.',
+        note: 'Great sentence frame for "Tu écris ce que tu as aimé" + "pourquoi" in Hugo’s 8-line homework.'
+      },
+      {
+        id: 'fc-24',
+        category: 'Devoir Stade • Disliked & Why',
+        french: 'Je n’ai pas aimé la pluie parce que...',
+        ipa: '[ʒə n‿e pa.z‿ɛ.me la plɥi paʁ.sə kə]',
+        type: 'opinion négative + cause',
+        english: 'I didn’t like the rain because...',
+        chinese: '我不喜歡下雨，因為……',
+        exampleFr: 'Je n’ai pas aimé la pluie parce que nous étions mouillés et fatigués.',
+        exampleEn: 'I didn’t like the rain because we were wet and tired.',
+        note: 'Matches the rain cloud & sitting picture on IMG_0176! Wrap "n’ai ... pas" around "ai".'
+      }
+    ];
+
+    const CHUNKS_DATA = [
+      {
+        id: 'chk-u1-01',
+        tag: 'Unité 1 • #1',
+        title: '1. Les arbres, qui fournissent de l’oxygène, sont essentiels à notre survie.',
+        fullFr: 'Les arbres, qui fournissent de l’oxygène, sont essentiels à notre survie.',
+        fullEn: 'Trees, which provide oxygen, are essential to our survival.',
+        chunks: [
+          { fr: 'Les arbres,', en: 'Trees,' },
+          { fr: 'qui fournissent de l’oxygène,', en: 'which provide oxygen,' },
+          { fr: 'sont essentiels', en: 'are essential' },
+          { fr: 'à notre survie.', en: 'to our survival.' }
+        ]
+      },
+      {
+        id: 'chk-u1-02',
+        tag: 'Unité 1 • #2',
+        title: '2. Il est important de choisir des produits qui respectent l’environnement.',
+        fullFr: 'Il est important de choisir des produits qui respectent l’environnement.',
+        fullEn: 'It is important to choose products that respect the environment.',
+        chunks: [
+          { fr: 'Il est important', en: 'It is important' },
+          { fr: 'de choisir des produits', en: 'to choose products' },
+          { fr: 'qui respectent', en: 'that respect' },
+          { fr: 'l’environnement.', en: 'the environment.' }
+        ]
+      },
+      {
+        id: 'chk-u1-03',
+        tag: 'Unité 1 • #3',
+        title: '3. Les initiatives écologiques que nous soutenons peuvent faire une grande différence.',
+        fullFr: 'Les initiatives écologiques que nous soutenons peuvent faire une grande différence.',
+        fullEn: 'The ecological initiatives that we support can make a big difference.',
+        chunks: [
+          { fr: 'Les initiatives écologiques', en: 'Ecological initiatives' },
+          { fr: 'que nous soutenons', en: 'that we support' },
+          { fr: 'peuvent faire', en: 'can make' },
+          { fr: 'une grande différence.', en: 'a big difference.' }
+        ]
+      },
+      {
+        id: 'chk-u1-04',
+        tag: 'Unité 1 • #4',
+        title: '4. On devrait toujours recycler les matériaux pour réduire les déchets.',
+        fullFr: 'On devrait toujours recycler les matériaux pour réduire les déchets.',
+        fullEn: 'We should always recycle materials to reduce waste.',
+        chunks: [
+          { fr: 'On devrait toujours', en: 'We should always' },
+          { fr: 'recycler les matériaux', en: 'recycle materials' },
+          { fr: 'pour réduire', en: 'to reduce' },
+          { fr: 'les déchets.', en: 'waste / rubbish.' }
+        ]
+      },
+      {
+        id: 'chk-u1-05',
+        tag: 'Unité 1 • #5',
+        title: '5. Les enfants, qui apprennent à protéger la planète, deviennent de futurs écologistes.',
+        fullFr: 'Les enfants, qui apprennent à protéger la planète, deviennent de futurs écologistes.',
+        fullEn: 'Children, who learn to protect the planet, become future environmentalists.',
+        chunks: [
+          { fr: 'Les enfants,', en: 'Children,' },
+          { fr: 'qui apprennent à protéger la planète,', en: 'who learn to protect the planet,' },
+          { fr: 'deviennent', en: 'become' },
+          { fr: 'de futurs écologistes.', en: 'future environmentalists.' }
+        ]
+      },
+      {
+        id: 'chk-u1-06',
+        tag: 'Unité 1 • #6',
+        title: '6. Il ne faut jamais oublier d’éteindre les appareils électroniques inutilisés.',
+        fullFr: 'Il ne faut jamais oublier d’éteindre les appareils électroniques inutilisés.',
+        fullEn: 'We must never forget to turn off unused electronic devices.',
+        chunks: [
+          { fr: 'Il ne faut jamais oublier', en: 'We must never forget' },
+          { fr: 'd’éteindre', en: 'to turn off' },
+          { fr: 'les appareils électroniques', en: 'electronic devices' },
+          { fr: 'inutilisés.', en: 'unused.' }
+        ]
+      },
+      {
+        id: 'chk-u1-07',
+        tag: 'Unité 1 • #7',
+        title: '7. Les rivières, qui sont polluées, nécessitent une attention particulière.',
+        fullFr: 'Les rivières, qui sont polluées, nécessitent une attention particulière.',
+        fullEn: 'Rivers, which are polluted, require special attention.',
+        chunks: [
+          { fr: 'Les rivières,', en: 'Rivers,' },
+          { fr: 'qui sont polluées,', en: 'which are polluted,' },
+          { fr: 'nécessitent', en: 'require' },
+          { fr: 'une attention particulière.', en: 'special attention.' }
+        ]
+      },
+      {
+        id: 'chk-u1-08',
+        tag: 'Unité 1 • #8',
+        title: '8. Tous les membres de la communauté doivent s’engager dans la protection de l’environnement.',
+        fullFr: 'Tous les membres de la communauté doivent s’engager dans la protection de l’environnement.',
+        fullEn: 'All members of the community must get involved in protecting the environment.',
+        chunks: [
+          { fr: 'Tous les membres', en: 'All members' },
+          { fr: 'de la communauté', en: 'of the community' },
+          { fr: 'doivent s’engager', en: 'must get involved' },
+          { fr: 'dans la protection de l’environnement.', en: 'in protecting the environment.' }
+        ]
+      },
+      {
+        id: 'chk-u1-09',
+        tag: 'Unité 1 • #9',
+        title: '9. Les espèces menacées, que nous devons sauver, jouent un rôle crucial dans l’écosystème.',
+        fullFr: 'Les espèces menacées, que nous devons sauver, jouent un rôle crucial dans l’écosystème.',
+        fullEn: 'Endangered species, which we must save, play a crucial role in the ecosystem.',
+        chunks: [
+          { fr: 'Les espèces menacées,', en: 'Endangered species,' },
+          { fr: 'que nous devons sauver,', en: 'which we must save,' },
+          { fr: 'jouent un rôle crucial', en: 'play a crucial role' },
+          { fr: 'dans l’écosystème.', en: 'in the ecosystem.' }
+        ]
+      },
+      {
+        id: 'chk-u1-10',
+        tag: 'Unité 1 • #10',
+        title: '10. Rien n’est plus beau que la nature qui nous entoure.',
+        fullFr: 'Rien n’est plus beau que la nature qui nous entoure.',
+        fullEn: 'Nothing is more beautiful than the nature that surrounds us.',
+        chunks: [
+          { fr: 'Rien n’est plus beau', en: 'Nothing is more beautiful' },
+          { fr: 'que la nature', en: 'than nature' },
+          { fr: 'qui nous entoure.', en: 'that surrounds us.' }
+        ]
+      },
+      {
+        id: 'chk-4',
+        tag: 'Worksheet Fixes • IMG_0175 & 0174',
+        title: 'Dictation: Lamma, Mui Wo, ont jeté & en réchauffant',
+        fullFr: 'Le mois dernier, ma sœur et moi avons nettoyé la plage près de chez nous à Lamma, et mon frère a ramassé les déchets sur le sentier de Mui Wo.',
+        fullEn: 'Last month, my sister and I cleaned the beach near our home in Lamma, and my brother picked up the rubbish on the Mui Wo trail.',
+        chunks: [
+          { fr: 'Le mois dernier,', en: 'Last month, (m. sg.)' },
+          { fr: 'ma sœur et moi avons nettoyé la plage', en: 'my sister and I cleaned the beach' },
+          { fr: 'près de chez nous à Lamma.', en: 'near our home in Lamma.' },
+          { fr: 'Mon frère et mon père ont ramassé les déchets', en: 'My brother and dad picked up the rubbish' },
+          { fr: 'sur le sentier de Mui Wo.', en: 'on the Mui Wo trail.' },
+          { fr: 'Des gens qui ont jeté leurs papiers par terre.', en: 'People who threw their papers on the ground.' },
+          { fr: 'en réchauffant l’atmosphère.', en: 'by warming the atmosphere.' }
+        ]
+      }
+    ];
+
+    const CONJUGATION_CARDS = [
+      {
+        title: 'Tous vs. Toutes & Devoir / Pouvoir',
+        rule: '"Un membre" is masculine ("le membre"), so write "Tous les membres" + plural "doivent". "Une initiative" is feminine ("l’initiative"), so write "Toutes les initiatives" + plural "peuvent".',
+        items: [
+          { label: 'm. pl. + devoir', fr: 'Tous les membres doivent s’engager', en: 'All members must get involved' },
+          { label: 'f. pl. + pouvoir', fr: 'Toutes les initiatives peuvent aider', en: 'All initiatives can help' },
+          { label: 'il ne faut jamais', fr: 'Il ne faut jamais oublier d’éteindre', en: 'We must never forget to turn off' },
+          { label: 'fournir (ils)', fr: 'Les arbres fournissent de l’oxygène', en: 'Trees provide oxygen' }
+        ]
+      },
+      {
+        title: 'Passé Composé Traps from Hugo’s Work',
+        rule: 'Use real past participles with "avoir" or "être" — never leave a bare infinitive ("jetter") or wrong form ("se ouverte", "mette").',
+        items: [
+          { label: 'jeter → ont jeté', fr: 'qui ont jeté leurs papiers', en: 'who threw their papers (not "jetter")' },
+          { label: 'ouvrir → a ouvert', fr: 'un homme qui a ouvert', en: 'a man who opened (not "se ouverte")' },
+          { label: 'mettre → a mis', fr: 'il a mis sur la plage', en: 'he put on the beach (not "mette")' },
+          { label: 'aller → suis allé', fr: 'je suis allé au stade', en: 'I went to the stadium' }
+        ]
+      },
+      {
+        title: 'Qui vs. Que vs. Rien',
+        rule: '"Qui" = subject before a verb ("qui fournissent", "qui sont polluées", "qui nous entoure"). "Que" = object before a subject + verb ("que nous soutenons", "que nous devons sauver").',
+        items: [
+          { label: 'qui + verbe', fr: 'les rivières qui sont polluées', en: 'rivers that are polluted' },
+          { label: 'que + sujet + verbe', fr: 'que nous devons sauver', en: 'that we must save' },
+          { label: 'rien n’est...', fr: 'Rien n’est plus beau', en: 'Nothing is more beautiful' },
+          { label: 'qui + nous entoure', fr: 'la nature qui nous entoure', en: 'the nature that surrounds us' }
+        ]
+      },
+      {
+        title: 'Gérondif (en + -ant) & Lieux',
+        rule: 'After "en" (by/while doing), use the present participle "-ant" ("en réchauffant"), NOT a conjugated verb ("réchauffent"). Use "sur la plage" (not "dans la plage").',
+        items: [
+          { label: 'en + -ant', fr: 'en réchauffant l’atmosphère', en: 'by warming the atmosphere' },
+          { label: 'sur + plage', fr: 'sur la plage', en: 'on the beach (not "dans la plage")' },
+          { label: 'près de + lieu', fr: 'près de chez nous à Lamma', en: 'near our home in Lamma' },
+          { label: 'et vs est', fr: 'et (and) / est (is)', en: 'conjunction "et" vs verb "est"' }
+        ]
+      }
+    ];
+
+    // 60 Distinct Tricky Questions (3 Rounds x 20 Questions)
+    const QUIZ_60_QUESTIONS = [
+      // Round 1 (1-20)
+      {
+        id: 'q01',
+        category: 'Unité 1 • Qui vs. Que',
+        prompt: 'Complétez : « Les arbres, _____ fournissent de l’oxygène, sont essentiels à notre survie. »',
+        audio: 'Les arbres, qui fournissent de l’oxygène, sont essentiels à notre survie.',
+        en: 'Trees, which provide oxygen, are essential to our survival.',
+        options: ['qui', 'que', 'tous', 'rien'],
+        answer: 'qui',
+        explain: 'Use <strong>qui</strong> because it is the subject immediately followed by the verb <strong>fournissent</strong>.',
+        vocab: [{ fr: 'les arbres', en: 'trees' }, { fr: 'fournissent de l’oxygène', en: 'provide oxygen' }, { fr: 'la survie', en: 'survival' }]
+      },
+      {
+        id: 'q02',
+        category: 'Unité 1 • Qui vs. Que',
+        prompt: 'Complétez : « Il est important de choisir des produits _____ respectent l’environnement. »',
+        audio: 'Il est important de choisir des produits qui respectent l’environnement.',
+        en: 'It is important to choose products that respect the environment.',
+        options: ['qui', 'que', 'jamais', 'rien'],
+        answer: 'qui',
+        explain: 'Use <strong>qui</strong> because it is followed directly by the plural verb <strong>respectent</strong>.',
+        vocab: [{ fr: 'des produits', en: 'products' }, { fr: 'respectent l’environnement', en: 'respect the environment' }]
+      },
+      {
+        id: 'q03',
+        category: 'Unité 1 • Qui vs. Que',
+        prompt: 'Complétez : « Les initiatives écologiques _____ nous soutenons peuvent faire une grande différence. »',
+        audio: 'Les initiatives écologiques que nous soutenons peuvent faire une grande différence.',
+        en: 'The ecological initiatives that we support can make a big difference.',
+        options: ['que', 'qui', 'tous', 'rien'],
+        answer: 'que',
+        explain: 'Use <strong>que</strong> because the subject pronoun <strong>nous</strong> follows directly before <strong>soutenons</strong>.',
+        vocab: [{ fr: 'les initiatives écologiques', en: 'ecological initiatives' }, { fr: 'soutenons', en: 'we support' }]
+      },
+      {
+        id: 'q04',
+        category: 'Unité 1 • Toujours / Jamais',
+        prompt: 'Complétez : « On devrait _____ recycler les matériaux pour réduire les déchets. »',
+        audio: 'On devrait toujours recycler les matériaux pour réduire les déchets.',
+        en: 'We should always recycle materials to reduce waste.',
+        options: ['toujours', 'jamais', 'rien', 'qui'],
+        answer: 'toujours',
+        explain: 'Use <strong>toujours</strong> (always) for a positive habit of recycling materials.',
+        vocab: [{ fr: 'toujours', en: 'always' }, { fr: 'recycler les matériaux', en: 'recycle materials' }, { fr: 'réduire les déchets', en: 'reduce waste' }]
+      },
+      {
+        id: 'q05',
+        category: 'Unité 1 • Qui vs. Que',
+        prompt: 'Complétez : « Les enfants, _____ apprennent à protéger la planète, deviennent de futurs écologistes. »',
+        audio: 'Les enfants, qui apprennent à protéger la planète, deviennent de futurs écologistes.',
+        en: 'Children who learn to protect the planet become future environmentalists.',
+        options: ['qui', 'que', 'tous', 'jamais'],
+        answer: 'qui',
+        explain: 'Use <strong>qui</strong> because it is the subject right before the verb <strong>apprennent</strong>.',
+        vocab: [{ fr: 'apprennent à protéger', en: 'learn to protect' }, { fr: 'de futurs écologistes', en: 'future environmentalists' }]
+      },
+      {
+        id: 'q06',
+        category: 'Unité 1 • Negation (Ne ... Jamais)',
+        prompt: 'Complétez : « Il _____ faut _____ oublier d’éteindre les appareils électroniques inutilisés. »',
+        audio: 'Il ne faut jamais oublier d’éteindre les appareils électroniques inutilisés.',
+        en: 'You must never forget to turn off unused electronic devices.',
+        options: ['ne ... jamais', 'que ... toujours', 'tous ... rien', 'ne ... rien'],
+        answer: 'ne ... jamais',
+        explain: 'Use <strong>ne ... jamais</strong> to mean "never" before <strong>faut</strong> and <strong>oublier</strong>.',
+        vocab: [{ fr: 'oublier d’éteindre', en: 'forget to turn off' }, { fr: 'les appareils électroniques', en: 'electronic devices' }, { fr: 'inutilisés', en: 'unused' }]
+      },
+      {
+        id: 'q07',
+        category: 'IMG_0177 #7 Trap • Qui vs. Jamais',
+        prompt: 'Piège #7 : « Les rivières, _____ sont polluées, nécessitent une attention particulière. »',
+        audio: 'Les rivières, qui sont polluées, nécessitent une attention particulière.',
+        en: 'Rivers that are polluted require special attention.',
+        options: ['qui', 'jamais', 'que', 'tous'],
+        answer: 'qui',
+        explain: 'Use <strong>qui</strong> before the verb <strong>sont polluées</strong>.',
+        vocab: [{ fr: 'les rivières', en: 'rivers' }, { fr: 'sont polluées', en: 'are polluted' }, { fr: 'nécessitent', en: 'require' }]
+      },
+      {
+        id: 'q08',
+        category: 'Unité 1 • Tous les membres',
+        prompt: 'Complétez : « _____ les membres de la communauté doivent s’engager dans la protection de l’environnement. »',
+        audio: 'Tous les membres de la communauté doivent s’engager dans la protection de l’environnement.',
+        en: 'All members of the community must get involved in protecting the environment.',
+        options: ['Tous', 'Toutes', 'Rien', 'Que'],
+        answer: 'Tous',
+        explain: 'Use masculine plural <strong>Tous</strong> because <strong>le membre</strong> is masculine (<em>les membres</em>).',
+        vocab: [{ fr: 'tous les membres', en: 'all the members' }, { fr: 'la communauté', en: 'the community' }, { fr: 's’engager', en: 'to get involved' }]
+      },
+      {
+        id: 'q09',
+        category: 'IMG_0177 #9 Trap • Que vs. Tous',
+        prompt: 'Piège #9 : « Les espèces menacées, _____ nous devons sauver, jouent un rôle crucial dans l’écosystème. »',
+        audio: 'Les espèces menacées, que nous devons sauver, jouent un rôle crucial dans l’écosystème.',
+        en: 'Endangered species, which we must save, play a crucial role in the ecosystem.',
+        options: ['que', 'Tous', 'qui', 'jamais'],
+        answer: 'que',
+        explain: 'Use <strong>que</strong> (not <strong>Tous</strong>) because <strong>nous devons sauver</strong> has subject <strong>nous</strong>.',
+        vocab: [{ fr: 'les espèces menacées', en: 'endangered species' }, { fr: 'nous devons sauver', en: 'we must save' }, { fr: 'l’écosystème', en: 'ecosystem' }]
+      },
+      {
+        id: 'q10',
+        category: 'IMG_0177 #10 Trap • Rien & Qui',
+        prompt: 'Piège #10 : « _____ n’est plus beau que la nature _____ nous entoure. »',
+        audio: 'Rien n’est plus beau que la nature qui nous entoure.',
+        en: 'Nothing is more beautiful than the nature that surrounds us.',
+        options: ['Rien / qui', 'Tous / que', 'Que / qui', 'Jamais / que'],
+        answer: 'Rien / qui',
+        explain: 'Start with <strong>Rien</strong> ("Nothing is more beautiful...") and use <strong>qui</strong> as subject before <strong>nous entoure</strong>.',
+        vocab: [{ fr: 'rien n’est plus beau', en: 'nothing is more beautiful' }, { fr: 'nous entoure', en: 'surrounds us' }]
+      },
+      {
+        id: 'q11',
+        category: 'IMG_0175 Gender Trap • Le vs. La',
+        prompt: 'Correction (IMG_0175) : « _____ mois dernier, ma sœur et moi avons nettoyé la plage. »',
+        audio: 'Le mois dernier, ma sœur et moi avons nettoyé la plage.',
+        en: 'Last month, my sister and I cleaned the beach.',
+        options: ['Le', 'La', 'Les', 'Une'],
+        answer: 'Le',
+        explain: '<strong>Mois</strong> is masculine singular, so write <strong>Le mois dernier</strong> (not *"La mois derniere"*).',
+        vocab: [{ fr: 'le mois dernier', en: 'last month' }, { fr: 'avons nettoyé', en: 'cleaned' }, { fr: 'la plage', en: 'the beach' }]
+      },
+      {
+        id: 'q12',
+        category: 'IMG_0175 Accent Trap • Près vs. Prés',
+        prompt: 'Accent grave : « ...la plage qui est _____ de chez nous à Lamma. »',
+        audio: 'Ma sœur et moi avons nettoyé la plage qui est près de chez nous à Lamma.',
+        en: 'My sister and I cleaned the beach that is near our home in Lamma.',
+        options: ['près', 'prés', 'pret', 'prèsse'],
+        answer: 'près',
+        explain: 'Use <strong>près</strong> with a grave accent (<strong>è</strong>) for "near", not *"prés"*.',
+        vocab: [{ fr: 'près de chez nous', en: 'near our home' }, { fr: 'Lamma', en: 'Lamma Island' }]
+      },
+      {
+        id: 'q13',
+        category: 'IMG_0175 Conjugation • Ramasser',
+        prompt: 'Accord du verbe : « Tous les dimanches, mon frère et mon père _____ les déchets. »',
+        audio: 'Tous les dimanches, mon frère et mon père ramassent les déchets.',
+        en: 'Every Sunday, my brother and my father pick up the rubbish.',
+        options: ['ramassent', 'ramasse', 'ramasser', 'a ramassé'],
+        answer: 'ramassent',
+        explain: 'With plural subject <strong>mon frère et mon père</strong> (ils) in the present tense, write <strong>ramassent</strong>.',
+        vocab: [{ fr: 'ramassent', en: 'pick up (present plural)' }, { fr: 'les déchets', en: 'rubbish / waste' }]
+      },
+      {
+        id: 'q14',
+        category: 'IMG_0175 Passé Composé • Ramasser',
+        prompt: 'Passé composé : « L’année dernière, mon frère et mon père _____ les déchets sur le sentier de Mui Wo. »',
+        audio: 'L’année dernière, mon frère et mon père ont ramassé les déchets sur le sentier de Mui Wo.',
+        en: 'Last year, my brother and my father picked up the rubbish on the Mui Wo trail.',
+        options: ['ont ramassé', 'ramasse', 'ont ramassés', 'sont ramassés'],
+        answer: 'ont ramassé',
+        explain: 'In the passé composé with <strong>avoir</strong>, use <strong>ont ramassé</strong>.',
+        vocab: [{ fr: 'l’année dernière', en: 'last year' }, { fr: 'le sentier de Mui Wo', en: 'Mui Wo trail' }]
+      },
+      {
+        id: 'q15',
+        category: 'IMG_0175 #5 Trap • Ont jeté vs. Jetter',
+        prompt: 'Piège #5 : « Hier, j’ai vu des gens qui _____ leurs papiers par terre. »',
+        audio: 'Hier, j’ai vu des gens qui ont jeté leurs papiers par terre.',
+        en: 'Yesterday, I saw people who threw their papers on the ground.',
+        options: ['ont jeté', 'jetter', 'ont jetter', 'jette'],
+        answer: 'ont jeté',
+        explain: 'In a past narrative ("Hier, j’ai vu..."), use passé composé <strong>ont jeté</strong>, never infinitive *"jetter"*.',
+        vocab: [{ fr: 'ont jeté', en: 'threw' }, { fr: 'leurs papiers', en: 'their papers' }, { fr: 'par terre', en: 'on the ground' }]
+      },
+      {
+        id: 'q16',
+        category: 'IMG_0175 #6 Trap • Centres de données',
+        prompt: 'Pluriel : « Les _____ de _____ ont pollué beaucoup l’environnement. »',
+        audio: 'Les centres de données ont pollué beaucoup l’environnement.',
+        en: 'Data centres polluted the environment a lot.',
+        options: ['centres / données', 'centre / donnée', 'centres / donnée', 'centre / données'],
+        answer: 'centres / données',
+        explain: 'Both words are plural in <strong>les centres de données</strong>.',
+        vocab: [{ fr: 'les centres de données', en: 'data centres' }, { fr: 'ont pollué', en: 'polluted' }, { fr: 'beaucoup', en: 'a lot / much' }]
+      },
+      {
+        id: 'q17',
+        category: 'IMG_0175 #6 Trap • En + -ant',
+        prompt: 'Gérondif : « ...en _____ l’atmosphère. »',
+        audio: 'Les centres de données ont pollué beaucoup l’environnement en réchauffant l’atmosphère.',
+        en: 'Data centres polluted the environment a lot by warming the atmosphere.',
+        options: ['réchauffant', 'réchauffent', 'réchauffer', 'réchauffé'],
+        answer: 'réchauffant',
+        explain: 'After <strong>en</strong> ("by warming"), use the present participle <strong>réchauffant</strong> (-ant), not *"réchauffent"*.',
+        vocab: [{ fr: 'en réchauffant', en: 'by warming' }, { fr: 'l’atmosphère', en: 'the atmosphere' }]
+      },
+      {
+        id: 'q18',
+        category: 'IMG_0174 Trap • A ouvert vs. Se ouverte',
+        prompt: 'Passé composé : « Un homme _____ un paquet. »',
+        audio: 'Un homme a ouvert un paquet.',
+        en: 'A man opened a packet.',
+        options: ['a ouvert', 'se ouverte', 'est ouverte', 'a ouvrer'],
+        answer: 'a ouvert',
+        explain: 'The passé composé of <strong>ouvrir</strong> with <strong>un homme</strong> is <strong>a ouvert</strong> (not *"se ouverte"*).',
+        vocab: [{ fr: 'a ouvert', en: 'opened' }, { fr: 'un paquet', en: 'a packet' }]
+      },
+      {
+        id: 'q19',
+        category: 'IMG_0174 Trap • Sur vs. Dans la plage',
+        prompt: 'Préposition : « Il a jeté son emballage _____ la plage. »',
+        audio: 'Il a jeté son emballage sur la plage.',
+        en: 'He threw his wrapper on the beach.',
+        options: ['sur', 'dans', 'en', 'au'],
+        answer: 'sur',
+        explain: 'Use <strong>sur la plage</strong> ("on the beach"), not *"dans la plage"*.',
+        vocab: [{ fr: 'son emballage', en: 'his wrapper' }, { fr: 'sur la plage', en: 'on the beach' }]
+      },
+      {
+        id: 'q20',
+        category: 'IMG_0174 Trap • Et vs. Est',
+        prompt: 'Conjonction : « Il a mis son emballage dans la poubelle _____ il est parti. »',
+        audio: 'Il a mis son emballage dans la poubelle et il est parti.',
+        en: 'He put his wrapper in the bin and he left.',
+        options: ['et', 'est', 'es', 'ai'],
+        answer: 'et',
+        explain: 'Use <strong>et</strong> for "and" (<strong>est</strong> means "is").',
+        vocab: [{ fr: 'et', en: 'and' }, { fr: 'a mis', en: 'put' }, { fr: 'la poubelle', en: 'the bin / trash can' }]
+      },
+
+      // Round 2 (21-40)
+      {
+        id: 'q21',
+        category: 'IMG_0174 Trap • A mis vs. Mette',
+        prompt: 'Passé composé : « Il _____ son emballage dans la poubelle. »',
+        audio: 'Il a mis son emballage dans la poubelle.',
+        en: 'He put his wrapper in the bin.',
+        options: ['a mis', 'mette', 'a mette', 'est mis'],
+        answer: 'a mis',
+        explain: 'The passé composé of <strong>mettre</strong> with <strong>il</strong> is <strong>a mis</strong> (not *"mette"*).',
+        vocab: [{ fr: 'a mis', en: 'put (past participle of mettre)' }, { fr: 'dans la poubelle', en: 'in the bin' }]
+      },
+      {
+        id: 'q22',
+        category: 'Devoir Stade (1er déc.) • Aller',
+        prompt: 'Devoir Stade : « Le week-end dernier, je _____ au stade avec mes amis. »',
+        audio: 'Le week-end dernier, je suis allé au stade avec mes amis.',
+        en: 'Last weekend, I went to the stadium with my friends.',
+        options: ['suis allé', 'ai allé', 'vais', 'allais'],
+        answer: 'suis allé',
+        explain: '<strong>Aller</strong> uses auxiliary <strong>être</strong> in the passé composé: <strong>je suis allé</strong>.',
+        vocab: [{ fr: 'le week-end dernier', en: 'last weekend' }, { fr: 'le stade', en: 'the stadium' }, { fr: 'avec mes amis', en: 'with my friends' }]
+      },
+      {
+        id: 'q23',
+        category: 'Devoir Stade • À + Le = Au',
+        prompt: 'Contraction : « Je suis allé _____ stade pour regarder le match. »',
+        audio: 'Je suis allé au stade pour regarder le match.',
+        en: 'I went to the stadium to watch the match.',
+        options: ['au', 'à le', 'en', 'aux'],
+        answer: 'au',
+        explain: '<strong>À + le</strong> contracts to <strong>au</strong> before masculine singular <strong>stade</strong>.',
+        vocab: [{ fr: 'au stade', en: 'to/at the stadium' }, { fr: 'regarder le match', en: 'watch the match' }]
+      },
+      {
+        id: 'q24',
+        category: 'Devoir Stade • Opinion & Cause',
+        prompt: 'Expliquer pourquoi : « J’ai aimé jouer au foot _____ il y avait du soleil. »',
+        audio: 'J’ai aimé jouer au foot parce qu’il y avait du soleil.',
+        en: 'I liked playing football because there was sun.',
+        options: ['parce qu’', 'parce que', 'qui', 'rien'],
+        answer: 'parce qu’',
+        explain: '<strong>Parce que</strong> elides to <strong>parce qu’</strong> before a vowel sound (<strong>il</strong>).',
+        vocab: [{ fr: 'jouer au foot', en: 'play football' }, { fr: 'il y avait du soleil', en: 'it was sunny' }]
+      },
+      {
+        id: 'q25',
+        category: 'Devoir Stade • Négation Passé Composé',
+        prompt: 'Ce que tu n’as pas aimé : « Je _____ pas aimé la pluie. »',
+        audio: 'Je n’ai pas aimé la pluie.',
+        en: 'I didn’t like the rain.',
+        options: ['n’ai', 'ne ai', 'suis', 'n’es'],
+        answer: 'n’ai',
+        explain: 'In the passé composé, <strong>ne ... pas</strong> wraps around the auxiliary verb <strong>ai</strong> → <strong>n’ai pas aimé</strong>.',
+        vocab: [{ fr: 'la pluie', en: 'the rain' }, { fr: 'je n’ai pas aimé', en: 'I didn’t like' }]
+      },
+      {
+        id: 'q26',
+        category: 'Unité 1 • Qui vs. Que',
+        prompt: 'Choisissez : « La forêt _____ protège la biodiversité est précieuse. »',
+        audio: 'La forêt qui protège la biodiversité est précieuse.',
+        en: 'The forest that protects biodiversity is precious.',
+        options: ['qui', 'que', 'tous', 'rien'],
+        answer: 'qui',
+        explain: '<strong>Qui</strong> is the subject of the verb <strong>protège</strong>.',
+        vocab: [{ fr: 'la forêt', en: 'forest' }, { fr: 'la biodiversité', en: 'biodiversity' }, { fr: 'précieuse', en: 'precious' }]
+      },
+      {
+        id: 'q27',
+        category: 'Unité 1 • Qui vs. Que',
+        prompt: 'Choisissez : « Les gestes écologiques _____ nous faisons chaque jour comptent. »',
+        audio: 'Les gestes écologiques que nous faisons chaque jour comptent.',
+        en: 'The ecological actions that we do every day count.',
+        options: ['que', 'qui', 'jamais', 'rien'],
+        answer: 'que',
+        explain: '<strong>Que</strong> precedes the subject pronoun <strong>nous</strong> + verb <strong>faisons</strong>.',
+        vocab: [{ fr: 'les gestes écologiques', en: 'ecological actions/gestures' }, { fr: 'chaque jour', en: 'every day' }, { fr: 'comptent', en: 'count' }]
+      },
+      {
+        id: 'q28',
+        category: 'Unité 1 • Rien',
+        prompt: 'Complétez : « _____ ne vaut la protection de notre terre. »',
+        audio: 'Rien ne vaut la protection de notre terre.',
+        en: 'Nothing is worth the protection of our earth.',
+        options: ['Rien', 'Tous', 'Que', 'Toujours'],
+        answer: 'Rien',
+        explain: '<strong>Rien ne vaut...</strong> means "Nothing is worth...".',
+        vocab: [{ fr: 'rien ne vaut', en: 'nothing is worth' }, { fr: 'la protection', en: 'protection' }, { fr: 'notre terre', en: 'our earth' }]
+      },
+      {
+        id: 'q29',
+        category: 'Unité 1 • Tous vs. Toutes',
+        prompt: 'Complétez : « _____ les élèves de Year 6 aiment le français. »',
+        audio: 'Tous les élèves de Year 6 aiment le français.',
+        en: 'All Year 6 students like French.',
+        options: ['Tous', 'Toutes', 'Rien', 'Que'],
+        answer: 'Tous',
+        explain: '<strong>Les élèves</strong> is masculine plural, so use <strong>Tous</strong>.',
+        vocab: [{ fr: 'les élèves', en: 'students / pupils' }, { fr: 'aiment', en: 'like' }]
+      },
+      {
+        id: 'q30',
+        category: 'Unité 1 • Jamais',
+        prompt: 'Complétez : « Il ne faut _____ gaspiller l’eau potable. »',
+        audio: 'Il ne faut jamais gaspiller l’eau potable.',
+        en: 'We must never waste drinking water.',
+        options: ['jamais', 'toujours', 'que', 'tous'],
+        answer: 'jamais',
+        explain: '<strong>Il ne faut jamais</strong> = "We must never".',
+        vocab: [{ fr: 'gaspiller', en: 'to waste' }, { fr: 'l’eau potable', en: 'drinking water' }]
+      },
+      {
+        id: 'q31',
+        category: 'Unité 1 • Toujours',
+        prompt: 'Complétez : « Il faut _____ trier les déchets avant de recycler. »',
+        audio: 'Il faut toujours trier les déchets avant de recycler.',
+        en: 'We must always sort waste before recycling.',
+        options: ['toujours', 'jamais', 'rien', 'que'],
+        answer: 'toujours',
+        explain: '<strong>Toujours</strong> = "always".',
+        vocab: [{ fr: 'trier', en: 'to sort' }, { fr: 'avant de recycler', en: 'before recycling' }]
+      },
+      {
+        id: 'q32',
+        category: 'Unité 1 • Qui vs. Que',
+        prompt: 'Complétez : « L’air _____ nous respirons doit rester propre. »',
+        audio: 'L’air que nous respirons doit rester propre.',
+        en: 'The air that we breathe must stay clean.',
+        options: ['que', 'qui', 'tous', 'rien'],
+        answer: 'que',
+        explain: '<strong>Que</strong> is followed by subject <strong>nous</strong> and verb <strong>respirons</strong>.',
+        vocab: [{ fr: 'l’air', en: 'air' }, { fr: 'respirons', en: 'we breathe' }, { fr: 'propre', en: 'clean' }]
+      },
+      {
+        id: 'q33',
+        category: 'Unité 1 • Qui vs. Que',
+        prompt: 'Complétez : « L’énergie solaire _____ produit de l’électricité est verte. »',
+        audio: 'L’énergie solaire qui produit de l’électricité est verte.',
+        en: 'Solar energy that produces electricity is green.',
+        options: ['qui', 'que', 'rien', 'tous'],
+        answer: 'qui',
+        explain: '<strong>Qui</strong> is followed directly by the verb <strong>produit</strong>.',
+        vocab: [{ fr: 'l’énergie solaire', en: 'solar energy' }, { fr: 'produit', en: 'produces' }, { fr: 'verte', en: 'green (fem.)' }]
+      },
+      {
+        id: 'q34',
+        category: 'IMG_0175 • Accord Pluriel',
+        prompt: 'Pluriel : « Les _____ menacées ont besoin de nous. »',
+        audio: 'Les espèces menacées ont besoin de nous.',
+        en: 'Endangered species need us.',
+        options: ['espèces', 'espèce', 'arbres', 'paquets'],
+        answer: 'espèces',
+        explain: '<strong>Les espèces menacées</strong> is feminine plural ("endangered species").',
+        vocab: [{ fr: 'avoir besoin de', en: 'to need' }, { fr: 'les espèces', en: 'species' }]
+      },
+      {
+        id: 'q35',
+        category: 'IMG_0175 • Orthographe Beaucoup',
+        prompt: 'Orthographe : « Les centres de données ont pollué _____ l’environnement. »',
+        audio: 'Les centres de données ont pollué beaucoup l’environnement.',
+        en: 'Data centres polluted the environment a lot.',
+        options: ['beaucoup', 'beasscone', 'beaucout', 'beaucoupse'],
+        answer: 'beaucoup',
+        explain: 'Spell "a lot / much" as <strong>beaucoup</strong>.',
+        vocab: [{ fr: 'beaucoup', en: 'a lot / much' }, { fr: 'l’environnement', en: 'the environment' }]
+      },
+      {
+        id: 'q36',
+        category: 'IMG_0175 • Passé Composé Manifester',
+        prompt: 'Passé composé : « La semaine dernière, mes cousins _____ en groupe avec des pancartes. »',
+        audio: 'La semaine dernière, mes cousins ont manifesté en groupe avec des pancartes.',
+        en: 'Last week, my cousins demonstrated in a group with placards.',
+        options: ['ont manifesté', 'manifestent', 'sont manifestés', 'ont manifester'],
+        answer: 'ont manifesté',
+        explain: '<strong>La semaine dernière</strong> takes passé composé <strong>ont manifesté</strong>.',
+        vocab: [{ fr: 'ont manifesté', en: 'demonstrated / protested' }, { fr: 'en groupe', en: 'in a group' }, { fr: 'des pancartes', en: 'placards / signs' }]
+      },
+      {
+        id: 'q37',
+        category: 'IMG_0175 • Marqueur de Temps',
+        prompt: 'Quel marqueur de temps convient au passé composé ?',
+        audio: 'Il y a deux jours, nous avons trié le verre et le papier.',
+        en: 'Two days ago, we sorted glass and paper.',
+        options: ['Il y a deux jours', 'Tous les jours', 'Chaque matin', 'Maintenant'],
+        answer: 'Il y a deux jours',
+        explain: '<strong>Il y a deux jours</strong> ("two days ago") refers to a completed past time.',
+        vocab: [{ fr: 'il y a deux jours', en: 'two days ago' }, { fr: 'le verre', en: 'glass' }, { fr: 'le papier', en: 'paper' }]
+      },
+      {
+        id: 'q38',
+        category: 'IMG_0175 • Marqueur de Temps',
+        prompt: 'Quel marqueur de temps convient au présent d’habitude ?',
+        audio: 'Tous les ans, les centres de données polluent beaucoup.',
+        en: 'Every year, data centres pollute a lot.',
+        options: ['Tous les ans', 'Hier soir', 'Le mois dernier', 'Il y a une semaine'],
+        answer: 'Tous les ans',
+        explain: '<strong>Tous les ans</strong> ("every year") expresses a recurring habit in the present tense.',
+        vocab: [{ fr: 'tous les ans', en: 'every year' }, { fr: 'polluent', en: 'pollute (present plural)' }]
+      },
+      {
+        id: 'q39',
+        category: 'Devoir Stade • Activités',
+        prompt: 'Activité au stade : « Avec mes amis, nous avons _____ sur la piste. »',
+        audio: 'Avec mes amis, nous avons couru sur la piste.',
+        en: 'With my friends, we ran on the track.',
+        options: ['couru', 'courir', 'courons', 'suis couru'],
+        answer: 'couru',
+        explain: 'The past participle of <strong>courir</strong> ("to run") with <strong>avons</strong> is <strong>couru</strong>.',
+        vocab: [{ fr: 'couru', en: 'run (past participle)' }, { fr: 'la piste', en: 'the track' }]
+      },
+      {
+        id: 'q40',
+        category: 'Devoir Stade • Connecteur',
+        prompt: 'Connecteur : « J’ai aimé le match, _____ je n’ai pas aimé la pluie. »',
+        audio: 'J’ai aimé le match, mais je n’ai pas aimé la pluie.',
+        en: 'I liked the match, but I didn’t like the rain.',
+        options: ['mais', 'et', 'rien', 'qui'],
+        answer: 'mais',
+        explain: 'Use <strong>mais</strong> ("but") to contrast two opposite opinions.',
+        vocab: [{ fr: 'mais', en: 'but' }, { fr: 'le match', en: 'the match' }]
+      },
+
+      // Round 3 (41-60)
+      {
+        id: 'q41',
+        category: 'Unité 1 • Qui vs. Que',
+        prompt: 'Complétez : « La nature _____ nous entoure est fragile. »',
+        audio: 'La nature qui nous entoure est fragile.',
+        en: 'The nature that surrounds us is fragile.',
+        options: ['qui', 'que', 'tous', 'jamais'],
+        answer: 'qui',
+        explain: '<strong>Qui</strong> is the subject right before <strong>nous entoure</strong>.',
+        vocab: [{ fr: 'la nature', en: 'nature' }, { fr: 'fragile', en: 'fragile' }]
+      },
+      {
+        id: 'q42',
+        category: 'Unité 1 • Qui vs. Que',
+        prompt: 'Complétez : « Les gestes _____ tu fais aident la planète. »',
+        audio: 'Les gestes que tu fais aident la planète.',
+        en: 'The actions that you do help the planet.',
+        options: ['que', 'qui', 'rien', 'tous'],
+        answer: 'que',
+        explain: '<strong>Que</strong> comes before subject pronoun <strong>tu</strong> and verb <strong>fais</strong>.',
+        vocab: [{ fr: 'tu fais', en: 'you do' }, { fr: 'aident', en: 'help (plural)' }]
+      },
+      {
+        id: 'q43',
+        category: 'Unité 1 • Rien',
+        prompt: 'Complétez : « Il ne faut _____ laisser par terre. »',
+        audio: 'Il ne faut rien laisser par terre.',
+        en: 'We must leave nothing on the ground.',
+        options: ['rien', 'toujours', 'que', 'tous'],
+        answer: 'rien',
+        explain: '<strong>Ne ... rien laisser</strong> = "leave nothing".',
+        vocab: [{ fr: 'laisser', en: 'to leave' }, { fr: 'par terre', en: 'on the ground' }]
+      },
+      {
+        id: 'q44',
+        category: 'Unité 1 • Tous',
+        prompt: 'Complétez : « _____ les citoyens peuvent protéger l’environnement. »',
+        audio: 'Tous les citoyens peuvent protéger l’environnement.',
+        en: 'All citizens can protect the environment.',
+        options: ['Tous', 'Toutes', 'Rien', 'Que'],
+        answer: 'Tous',
+        explain: '<strong>Tous</strong> agrees with masculine plural <strong>les citoyens</strong>.',
+        vocab: [{ fr: 'les citoyens', en: 'citizens' }, { fr: 'peuvent', en: 'can (plural)' }]
+      },
+      {
+        id: 'q45',
+        category: 'Unité 1 • Toujours',
+        prompt: 'Complétez : « Nous devons _____ éteindre la lumière en sortant. »',
+        audio: 'Nous devons toujours éteindre la lumière en sortant.',
+        en: 'We must always turn off the light when going out.',
+        options: ['toujours', 'jamais', 'rien', 'que'],
+        answer: 'toujours',
+        explain: '<strong>Toujours</strong> = "always".',
+        vocab: [{ fr: 'en sortant', en: 'when going out / leaving' }, { fr: 'la lumière', en: 'the light' }]
+      },
+      {
+        id: 'q46',
+        category: 'Unité 1 • Jamais',
+        prompt: 'Complétez : « On ne doit _____ jeter de déchets dans la rivière. »',
+        audio: 'On ne doit jamais jeter de déchets dans la rivière.',
+        en: 'One must never throw waste into the river.',
+        options: ['jamais', 'toujours', 'que', 'tous'],
+        answer: 'jamais',
+        explain: '<strong>Ne ... jamais</strong> = "never".',
+        vocab: [{ fr: 'la rivière', en: 'the river' }, { fr: 'jeter', en: 'to throw' }]
+      },
+      {
+        id: 'q47',
+        category: 'IMG_0175 • Accord Masculin',
+        prompt: 'Accord : « Le sentier est long, mais _____ chemin est facile. »',
+        audio: 'Le sentier est long, mais le chemin est facile.',
+        en: 'The trail is long, but the path is easy.',
+        options: ['le', 'la', 'les', 'une'],
+        answer: 'le',
+        explain: '<strong>Chemin</strong> ("path") is masculine singular → <strong>le chemin</strong>.',
+        vocab: [{ fr: 'le chemin', en: 'the path' }, { fr: 'facile', en: 'easy' }]
+      },
+      {
+        id: 'q48',
+        category: 'IMG_0175 • Accord Féminin',
+        prompt: 'Accord : « _____ plage à Lamma est propre. »',
+        audio: 'La plage à Lamma est propre.',
+        en: 'The beach in Lamma is clean.',
+        options: ['La', 'Le', 'Un', 'Ils'],
+        answer: 'La',
+        explain: '<strong>Plage</strong> ("beach") is feminine singular → <strong>La plage</strong>.',
+        vocab: [{ fr: 'la plage', en: 'the beach' }, { fr: 'propre', en: 'clean' }]
+      },
+      {
+        id: 'q49',
+        category: 'IMG_0174 • Passé Composé',
+        prompt: 'Passé composé : « Tu _____ ton sac sur la chaise ? »',
+        audio: 'Tu as mis ton sac sur la chaise ?',
+        en: 'Did you put your bag on the chair?',
+        options: ['as mis', 'as mette', 'es mis', 'mets'],
+        answer: 'as mis',
+        explain: 'With <strong>tu</strong>, passé composé of <strong>mettre</strong> is <strong>as mis</strong>.',
+        vocab: [{ fr: 'ton sac', en: 'your bag' }, { fr: 'la chaise', en: 'the chair' }]
+      },
+      {
+        id: 'q50',
+        category: 'IMG_0174 • Passé Composé',
+        prompt: 'Passé composé : « Elle _____ la fenêtre parce qu’il faisait chaud. »',
+        audio: 'Elle a ouvert la fenêtre parce qu’il faisait chaud.',
+        en: 'She opened the window because it was hot.',
+        options: ['a ouvert', 'se ouverte', 'a ouvrer', 'est ouvert'],
+        answer: 'a ouvert',
+        explain: 'With <strong>avoir</strong>, past participle of <strong>ouvrir</strong> is <strong>a ouvert</strong>.',
+        vocab: [{ fr: 'la fenêtre', en: 'the window' }, { fr: 'il faisait chaud', en: 'it was hot' }]
+      },
+      {
+        id: 'q51',
+        category: 'IMG_0175 • Gérondif',
+        prompt: 'Gérondif : « On protège la planète en _____ moins. »',
+        audio: 'On protège la planète en consommant moins.',
+        en: 'We protect the planet by consuming less.',
+        options: ['consommant', 'consomment', 'consommer', 'consommé'],
+        answer: 'consommant',
+        explain: '<strong>En + -ant</strong> forms the gerund: <strong>en consommant</strong> ("by consuming").',
+        vocab: [{ fr: 'en consommant moins', en: 'by consuming less' }, { fr: 'protège', en: 'protects' }]
+      },
+      {
+        id: 'q52',
+        category: 'Unité 1 • Qui vs. Que',
+        prompt: 'Complétez : « Les solutions _____ nous trouvons sont utiles. »',
+        audio: 'Les solutions que nous trouvons sont utiles.',
+        en: 'The solutions that we find are useful.',
+        options: ['que', 'qui', 'rien', 'tous'],
+        answer: 'que',
+        explain: '<strong>Que</strong> precedes subject <strong>nous</strong> + verb <strong>trouvons</strong>.',
+        vocab: [{ fr: 'les solutions', en: 'solutions' }, { fr: 'utiles', en: 'useful' }]
+      },
+      {
+        id: 'q53',
+        category: 'Unité 1 • Qui vs. Que',
+        prompt: 'Complétez : « L’eau _____ coule dans la rivière doit être claire. »',
+        audio: 'L’eau qui coule dans la rivière doit être claire.',
+        en: 'The water that flows in the river must be clear.',
+        options: ['qui', 'que', 'tous', 'jamais'],
+        answer: 'qui',
+        explain: '<strong>Qui</strong> is the subject before the verb <strong>coule</strong>.',
+        vocab: [{ fr: 'l’eau', en: 'water' }, { fr: 'coule', en: 'flows' }, { fr: 'claire', en: 'clear' }]
+      },
+      {
+        id: 'q54',
+        category: 'Unité 1 • Rien',
+        prompt: 'Complétez : « Il n’y a _____ de mieux que l’air frais. »',
+        audio: 'Il n’y a rien de mieux que l’air frais.',
+        en: 'There is nothing better than fresh air.',
+        options: ['rien', 'tous', 'qui', 'toujours'],
+        answer: 'rien',
+        explain: '<strong>Il n’y a rien de mieux...</strong> = "There is nothing better...".',
+        vocab: [{ fr: 'il n’y a rien de mieux', en: 'there is nothing better' }, { fr: 'l’air frais', en: 'fresh air' }]
+      },
+      {
+        id: 'q55',
+        category: 'Unité 1 • Tous',
+        prompt: 'Complétez : « _____ les jours, je fais attention à l’environnement. »',
+        audio: 'Tous les jours, je fais attention à l’environnement.',
+        en: 'Every day, I pay attention to the environment.',
+        options: ['Tous', 'Toutes', 'Rien', 'Que'],
+        answer: 'Tous',
+        explain: '<strong>Tous les jours</strong> ("every day") uses masculine plural <strong>Tous</strong>.',
+        vocab: [{ fr: 'tous les jours', en: 'every day' }, { fr: 'faire attention à', en: 'pay attention to' }]
+      },
+      {
+        id: 'q56',
+        category: 'Devoir Stade • Raconter à un ami',
+        prompt: 'Devoir Stade : « Tu écris à un(e) ami(e) pour lui _____ la sortie. »',
+        audio: 'Tu écris à un ami pour lui raconter la sortie.',
+        en: 'You write to a friend to tell him/her about the outing.',
+        options: ['raconter', 'polluer', 'nettoyer', 'trier'],
+        answer: 'raconter',
+        explain: '<strong>Raconter la sortie</strong> means "to tell about / recount the outing".',
+        vocab: [{ fr: 'raconter', en: 'to tell / recount' }, { fr: 'la sortie', en: 'the outing / trip' }]
+      },
+      {
+        id: 'q57',
+        category: 'Devoir Stade • Pourquoi (Imparfait)',
+        prompt: 'Devoir Stade : « Je n’ai pas aimé parce qu’il _____ froid. »',
+        audio: 'Je n’ai pas aimé parce qu’il faisait froid.',
+        en: 'I didn’t like it because it was cold.',
+        options: ['faisait', 'fait', 'a fait', 'font'],
+        answer: 'faisait',
+        explain: 'For background weather in the past, use <strong>il faisait froid</strong> ("it was cold").',
+        vocab: [{ fr: 'il faisait froid', en: 'it was cold' }, { fr: 'parce qu’', en: 'because' }]
+      },
+      {
+        id: 'q58',
+        category: 'Devoir Stade • Ce que tu as aimé',
+        prompt: 'Devoir Stade : « Ce que j’ai _____, c’est jouer avec mes amis. »',
+        audio: 'Ce que j’ai aimé, c’est jouer avec mes amis.',
+        en: 'What I liked is playing with my friends.',
+        options: ['aimé', 'aimer', 'aime', 'aimais'],
+        answer: 'aimé',
+        explain: 'With <strong>j’ai</strong>, use past participle <strong>aimé</strong>.',
+        vocab: [{ fr: 'ce que j’ai aimé', en: 'what I liked' }, { fr: 'c’est', en: 'it is' }]
+      },
+      {
+        id: 'q59',
+        category: 'Devoir Stade • Longueur (~8 lignes)',
+        prompt: 'Devoir Stade : « Quelle est la longueur demandée pour ce devoir ? »',
+        audio: 'Écris environ huit lignes pour raconter ta sortie au stade.',
+        en: 'Write about eight lines to tell about your trip to the stadium.',
+        options: ['Environ 8 lignes', 'Un seul mot', '30 lignes', 'Seulement une liste'],
+        answer: 'Environ 8 lignes',
+        explain: 'The homework prompt asks for <strong>environ 8 lignes</strong> ("about 8 lines").',
+        vocab: [{ fr: 'environ 8 lignes', en: 'about 8 lines' }, { fr: 'les dessins', en: 'the drawings' }]
+      },
+      {
+        id: 'q60',
+        category: 'Synthèse Unité 1 & Stade',
+        prompt: 'Synthèse : « _____ les actions comptent, et il ne faut _____ oublier de protéger la nature _____ nous entoure. »',
+        audio: 'Toutes les actions comptent, et il ne faut jamais oublier de protéger la nature qui nous entoure.',
+        en: 'All actions count, and we must never forget to protect the nature that surrounds us.',
+        options: ['Toutes / jamais / qui', 'Tous / toujours / que', 'Rien / jamais / que', 'Toutes / rien / que'],
+        answer: 'Toutes / jamais / qui',
+        explain: '<strong>Toutes</strong> (fem. pl. actions), <strong>jamais</strong> (never forget), and <strong>qui</strong> (subject before "nous entoure").',
+        vocab: [{ fr: 'toutes les actions', en: 'all actions' }, { fr: 'jamais oublier', en: 'never forget' }, { fr: 'qui nous entoure', en: 'that surrounds us' }]
+      }
+    ];
+
+    // Spoiler-Free Accent MC Questions (No giveaway accented words in prompt or context)
+    const ACCENT_MC_DATA = [
+      {
+        id: 'acc-1',
+        prompt: 'Which spelling means "near" (used before "de chez nous" in the beach sentence)?',
+        context: 'Choose the right spelling for the word meaning "near":',
+        options: ['près', 'prés', 'pret', 'prèsse'],
+        answer: 'près',
+        why: '"Près" takes a grave accent (è) before the silent final "s".'
+      },
+      {
+        id: 'acc-2',
+        prompt: 'Which word means "very" (used before an adjective like "fâché")?',
+        context: 'Pick the standard French word for "very":',
+        options: ['très', 'trés', 'tres', 'três'],
+        answer: 'très',
+        why: '"Très" (very) has a grave accent (è).'
+      },
+      {
+        id: 'acc-3',
+        prompt: 'Which past participle is spelled accurately for "cleaned" (nettoyer)?',
+        context: 'Select the past participle ending for "-er" verbs like "nettoyer":',
+        options: ['nettoyé', 'nettoyè', 'nettoyer', 'nettoyée'],
+        answer: 'nettoyé',
+        why: 'The past participle of "-er" verbs ends in acute "-é".'
+      },
+      {
+        id: 'acc-4',
+        prompt: 'Which spelling means "last" in the feminine form (used with "semaine" or "année")?',
+        context: 'Choose the feminine singular form meaning "last":',
+        options: ['dernière', 'derniere', 'derniére', 'dernières'],
+        answer: 'dernière',
+        why: 'Feminine singular "dernière" uses a grave accent (è) before the final silent "e".'
+      },
+      {
+        id: 'acc-5',
+        prompt: 'Which spelling has the cedilla (ç) that sounds like /s/ before "a" or "o"?',
+        context: 'Identify the French word with a cedilla (ç):',
+        options: ['ça', 'quai', 'stade', 'arbre'],
+        answer: 'ça',
+        why: 'The cedilla (ç) softens "c" to /s/ before "a", "o", or "u".'
+      },
+      {
+        id: 'acc-6',
+        prompt: 'Which spelling means "community" with a final acute accent?',
+        context: 'Pick the French noun meaning "community":',
+        options: ['communauté', 'communaute', 'communautè', 'communautê'],
+        answer: 'communauté',
+        why: '"La communauté" ends in acute "-é".'
+      }
+    ];
+
+    // Spelling & Typing Prompts (with Quick Accent Bar)
+    const SPELLING_PROMPTS = [
+      { id: 'sp-1', hintEn: 'All the members (masculine plural)', audio: 'tous les membres', answer: 'tous les membres', why: '"Membre" is masculine, so write "tous les membres" (not "toutes").' },
+      { id: 'sp-2', hintEn: 'The community', audio: 'la communauté', answer: 'la communauté', why: 'Spell "communauté" with double "m" and acute "-é".' },
+      { id: 'sp-3', hintEn: 'To get involved / commit', audio: 's’engager', answer: 's’engager', why: 'Reflexive verb "s’engager" with "-er" infinitive.' },
+      { id: 'sp-4', hintEn: 'Environmental protection', audio: 'la protection de l’environnement', answer: 'la protection de l’environnement', why: 'Remember double "n" in "environnement".' },
+      { id: 'sp-5', hintEn: 'Near our home', audio: 'près de chez nous', answer: 'près de chez nous', why: 'Grave accent on "près" (è) + final silent "s".' },
+      { id: 'sp-6', hintEn: 'Last month (masculine singular)', audio: 'le mois dernier', answer: 'le mois dernier', why: '"Le mois dernier" (not "la mois derniere").' },
+      { id: 'sp-7', hintEn: 'They threw (past participle of jeter with ont)', audio: 'ont jeté', answer: 'ont jeté', why: '"Ont jeté" has one "t" and ends in "-é".' },
+      { id: 'sp-8', hintEn: 'By warming (present participle of réchauffer)', audio: 'en réchauffant', answer: 'en réchauffant', why: 'Use "en" + present participle ending in "-ant".' }
+    ];
+
+    // EN -> FR Word Rearrangement (with Tricky Distractors)
+    const WORD_ORDER_ITEMS = [
+      {
+        id: 'wo-1',
+        english: 'All members of the community must get involved in environmental protection.',
+        answerWords: ['Tous', 'les', 'membres', 'de', 'la', 'communauté', 'doivent', 's’engager', 'dans', 'la', 'protection', 'de', 'l’environnement.'],
+        distractors: ['Toutes', 'doit', 'qui'],
+        explain: 'Masculine plural "Tous les membres" takes plural "doivent" + infinitive "s’engager".'
+      },
+      {
+        id: 'wo-2',
+        english: 'Last month, my sister and I cleaned the beach near our home.',
+        answerWords: ['Le', 'mois', 'dernier,', 'ma', 'sœur', 'et', 'moi', 'avons', 'nettoyé', 'la', 'plage', 'près', 'de', 'chez', 'nous.'],
+        distractors: ['La', 'est', 'prés'],
+        explain: 'Masculine "Le mois dernier", conjunction "et" (not "est"), and grave accent "près".'
+      },
+      {
+        id: 'wo-3',
+        english: 'Yesterday, I saw people who threw their papers on the ground.',
+        answerWords: ['Hier,', 'j’ai', 'vu', 'des', 'gens', 'qui', 'ont', 'jeté', 'leurs', 'papiers', 'par', 'terre.'],
+        distractors: ['jetter', 'que', 'dans'],
+        explain: 'Use "qui" before "ont jeté" (not infinitive "jetter") and "par terre" for "on the ground".'
+      },
+      {
+        id: 'wo-4',
+        english: 'Nothing is more beautiful than the nature that surrounds us.',
+        answerWords: ['Rien', 'n’est', 'plus', 'beau', 'que', 'la', 'nature', 'qui', 'nous', 'entoure.'],
+        distractors: ['Tous', 'est', 'que'],
+        explain: 'Start with "Rien" ("Nothing") and use "qui" before "nous entoure".'
+      },
+      {
+        id: 'wo-5',
+        english: 'Last weekend, I went to the stadium with my friends.',
+        answerWords: ['Le', 'week-end', 'dernier,', 'je', 'suis', 'allé', 'au', 'stade', 'avec', 'mes', 'amis.'],
+        distractors: ['ai', 'à', 'les'],
+        explain: '"Je suis allé" uses "être", and "à + le" contracts to "au stade".'
+      },
+      {
+        id: 'wo-6',
+        english: 'I did not like the rain because we were wet.',
+        answerWords: ['Je', 'n’ai', 'pas', 'aimé', 'la', 'pluie', 'parce', 'que', 'nous', 'étions', 'mouillés.'],
+        distractors: ['ne', 'qui', 'sont'],
+        explain: 'Negative passé composé "n’ai pas aimé" + "parce que" + "nous étions mouillés".'
+      }
+    ];
+
+    // =======================================================================
+    // OPEN WRITING BUILDER DATA: 2 PASSAGE TABS × 24 SAMPLE LINES EACH (~8-LINE TARGET)
+    // =======================================================================
+    const OPEN_WRITING_TABS = [
+      {
+        id: 'passage-stade',
+        tabLabel: 'Passage 1: Devoir Stade (1er déc.)',
+        title: 'Devoir pour mardi 1er décembre — Une sortie au stade (~8 lignes)',
+        instructions: 'Tap 8 sample lines (2–3 per step) from the 24 choices below to build Hugo’s ~8-line email to a friend, or edit freely in the passage box.',
+        targetLines: 8,
+        groups: [
+          {
+            step: 'Étape 1 • Salutation & Arrivée au stade (Choose 2)',
+            lines: [
+              { id: 'st-01', fr: 'Salut Lucas ! Comment ça va ?', en: 'Hi Lucas! How are you?' },
+              { id: 'st-02', fr: 'Coucou Léo ! J’espère que tu vas bien.', en: 'Hey Leo! I hope you are doing well.' },
+              { id: 'st-03', fr: 'Le week-end dernier, je suis allé au stade avec mes amis.', en: 'Last weekend, I went to the stadium with my friends.' },
+              { id: 'st-04', fr: 'Samedi après-midi, nous sommes allés au grand stade en métro.', en: 'Saturday afternoon, we went to the big stadium by MTR.' },
+              { id: 'st-05', fr: 'Nous sommes arrivés tôt parce qu’il y avait beaucoup de monde.', en: 'We arrived early because there were lots of people.' },
+              { id: 'st-06', fr: 'C’était une sortie super avec mes meilleurs copains.', en: 'It was a great outing with my best buddies.' }
+            ]
+          },
+          {
+            step: 'Étape 2 • Description du stade & Activités (Choose 2)',
+            lines: [
+              { id: 'st-07', fr: 'Le stade était immense, moderne et très animé.', en: 'The stadium was huge, modern and very lively.' },
+              { id: 'st-08', fr: 'Il y avait une grande pelouse verte et des tribunes pleines.', en: 'There was a big green pitch and full stands.' },
+              { id: 'st-09', fr: 'D’abord, il faisait beau et le soleil brillait.', en: 'First, the weather was nice and the sun was shining.' },
+              { id: 'st-10', fr: 'Nous avons joué au foot et nous avons couru sur le terrain.', en: 'We played football and ran on the field.' },
+              { id: 'st-11', fr: 'Nous avons aussi encouragé notre équipe préférée.', en: 'We also cheered for our favourite team.' },
+              { id: 'st-12', fr: 'J’ai marqué deux buts pendant le match avec mes amis.', en: 'I scored two goals during the match with my friends.' }
+            ]
+          },
+          {
+            step: 'Étape 3 • Ce que j’ai aimé et pourquoi (Choose 2)',
+            lines: [
+              { id: 'st-13', fr: 'J’ai beaucoup aimé jouer au foot parce que c’était très amusant.', en: 'I really liked playing football because it was very fun.' },
+              { id: 'st-14', fr: 'J’ai adoré l’ambiance au stade parce que tout le monde criait de joie.', en: 'I loved the atmosphere at the stadium because everyone was cheering with joy.' },
+              { id: 'st-15', fr: 'Ce que j’ai préféré, c’est courir sous le soleil avec mes amis.', en: 'What I liked best was running in the sun with my friends.' },
+              { id: 'st-16', fr: 'Nous avons bien rigolé ensemble parce que le match était passionnant.', en: 'We laughed a lot together because the match was exciting.' },
+              { id: 'st-17', fr: 'J’ai trouvé cette activité géniale parce que j’adore le sport.', en: 'I found this activity awesome because I love sports.' },
+              { id: 'st-18', fr: 'Nous avons pris plein de photos souvenirs devant le stade.', en: 'We took lots of souvenir photos in front of the stadium.' }
+            ]
+          },
+          {
+            step: 'Étape 4 • Ce que je n’ai pas aimé, pourquoi & Fin (Choose 2)',
+            lines: [
+              { id: 'st-19', fr: 'Cependant, vers seize heures, de gros nuages sont arrivés et il a plu.', en: 'However, around 4 p.m., big clouds arrived and it rained.' },
+              { id: 'st-20', fr: 'Je n’ai pas aimé la pluie parce que nous étions tout mouillés.', en: 'I didn’t like the rain because we were all wet.' },
+              { id: 'st-21', fr: 'Je n’ai pas aimé attendre sur l’herbe parce que j’étais fatigué et j’avais froid.', en: 'I didn’t like waiting on the grass because I was tired and cold.' },
+              { id: 'st-22', fr: 'Nous avons dû nous asseoir et arrêter le match à cause de l’orage.', en: 'We had to sit down and stop the match because of the storm.' },
+              { id: 'st-23', fr: 'Malgré la pluie, c’était une journée inoubliable !', en: 'Despite the rain, it was an unforgettable day!' },
+              { id: 'st-24', fr: 'Écris-moi vite pour me raconter ton week-end ! À bientôt, Hugo.', en: 'Write back soon to tell me about your weekend! See you soon, Hugo.' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'passage-env',
+        tabLabel: 'Passage 2: Protection de l’environnement',
+        title: 'Résumé Unité 1 — Protéger la planète (QUI, QUE, TOUJOURS, JAMAIS, TOUS, RIEN)',
+        instructions: 'Tap 8 sample lines from the 24 options below to build a strong Unité 1 paragraph combining relative pronouns (qui / que) and environmental actions.',
+        targetLines: 8,
+        groups: [
+          {
+            step: 'Étape 1 • La nature & Les arbres (QUI / QUE)',
+            lines: [
+              { id: 'ev-01', fr: 'Aujourd’hui, la protection de l’environnement est très importante.', en: 'Today, environmental protection is very important.' },
+              { id: 'ev-02', fr: 'Rien n’est plus beau que la nature qui nous entoure.', en: 'Nothing is more beautiful than the nature that surrounds us.' },
+              { id: 'ev-03', fr: 'Les arbres, qui fournissent de l’oxygène, sont essentiels à notre survie.', en: 'Trees, which provide oxygen, are essential to our survival.' },
+              { id: 'ev-04', fr: 'Les forêts que nous devons protéger abritent beaucoup d’animaux.', en: 'The forests that we must protect shelter many animals.' },
+              { id: 'ev-05', fr: 'Les espèces menacées, que nous devons sauver, jouent un rôle crucial dans l’écosystème.', en: 'Endangered species, which we must save, play a crucial role in the ecosystem.' },
+              { id: 'ev-06', fr: 'Les rivières, qui sont polluées, nécessitent une attention particulière.', en: 'Rivers, which are polluted, require special attention.' }
+            ]
+          },
+          {
+            step: 'Étape 2 • Bonnes habitudes (TOUJOURS / JAMAIS)',
+            lines: [
+              { id: 'ev-07', fr: 'On devrait toujours recycler les matériaux pour réduire les déchets.', en: 'We should always recycle materials to reduce waste.' },
+              { id: 'ev-08', fr: 'Il faut toujours trier le plastique, le verre et le papier chez soi.', en: 'We must always sort plastic, glass and paper at home.' },
+              { id: 'ev-09', fr: 'Il ne faut jamais oublier d’éteindre les appareils électroniques inutilisés.', en: 'We must never forget to turn off unused electronic devices.' },
+              { id: 'ev-10', fr: 'Il ne faut jamais jeter ses papiers ou ses emballages par terre.', en: 'We must never throw papers or wrappers on the ground.' },
+              { id: 'ev-11', fr: 'Il est important de choisir des produits qui respectent l’environnement.', en: 'It is important to choose products that respect the environment.' },
+              { id: 'ev-12', fr: 'Nous devons toujours économiser l’eau et l’électricité à la maison.', en: 'We must always save water and electricity at home.' }
+            ]
+          },
+          {
+            step: 'Étape 3 • Actions concrètes au passé composé (Hong Kong)',
+            lines: [
+              { id: 'ev-13', fr: 'Le mois dernier, ma sœur et moi avons nettoyé la plage près de chez nous à Lamma.', en: 'Last month, my sister and I cleaned the beach near our home in Lamma.' },
+              { id: 'ev-14', fr: 'L’année dernière, mon frère et mon père ont ramassé les déchets sur le sentier de Mui Wo.', en: 'Last year, my brother and my father picked up rubbish on the Mui Wo trail.' },
+              { id: 'ev-15', fr: 'La semaine dernière, mes cousins ont manifesté en groupe avec des pancartes.', en: 'Last week, my cousins demonstrated in a group with placards.' },
+              { id: 'ev-16', fr: 'Hier, j’ai vu des gens qui ont jeté leurs papiers par terre, c’est fou !', en: 'Yesterday, I saw people who threw their papers on the ground, it’s crazy!' },
+              { id: 'ev-17', fr: 'Il y a deux jours, les centres de données ont pollué beaucoup l’environnement en réchauffant l’atmosphère.', en: 'Two days ago, data centres polluted the environment a lot by warming the atmosphere.' },
+              { id: 'ev-18', fr: 'Nous avons mis tous les emballages dans la poubelle de recyclage.', en: 'We put all the wrappers in the recycling bin.' }
+            ]
+          },
+          {
+            step: 'Étape 4 • Engagement collectif & Conclusion (TOUS)',
+            lines: [
+              { id: 'ev-19', fr: 'Tous les membres de la communauté doivent s’engager dans la protection de l’environnement.', en: 'All members of the community must get involved in environmental protection.' },
+              { id: 'ev-20', fr: 'Les initiatives écologiques que nous soutenons peuvent faire une grande différence.', en: 'The ecological initiatives that we support can make a big difference.' },
+              { id: 'ev-21', fr: 'Les enfants, qui apprennent à protéger la planète, deviennent de futurs écologistes.', en: 'Children, who learn to protect the planet, become future environmentalists.' },
+              { id: 'ev-22', fr: 'Tous les élèves de notre école peuvent aider à garder la ville propre.', en: 'All students in our school can help keep the city clean.' },
+              { id: 'ev-23', fr: 'Ensemble, nous pouvons sauver notre belle planète !', en: 'Together, we can save our beautiful planet!' },
+              { id: 'ev-24', fr: 'Chaque petit geste compte pour l’avenir de la Terre.', en: 'Every small action counts for the future of the Earth.' }
+            ]
+          }
+        ]
+      }
+    ];
+
+    const QUICK_ACCENTS = ['é', 'è', 'ê', 'ë', 'à', 'â', 'ç', 'ù', 'û', 'î', 'ï', 'ô'];
+
+    // =======================================================================
+    // STATE MANAGEMENT & LOCALSTORAGE (HUGO DEDICATED)
+    // =======================================================================
+    const STORAGE_KEY = 'hugo_french_studio_unite1_v2';
+
+    function createFreshState() {
+      const shuffled = shuffleArray(QUIZ_60_QUESTIONS);
+      return {
+        activeTab: 'flashcards',
+        autoAudio: true,
+        rounds: [
+          shuffled.slice(0, 20),
+          shuffled.slice(20, 40),
+          shuffled.slice(40, 60)
+        ],
+        roundCompleted: [false, false, false],
+        roundScores: [0, 0, 0],
+        activeRound: 0,
+        qIndex: 0,
+        qScore: 0,
+        qAnswered: false,
+        missed: [],
+        activeWritingTab: 'passage-stade',
+        selectedLines: {
+          'passage-stade': [],
+          'passage-env': []
+        },
+        writingDrafts: {
+          'passage-stade': '',
+          'passage-env': ''
+        }
+      };
+    }
+
+    function loadState() {
+      const fallback = createFreshState();
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return fallback;
+        const parsed = JSON.parse(raw);
+        return {
+          ...fallback,
+          ...parsed,
+          selectedLines: { ...fallback.selectedLines, ...(parsed.selectedLines || {}) },
+          writingDrafts: { ...fallback.writingDrafts, ...(parsed.writingDrafts || {}) }
+        };
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    let appState = loadState();
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        // Ignore storage errors
+      }
+    }
+
+    // Transient UI state
+    let fcIndex = 0;
+    let fcFlipped = false;
+    let fcViewMode = 'card'; // 'card' | 'list'
+    let quizBanner = '';
+    let skillFilterMode = 'all'; // 'all' | 'focus'
+    // Practice Lab transient state — 60-Q Quiz is FIRST!
+    let labSubMode = 'quiz-60'; // 'quiz-60' | 'accent-mc' | 'spelling' | 'word-order' | 'open-writing'
+    let accentOrder = shuffleArray(ACCENT_MC_DATA);
+    let accentIdx = 0;
+    let accentScore = 0;
+    let accentAnswered = false;
+
+    let spellingOrder = shuffleArray(SPELLING_PROMPTS);
+    let spellingIdx = 0;
+    let spellingResult = null;
+    let spellingCheckedCurrent = false;
+    let activeSpellingInputId = 'spellingInputBox';
+
+    let wordOrderDeck = shuffleArray(WORD_ORDER_ITEMS);
+    let wordOrderIdx = 0;
+    let wordOrderPool = [];
+    let wordOrderPicked = [];
+    let wordOrderFeedback = null;
+
+    let missedIndex = 0;
+    let missedPracticeAnswered = false;
+
+    // =======================================================================
+    // RELIABLE FRENCH PRONUNCIATION (fr-FR WITH FALLBACK & CHROME RESUME FIX)
+    // =======================================================================
+    let frVoice = null;
+
+    function initFrenchVoice() {
+      if (!('speechSynthesis' in window)) return;
+      const voices = window.speechSynthesis.getVoices();
+      const frVoices = voices.filter(v => (v.lang || '').toLowerCase().startsWith('fr'));
+      if (frVoices.length > 0) {
+        frVoice =
+          frVoices.find(v => /google|natural|premium|enhanced|thomas|amélie|denise|henri/i.test(v.name) && v.lang.includes('FR')) ||
+          frVoices.find(v => v.lang === 'fr-FR') ||
+          frVoices[0];
+      }
+      const badge = document.getElementById('voiceIndicator');
+      if (badge) {
+        badge.textContent = frVoice ? `🇫🇷 Voice: ${frVoice.name.slice(0, 22)}` : '🇫🇷 Voice: fr-FR';
+      }
+    }
+
+    function recordMissedItem(itemObj) {
+      if (!itemObj || !itemObj.question || !itemObj.question.id) return;
+      const existingIdx = appState.missed.findIndex(m => m.question.id === itemObj.question.id);
+      if (existingIdx === -1) {
+        appState.missed.push(itemObj);
+      } else {
+        appState.missed[existingIdx] = itemObj;
+      }
+      saveState();
+      updateTopChrome();
+    }
+
+    if ('speechSynthesis' in window) {
+      initFrenchVoice();
+      window.speechSynthesis.onvoiceschanged = initFrenchVoice;
+    }
+
+    // Global audio helper exposed on window and attached to every speak button
+    window.speakFr = function speakFr(text, rate = 0.9) {
+      if (!text) return;
+      const cleanText = String(text).replace(/\s+/g, ' ').trim();
+      if (!cleanText) return;
+
+      if (!('speechSynthesis' in window)) {
+        showToast('Speech synthesis not supported in this browser.', '🔇');
+        return;
+      }
+
+      try {
+        if (!frVoice) initFrenchVoice();
+        window.speechSynthesis.cancel();
+        if (window.speechSynthesis.paused) {
+          window.speechSynthesis.resume();
+        }
+
+        const utter = new SpeechSynthesisUtterance(cleanText);
+        utter.lang = 'fr-FR';
+        if (frVoice) utter.voice = frVoice;
+        utter.rate = rate;
+        utter.pitch = 1.0;
+
+        // Keep reference alive to prevent Safari/Chrome garbage collection cutoff
+        window._activeUtterance = utter;
+        utter.onend = () => { window._activeUtterance = null; };
+        utter.onerror = () => { window._activeUtterance = null; };
+
+        window.speechSynthesis.speak(utter);
+      } catch (e) {
+        showToast('Tap "Test Audio" in top bar to unlock sound.', '🔊');
+      }
+    };
+
+    function toggleAutoAudio() {
+      appState.autoAudio = !appState.autoAudio;
+      saveState();
+      updateTopChrome();
+      showToast(appState.autoAudio ? 'Auto-Audio ON' : 'Auto-Audio OFF', '🔊');
+    }
+
+    function showToast(message, emoji = '🇫🇷') {
+      const banner = document.getElementById('toastBanner');
+      document.getElementById('toastText').textContent = message;
+      document.getElementById('toastEmoji').textContent = emoji;
+      banner.classList.remove('-translate-y-32', 'opacity-0');
+      banner.classList.add('translate-y-0', 'opacity-100');
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => {
+        banner.classList.add('-translate-y-32', 'opacity-0');
+        banner.classList.remove('translate-y-0', 'opacity-100');
+      }, 2200);
+    }
+
+    // =======================================================================
+    // UTILITIES & NAVIGATION
+    // =======================================================================
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    // Safe attribute encoder for inline onclick="speakFr(...)"
+    function attrSafe(str) {
+      return escapeHtml(JSON.stringify(String(str || '')));
+    }
+
+    function switchTab(tabId) {
+      appState.activeTab = tabId;
+      saveState();
+      updateTopChrome();
+      renderWorkspace();
+    }
+
+    function updateTopChrome() {
+      const tabIds = ['flashcards', 'chunks', 'conjugation', 'lab', 'missed', 'skills', 'parent'];
+      tabIds.forEach(t => {
+        const el = document.getElementById(`nav-${t}`);
+        if (!el) return;
+        el.className = t === appState.activeTab
+          ? 'px-2.5 py-1.5 rounded-lg text-[11px] font-extrabold bg-white text-indigo-700 shadow-sm transition cursor-pointer whitespace-nowrap'
+          : 'px-2.5 py-1.5 rounded-lg text-[11px] font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer whitespace-nowrap';
+      });
+
+      document.getElementById('headerMissedCount').textContent = appState.missed.length;
+      const doneRounds = appState.roundCompleted.filter(Boolean).length;
+      document.getElementById('activeLearnerSummary').textContent =
+        `Hugo’s Progress: ${doneRounds}/3 Quiz Rounds Done • ${appState.missed.length} Missed to Review`;
+
+      const aaBtn = document.getElementById('globalAutoAudioBtn');
+      aaBtn.textContent = appState.autoAudio ? '🔊 Auto-Audio: ON' : '🔇 Auto-Audio: OFF';
+    }
+
+    function renderWorkspace() {
+      const container = document.getElementById('mainWorkspace');
+      switch (appState.activeTab) {
+        case 'flashcards':
+          renderFlashcardsTab(container);
+          break;
+        case 'chunks':
+          renderChunksTab(container);
+          break;
+        case 'conjugation':
+          renderConjugationTab(container);
+          break;
+        case 'lab':
+          renderPracticeLabTab(container);
+          break;
+        case 'missed':
+          renderMissedTab(container);
+          break;
+        case 'skills':
+          renderSkillsTab(container);
+          break;
+        case 'parent':
+          renderParentSummaryTab(container);
+          break;
+        default:
+          renderFlashcardsTab(container);
+      }
+    }
+
+    // =======================================================================
+    // SKILLS DIAGNOSTIC CALCULATOR & TAB RENDERER
+    // =======================================================================
+    function computeSkillsSnapshot() {
+      const missedBySkill = {};
+      SKILLS_CATALOG.forEach(sk => { missedBySkill[sk.id] = 0; });
+
+      appState.missed.forEach(entry => {
+        const cat = (entry.question && entry.question.category) || '';
+        const matched = SKILLS_CATALOG.find(sk => sk.matchFn(cat));
+        if (matched) {
+          missedBySkill[matched.id] += 1;
+        } else {
+          missedBySkill['skill-relatives'] += 1;
+        }
+      });
+
+      const doneRounds = appState.roundCompleted.filter(Boolean).length;
+      const totalScore = appState.roundScores.reduce((sum, n, idx) => sum + (appState.roundCompleted[idx] ? n : 0), 0);
+      const maxScored = doneRounds * 20;
+      const quizAccuracy = maxScored > 0 ? totalScore / maxScored : 0.5;
+
+      const stadeLines = ((appState.writingDrafts && appState.writingDrafts['passage-stade']) || '').trim().split(/\n+/).filter(Boolean).length;
+      const envLines = ((appState.writingDrafts && appState.writingDrafts['passage-env']) || '').trim().split(/\n+/).filter(Boolean).length;
+
+      return SKILLS_CATALOG.map(sk => {
+        const mCount = missedBySkill[sk.id] || 0;
+        let pct = 50;
+        if (sk.id === 'skill-devoir-stade') {
+          const lineFactor = Math.min(stadeLines, 8) / 8;
+          pct = Math.round(35 + lineFactor * 45 + (doneRounds > 0 ? quizAccuracy * 20 : 0) - mCount * 14);
+        } else if (sk.id === 'skill-relatives' || sk.id === 'skill-agreement' || sk.id === 'skill-passe-compose' || sk.id === 'skill-gerund-preps' || sk.id === 'skill-negation-freq') {
+          const base = doneRounds > 0 ? 45 + quizAccuracy * 40 : 40 + (envLines > 0 ? 10 : 0);
+          pct = Math.round(base - mCount * 16);
+        }
+        pct = Math.max(15, Math.min(100, pct));
+
+        let statusLabel = 'Building';
+        let statusClass = 'bg-amber-100 text-amber-900 border-amber-200';
+        if (mCount > 0) {
+          statusLabel = `Needs Review (${mCount} missed)`;
+          statusClass = 'bg-rose-100 text-rose-800 border-rose-200';
+        } else if (pct >= 80) {
+          statusLabel = 'Strong';
+          statusClass = 'bg-emerald-100 text-emerald-800 border-emerald-200';
+        }
+
+        return {
+          ...sk,
+          missedCount: mCount,
+          pct,
+          statusLabel,
+          statusClass
+        };
+      });
+    }
+
+    function openSkillPractice(skillId, targetTab) {
+      if (skillId === 'skill-devoir-stade') {
+        labSubMode = 'open-writing';
+        appState.activeWritingTab = 'passage-stade';
+        switchTab('lab');
+        return;
+      }
+      if (skillId === 'skill-gerund-preps') {
+        labSubMode = 'spelling';
+        switchTab('lab');
+        return;
+      }
+      switchTab(targetTab || 'conjugation');
+    }
+
+    function setSkillFilter(mode) {
+      skillFilterMode = mode;
+      renderWorkspace();
+    }
+
+    function getSkillAttemptStats(skill) {
+      let attemptCount = 0;
+      let correctCount = 0;
+
+      if (appState.roundCompleted) {
+        appState.roundCompleted.forEach((done, rIdx) => {
+          if (!done) return;
+          const deck = appState.rounds[rIdx] || [];
+          deck.forEach(q => {
+            if (q && skill.matchFn(q.category || '')) {
+              attemptCount += 1;
+              const wasMissed = appState.missed.some(m => m.question && m.question.id === q.id);
+              if (!wasMissed) correctCount += 1;
+            }
+          });
+        });
+      }
+
+      return { attemptCount, correctCount };
+    }
+
+    function renderSkillsTab(container) {
+      const skills = computeSkillsSnapshot();
+      const avgPct = Math.round(skills.reduce((s, item) => s + item.pct, 0) / skills.length);
+      const prioritySkills = [...skills].sort((a, b) => a.pct - b.pct);
+      const displayedSkills = skillFilterMode === 'focus'
+        ? prioritySkills.filter(s => s.pct < 80 || s.missedCount > 0)
+        : skills;
+      const listToRender = displayedSkills.length > 0 ? displayedSkills : skills;
+
+      container.innerHTML = `
+        <div class="space-y-5 animate-fade-in">
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm flex flex-wrap items-center justify-between gap-4">
+            <div class="space-y-1">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-violet-700">📊 Hugo’s Updated Skills Set (${skills.length} Core Skills)</span>
+              <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">Unité 1 Grammar, Worksheet Fixes &amp; Devoir Stade Skills</h2>
+              <p class="text-xs sm:text-sm text-slate-600">
+                Tracks real-time accuracy across Hugo’s 60-Q Quiz rounds, missed items, and ~8-line writing drafts.
+              </p>
+              <div class="flex flex-wrap items-center gap-2 pt-2">
+                <button type="button" onclick="setSkillFilter('all')" class="px-3 py-1.5 rounded-xl text-xs font-extrabold transition cursor-pointer ${skillFilterMode === 'all' ? 'bg-indigo-600 text-white shadow-xs' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}">
+                  All 6 Skills (${skills.length})
+                </button>
+                <button type="button" onclick="setSkillFilter('focus')" class="px-3 py-1.5 rounded-xl text-xs font-extrabold transition cursor-pointer ${skillFilterMode === 'focus' ? 'bg-amber-600 text-white shadow-xs' : 'bg-amber-50 text-amber-900 border border-amber-200 hover:bg-amber-100'}">
+                  Priority Focus Only
+                </button>
+                <button type="button" onclick="openSkillPractice('${prioritySkills[0].id}', '${prioritySkills[0].targetTab}')" class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-emerald-600 hover:bg-emerald-700 text-white transition cursor-pointer">
+                  ⚡ Drill Weakest: ${escapeHtml(prioritySkills[0].title.split(' ')[0])}
+                </button>
+              </div>
+            </div>
+            <div class="bg-violet-50 border border-violet-200 rounded-2xl px-4 py-3 text-right shrink-0">
+              <div class="text-[11px] font-bold uppercase text-violet-700">Overall Readiness</div>
+              <div class="text-2xl font-extrabold text-slate-900">${avgPct}%</div>
+              <div class="text-[11px] text-slate-600">Top focus: <strong>${escapeHtml(prioritySkills[0].title.split(' ')[0])}</strong> (${prioritySkills[0].pct}%)</div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            ${listToRender.map(sk => {
+              const stats = getSkillAttemptStats(sk);
+              const barColor = sk.pct >= 80 ? 'bg-emerald-600' : sk.pct >= 55 ? 'bg-indigo-600' : 'bg-amber-500';
+              return `
+                <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col justify-between gap-4">
+                  <div class="space-y-2.5">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                      <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-100">${escapeHtml(sk.badge)}</span>
+                      <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full border ${sk.statusClass}">${escapeHtml(sk.statusLabel)}</span>
+                    </div>
+
+                    <div class="flex items-baseline justify-between gap-2">
+                      <h3 class="text-base font-extrabold text-slate-900">${escapeHtml(sk.title)}</h3>
+                      <span class="text-sm font-extrabold text-indigo-700 shrink-0">${sk.pct}%</span>
+                    </div>
+
+                    <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                      <div class="h-full ${barColor} transition-all duration-300" style="width: ${sk.pct}%"></div>
+                    </div>
+
+                    <div class="flex items-center justify-between text-[11px] text-slate-500 font-semibold">
+                      <span>Completed Quiz Matches: ${stats.correctCount}/${stats.attemptCount}</span>
+                      <span>Missed Queue: ${sk.missedCount}</span>
+                    </div>
+
+                    <p class="text-xs text-slate-700 leading-relaxed">${escapeHtml(sk.rule)}</p>
+
+                    <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-3 space-y-1">
+                      <p class="text-xs font-bold text-slate-900">🇫🇷 ${escapeHtml(sk.sampleFr)}</p>
+                      <p class="text-[11px] text-slate-500 italic">🇬🇧 ${escapeHtml(sk.sampleEn)}</p>
+                    </div>
+                  </div>
+
+                  <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-100">
+                    <button type="button" onclick="speakFr(${attrSafe(sk.sampleFr)}, 0.88)" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold cursor-pointer">
+                      🔊 Listen Example
+                    </button>
+                    <button type="button" onclick="openSkillPractice('${sk.id}', '${sk.targetTab}')" class="px-3.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold cursor-pointer">
+                      Practice Skill →
+                    </button>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    // =======================================================================
+    // TAB 1: FLASHCARDS (24 GRANULAR VOCAB & GRAMMAR CARDS)
+    // =======================================================================
+    function renderFlashcardsTab(container) {
+      const card = FLASHCARDS_DATA[fcIndex];
+
+      container.innerHTML = `
+        <div class="space-y-5 animate-fade-in">
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3 shadow-sm">
+            <div>
+              <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-600">🃏 Flashcard Studio (${FLASHCARDS_DATA.length} Cards)</span>
+              <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 mt-0.5">Unité 1 Key Phrases, Worksheet Fixes &amp; Stade Vocabulary</h2>
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="setFcViewMode('card')" class="px-3.5 py-2 rounded-xl text-xs font-bold transition cursor-pointer ${fcViewMode === 'card' ? 'bg-indigo-600 text-white shadow-sm' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}">
+                3D Card View
+              </button>
+              <button type="button" onclick="setFcViewMode('list')" class="px-3.5 py-2 rounded-xl text-xs font-bold transition cursor-pointer ${fcViewMode === 'list' ? 'bg-indigo-600 text-white shadow-sm' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}">
+                All 24 Cards List
+              </button>
+            </div>
+          </div>
+
+          ${fcViewMode === 'card' ? `
+            <div class="flex flex-col items-center">
+              <div class="w-full max-w-2xl flex items-center justify-between text-xs font-bold text-slate-500 mb-3">
+                <span class="px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-100">${escapeHtml(card.category)}</span>
+                <span>Card ${fcIndex + 1} of ${FLASHCARDS_DATA.length}</span>
+              </div>
+
+              <!-- 3D Flip Card -->
+              <div onclick="flipFlashcard()" class="w-full max-w-2xl min-h-[22rem] perspective-1000 cursor-pointer select-none">
+                <div class="relative w-full min-h-[22rem] transform-style-3d ${fcFlipped ? 'rotate-y-180' : ''}">
+
+                  <!-- Front -->
+                  <div class="absolute inset-0 backface-hidden bg-white border-2 border-slate-200 hover:border-indigo-300 rounded-2xl shadow-sm p-6 sm:p-8 flex flex-col items-center justify-center text-center transition">
+                    <span class="text-[11px] font-bold uppercase tracking-widest text-slate-400 mb-2">${escapeHtml(card.type)}</span>
+                    <h3 class="text-2xl sm:text-3xl font-extrabold text-indigo-700 mb-2">${escapeHtml(card.french)}</h3>
+                    <div class="text-xs sm:text-sm font-mono text-slate-600 bg-slate-100 px-3 py-1 rounded-lg mb-5">${escapeHtml(card.ipa)}</div>
+
+                    <div onclick="event.stopPropagation()" class="flex flex-wrap items-center justify-center gap-2.5 mb-3">
+                      <button type="button" onclick="speakFr(${attrSafe(card.french)}, 0.9)" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm transition cursor-pointer">
+                        🔊 Normal (0.9x)
+                      </button>
+                      <button type="button" onclick="speakFr(${attrSafe(card.french)}, 0.5)" class="px-3.5 py-2 rounded-xl bg-slate-700 hover:bg-slate-800 text-white text-xs font-bold shadow-sm transition cursor-pointer">
+                        🐢 Slow (0.5x)
+                      </button>
+                    </div>
+                    <p class="text-xs text-indigo-500 font-semibold mt-auto">Tap card to flip for English, Chinese &amp; Grammar Explanation ↻</p>
+                  </div>
+
+                  <!-- Back -->
+                  <div class="absolute inset-0 backface-hidden rotate-y-180 bg-indigo-50/50 border-2 border-indigo-200 rounded-2xl shadow-sm p-5 sm:p-7 flex flex-col justify-between text-left overflow-y-auto">
+                    <div class="space-y-3">
+                      <div class="flex items-start justify-between gap-2 border-b border-indigo-100 pb-2.5">
+                        <div>
+                          <div class="text-base sm:text-lg font-extrabold text-slate-900">${escapeHtml(card.english)}</div>
+                          <div class="text-sm font-semibold text-indigo-800 font-zh">${escapeHtml(card.chinese)}</div>
+                        </div>
+                        <div class="flex items-center gap-1.5 shrink-0" onclick="event.stopPropagation()">
+                          <button type="button" onclick="speakFr(${attrSafe(card.exampleFr)}, 0.9)" class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold cursor-pointer">
+                            🔊 Sentence
+                          </button>
+                          <button type="button" onclick="speakFr(${attrSafe(card.exampleFr)}, 0.5)" class="px-2.5 py-1.5 rounded-xl bg-slate-700 hover:bg-slate-800 text-white text-xs font-bold cursor-pointer">
+                            🐢
+                          </button>
+                        </div>
+                      </div>
+
+                      <div class="bg-white rounded-xl p-3.5 border border-slate-200/80 space-y-1">
+                        <p class="text-sm font-bold text-slate-900">🇫🇷 ${escapeHtml(card.exampleFr)}</p>
+                        <p class="text-xs text-slate-600 italic">🇬🇧 ${escapeHtml(card.exampleEn)}</p>
+                      </div>
+
+                      <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 text-xs text-amber-950 leading-relaxed">
+                        <strong>💡 Grammar Note:</strong> ${escapeHtml(card.note)}
+                      </div>
+                    </div>
+                    <p class="text-[11px] text-center text-slate-400 mt-2">Tap card to flip back ↺</p>
+                  </div>
+
+                </div>
+              </div>
+
+              <!-- Prev / Flip / Next -->
+              <div class="w-full max-w-2xl flex items-center justify-between gap-2.5 mt-5">
+                <button type="button" onclick="prevFlashcard()" class="flex-1 py-3 px-4 rounded-xl bg-white border border-slate-300 hover:bg-slate-100 text-slate-800 font-bold text-xs sm:text-sm transition cursor-pointer">
+                  ← Previous
+                </button>
+                <button type="button" onclick="flipFlashcard()" class="py-3 px-5 rounded-xl bg-indigo-50 border border-indigo-200 hover:bg-indigo-100 text-indigo-800 font-bold text-xs sm:text-sm transition cursor-pointer">
+                  Flip Card
+                </button>
+                <button type="button" onclick="nextFlashcard()" class="flex-1 py-3 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs sm:text-sm shadow-sm transition cursor-pointer">
+                  Next →
+                </button>
+              </div>
+            </div>
+          ` : `
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              ${FLASHCARDS_DATA.map((item, idx) => `
+                <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm flex flex-col justify-between gap-3">
+                  <div class="space-y-1.5">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="text-[11px] font-bold text-indigo-600 bg-indigo-50 px-2.5 py-0.5 rounded-full">${escapeHtml(item.category)}</span>
+                      <span class="text-xs font-mono text-slate-400">${escapeHtml(item.ipa)}</span>
+                    </div>
+                    <h3 class="text-lg font-extrabold text-slate-900">${escapeHtml(item.french)}</h3>
+                    <p class="text-sm font-bold text-indigo-800">${escapeHtml(item.english)} <span class="font-zh font-semibold text-slate-600">• ${escapeHtml(item.chinese)}</span></p>
+                    <p class="text-xs text-slate-700 bg-slate-50 p-2.5 rounded-xl border border-slate-100"><strong>Ex:</strong> ${escapeHtml(item.exampleFr)}</p>
+                    <p class="text-xs text-slate-600">${escapeHtml(item.note)}</p>
+                  </div>
+                  <div class="flex items-center gap-2 pt-2 border-t border-slate-100">
+                    <button type="button" onclick="speakFr(${attrSafe(item.french)}, 0.9)" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold cursor-pointer">🔊 Term</button>
+                    <button type="button" onclick="speakFr(${attrSafe(item.exampleFr)}, 0.85)" class="px-3 py-1.5 rounded-lg bg-slate-700 hover:bg-slate-800 text-white text-xs font-bold cursor-pointer">🔊 Sentence</button>
+                    <button type="button" onclick="openInCardView(${idx})" class="ml-auto px-3 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-bold cursor-pointer">Open Card</button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    function setFcViewMode(mode) {
+      fcViewMode = mode;
+      renderWorkspace();
+    }
+
+    function openInCardView(idx) {
+      fcIndex = idx;
+      fcFlipped = false;
+      fcViewMode = 'card';
+      renderWorkspace();
+    }
+
+    function flipFlashcard() {
+      fcFlipped = !fcFlipped;
+      if (fcFlipped && appState.autoAudio) {
+        speakFr(FLASHCARDS_DATA[fcIndex].exampleFr, 0.9);
+      }
+      renderWorkspace();
+    }
+
+    function nextFlashcard() {
+      fcFlipped = false;
+      fcIndex = (fcIndex + 1) % FLASHCARDS_DATA.length;
+      if (appState.autoAudio) speakFr(FLASHCARDS_DATA[fcIndex].french, 0.9);
+      renderWorkspace();
+    }
+
+    function prevFlashcard() {
+      fcFlipped = false;
+      fcIndex = (fcIndex - 1 + FLASHCARDS_DATA.length) % FLASHCARDS_DATA.length;
+      if (appState.autoAudio) speakFr(FLASHCARDS_DATA[fcIndex].french, 0.9);
+      renderWorkspace();
+    }
+
+    // =======================================================================
+    // TAB 2: CHUNKS (DICTATION)
+    // =======================================================================
+    function renderChunksTab(container) {
+      container.innerHTML = `
+        <div class="space-y-5 animate-fade-in">
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-600">🧩 Dictation Chunks</span>
+            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 mt-0.5">Tap Any Phrase Block to Hear &amp; Dictate</h2>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1">
+              Click any individual chunk or use the Full / Slow buttons at the top right of each sentence card.
+            </p>
+          </div>
+
+          <div class="space-y-4">
+            ${CHUNKS_DATA.map(group => `
+              <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
+                  <div>
+                    <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 mr-2">${escapeHtml(group.tag)}</span>
+                    <span class="font-extrabold text-sm sm:text-base text-slate-900">${escapeHtml(group.title)}</span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <button type="button" onclick="speakFr(${attrSafe(group.fullFr)}, 0.9)" class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold cursor-pointer">
+                      🔊 Full (0.9x)
+                    </button>
+                    <button type="button" onclick="speakFr(${attrSafe(group.fullFr)}, 0.5)" class="px-3 py-1.5 rounded-xl bg-slate-700 hover:bg-slate-800 text-white text-xs font-bold cursor-pointer">
+                      🐢 Slow (0.5x)
+                    </button>
+                  </div>
+                </div>
+
+                <div class="flex flex-wrap gap-2">
+                  ${group.chunks.map(ch => `
+                    <button type="button" onclick="speakFr(${attrSafe(ch.fr)}, 0.85)" class="text-left bg-slate-50 hover:bg-indigo-50 border border-slate-200 hover:border-indigo-300 rounded-xl px-3.5 py-2.5 transition cursor-pointer">
+                      <div class="font-bold text-xs sm:text-sm text-slate-900">🔊 ${escapeHtml(ch.fr)}</div>
+                      <div class="text-[11px] text-slate-500 mt-0.5">${escapeHtml(ch.en)}</div>
+                    </button>
+                  `).join('')}
+                </div>
+
+                <p class="text-xs text-slate-500 italic pt-1">🇬🇧 ${escapeHtml(group.fullEn)}</p>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    // =======================================================================
+    // TAB 3: CONJUGATION & GRAMMAR TRAPS
+    // =======================================================================
+    function renderConjugationTab(container) {
+      container.innerHTML = `
+        <div class="space-y-5 animate-fade-in">
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-600">⚡ Conjugation &amp; Grammar Rules</span>
+            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 mt-0.5">Agreement, Passé Composé &amp; Relative Pronouns</h2>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1">Tap any French phrase to hear clear pronunciation.</p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            ${CONJUGATION_CARDS.map(card => `
+              <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
+                <div>
+                  <h3 class="font-extrabold text-base text-slate-900">${escapeHtml(card.title)}</h3>
+                  <p class="text-xs text-amber-900 bg-amber-50 border border-amber-200/80 rounded-xl p-2.5 mt-2 leading-relaxed">
+                    ${escapeHtml(card.rule)}
+                  </p>
+                </div>
+                <div class="space-y-2">
+                  ${card.items.map(it => `
+                    <button type="button" onclick="speakFr(${attrSafe(it.fr)}, 0.88)" class="w-full text-left bg-slate-50 hover:bg-indigo-50 border border-slate-200 hover:border-indigo-300 rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2 transition cursor-pointer">
+                      <div>
+                        <div class="text-[11px] font-bold text-indigo-600">${escapeHtml(it.label)}</div>
+                        <div class="text-sm font-extrabold text-slate-900">${escapeHtml(it.fr)}</div>
+                      </div>
+                      <span class="text-xs text-slate-600 text-right">${escapeHtml(it.en)} 🔊</span>
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    // =======================================================================
+    // TAB 4: PRACTICE LAB (60-Q QUIZ IS FIRST + ACCENT MC + SPELLING + WORD ORDER + 2x24 OPEN WRITING)
+    // =======================================================================
+    function renderPracticeLabTab(container) {
+      const subTabs = [
+        { id: 'quiz-60', label: '1. 60-Q Quiz (20×3)' },
+        { id: 'accent-mc', label: '2. Accent MC' },
+        { id: 'spelling', label: '3. Spelling + Accents' },
+        { id: 'word-order', label: '4. EN → FR Word Order' },
+        { id: 'open-writing', label: '5. Open Writing (24 Samples)' }
+      ];
+
+      container.innerHTML = `
+        <div class="space-y-5 animate-fade-in">
+          <!-- Lab Sub-Mode Switcher -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
+            <div>
+              <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-600">🧪 Hugo’s Practice Lab</span>
+              <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 mt-0.5">60-Q Quiz, Accents, Spelling, Word Rearrangement &amp; 2-Tab Writing Builder</h2>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              ${subTabs.map(st => `
+                <button type="button" onclick="setLabSubMode('${st.id}')" class="px-3.5 py-2 rounded-xl text-xs font-extrabold transition cursor-pointer ${
+                  labSubMode === st.id
+                    ? 'bg-indigo-600 text-white shadow-sm'
+                    : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                }">
+                  ${st.label}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <div id="labSubModeBody"></div>
+        </div>
+      `;
+
+      const body = document.getElementById('labSubModeBody');
+      if (labSubMode === 'quiz-60') renderQuiz60SubMode(body);
+      if (labSubMode === 'accent-mc') renderAccentMcSubMode(body);
+      if (labSubMode === 'spelling') renderSpellingSubMode(body);
+      if (labSubMode === 'word-order') renderWordOrderSubMode(body);
+      if (labSubMode === 'open-writing') renderOpenWritingSubMode(body);
+    }
+
+    function setLabSubMode(mode) {
+      labSubMode = mode;
+      if (mode === 'word-order' && wordOrderPool.length === 0) {
+        initWordOrderQuestion();
+      }
+      renderWorkspace();
+    }
+
+    // --- Sub-mode 1: 60-Q Quiz (3 Rounds of 20 + Auto-Reshuffle) ---
+    function renderQuiz60SubMode(container) {
+      const roundDeck = appState.rounds[appState.activeRound];
+      const completedRoundsCount = appState.roundCompleted.filter(Boolean).length;
+      const cyclePct = Math.round((completedRoundsCount / 3) * 100);
+
+      let topHtml = `
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-3.5 mb-5">
+          ${quizBanner ? `
+            <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs sm:text-sm font-bold flex items-center justify-between gap-2 animate-fade-in">
+              <span>${escapeHtml(quizBanner)}</span>
+              <button type="button" onclick="quizBanner=''; renderWorkspace();" class="text-emerald-700 hover:text-emerald-950 font-extrabold px-2 cursor-pointer">✕</button>
+            </div>
+          ` : ''}
+
+          <div class="flex flex-wrap items-center justify-between gap-2.5">
+            <div class="flex flex-wrap items-center gap-1.5">
+              ${[0, 1, 2].map(rIdx => {
+                const isActive = appState.activeRound === rIdx;
+                const isDone = appState.roundCompleted[rIdx];
+                return `
+                  <button type="button" onclick="selectQuizRound(${rIdx})" class="px-3.5 py-2 rounded-xl text-xs font-extrabold border transition cursor-pointer ${
+                    isActive
+                      ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm'
+                      : isDone
+                        ? 'bg-emerald-50 text-emerald-800 border-emerald-200 hover:bg-emerald-100'
+                        : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
+                  }">
+                    Round ${rIdx + 1} (20 Qs)${isDone ? ` ✓ (${appState.roundScores[rIdx]}/20)` : ''}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+
+            <button type="button" onclick="reshuffleAll60(false)" class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-200 transition cursor-pointer">
+              🎲 Reshuffle All 60 Qs
+            </button>
+          </div>
+
+          <div class="space-y-1.5">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold text-slate-600">
+              <span>Hugo’s 60-Q Cycle: <strong>${completedRoundsCount} / 3 Rounds</strong> (${completedRoundsCount * 20} / 60 questions)</span>
+              <span class="text-indigo-700 font-bold">Auto-shuffles after all 3 rounds!</span>
+            </div>
+            <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+              <div class="h-full bg-indigo-600 transition-all duration-300" style="width: ${cyclePct}%"></div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      if (appState.qIndex >= roundDeck.length) {
+        const allThreeDone = appState.roundCompleted.every(Boolean);
+        const totalCycleScore = appState.roundScores.reduce((sum, s) => sum + s, 0);
+
+        container.innerHTML = topHtml + `
+          <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 text-center shadow-sm space-y-4 animate-fade-in">
+            <div class="text-4xl">${allThreeDone ? '🏆' : '🎉'}</div>
+            <h3 class="text-2xl font-extrabold text-slate-900">Round ${appState.activeRound + 1} Complete!</h3>
+            <p class="text-base text-slate-700 font-semibold">
+              Score: <span class="text-indigo-600 font-extrabold text-xl">${appState.qScore} / 20</span>
+              ${allThreeDone ? `<br><span class="text-emerald-700 text-sm font-bold mt-1 inline-block">All 3 rounds (60 questions) completed! Total Cycle Score: ${totalCycleScore} / 60</span>` : ''}
+            </p>
+            <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+              ${allThreeDone ? `
+                <button type="button" onclick="reshuffleAll60(true)" class="px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-extrabold shadow-sm cursor-pointer">
+                  🔄 Reshuffle All 60 for New Cycle
+                </button>
+              ` : `
+                <button type="button" onclick="goNextRound()" class="px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-extrabold shadow-sm cursor-pointer">
+                  Next Round →
+                </button>
+              `}
+              <button type="button" onclick="replayCurrentRound()" class="px-5 py-3 rounded-xl bg-white border border-slate-300 hover:bg-slate-100 text-slate-800 text-sm font-bold cursor-pointer">
+                Replay Round ${appState.activeRound + 1}
+              </button>
+              <button type="button" onclick="switchTab('missed')" class="px-5 py-3 rounded-xl bg-rose-50 border border-rose-200 hover:bg-rose-100 text-rose-800 text-sm font-bold cursor-pointer">
+                📌 Missed (${appState.missed.length})
+              </button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      const q = roundDeck[appState.qIndex];
+      const pct = Math.round((appState.qIndex / roundDeck.length) * 100);
+      const letters = ['A', 'B', 'C', 'D'];
+
+      container.innerHTML = topHtml + `
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-7 shadow-sm space-y-5 animate-fade-in">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-bold">
+            <span class="text-indigo-700 uppercase tracking-wide">${escapeHtml(q.category)}</span>
+            <span class="text-slate-600">Question ${appState.qIndex + 1} of 20 • Score: <strong class="text-slate-900">${appState.qScore}</strong></span>
+          </div>
+
+          <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+            <div class="h-full bg-indigo-600 transition-all duration-300" style="width: ${pct}%"></div>
+          </div>
+
+          <div class="flex items-start justify-between gap-3">
+            <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 leading-snug">
+              ${escapeHtml(q.prompt)}
+            </h3>
+            <button type="button" onclick="speakFr(${attrSafe(q.audio)}, 0.85)" class="px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-bold shrink-0 cursor-pointer">
+              🔊 Listen
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            ${q.options.map((opt, idx) => `
+              <button type="button" id="qOptBtn-${idx}" onclick="submitQuizOption(${idx})" class="w-full text-left p-4 rounded-xl border-2 border-slate-200 hover:border-indigo-400 hover:bg-indigo-50/40 font-bold text-sm sm:text-base text-slate-800 transition flex items-center gap-3 cursor-pointer">
+                <span id="qOptBadge-${idx}" class="w-7 h-7 rounded-lg bg-slate-100 text-slate-700 font-extrabold text-xs flex items-center justify-center shrink-0">${letters[idx]}</span>
+                <span>${escapeHtml(opt)}</span>
+              </button>
+            `).join('')}
+          </div>
+
+          <div id="quizFeedbackBox" class="hidden rounded-2xl border-2 p-4 sm:p-5 space-y-3.5 animate-fade-in"></div>
+        </div>
+      `;
+    }
+
+    function submitQuizOption(idx) {
+      if (appState.qAnswered) return;
+      appState.qAnswered = true;
+
+      const q = appState.rounds[appState.activeRound][appState.qIndex];
+      const chosen = q.options[idx];
+      const isCorrect = chosen === q.answer;
+
+      if (isCorrect) {
+        appState.qScore++;
+      } else {
+        recordMissedItem({
+          question: q,
+          chosen: chosen,
+          sourceLabel: `60-Q Quiz • Round ${appState.activeRound + 1}`
+        });
+      }
+
+      q.options.forEach((opt, i) => {
+        const btn = document.getElementById(`qOptBtn-${i}`);
+        const badge = document.getElementById(`qOptBadge-${i}`);
+        btn.disabled = true;
+        if (opt === q.answer) {
+          btn.className = 'w-full text-left p-4 rounded-xl border-2 border-emerald-500 bg-emerald-50 font-extrabold text-sm sm:text-base text-emerald-950 flex items-center gap-3';
+          badge.className = 'w-7 h-7 rounded-lg bg-emerald-600 text-white font-extrabold text-xs flex items-center justify-center shrink-0';
+        } else if (i === idx) {
+          btn.className = 'w-full text-left p-4 rounded-xl border-2 border-rose-500 bg-rose-50 font-extrabold text-sm sm:text-base text-rose-950 flex items-center gap-3';
+          badge.className = 'w-7 h-7 rounded-lg bg-rose-600 text-white font-extrabold text-xs flex items-center justify-center shrink-0';
+        } else {
+          btn.className = 'w-full text-left p-4 rounded-xl border border-slate-200 bg-slate-50 text-slate-400 text-sm sm:text-base flex items-center gap-3 opacity-75';
+        }
+      });
+
+      if (appState.autoAudio) {
+        speakFr(q.audio, 0.9);
+      }
+
+      saveState();
+      updateTopChrome();
+
+      const fb = document.getElementById('quizFeedbackBox');
+      fb.classList.remove('hidden');
+      fb.className = isCorrect
+        ? 'rounded-2xl border-2 border-emerald-300 bg-emerald-50/70 p-4 sm:p-5 space-y-3.5 animate-fade-in'
+        : 'rounded-2xl border-2 border-rose-300 bg-rose-50/70 p-4 sm:p-5 space-y-3.5 animate-fade-in';
+
+      fb.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="font-extrabold text-sm sm:text-base ${isCorrect ? 'text-emerald-800' : 'text-rose-800'}">
+            ${isCorrect ? '✅ Correct ! Très bien !' : `❌ Incorrect — Your answer: "${escapeHtml(chosen)}" • Correct: "${escapeHtml(q.answer)}"`}
+          </span>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="speakFr(${attrSafe(q.audio)}, 0.9)" class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold cursor-pointer">
+              🔊 Normal (0.9x)
+            </button>
+            <button type="button" onclick="speakFr(${attrSafe(q.audio)}, 0.5)" class="px-3 py-1.5 rounded-xl bg-slate-700 hover:bg-slate-800 text-white text-xs font-bold cursor-pointer">
+              🐢 Slow (0.5x)
+            </button>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-xl p-3.5 border border-slate-200/90 space-y-1">
+          <p class="text-xs sm:text-sm font-extrabold text-slate-900">🇫🇷 ${escapeHtml(q.audio)}</p>
+          <p class="text-xs sm:text-sm text-slate-600 italic">🇬🇧 ${escapeHtml(q.en)}</p>
+        </div>
+
+        <p class="text-xs sm:text-sm text-slate-800 leading-relaxed">
+          <strong>Explanation:</strong> ${q.explain}
+        </p>
+
+        <div class="bg-white/90 rounded-xl p-3.5 border border-slate-200/70">
+          <p class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 mb-1.5">Key Vocabulary (French → English):</p>
+          <ul class="list-disc list-inside text-xs sm:text-sm text-slate-700 space-y-1">
+            ${q.vocab.map(v => `<li><strong>${escapeHtml(v.fr)}</strong> — ${escapeHtml(v.en)}</li>`).join('')}
+          </ul>
+        </div>
+
+        <div class="flex justify-end pt-1">
+          <button type="button" onclick="nextQuizStep()" class="px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-extrabold shadow-sm cursor-pointer">
+            ${appState.qIndex + 1 === 20 ? 'Finish Round ' + (appState.activeRound + 1) + ' →' : 'Next Question →'}
+          </button>
+        </div>
+      `;
+    }
+
+    function nextQuizStep() {
+      appState.qAnswered = false;
+      appState.qIndex++;
+
+      if (appState.qIndex >= appState.rounds[appState.activeRound].length) {
+        appState.roundCompleted[appState.activeRound] = true;
+        appState.roundScores[appState.activeRound] = appState.qScore;
+
+        if (appState.roundCompleted.every(Boolean)) {
+          quizBanner = `🎊 All 3 rounds (60 questions) completed! Click "Reshuffle All 60 for New Cycle" whenever you're ready.`;
+        }
+      }
+
+      saveState();
+      updateTopChrome();
+      renderWorkspace();
+    }
+
+    function selectQuizRound(rIdx) {
+      appState.activeRound = rIdx;
+      appState.qIndex = 0;
+      appState.qScore = 0;
+      appState.qAnswered = false;
+      saveState();
+      renderWorkspace();
+    }
+
+    function replayCurrentRound() {
+      appState.qIndex = 0;
+      appState.qScore = 0;
+      appState.qAnswered = false;
+      saveState();
+      renderWorkspace();
+    }
+
+    function goNextRound() {
+      const nextIdx = appState.roundCompleted.findIndex(done => !done);
+      selectQuizRound(nextIdx !== -1 ? nextIdx : 0);
+    }
+
+    function reshuffleAll60(fromCompletedCycle) {
+      const shuffled = shuffleArray(QUIZ_60_QUESTIONS);
+      appState.rounds = [
+        shuffled.slice(0, 20),
+        shuffled.slice(20, 40),
+        shuffled.slice(40, 60)
+      ];
+      appState.roundCompleted = [false, false, false];
+      appState.roundScores = [0, 0, 0];
+      appState.activeRound = 0;
+      appState.qIndex = 0;
+      appState.qScore = 0;
+      appState.qAnswered = false;
+
+      quizBanner = fromCompletedCycle
+        ? `🔄 All 60 questions reshuffled into 3 new rounds!`
+        : `🎲 Shuffled all 60 questions into 3 fresh rounds of 20.`;
+      saveState();
+      updateTopChrome();
+      renderWorkspace();
+      showToast('Reshuffled all 60 questions!', '🎲');
+    }
+
+    // --- Sub-mode 2: Spoiler-Free Accent MC ---
+    function renderAccentMcSubMode(container) {
+      if (accentIdx >= accentOrder.length) {
+        container.innerHTML = `
+          <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 text-center shadow-sm space-y-4">
+            <div class="text-4xl">✨</div>
+            <h3 class="text-2xl font-extrabold text-slate-900">Accent MC Drill Complete!</h3>
+            <p class="text-sm sm:text-base text-slate-600 font-semibold">Score: <strong class="text-indigo-600 text-lg">${accentScore} / ${accentOrder.length}</strong></p>
+            <button type="button" onclick="restartAccentMc()" class="px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-extrabold cursor-pointer">
+              ↻ Try New Shuffled Accent Set
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      const q = accentOrder[accentIdx];
+      const opts = q._shuffledOpts || (q._shuffledOpts = shuffleArray(q.options));
+
+      container.innerHTML = `
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-7 shadow-sm space-y-5">
+          <div class="flex items-center justify-between text-xs font-bold text-slate-500">
+            <span class="text-indigo-700 uppercase">Spoiler-Free Accent Multiple Choice</span>
+            <span>Item ${accentIdx + 1} of ${accentOrder.length} • Score: ${accentScore}</span>
+          </div>
+
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-1">
+            <p class="text-xs font-semibold text-slate-500">${escapeHtml(q.context)}</p>
+            <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">${escapeHtml(q.prompt)}</h3>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            ${opts.map((opt, idx) => `
+              <button type="button" id="accOpt-${idx}" onclick="checkAccentMc(${idx})" class="w-full text-left p-4 rounded-xl border-2 border-slate-200 hover:border-indigo-400 hover:bg-indigo-50/40 font-bold text-sm sm:text-base text-slate-800 transition cursor-pointer">
+                ${escapeHtml(opt)}
+              </button>
+            `).join('')}
+          </div>
+
+          <div id="accMcFb" class="hidden rounded-2xl border-2 p-4 space-y-3"></div>
+        </div>
+      `;
+    }
+
+    function checkAccentMc(idx) {
+      if (accentAnswered) return;
+      accentAnswered = true;
+      const q = accentOrder[accentIdx];
+      const chosen = q._shuffledOpts[idx];
+      const isCorrect = chosen === q.answer;
+      if (isCorrect) {
+        accentScore++;
+      } else {
+        recordMissedItem({
+          question: {
+            id: q.id,
+            category: 'Practice Lab • Accent MC',
+            prompt: `${q.context} ${q.prompt}`,
+            audio: q.answer,
+            en: q.prompt,
+            options: [...q.options],
+            answer: q.answer,
+            explain: q.why,
+            vocab: [{ fr: q.answer, en: 'Target accent spelling' }]
+          },
+          chosen: chosen,
+          sourceLabel: 'Accent MC'
+        });
+      }
+
+      q._shuffledOpts.forEach((opt, i) => {
+        const btn = document.getElementById(`accOpt-${i}`);
+        btn.disabled = true;
+        if (opt === q.answer) {
+          btn.className = 'w-full text-left p-4 rounded-xl border-2 border-emerald-500 bg-emerald-50 font-extrabold text-sm sm:text-base text-emerald-950';
+        } else if (i === idx) {
+          btn.className = 'w-full text-left p-4 rounded-xl border-2 border-rose-500 bg-rose-50 font-extrabold text-sm sm:text-base text-rose-950';
+        }
+      });
+
+      if (appState.autoAudio) speakFr(q.answer, 0.9);
+
+      const fb = document.getElementById('accMcFb');
+      fb.classList.remove('hidden');
+      fb.className = isCorrect
+        ? 'rounded-2xl border-2 border-emerald-300 bg-emerald-50/70 p-4 space-y-3'
+        : 'rounded-2xl border-2 border-rose-300 bg-rose-50/70 p-4 space-y-3';
+      fb.innerHTML = `
+        <div class="flex items-center justify-between gap-2">
+          <span class="font-extrabold text-sm ${isCorrect ? 'text-emerald-800' : 'text-rose-800'}">
+            ${isCorrect ? '✅ Correct!' : `❌ Answer: ${escapeHtml(q.answer)}`}
+          </span>
+          <button type="button" onclick="speakFr(${attrSafe(q.answer)}, 0.85)" class="px-3 py-1.5 rounded-lg bg-indigo-600 text-white text-xs font-bold cursor-pointer">🔊 Listen</button>
+        </div>
+        <p class="text-xs sm:text-sm text-slate-800">${escapeHtml(q.why)}</p>
+        <button type="button" onclick="accentIdx++; accentAnswered=false; renderWorkspace();" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-extrabold cursor-pointer">
+          Next Accent Question →
+        </button>
+      `;
+    }
+
+    function restartAccentMc() {
+      accentOrder = shuffleArray(ACCENT_MC_DATA).map(item => ({ ...item, _shuffledOpts: null }));
+      accentIdx = 0;
+      accentScore = 0;
+      accentAnswered = false;
+      renderWorkspace();
+    }
+
+    // --- Sub-mode 3: Spelling & Typing Trainer with Quick Accent Bar ---
+    function renderSpellingSubMode(container) {
+      const item = spellingOrder[spellingIdx];
+      activeSpellingInputId = 'spellingInputBox';
+
+      container.innerHTML = `
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-7 shadow-sm space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-slate-500">
+            <span class="text-indigo-700 uppercase">Spelling &amp; Accent Typing Trainer</span>
+            <span>Prompt ${spellingIdx + 1} of ${spellingOrder.length}</span>
+          </div>
+
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <span class="text-[11px] font-bold uppercase text-slate-400">English Clue</span>
+              <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">${escapeHtml(item.hintEn)}</h3>
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="speakFr(${attrSafe(item.audio)}, 0.9)" class="px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold cursor-pointer">🔊 Normal</button>
+              <button type="button" onclick="speakFr(${attrSafe(item.audio)}, 0.5)" class="px-3 py-2 rounded-xl bg-slate-700 hover:bg-slate-800 text-white text-xs font-bold cursor-pointer">🐢 Slow</button>
+            </div>
+          </div>
+
+          <div class="space-y-1.5">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Quick Accent Keys (Tap to Insert):</span>
+            <div class="flex flex-wrap gap-1.5">
+              ${QUICK_ACCENTS.map(acc => `
+                <button type="button" onclick="insertAccentIntoInput('${activeSpellingInputId}', '${acc}')" class="w-9 h-9 rounded-xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-indigo-900 font-extrabold text-sm transition cursor-pointer">
+                  ${acc}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="space-y-2.5">
+            <input id="${activeSpellingInputId}" type="text" value="${spellingResult ? escapeHtml(spellingResult.userInput) : ''}" placeholder="Type the French spelling here..." class="w-full px-4 py-3 rounded-xl border-2 border-slate-300 focus:border-indigo-500 focus:outline-none text-base font-bold text-slate-900" onkeydown="if(event.key==='Enter'){ event.preventDefault(); ${spellingCheckedCurrent ? 'nextSpellingPrompt()' : 'checkSpellingAnswer()'}; }" />
+            <div class="flex flex-wrap items-center gap-2.5">
+              ${!spellingCheckedCurrent ? `
+                <button type="button" onclick="checkSpellingAnswer()" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-extrabold shadow-sm cursor-pointer">
+                  ✓ Check Spelling
+                </button>
+              ` : `
+                <button type="button" onclick="nextSpellingPrompt()" class="px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-extrabold shadow-sm cursor-pointer">
+                  Next Word →
+                </button>
+                <button type="button" onclick="retryCurrentSpelling()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs sm:text-sm font-bold cursor-pointer">
+                  Try Again
+                </button>
+              `}
+            </div>
+          </div>
+
+          ${spellingResult ? `
+            <div class="rounded-2xl border-2 p-4 space-y-2 animate-fade-in ${spellingResult.exact ? 'border-emerald-300 bg-emerald-50/70' : 'border-amber-300 bg-amber-50/70'}">
+              <p class="font-extrabold text-sm ${spellingResult.exact ? 'text-emerald-800' : 'text-amber-900'}">
+                ${spellingResult.exact ? '✅ Exact match! Accents & letters spot on.' : `📝 Target spelling: "${escapeHtml(item.answer)}"`}
+              </p>
+              <p class="text-xs sm:text-sm text-slate-800">${escapeHtml(item.why)}</p>
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    function insertAccentIntoInput(inputId, accentChar) {
+      const el = document.getElementById(inputId);
+      if (!el) return;
+      const start = el.selectionStart !== null ? el.selectionStart : el.value.length;
+      const end = el.selectionEnd !== null ? el.selectionEnd : el.value.length;
+      el.value = el.value.slice(0, start) + accentChar + el.value.slice(end);
+      el.focus();
+      const newPos = start + accentChar.length;
+      el.setSelectionRange(newPos, newPos);
+    }
+
+    function normalizeSpaces(s) {
+      return String(s || '').trim().replace(/\s+/g, ' ').toLowerCase();
+    }
+
+    function checkSpellingAnswer() {
+      const el = document.getElementById(activeSpellingInputId);
+      if (!el) return;
+      const item = spellingOrder[spellingIdx];
+      const userVal = el.value;
+      const exact = normalizeSpaces(userVal) === normalizeSpaces(item.answer);
+      spellingResult = { exact, userInput: userVal, item };
+      spellingCheckedCurrent = true;
+      if (!exact) {
+        const distractors = SPELLING_PROMPTS
+          .filter(p => p.id !== item.id)
+          .slice(0, 3)
+          .map(p => p.answer);
+        recordMissedItem({
+          question: {
+            id: item.id,
+            category: 'Practice Lab • Spelling & Accents',
+            prompt: `Épelez en français : « ${item.hintEn} »`,
+            audio: item.audio,
+            en: item.hintEn,
+            options: shuffleArray([item.answer, ...distractors]),
+            answer: item.answer,
+            explain: item.why,
+            vocab: [{ fr: item.answer, en: item.hintEn }]
+          },
+          chosen: userVal.trim() || '(blank)',
+          sourceLabel: 'Spelling + Accents'
+        });
+      }
+      if (appState.autoAudio) speakFr(item.answer, 0.9);
+      renderWorkspace();
+    }
+
+    function retryCurrentSpelling() {
+      spellingResult = null;
+      spellingCheckedCurrent = false;
+      renderWorkspace();
+    }
+
+    function nextSpellingPrompt() {
+      if (!spellingCheckedCurrent) {
+        showToast('Please click "Check Spelling" first!', '✍️');
+        const el = document.getElementById(activeSpellingInputId);
+        if (el) el.focus();
+        return;
+      }
+      spellingResult = null;
+      spellingCheckedCurrent = false;
+      spellingIdx = (spellingIdx + 1) % spellingOrder.length;
+      renderWorkspace();
+    }
+
+    // --- Sub-mode 4: EN -> FR Word Rearrangement (with Distractors) ---
+    function initWordOrderQuestion() {
+      const item = wordOrderDeck[wordOrderIdx];
+      const tiles = [
+        ...item.answerWords.map((w, i) => ({ uid: `ans-${i}-${Math.random().toString(36).slice(2, 6)}`, word: w, isDistractor: false })),
+        ...item.distractors.map((w, i) => ({ uid: `dist-${i}-${Math.random().toString(36).slice(2, 6)}`, word: w, isDistractor: true }))
+      ];
+      wordOrderPool = shuffleArray(tiles);
+      wordOrderPicked = [];
+      wordOrderFeedback = null;
+    }
+
+    function renderWordOrderSubMode(container) {
+      if (wordOrderPool.length === 0) initWordOrderQuestion();
+      const item = wordOrderDeck[wordOrderIdx];
+
+      container.innerHTML = `
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-7 shadow-sm space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-slate-500">
+            <span class="text-indigo-700 uppercase">EN → FR Word Rearrangement (Includes Tricky Distractors)</span>
+            <span>Sentence ${wordOrderIdx + 1} of ${wordOrderDeck.length}</span>
+          </div>
+
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4">
+            <span class="text-[11px] font-bold uppercase text-slate-400">English Sentence</span>
+            <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 mt-0.5">${escapeHtml(item.english)}</h3>
+          </div>
+
+          <div class="space-y-1.5">
+            <span class="text-xs font-bold text-slate-600">Your French Sentence (Tap a tile to remove):</span>
+            <div class="min-h-[4rem] p-3.5 rounded-2xl border-2 border-dashed border-indigo-200 bg-indigo-50/30 flex flex-wrap gap-2">
+              ${wordOrderPicked.length === 0
+                ? `<span class="text-xs text-slate-400 italic self-center">Tap French words below one by one...</span>`
+                : wordOrderPicked.map(t => `
+                  <button type="button" onclick="removePickedWord('${t.uid}')" class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs sm:text-sm shadow-sm transition cursor-pointer">
+                    ${escapeHtml(t.word)} ✕
+                  </button>
+                `).join('')
+              }
+            </div>
+          </div>
+
+          <div class="space-y-1.5">
+            <span class="text-xs font-bold text-slate-600">Word Bank (Watch out for distractors!):</span>
+            <div class="flex flex-wrap gap-2">
+              ${wordOrderPool.map(t => `
+                <button type="button" onclick="pickWordTile('${t.uid}')" class="px-3.5 py-2 rounded-xl bg-white hover:bg-slate-100 border-2 border-slate-200 hover:border-indigo-400 text-slate-900 font-bold text-xs sm:text-sm transition cursor-pointer">
+                  ${escapeHtml(t.word)}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5 pt-1">
+            ${!wordOrderFeedback ? `
+              <button type="button" onclick="checkWordOrder()" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-extrabold shadow-sm cursor-pointer">
+                ✓ Check Answer
+              </button>
+              <button type="button" onclick="clearWordOrder()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs sm:text-sm font-bold cursor-pointer">
+                Clear
+              </button>
+            ` : `
+              <button type="button" onclick="nextWordOrderSentence()" class="px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-extrabold shadow-sm cursor-pointer">
+                Next Sentence →
+              </button>
+              ${!wordOrderFeedback.ok ? `
+                <button type="button" onclick="clearWordOrder()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs sm:text-sm font-bold cursor-pointer">
+                  Try Again
+                </button>
+              ` : ''}
+            `}
+          </div>
+
+          ${wordOrderFeedback ? `
+            <div class="rounded-2xl border-2 p-4 space-y-2 animate-fade-in ${wordOrderFeedback.ok ? 'border-emerald-300 bg-emerald-50/70' : 'border-rose-300 bg-rose-50/70'}">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-extrabold text-sm ${wordOrderFeedback.ok ? 'text-emerald-800' : 'text-rose-800'}">
+                  ${wordOrderFeedback.ok ? '✅ Great sentence order!' : '❌ Not quite — check word order or distractors'}
+                </span>
+                <button type="button" onclick="speakFr(${attrSafe(item.answerWords.join(' '))}, 0.9)" class="px-3 py-1 rounded-lg bg-indigo-600 text-white text-xs font-bold cursor-pointer">🔊 Listen</button>
+              </div>
+              <p class="text-xs sm:text-sm font-bold text-slate-900">🇫🇷 ${escapeHtml(item.answerWords.join(' '))}</p>
+              <p class="text-xs sm:text-sm text-slate-700">${escapeHtml(item.explain)}</p>
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    function pickWordTile(uid) {
+      const idx = wordOrderPool.findIndex(t => t.uid === uid);
+      if (idx === -1) return;
+      const [tile] = wordOrderPool.splice(idx, 1);
+      wordOrderPicked.push(tile);
+      wordOrderFeedback = null;
+      renderWorkspace();
+    }
+
+    function removePickedWord(uid) {
+      const idx = wordOrderPicked.findIndex(t => t.uid === uid);
+      if (idx === -1) return;
+      const [tile] = wordOrderPicked.splice(idx, 1);
+      wordOrderPool.push(tile);
+      wordOrderFeedback = null;
+      renderWorkspace();
+    }
+
+    function clearWordOrder() {
+      wordOrderPool = shuffleArray([...wordOrderPool, ...wordOrderPicked]);
+      wordOrderPicked = [];
+      wordOrderFeedback = null;
+      renderWorkspace();
+    }
+
+    function checkWordOrder() {
+      const item = wordOrderDeck[wordOrderIdx];
+      const userWords = wordOrderPicked.map(t => t.word);
+      const targetSentence = item.answerWords.join(' ');
+      const ok =
+        userWords.length === item.answerWords.length &&
+        userWords.every((w, i) => w === item.answerWords[i]);
+      wordOrderFeedback = { ok };
+      if (!ok) {
+        const alt1 = `${item.distractors[0] || ''} ${item.answerWords.slice(1).join(' ')}`.trim();
+        const alt2 = item.answerWords.slice().reverse().join(' ');
+        const alt3 = `${item.answerWords.slice(0, -1).join(' ')} ${item.distractors[1] || ''}`.trim();
+        recordMissedItem({
+          question: {
+            id: item.id,
+            category: 'Practice Lab • EN → FR Word Order',
+            prompt: `Traduisez en français : « ${item.english} »`,
+            audio: targetSentence,
+            en: item.english,
+            options: shuffleArray([targetSentence, alt1, alt2, alt3]),
+            answer: targetSentence,
+            explain: item.explain,
+            vocab: [{ fr: targetSentence, en: item.english }]
+          },
+          chosen: userWords.join(' ') || '(empty)',
+          sourceLabel: 'EN → FR Word Order'
+        });
+      }
+      if (ok && appState.autoAudio) {
+        speakFr(targetSentence, 0.9);
+      }
+      renderWorkspace();
+    }
+
+    function nextWordOrderSentence() {
+      wordOrderIdx = (wordOrderIdx + 1) % wordOrderDeck.length;
+      initWordOrderQuestion();
+      renderWorkspace();
+    }
+
+    // --- Sub-mode 5: Open Writing Studio (2 Passage Tabs × 24 Sample Lines Each) ---
+    function renderOpenWritingSubMode(container) {
+      const activeTabId = appState.activeWritingTab || 'passage-stade';
+      const passage = OPEN_WRITING_TABS.find(t => t.id === activeTabId) || OPEN_WRITING_TABS[0];
+      const selectedIds = (appState.selectedLines && appState.selectedLines[passage.id]) || [];
+      const draftVal = (appState.writingDrafts && appState.writingDrafts[passage.id]) || '';
+      const textareaId = `draftArea-${passage.id}`;
+
+      const lineCount = draftVal.trim() ? draftVal.trim().split(/\n+/).length : 0;
+
+      container.innerHTML = `
+        <div class="space-y-5">
+          <!-- 2 Passage Tabs -->
+          <div class="flex flex-wrap gap-2">
+            ${OPEN_WRITING_TABS.map(tab => `
+              <button type="button" onclick="switchWritingPassageTab('${tab.id}')" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold border transition cursor-pointer ${
+                tab.id === passage.id
+                  ? 'bg-slate-900 text-white border-slate-900 shadow-sm'
+                  : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100'
+              }">
+                ✍️ ${escapeHtml(tab.tabLabel)}
+              </button>
+            `).join('')}
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-5">
+            <div class="flex flex-wrap items-start justify-between gap-3 border-b border-slate-100 pb-3">
+              <div>
+                <h3 class="text-base sm:text-lg font-extrabold text-slate-900">${escapeHtml(passage.title)}</h3>
+                <p class="text-xs sm:text-sm text-slate-600 mt-1">${escapeHtml(passage.instructions)}</p>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <span class="px-3 py-1 rounded-full text-xs font-extrabold ${selectedIds.length >= passage.targetLines ? 'bg-emerald-100 text-emerald-800' : 'bg-indigo-100 text-indigo-800'}">
+                  Selected: ${selectedIds.length} / ${passage.targetLines} lines
+                </span>
+                <button type="button" onclick="autoPick8RandomLines('${passage.id}')" class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold cursor-pointer">
+                  🎲 Auto-Pick 8 Lines
+                </button>
+              </div>
+            </div>
+
+            <!-- 24 Sample Lines Grouped into 4 Steps (6 lines per step = 24 lines) -->
+            <div class="space-y-4">
+              ${passage.groups.map(group => `
+                <div class="bg-slate-50/90 border border-slate-200 rounded-2xl p-4 space-y-2.5">
+                  <h4 class="text-xs font-extrabold uppercase tracking-wider text-indigo-700">${escapeHtml(group.step)}</h4>
+                  <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+                    ${group.lines.map(line => {
+                      const isPicked = selectedIds.includes(line.id);
+                      return `
+                        <div class="flex items-stretch gap-1.5">
+                          <button type="button" onclick="toggleWritingSampleLine('${passage.id}', '${line.id}')" class="flex-1 text-left p-3 rounded-xl border-2 transition cursor-pointer ${
+                            isPicked
+                              ? 'border-indigo-600 bg-indigo-50 text-indigo-950 shadow-xs'
+                              : 'border-slate-200 bg-white hover:border-indigo-300 text-slate-800'
+                          }">
+                            <div class="text-xs sm:text-sm font-bold flex items-start justify-between gap-1">
+                              <span>${isPicked ? '✅ ' : '+ '}${escapeHtml(line.fr)}</span>
+                            </div>
+                            <div class="text-[11px] text-slate-500 mt-0.5">${escapeHtml(line.en)}</div>
+                          </button>
+                          <button type="button" onclick="speakFr(${attrSafe(line.fr)}, 0.88)" title="Listen" class="px-2.5 rounded-xl bg-slate-200 hover:bg-indigo-600 hover:text-white text-slate-700 text-xs font-bold transition cursor-pointer shrink-0">
+                            🔊
+                          </button>
+                        </div>
+                      `;
+                    }).join('')}
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+
+            <!-- Generated Passage Editor -->
+            <div class="bg-indigo-50/50 border border-indigo-200 rounded-2xl p-4 sm:p-5 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-900">
+                  📝 Hugo’s Generated Passage (${lineCount} lines)
+                </span>
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <button type="button" onclick="speakDraftText('${passage.id}', 0.9)" class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold cursor-pointer">
+                    🔊 Read Passage (0.9x)
+                  </button>
+                  <button type="button" onclick="speakDraftText('${passage.id}', 0.55)" class="px-3 py-1.5 rounded-xl bg-slate-700 hover:bg-slate-800 text-white text-xs font-bold cursor-pointer">
+                    🐢 Slow (0.55x)
+                  </button>
+                  <button type="button" onclick="clearWritingPassage('${passage.id}')" class="px-3 py-1.5 rounded-xl bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 text-xs font-bold cursor-pointer">
+                    Clear
+                  </button>
+                </div>
+              </div>
+
+              <!-- Accent Buttons -->
+              <div class="flex flex-wrap items-center gap-1">
+                <span class="text-[11px] font-bold text-slate-500 mr-1">Accents:</span>
+                ${QUICK_ACCENTS.map(acc => `
+                  <button type="button" onclick="insertAccentIntoInput('${textareaId}', '${acc}')" class="w-7 h-7 rounded-lg bg-white border border-indigo-200 hover:bg-indigo-100 text-slate-800 font-bold text-xs cursor-pointer">
+                    ${acc}
+                  </button>
+                `).join('')}
+              </div>
+
+              <textarea id="${textareaId}" rows="8" oninput="onDraftManualEdit('${passage.id}', this.value)" placeholder="Tap sample lines above to build Hugo’s ~8-line French passage, or type directly here..." class="w-full p-4 rounded-xl border-2 border-indigo-200 focus:border-indigo-500 focus:outline-none bg-white text-sm font-semibold text-slate-900 leading-relaxed">${escapeHtml(draftVal)}</textarea>
+
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <button type="button" onclick="saveWritingDraft('${passage.id}')" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold cursor-pointer">
+                  💾 Save Passage
+                </button>
+                <span class="text-[11px] text-slate-500">Tip: Select 2 lines from each of the 4 steps to make a complete 8-line essay!</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function switchWritingPassageTab(tabId) {
+      appState.activeWritingTab = tabId;
+      saveState();
+      renderWorkspace();
+    }
+
+    function rebuildDraftFromSelected(passageId) {
+      const passage = OPEN_WRITING_TABS.find(t => t.id === passageId);
+      if (!passage) return;
+      const selectedIds = appState.selectedLines[passageId] || [];
+      const lineLookup = {};
+      passage.groups.forEach(g => g.lines.forEach(l => { lineLookup[l.id] = l.fr; }));
+
+      const orderedIds = [];
+      passage.groups.forEach(g => {
+        g.lines.forEach(l => {
+          if (selectedIds.includes(l.id)) orderedIds.push(l.id);
+        });
+      });
+      appState.selectedLines[passageId] = orderedIds;
+      appState.writingDrafts[passageId] = orderedIds.map(id => lineLookup[id]).join('\n');
+    }
+
+    function toggleWritingSampleLine(passageId, lineId) {
+      if (!appState.selectedLines[passageId]) appState.selectedLines[passageId] = [];
+      const list = appState.selectedLines[passageId];
+      const pos = list.indexOf(lineId);
+      if (pos === -1) {
+        list.push(lineId);
+        const passage = OPEN_WRITING_TABS.find(t => t.id === passageId);
+        if (passage && appState.autoAudio) {
+          for (const g of passage.groups) {
+            const found = g.lines.find(l => l.id === lineId);
+            if (found) { speakFr(found.fr, 0.9); break; }
+          }
+        }
+      } else {
+        list.splice(pos, 1);
+      }
+      rebuildDraftFromSelected(passageId);
+      saveState();
+      renderWorkspace();
+    }
+
+    function autoPick8RandomLines(passageId) {
+      const passage = OPEN_WRITING_TABS.find(t => t.id === passageId);
+      if (!passage) return;
+      const picked = [];
+      passage.groups.forEach(g => {
+        const shuffledGroup = shuffleArray(g.lines);
+        picked.push(shuffledGroup[0].id, shuffledGroup[1].id);
+      });
+      appState.selectedLines[passageId] = picked;
+      rebuildDraftFromSelected(passageId);
+      saveState();
+      renderWorkspace();
+      showToast('Generated a fresh 8-line sample passage!', '✨');
+    }
+
+    function clearWritingPassage(passageId) {
+      appState.selectedLines[passageId] = [];
+      appState.writingDrafts[passageId] = '';
+      saveState();
+      renderWorkspace();
+    }
+
+    function onDraftManualEdit(passageId, val) {
+      appState.writingDrafts[passageId] = val;
+      saveState();
+    }
+
+    function saveWritingDraft(passageId) {
+      const el = document.getElementById(`draftArea-${passageId}`);
+      if (!el) return;
+      appState.writingDrafts[passageId] = el.value;
+      saveState();
+      showToast('Saved Hugo’s French passage!', '💾');
+    }
+
+    function speakDraftText(passageId, rate = 0.9) {
+      const el = document.getElementById(`draftArea-${passageId}`);
+      if (!el || !el.value.trim()) {
+        showToast('Pick or write some lines first!', '✍️');
+        return;
+      }
+      speakFr(el.value.replace(/\n+/g, ' '), rate);
+    }
+
+    // =======================================================================
+    // TAB 5: MISSED REVIEW
+    // =======================================================================
+    function renderMissedTab(container) {
+      if (appState.missed.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white rounded-2xl border border-slate-200 p-8 text-center shadow-sm space-y-3 animate-fade-in">
+            <div class="text-4xl">🌟</div>
+            <h2 class="text-xl font-extrabold text-slate-900">No Missed Questions for Hugo!</h2>
+            <p class="text-sm text-slate-500 max-w-md mx-auto">
+              Any quiz questions missed in the 60-Q Quiz will appear here automatically so Hugo can review them with audio and explanations.
+            </p>
+            <button type="button" onclick="labSubMode='quiz-60'; switchTab('lab');" class="px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-extrabold cursor-pointer">
+              Go to 60-Q Quiz in Practice Lab
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      if (missedIndex >= appState.missed.length) missedIndex = 0;
+      const entry = appState.missed[missedIndex];
+      const q = entry.question;
+      const sourceText = entry.sourceLabel || (entry.round ? `60-Q Quiz • Round ${entry.round}` : 'Practice Lab');
+
+      container.innerHTML = `
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-7 shadow-sm space-y-5 animate-fade-in">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-rose-50 text-rose-700 border border-rose-200">
+                Hugo • Missed ${missedIndex + 1} of ${appState.missed.length} (${escapeHtml(sourceText)})
+              </span>
+              ${entry.chosen ? `<span class="text-xs text-slate-500">Previous: <strong class="text-rose-700">${escapeHtml(entry.chosen)}</strong></span>` : ''}
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="markMissedMastered('${q.id}')" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold cursor-pointer">
+                ✓ Mark Mastered
+              </button>
+              <button type="button" onclick="clearAllMissed()" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold cursor-pointer">
+                Clear All
+              </button>
+            </div>
+          </div>
+
+          <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 leading-snug">${escapeHtml(q.prompt)}</h2>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            ${q.options.map((opt, idx) => `
+              <button type="button" id="mOptBtn-${idx}" onclick="checkMissedItem(${idx})" class="w-full text-left p-4 rounded-xl border-2 border-slate-200 hover:border-indigo-400 font-bold text-sm sm:text-base text-slate-800 transition cursor-pointer">
+                ${escapeHtml(opt)}
+              </button>
+            `).join('')}
+          </div>
+
+          <div id="missedItemFeedback" class="${missedPracticeAnswered ? '' : 'hidden'} rounded-2xl border border-slate-200 bg-slate-50 p-4 space-y-2">
+            <p class="text-xs sm:text-sm font-bold text-slate-900">🇫🇷 ${escapeHtml(q.audio)}</p>
+            <p class="text-xs sm:text-sm text-slate-600 italic">🇬🇧 ${escapeHtml(q.en)}</p>
+            <p class="text-xs sm:text-sm text-slate-800"><strong>Explanation:</strong> ${q.explain}</p>
+          </div>
+
+          <div class="flex items-center justify-between pt-3 border-t border-slate-100">
+            <button type="button" onclick="prevMissedItem()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs sm:text-sm font-bold cursor-pointer">
+              ← Previous
+            </button>
+            <button type="button" onclick="speakFr(${attrSafe(q.audio)}, 0.85)" class="px-4 py-2.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-800 text-xs sm:text-sm font-bold cursor-pointer">
+              🔊 Listen
+            </button>
+            <button type="button" onclick="nextMissedItem()" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold cursor-pointer">
+              Next Missed →
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function checkMissedItem(idx) {
+      const q = appState.missed[missedIndex].question;
+      const chosen = q.options[idx];
+      const isCorrect = chosen === q.answer;
+      missedPracticeAnswered = true;
+
+      q.options.forEach((opt, i) => {
+        const btn = document.getElementById(`mOptBtn-${i}`);
+        if (!btn) return;
+        if (opt === q.answer) {
+          btn.className = 'w-full text-left p-4 rounded-xl border-2 border-emerald-500 bg-emerald-50 font-extrabold text-sm sm:text-base text-emerald-950';
+        } else if (i === idx && !isCorrect) {
+          btn.className = 'w-full text-left p-4 rounded-xl border-2 border-rose-500 bg-rose-50 font-extrabold text-sm sm:text-base text-rose-950';
+        }
+      });
+
+      if (appState.autoAudio) speakFr(q.audio, 0.9);
+      const fb = document.getElementById('missedItemFeedback');
+      if (fb) fb.classList.remove('hidden');
+    }
+
+    function prevMissedItem() {
+      missedPracticeAnswered = false;
+      missedIndex = (missedIndex - 1 + appState.missed.length) % appState.missed.length;
+      renderWorkspace();
+    }
+
+    function nextMissedItem() {
+      missedPracticeAnswered = false;
+      missedIndex = (missedIndex + 1) % appState.missed.length;
+      renderWorkspace();
+    }
+
+    function markMissedMastered(questionId) {
+      appState.missed = appState.missed.filter(m => m.question.id !== questionId);
+      missedPracticeAnswered = false;
+      saveState();
+      updateTopChrome();
+      renderWorkspace();
+      showToast('Marked as mastered!', '✓');
+    }
+
+    function clearAllMissed() {
+      appState.missed = [];
+      missedIndex = 0;
+      missedPracticeAnswered = false;
+      saveState();
+      updateTopChrome();
+      renderWorkspace();
+      showToast('Cleared missed items', '🧹');
+    }
+
+    // =======================================================================
+    // TAB 6 & QUICK MODAL: PARENT SUMMARY FOR HUGO (WITH UPDATED SKILLS)
+    // =======================================================================
+    function buildParentSummaryHtml() {
+      const doneRounds = appState.roundCompleted.filter(Boolean).length;
+      const totalScore = appState.roundScores.reduce((sum, n, idx) => sum + (appState.roundCompleted[idx] ? n : 0), 0);
+      const maxScoredQuestions = doneRounds * 20;
+      const avgPct = maxScoredQuestions > 0 ? Math.round((totalScore / maxScoredQuestions) * 100) : 0;
+
+      const stadeDraft = (appState.writingDrafts && appState.writingDrafts['passage-stade']) || '';
+      const envDraft = (appState.writingDrafts && appState.writingDrafts['passage-env']) || '';
+      const stadeLines = stadeDraft.trim() ? stadeDraft.trim().split(/\n+/).length : 0;
+      const envLines = envDraft.trim() ? envDraft.trim().split(/\n+/).length : 0;
+
+      const skills = computeSkillsSnapshot();
+      const missedByCategory = {};
+      appState.missed.forEach(entry => {
+        const cat = (entry.question && entry.question.category) || 'General Grammar';
+        missedByCategory[cat] = (missedByCategory[cat] || 0) + 1;
+      });
+      const focusAreas = Object.entries(missedByCategory).sort((a, b) => b[1] - a[1]);
+
+      return `
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="bg-indigo-50/70 border border-indigo-200 rounded-2xl p-4">
+            <div class="text-[11px] font-bold uppercase text-indigo-700">60-Q Quiz Rounds</div>
+            <div class="text-2xl font-extrabold text-slate-900 mt-1">${doneRounds} / 3 Rounds</div>
+            <div class="text-xs text-slate-600 mt-0.5">
+              ${maxScoredQuestions > 0 ? `Score: ${totalScore}/${maxScoredQuestions} (${avgPct}%)` : 'Ready to start Round 1'}
+            </div>
+          </div>
+
+          <div class="bg-rose-50/70 border border-rose-200 rounded-2xl p-4">
+            <div class="text-[11px] font-bold uppercase text-rose-700">Missed Items Queue</div>
+            <div class="text-2xl font-extrabold text-slate-900 mt-1">${appState.missed.length} Items</div>
+            <div class="text-xs text-slate-600 mt-0.5">
+              ${appState.missed.length === 0 ? 'All clear — great accuracy!' : 'Reviewable anytime in Missed tab'}
+            </div>
+          </div>
+
+          <div class="bg-emerald-50/70 border border-emerald-200 rounded-2xl p-4">
+            <div class="text-[11px] font-bold uppercase text-emerald-700">Writing Drafts (~8 Lines)</div>
+            <div class="text-2xl font-extrabold text-slate-900 mt-1">${stadeLines} / ${envLines} lines</div>
+            <div class="text-xs text-slate-600 mt-0.5">Stade passage / Env passage</div>
+          </div>
+        </div>
+
+        <div class="bg-violet-50/50 border border-violet-200 rounded-2xl p-4 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <h4 class="text-xs font-extrabold uppercase tracking-wider text-violet-900">📊 Updated Skills Breakdown (6 Core Skills)</h4>
+            <button type="button" onclick="closeParentSummaryModal(); switchTab('skills');" class="text-xs font-extrabold text-violet-700 hover:underline cursor-pointer">
+              Open Skills Tab →
+            </button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            ${skills.map(sk => `
+              <div class="bg-white border border-violet-100 rounded-xl p-2.5 flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                  <div class="text-xs font-extrabold text-slate-900 truncate">${escapeHtml(sk.title)}</div>
+                  <div class="text-[11px] text-slate-500">${escapeHtml(sk.statusLabel)}</div>
+                </div>
+                <span class="text-xs font-extrabold px-2 py-0.5 rounded-lg bg-indigo-50 text-indigo-700 shrink-0">${sk.pct}%</span>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        <div class="bg-amber-50/70 border border-amber-200 rounded-2xl p-4 space-y-2">
+          <h4 class="text-xs font-extrabold uppercase tracking-wider text-amber-900">📌 Hugo’s Current Missed Topics</h4>
+          ${focusAreas.length === 0
+            ? `<p class="text-xs sm:text-sm text-amber-950">No missed questions recorded yet. As Hugo practices in the 60-Q Quiz or Lab, specific topics needing extra attention will list here automatically.</p>`
+            : `<div class="flex flex-wrap gap-2">
+                ${focusAreas.map(([topic, count]) => `
+                  <span class="px-3 py-1 rounded-xl bg-white border border-amber-300 text-amber-950 text-xs font-bold">
+                    ${escapeHtml(topic)} (${count})
+                  </span>
+                `).join('')}
+              </div>`
+          }
+        </div>
+      `;
+    }
+
+    function getParentSummaryShareText() {
+      const doneRounds = appState.roundCompleted.filter(Boolean).length;
+      const totalScore = appState.roundScores.reduce((sum, n, idx) => sum + (appState.roundCompleted[idx] ? n : 0), 0);
+      const maxScoredQuestions = doneRounds * 20;
+      const avgPct = maxScoredQuestions > 0 ? Math.round((totalScore / maxScoredQuestions) * 100) : 0;
+
+      const stadeDraft = (appState.writingDrafts && appState.writingDrafts['passage-stade']) || '';
+      const envDraft = (appState.writingDrafts && appState.writingDrafts['passage-env']) || '';
+      const stadeLines = stadeDraft.trim() ? stadeDraft.trim().split(/\n+/).length : 0;
+      const envLines = envDraft.trim() ? envDraft.trim().split(/\n+/).length : 0;
+
+      const skills = computeSkillsSnapshot();
+      const skillLines = skills.map(sk => `- ${sk.title}: ${sk.pct}% (${sk.statusLabel})`);
+
+      return [
+        'Hugo French Studio — Parent Summary (Y6 Unité 1 & Stade)',
+        `• 60-Q Quiz Rounds: ${doneRounds}/3 rounds` + (maxScoredQuestions > 0 ? ` (${totalScore}/${maxScoredQuestions}, ${avgPct}%)` : ''),
+        `• Missed Items to Review: ${appState.missed.length}`,
+        `• Writing Drafts (~8 lines): Stade ${stadeLines} lines | Env ${envLines} lines`,
+        '• Updated Skills:',
+        ...skillLines
+      ].join('\n');
+    }
+
+    function copyTextFallback(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Summary copied — paste into WhatsApp / Messages!', '📲');
+      } catch (e) {
+        showToast('Could not copy summary automatically.', '⚠️');
+      }
+      document.body.removeChild(ta);
+    }
+
+    async function sendParentSummaryToPhone() {
+      const shareText = getParentSummaryShareText();
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title: 'Hugo French Summary',
+            text: shareText
+          });
+          showToast('Opened phone share menu!', '📲');
+          return;
+        } catch (err) {
+          if (err && err.name === 'AbortError') return;
+        }
+      }
+      copyTextFallback(shareText);
+    }
+
+    function renderParentSummaryTab(container) {
+      container.innerHTML = `
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-7 shadow-sm space-y-5 animate-fade-in">
+          <div class="flex flex-wrap items-start justify-between gap-3 border-b border-slate-100 pb-4">
+            <div>
+              <span class="text-xs font-extrabold uppercase tracking-wider text-amber-700">👨‍👩‍👧 Parent Summary • Hugo (Year 6)</span>
+              <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 mt-0.5">Unité 1 &amp; Devoir Stade Study Overview</h2>
+              <p class="text-xs sm:text-sm text-slate-600 mt-1">
+                A clear overview for parents showing Hugo’s quiz progress, updated skills breakdown, missed-question focus areas, and writing drafts.
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" onclick="sendParentSummaryToPhone()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold cursor-pointer">
+                📲 Send to Phone
+              </button>
+              <button type="button" onclick="switchTab('skills')" class="px-3.5 py-2 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-xs font-extrabold cursor-pointer">
+                📊 Skills Tracker
+              </button>
+              <button type="button" onclick="openParentSummaryModal()" class="px-3.5 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-950 text-xs font-extrabold cursor-pointer">
+                🪟 Pop-Up Summary
+              </button>
+              <button type="button" onclick="switchTab('missed')" class="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold cursor-pointer">
+                📌 Review Missed (${appState.missed.length})
+              </button>
+            </div>
+          </div>
+
+          ${buildParentSummaryHtml()}
+        </div>
+      `;
+    }
+
+    function openParentSummaryModal() {
+      const modal = document.getElementById('parentSummaryModal');
+      const body = document.getElementById('parentSummaryModalBody');
+      if (!modal || !body) return;
+      body.innerHTML = buildParentSummaryHtml();
+      modal.classList.remove('hidden');
+    }
+
+    function closeParentSummaryModal() {
+      const modal = document.getElementById('parentSummaryModal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    // =======================================================================
+    // INITIALIZATION
+    // =======================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      initFrenchVoice();
+      updateTopChrome();
+      renderWorkspace();
+    });
+  </script>
+</body>
+</html>
