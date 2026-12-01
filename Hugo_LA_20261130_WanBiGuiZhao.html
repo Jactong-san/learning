@@ -1,0 +1,2000 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>《完璧歸趙》普通話沉浸式學習系統 · Hugo</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", "Segoe UI", Roboto, sans-serif;
+      background-color: #f5f5f4;
+      color: #292524;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.5;
+    }
+    .font-serif-tc {
+      font-family: "Songti TC", "PMingLiU", "Noto Serif TC", "BiauKai", Georgia, serif;
+    }
+    .pinyin-font {
+      font-family: "Inter", "Segoe UI", Roboto, Arial, sans-serif;
+      letter-spacing: 0.02em;
+    }
+
+    /* Sticky Two-Row Header */
+    header {
+      background: #ffffff;
+      border-bottom: 1px solid #e7e5e4;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+    .header-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 6px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .header-row-1 {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-height: 34px;
+    }
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+    .brand-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: #92400e;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+    .brand-title {
+      font-weight: 700;
+      font-size: 14px;
+      color: #1c1917;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .dir-link {
+      background: #292524;
+      color: #ffffff;
+      text-decoration: none;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+    .dir-link:hover { background: #1c1917; }
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .speed-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: #f5f5f4;
+      border: 1px solid #e7e5e4;
+      border-radius: 8px;
+      padding: 3px 8px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #44403c;
+    }
+    .speed-box select {
+      background: transparent;
+      border: none;
+      font-weight: 700;
+      color: #92400e;
+      font-size: 11px;
+      outline: none;
+      cursor: pointer;
+    }
+    .header-row-2 {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      white-space: nowrap;
+      padding-bottom: 2px;
+      -webkit-overflow-scrolling: touch;
+    }
+    .header-row-2::-webkit-scrollbar { height: 3px; }
+    .header-row-2::-webkit-scrollbar-thumb { background: #d6d3d1; border-radius: 99px; }
+    .nav-pill {
+      flex-shrink: 0;
+      border: 1px solid transparent;
+      background: #f5f5f4;
+      color: #57534e;
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .nav-pill:hover { background: #e7e5e4; }
+    .nav-pill.active {
+      background: #92400e;
+      color: #ffffff;
+      box-shadow: 0 1px 3px rgba(146, 64, 14, 0.3);
+    }
+
+    /* Main Container */
+    main {
+      flex: 1;
+      max-width: 920px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Banner */
+    .banner-card {
+      background: #ffffff;
+      border: 1px solid #fde68a;
+      border-radius: 16px;
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+    }
+    .badge-amber {
+      background: #b45309;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+    .banner-title {
+      font-weight: 700;
+      font-size: 16px;
+      color: #1c1917;
+    }
+
+    /* Common Cards & Buttons */
+    .card {
+      background: #ffffff;
+      border: 1px solid #e7e5e4;
+      border-radius: 20px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+      overflow: hidden;
+    }
+    .toolbar-card {
+      background: #ffffff;
+      border: 1px solid #e7e5e4;
+      border-radius: 16px;
+      padding: 12px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 8px 14px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.15s;
+    }
+    .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .btn-stone { background: #f5f5f4; color: #44403c; border: 1px solid #d6d3d1; }
+    .btn-stone:hover:not(:disabled) { background: #e7e5e4; }
+    .btn-amber { background: #b45309; color: #ffffff; box-shadow: 0 2px 4px rgba(180,83,9,0.2); }
+    .btn-amber:hover:not(:disabled) { background: #92400e; }
+    .btn-dark { background: #292524; color: #ffffff; }
+    .btn-dark:hover:not(:disabled) { background: #1c1917; }
+    .btn-soft-amber { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; }
+    .btn-soft-amber:hover:not(:disabled) { background: #fde68a; }
+    .btn-toggle-on { background: #78350f; color: #ffffff; border: 1px solid #78350f; }
+
+    .hidden { display: none !important; }
+
+    /* Story Tab */
+    .progress-track { width: 100%; height: 7px; background: #f5f5f4; }
+    .progress-fill { height: 100%; background: #d97706; transition: width 0.3s ease; }
+    .story-body { padding: 20px 24px; display: flex; flex-direction: column; gap: 16px; }
+    .story-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 12px;
+      color: #78716c;
+      border-bottom: 1px solid #f5f5f4;
+      padding-bottom: 10px;
+    }
+    .pill-tag {
+      background: #fef3c7;
+      color: #92400e;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 12px;
+    }
+    .scene-box {
+      width: 100%;
+      height: 175px;
+      background: linear-gradient(180deg, #fffbeb 0%, #fef3c7 100%);
+      border: 1px solid #fde68a;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+      overflow: hidden;
+    }
+
+    /* Larger Story Chinese Text + Inline Pinyin Support */
+    .story-zh-block {
+      font-size: 28px;
+      font-weight: 700;
+      color: #1c1917;
+      line-height: 2.1;
+      text-align: left;
+      padding: 8px 4px;
+    }
+    @media (min-width: 640px) {
+      .story-zh-block { font-size: 32px; line-height: 2.25; }
+    }
+    .story-zh-block.with-pinyin {
+      line-height: 2.85;
+    }
+    @media (min-width: 640px) {
+      .story-zh-block.with-pinyin { line-height: 3.05; }
+    }
+
+    .char-ruby {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      vertical-align: bottom;
+      line-height: 1.15;
+      white-space: nowrap;
+    }
+    .char-pin {
+      font-size: 12px;
+      font-weight: 600;
+      color: #92400e;
+      line-height: 1.2;
+      margin-bottom: 2px;
+      user-select: none;
+    }
+    @media (min-width: 640px) {
+      .char-pin { font-size: 13px; }
+    }
+
+    .story-en-box {
+      background: #fafaf9;
+      border-left: 4px solid #d97706;
+      padding: 12px 16px;
+      border-radius: 0 12px 12px 0;
+      font-size: 15px;
+      color: #57534e;
+      font-style: italic;
+      line-height: 1.6;
+    }
+    .story-nav-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 12px;
+      border-top: 1px solid #f5f5f4;
+    }
+
+    /* Keyword Tooltip */
+    .kw-wrap {
+      position: relative;
+      display: inline;
+      cursor: pointer;
+      color: #92400e;
+      border-bottom: 2.5px dashed #f59e0b;
+      padding: 0 1px;
+      border-radius: 4px;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+    }
+    .kw-wrap:hover { background: #fef3c7; }
+    .kw-tip {
+      visibility: hidden;
+      opacity: 0;
+      transition: opacity 0.18s ease;
+      position: absolute;
+      bottom: 100%;
+      left: 50%;
+      transform: translateX(-50%);
+      margin-bottom: 8px;
+      width: 220px;
+      background: #1c1917;
+      color: #ffffff;
+      font-size: 12px;
+      line-height: 1.45;
+      border-radius: 12px;
+      padding: 10px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.25);
+      z-index: 30;
+      pointer-events: none;
+      text-align: center;
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+      font-weight: 500;
+    }
+    .kw-wrap:hover .kw-tip, .kw-wrap:focus .kw-tip { visibility: visible; opacity: 1; }
+
+    /* Full Text Overview */
+    .overview-list { display: flex; flex-direction: column; gap: 12px; margin-top: 12px; }
+    .overview-item {
+      padding: 14px;
+      background: #fafaf9;
+      border: 1px solid #e7e5e4;
+      border-radius: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    /* Clean Non-Overlapping Flashcard */
+    .fc-stage { max-width: 540px; margin: 0 auto; }
+    .fc-box {
+      width: 100%;
+      min-height: 270px;
+      background: #ffffff;
+      border: 2px solid #e7e5e4;
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.05);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .fc-box.is-back {
+      background: #fffbeb;
+      border-color: #f59e0b;
+    }
+    .vocab-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    @media (min-width: 640px) {
+      .vocab-grid { grid-template-columns: 1fr 1fr; }
+    }
+    .vocab-item-card {
+      background: #ffffff;
+      border: 1px solid #e7e5e4;
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      transition: border-color 0.15s;
+    }
+    .vocab-item-card:hover { border-color: #d97706; }
+
+    /* Sentence Reorder */
+    .reorder-tray {
+      min-height: 78px;
+      padding: 14px;
+      background: #fffbeb;
+      border: 2px dashed #fcd34d;
+      border-radius: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .reorder-bank {
+      min-height: 78px;
+      padding: 14px;
+      background: #fafaf9;
+      border: 1px solid #e7e5e4;
+      border-radius: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .chunk-btn-selected {
+      padding: 8px 14px;
+      background: #b45309;
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    .chunk-btn-bank {
+      padding: 8px 14px;
+      background: #ffffff;
+      color: #1c1917;
+      border: 2px solid #e7e5e4;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .chunk-btn-bank:hover { border-color: #f59e0b; background: #fffbeb; }
+
+    /* Quiz */
+    .quiz-section-switch {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #e7e5e4;
+    }
+    .round-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      border-bottom: 1px solid #f5f5f4;
+      padding-bottom: 12px;
+    }
+    .round-btns { display: flex; flex-wrap: wrap; gap: 6px; }
+    .quiz-prompt-card {
+      background: #fffbeb;
+      border: 2px solid #fde68a;
+      border-radius: 18px;
+      padding: 18px;
+      max-width: 680px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      text-align: center;
+    }
+    .quiz-options-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+    @media (min-width: 640px) {
+      .quiz-options-grid { grid-template-columns: 1fr 1fr; }
+    }
+    .q-opt {
+      padding: 14px 16px;
+      background: #ffffff;
+      border: 2px solid #e7e5e4;
+      border-radius: 16px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      transition: all 0.15s;
+    }
+    .q-opt:hover:not(:disabled) { border-color: #f59e0b; background: #fffbeb; }
+    .q-opt.correct { background: #d1fae5; border-color: #10b981; }
+    .q-opt.wrong { background: #ffe4e6; border-color: #f43f5e; }
+
+    /* Feedback Boxes */
+    .fb-success {
+      background: #ecfdf5;
+      border: 1px solid #6ee7b7;
+      color: #065f46;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      text-align: left;
+    }
+    .fb-error {
+      background: #fff1f2;
+      border: 1px solid #fda4af;
+      color: #9f1239;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      text-align: left;
+    }
+    .en-assist-box {
+      background: #ffffff;
+      border: 1px dashed #d6d3d1;
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 12px;
+      color: #57534e;
+      font-style: italic;
+      text-align: left;
+    }
+
+    /* Lian Po Parent Section */
+    .lianpo-hero {
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      border: 1px solid #fcd34d;
+      border-radius: 18px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .lianpo-step {
+      background: #fafaf9;
+      border: 1px solid #e7e5e4;
+      border-left: 4px solid #b45309;
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    /* Missed List */
+    .missed-card {
+      background: #fafaf9;
+      border: 1px solid #e7e5e4;
+      border-left: 4px solid #e11d48;
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Two-Row Sticky Header -->
+  <header>
+    <div class="header-inner">
+      <div class="header-row-1">
+        <div class="brand-group">
+          <div class="brand-badge font-serif-tc">學</div>
+          <h1 class="brand-title font-serif-tc">學習中心 Learning Portal</h1>
+          <a href="https://jactong-san.github.io/learning/" class="dir-link">
+            <span>🏠</span><span>Directory</span>
+          </a>
+        </div>
+        <div class="header-controls">
+          <div class="speed-box">
+            <span>🔊 語速:</span>
+            <select id="speedSelect" onchange="currentAudioRate = parseFloat(this.value)">
+              <option value="0.7">0.7x</option>
+              <option value="0.9" selected>0.9x</option>
+              <option value="1.2">1.2x</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <nav class="header-row-2">
+        <button onclick="switchTab('story')" id="navTab-story" class="nav-pill active">📖 課文 Story</button>
+        <button onclick="switchTab('vocab')" id="navTab-vocab" class="nav-pill">🧠 詞彙 (<span id="vocabCountLabel">28</span>)</button>
+        <button onclick="switchTab('reorder')" id="navTab-reorder" class="nav-pill">🧩 重組句子 (<span id="reorderNavCount">15</span>)</button>
+        <button onclick="switchTab('quiz')" id="navTab-quiz" class="nav-pill">🎯 測驗 (字卡+30題)</button>
+        <button onclick="switchTab('lianpo')" id="navTab-lianpo" class="nav-pill">🛡️ 廉頗故事 (家長導讀)</button>
+        <button onclick="switchTab('missed')" id="navTab-missed" class="nav-pill">📌 錯題 (<span id="missedCountLabel">0</span>)</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Banner -->
+    <div class="banner-card">
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <span class="badge-amber">Hugo · 台灣國語 (zh-TW) · 3 Rounds</span>
+        <h2 class="banner-title font-serif-tc">🏺 完璧歸趙 (藺相如與和氏璧)</h2>
+      </div>
+      <span style="font-size:12px;color:#78716c;font-weight:600;">短句分頁精讀 · 詞彙字卡測驗 · 30題故事題庫 · 廉頗續篇</span>
+    </div>
+
+    <!-- TAB 1: STORY -->
+    <section id="tabContent-story" style="display:flex;flex-direction:column;gap:14px;">
+      <div class="toolbar-card">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <button onclick="toggleStoryMode()" class="btn btn-stone">
+            <span id="overviewBtnText">📜 全文總覽 Full Text</span>
+          </button>
+          <button onclick="toggleAllPinyin()" id="pinyinBtn" class="btn btn-stone">
+            <span id="pinyinBtnText">🔤 顯示全部拼音 Show Pinyin</span>
+          </button>
+          <button onclick="toggleEnglishTranslation()" id="enBtn" class="btn btn-stone">
+            <span id="translationBtnText">🌐 顯示英文 Show English</span>
+          </button>
+        </div>
+        <button onclick="toggleAutoPlayStory()" id="autoPlayStoryBtn" class="btn btn-amber">
+          <span id="autoPlayIcon">▶</span>
+          <span id="autoPlayLabel">連續朗讀 Auto-Play</span>
+        </button>
+      </div>
+
+      <!-- Full Text Overview -->
+      <div id="fullStoryOverview" class="card hidden" style="padding:20px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #e7e5e4;padding-bottom:12px;">
+          <h3 class="font-serif-tc" style="font-size:18px;font-weight:700;">《完璧歸趙》全文總覽</h3>
+          <button onclick="speakText(STORY_PAGES.map(s => s.zh).join(' '))" class="btn btn-soft-amber">🔊 朗讀全文</button>
+        </div>
+        <div id="fullStoryContentList" class="overview-list"></div>
+      </div>
+
+      <!-- Page-by-Page Reader -->
+      <div id="sequentialCardWrapper" class="card">
+        <div class="progress-track"><div id="storyProgressBar" class="progress-fill" style="width:5%;"></div></div>
+        <div class="story-body">
+          <div class="story-meta">
+            <span id="storyStepIndicator" class="pill-tag">第 1 頁 / 共 20 頁</span>
+            <span>💡 點擊或懸停黃色虛線詞語看拼音與解釋</span>
+          </div>
+          <div id="sceneIllustrationContainer" class="scene-box"></div>
+          <div id="storyZhText" class="story-zh-block font-serif-tc"></div>
+          <div id="storyEnBox" class="story-en-box hidden"></div>
+          <div class="story-nav-footer">
+            <button onclick="prevPage()" id="prevPageBtn" class="btn btn-stone">← 上一頁 Prev</button>
+            <button onclick="speakText(STORY_PAGES[currentPageIdx].zh)" class="btn btn-amber" style="padding:10px 18px;">🔊 朗讀本頁 Listen</button>
+            <button onclick="nextPage()" id="nextPageBtn" class="btn btn-stone">下一頁 Next →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: VOCABULARY -->
+    <section id="tabContent-vocab" class="hidden" style="display:flex;flex-direction:column;gap:14px;">
+      <div class="toolbar-card">
+        <span class="font-serif-tc" style="font-weight:700;font-size:16px;"><span id="vocabTotalCount">28</span> 個核心詞彙與成語</span>
+        <div style="display:flex;gap:6px;">
+          <button onclick="switchVocabMode('flashcard')" id="vocabModeBtn-flashcard" class="btn btn-amber">🃏 互動字卡</button>
+          <button onclick="switchVocabMode('list')" id="vocabModeBtn-list" class="btn btn-stone">📚 詞彙總覽</button>
+        </div>
+      </div>
+
+      <div id="vocabSubMode-flashcard" style="display:flex;flex-direction:column;gap:14px;">
+        <div class="fc-stage">
+          <div id="flashcardBox" class="fc-box" onclick="flipFlashcard()">
+            <div style="display:flex;justify-content:space-between;align-items:center;color:#78716c;font-size:12px;font-weight:700;">
+              <span id="fcCounter">字卡 1 / 28</span>
+              <span id="fcSideBadge" class="pill-tag">正面 · 詞語與拼音</span>
+            </div>
+
+            <div id="fcFrontView" style="text-align:center;margin:auto 0;display:flex;flex-direction:column;gap:8px;padding:8px 0;">
+              <div id="fcIcon" style="font-size:44px;">⚔️</div>
+              <h3 id="fcFrontWord" class="font-serif-tc" style="font-size:38px;font-weight:700;color:#1c1917;"></h3>
+              <p id="fcFrontPinyin" class="pinyin-font" style="font-size:18px;color:#b45309;font-weight:700;"></p>
+            </div>
+
+            <div id="fcBackView" class="hidden" style="text-align:center;margin:auto 0;display:flex;flex-direction:column;gap:8px;padding:6px 0;">
+              <div class="font-serif-tc" style="font-size:18px;font-weight:700;color:#92400e;">
+                <span id="fcBackWord"></span> <span id="fcBackPinyin" class="pinyin-font" style="font-size:13px;"></span>
+              </div>
+              <p id="fcBackDefinitionZh" class="font-serif-tc" style="font-size:20px;font-weight:700;color:#1c1917;"></p>
+              <p id="fcBackDefinitionEn" style="font-size:14px;color:#57534e;font-style:italic;"></p>
+              <p id="fcBackExample" style="font-size:13px;color:#44403c;background:#ffffff;padding:8px 12px;border-radius:12px;border:1px solid #fde68a;"></p>
+            </div>
+
+            <div style="display:flex;justify-content:space-between;align-items:center;padding-top:8px;border-top:1px solid #f5f5f4;">
+              <button onclick="event.stopPropagation(); speakFlashcardCurrent();" class="btn btn-soft-amber">🔊 朗讀 Listen</button>
+              <span style="font-size:12px;color:#78716c;font-weight:600;">🔄 點擊卡片翻面</span>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:flex;justify-content:center;gap:12px;">
+          <button onclick="prevFlashcard()" class="btn btn-stone">← 上一張</button>
+          <button onclick="flipFlashcard()" class="btn btn-amber">🔄 翻面 Flip</button>
+          <button onclick="nextFlashcard()" class="btn btn-stone">下一張 →</button>
+        </div>
+      </div>
+
+      <div id="vocabSubMode-list" class="vocab-grid hidden"></div>
+    </section>
+
+    <!-- TAB 3: REORDER SENTENCES -->
+    <section id="tabContent-reorder" class="hidden">
+      <div class="card" style="padding:20px;display:flex;flex-direction:column;gap:16px;">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid #f5f5f4;padding-bottom:12px;">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <span class="pill-tag">第 <span id="reorderNum">1</span> / <span id="reorderTotal">15</span> 題</span>
+            <h3 class="font-serif-tc" style="font-size:16px;font-weight:700;">🧩 重組句子 Sentence Ordering</h3>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span style="font-size:12px;font-weight:700;color:#059669;">已答對：<span id="reorderSolvedCount">0</span> / 15</span>
+            <button onclick="speakText(REORDER_SENTENCES[reorderIdx].zh)" class="btn btn-amber">🔊 聽句子提示</button>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:4px;">
+          <p style="font-size:13px;color:#57534e;font-weight:600;">點擊下方詞語方塊排成完整句子，按「✓ 檢查答案」確認對錯後才能前往下一題：</p>
+          <p id="reorderHintEn" style="font-size:12px;color:#92400e;font-style:italic;"></p>
+        </div>
+
+        <div id="reorderSelectedTray" class="reorder-tray"></div>
+        <div id="reorderWordBank" class="reorder-bank"></div>
+
+        <div id="reorderFeedback" class="hidden"></div>
+
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding-top:8px;border-top:1px solid #f5f5f4;">
+          <div style="display:flex;gap:8px;">
+            <button onclick="prevReorderQuestion()" class="btn btn-stone">← 上一題</button>
+            <button onclick="resetReorderQuestion()" class="btn btn-stone">↺ 重排 Reset</button>
+          </div>
+          <div style="display:flex;gap:8px;">
+            <button id="checkReorderBtn" onclick="checkReorderAnswer()" class="btn btn-amber">✓ 檢查答案 Check</button>
+            <button id="nextReorderBtn" onclick="nextReorderQuestion()" class="btn btn-dark hidden">下一題 Next →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: QUIZ -->
+    <section id="tabContent-quiz" class="hidden">
+      <div class="card" style="padding:20px;display:flex;flex-direction:column;gap:16px;">
+        <div class="quiz-section-switch">
+          <button onclick="switchQuizMode('vocabTest')" id="quizModeBtn-vocabTest" class="btn btn-amber">🃏 1. 詞彙字卡測驗 (Flashcard Test)</button>
+          <button onclick="switchQuizMode('contentTest')" id="quizModeBtn-contentTest" class="btn btn-stone">📚 2. 課文內容測驗 (30題 · 3輪)</button>
+        </div>
+
+        <!-- PART A: FLASHCARD TEST -->
+        <div id="vocabTestArea" style="display:flex;flex-direction:column;gap:16px;">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
+            <span class="pill-tag">字卡測驗 · 第 <span id="vtCurrentNum">1</span> / <span id="vtTotalNum">28</span> 題</span>
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+              <button onclick="startVocabTest()" class="btn btn-stone" style="padding:5px 10px;">🔀 重新洗牌重測</button>
+              <span style="font-size:12px;font-weight:700;color:#059669;">字卡得分：<span id="vtScoreBadge">0</span> / <span id="vtScoreTotal">28</span></span>
+            </div>
+          </div>
+
+          <div class="quiz-prompt-card">
+            <div style="font-size:12px;font-weight:700;color:#92400e;">聽中文詞語與解釋，選出正確的字卡詞彙</div>
+            <h3 id="vtPromptText" class="font-serif-tc" style="font-size:20px;font-weight:700;color:#1c1917;"></h3>
+            <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;">
+              <button onclick="playVocabTestAudio()" class="btn btn-soft-amber">🔊 朗讀詞語與解釋</button>
+              <button onclick="toggleVocabTestEnglish()" id="vtEnToggleBtn" class="btn btn-stone">🌐 顯示英文 English</button>
+            </div>
+            <div id="vtEnglishBox" class="en-assist-box hidden"></div>
+            <div id="vtFeedbackBox" class="hidden"></div>
+          </div>
+
+          <div id="vtOptionsGrid" class="quiz-options-grid"></div>
+
+          <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;">
+            <button id="vtNextBtn" onclick="nextVocabTestQuestion()" class="btn btn-amber hidden" style="padding:10px 22px;">下一題 Next →</button>
+            <button id="vtRestartBtn" onclick="startVocabTest()" class="btn btn-stone hidden">↺ 重新測驗字卡</button>
+            <button id="vtGoContentBtn" onclick="switchQuizMode('contentTest')" class="btn btn-dark hidden">前往課文內容測驗 (30題) →</button>
+          </div>
+        </div>
+
+        <!-- PART B: 30 CONTENT QUESTIONS -->
+        <div id="contentTestArea" class="hidden" style="display:flex;flex-direction:column;gap:16px;">
+          <div class="round-bar">
+            <div class="round-btns">
+              <button onclick="selectQuizRound(0)" id="roundBtn-0" class="btn btn-amber">第 1 輪 (1–10)</button>
+              <button onclick="selectQuizRound(1)" id="roundBtn-1" class="btn btn-stone">第 2 輪 (11–20)</button>
+              <button onclick="selectQuizRound(2)" id="roundBtn-2" class="btn btn-stone">第 3 輪 (21–30)</button>
+            </div>
+            <div style="font-size:12px;font-weight:700;color:#57534e;">
+              總進度：<span id="quizGlobalDoneCount" style="color:#92400e;">0</span> / 30 題 · 總分：<span id="quizTotalScoreBadge" style="color:#059669;">0</span>
+            </div>
+          </div>
+
+          <div id="quizGameArea" style="display:flex;flex-direction:column;gap:16px;">
+            <div class="quiz-prompt-card">
+              <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;">
+                <span class="pill-tag"><span id="quizRoundLabel">第 1 輪</span> · 本輪第 <span id="quizCurrentNum">1</span> / 10 題</span>
+                <span id="quizTypeBadge" style="background:#ffffff;border:1px solid #fde68a;color:#57534e;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700;">課文理解</span>
+              </div>
+              <h3 id="quizQuestionText" class="font-serif-tc" style="font-size:20px;font-weight:700;color:#1c1917;line-height:1.6;"></h3>
+              <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;">
+                <button onclick="playQuizAudio()" class="btn btn-soft-amber">🔊 朗讀題目 Listen</button>
+                <button onclick="toggleQuizEnglish()" id="quizEnToggleBtn" class="btn btn-stone">🌐 顯示英文 English</button>
+              </div>
+              <div id="quizEnglishBox" class="en-assist-box hidden"></div>
+              <div id="quizFeedbackBox" class="hidden"></div>
+            </div>
+
+            <div id="quizOptionsGrid" class="quiz-options-grid"></div>
+
+            <div id="quizNextActionArea" class="hidden" style="text-align:center;">
+              <button onclick="proceedToNextQuestion()" class="btn btn-amber" style="padding:10px 24px;font-size:14px;">下一題 Next →</button>
+            </div>
+          </div>
+
+          <div id="quizRoundCompleteArea" class="hidden" style="text-align:center;padding:24px 12px;display:flex;flex-direction:column;gap:12px;align-items:center;">
+            <div style="font-size:48px;">🎉</div>
+            <h3 id="quizRoundCompleteTitle" class="font-serif-tc" style="font-size:22px;font-weight:700;">本輪完成！</h3>
+            <p id="quizRoundScoreText" style="font-size:15px;font-weight:700;color:#57534e;"></p>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;">
+              <button onclick="replayCurrentRound()" class="btn btn-stone">↺ 重玩本輪</button>
+              <button id="nextRoundBtn" onclick="goToNextRound()" class="btn btn-amber">前往下一輪 →</button>
+            </div>
+          </div>
+
+          <div id="quizScoreArea" class="hidden" style="text-align:center;padding:24px 12px;display:flex;flex-direction:column;gap:12px;align-items:center;">
+            <div style="font-size:48px;">🏆</div>
+            <h3 class="font-serif-tc" style="font-size:22px;font-weight:700;">30 題全數挑戰完成！</h3>
+            <p id="quizFinalScoreText" style="font-size:16px;font-weight:700;color:#57534e;"></p>
+            <div id="quizRoundBreakdown" style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;font-size:12px;font-weight:700;"></div>
+            <button onclick="startQuiz()" class="btn btn-amber">重新開始 3 輪測驗 Play Again</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: LIAN PO PARENT GUIDE SECTION -->
+    <section id="tabContent-lianpo" class="hidden">
+      <div class="card" style="padding:20px;display:flex;flex-direction:column;gap:16px;">
+        <div class="lianpo-hero">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+            <span class="pill-tag">家長導讀 · 故事續篇背景</span>
+            <button onclick="speakText(LIANPO_GUIDE.map(x => x.zh).join(' '))" class="btn btn-amber">🔊 朗讀廉頗導讀</button>
+          </div>
+          <h3 class="font-serif-tc" style="font-size:22px;font-weight:700;color:#78350f;">🛡️ 廉頗與「負荊請罪」—— 完整故事的另一位重要角色</h3>
+          <p style="font-size:13px;color:#44403c;line-height:1.65;">
+            在《完璧歸趙》之後，長篇歷史故事《將相和》還有另一個關鍵人物：趙國老將<strong>廉頗 (Lián Pō)</strong>。家長在陪 Hugo 閱讀時，可以用以下重點向他延伸講解：
+          </p>
+        </div>
+
+        <div id="lianpoStepsContainer" style="display:flex;flex-direction:column;gap:12px;"></div>
+      </div>
+    </section>
+
+    <!-- TAB 6: MISSED REVIEW -->
+    <section id="tabContent-missed" class="hidden">
+      <div class="card" style="padding:20px;display:flex;flex-direction:column;gap:14px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #e7e5e4;padding-bottom:12px;">
+          <h3 class="font-serif-tc" style="font-size:18px;font-weight:700;">📌 錯題複習本 Missed Questions</h3>
+          <button onclick="clearAllMissed()" class="btn btn-stone">全部清除 Clear All</button>
+        </div>
+        <div id="missedItemsContainer" style="display:flex;flex-direction:column;gap:10px;"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const STORY_PAGES = [
+      { id: 1, zh: "戰國時期，秦國很強，常常進攻別的國家。", en: "During the Warring States period, the State of Qin was very strong and often attacked other states." },
+      { id: 2, zh: "有一回，趙王得了一塊珍貴的寶玉——和氏璧。", en: "Once, the King of Zhao obtained a precious jade treasure—the Heshibi." },
+      { id: 3, zh: "秦王知道後，寫信給趙王，願拿十五座城來換這塊寶玉。", en: "After the King of Qin found out, he wrote a letter to the King of Zhao, offering fifteen cities to exchange for this jade." },
+      { id: 4, zh: "趙王看到信，非常著急，馬上找大臣們商量。", en: "Upon seeing the letter, the King of Zhao felt very anxious and immediately called his ministers to discuss." },
+      { id: 5, zh: "大家都說秦王不過是想把寶玉騙到手，不能上當；可是不答應，又怕他派兵進攻。", en: "Everyone said the King of Qin merely wanted to trick them out of the jade and must not be fooled; yet if they refused, they feared he would send troops to attack." },
+      { id: 6, zh: "正在為難的時候，有人說藺相如勇敢、機智，也許有辦法。", en: "Just as they were in a dilemma, someone said Lin Xiangru was brave and resourceful, and might have a way." },
+      { id: 7, zh: "趙王把藺相如找來，問他怎麼辦。", en: "The King of Zhao summoned Lin Xiangru and asked him what to do." },
+      { id: 8, zh: "藺相如想了一會兒說：「我願意帶著寶玉去秦國，如果秦王不交城，我一定把玉帶回來。」", en: "Lin Xiangru thought for a while and said: 'I am willing to take the jade to Qin; if the King of Qin does not hand over the cities, I will definitely bring the jade back.'" },
+      { id: 9, zh: "「這樣，秦國就沒有出兵的理由了。」", en: "'That way, Qin will have no excuse to send troops.'" },
+      { id: 10, zh: "藺相如來到秦國，將寶玉獻給秦王。", en: "Lin Xiangru arrived in the State of Qin and presented the precious jade to the King of Qin." },
+      { id: 11, zh: "秦王捧著寶玉，一邊看一邊連連說好，就是不提交城換璧的事。", en: "Holding the jade in both hands, the King of Qin praised it repeatedly while looking at it, yet did not mention handing over cities in exchange." },
+      { id: 12, zh: "藺相如看出秦王並無真心，就上前一步說：「大王，這塊寶玉有點兒小毛病，讓我指給您看。」", en: "Lin Xiangru saw that the King of Qin had no sincerity, so he stepped forward and said: 'Your Majesty, this jade has a tiny flaw; let me point it out to you.'" },
+      { id: 13, zh: "秦王聽他這麼說，就把寶玉交給了他。", en: "Hearing this, the King of Qin handed the jade to him." },
+      { id: 14, zh: "藺相如接過寶玉，後退了幾步說：「我看您並不想交出十五座城，所以把寶玉拿了回來。」", en: "Lin Xiangru took the jade, stepped back a few paces, and said: 'I see you do not want to hand over the fifteen cities, so I have taken the jade back.'" },
+      { id: 15, zh: "「您要是逼我，我的腦袋和寶玉就一塊兒撞碎在柱子上！」說著，舉起寶玉就要往柱子上撞。", en: "'If you force me, my head and the jade will shatter together against the pillar!' Saying this, he raised the jade as if to smash it against the pillar." },
+      { id: 16, zh: "秦王怕寶玉碎了，連忙把他勸住，說一切都好商量，還叫人拿出地圖，把要給趙國的十五座城指給他看。", en: "Fearing the jade would break, the King of Qin hastily persuaded him to stop, said everything could be discussed, and had a map brought out to show the fifteen cities for Zhao." },
+      { id: 17, zh: "藺相如又說：「和氏璧是無價之寶，必須舉行一個隆重的典禮，我才交出來。」秦王只好和他約定了舉行典禮的日期。", en: "Lin Xiangru added: 'The Heshibi is a priceless treasure; a grand ceremony must be held before I hand it over.' The King of Qin had to agree on a ceremony date with him." },
+      { id: 18, zh: "藺相如離開秦王後，馬上叫手下人帶著寶玉，偷偷回趙國去了。", en: "After leaving the King of Qin, Lin Xiangru immediately told his attendants to take the jade and secretly return to Zhao." },
+      { id: 19, zh: "到了典禮那天，藺相如見了秦王，大大方方地說：「寶玉已送回趙國了，請先交十五座城，我馬上將和氏璧送來。不然，您殺了我也沒有用。」", en: "On the ceremony day, Lin Xiangru met the King of Qin and said composedly: 'The jade has already been sent back to Zhao; please hand over the fifteen cities first, and I will have the Heshibi sent right away. Otherwise, killing me is of no use.'" },
+      { id: 20, zh: "秦王沒有辦法，只得客客氣氣地送藺相如回國。藺相如完璧歸趙立了功，趙王封他做上大夫。", en: "The King of Qin had no choice and could only politely send Lin Xiangru back to his country. Having achieved merit by returning the jade intact to Zhao, Lin Xiangru was appointed Shangdafu." }
+    ];
+
+    const VOCAB_DATA = [
+      { id: 1, word: "戰國時期", pinyin: "zhànguó shíqī", zhDef: "中國歷史上諸侯國互相爭戰的時代。", enDef: "The Warring States period", example: "戰國時期，秦國很強。", icon: "⚔️" },
+      { id: 2, word: "進攻", pinyin: "jìngōng", zhDef: "向敵人發動攻擊。", enDef: "To attack / launch an offensive", example: "秦國常常進攻別的國家。", icon: "🛡️" },
+      { id: 3, word: "珍貴", pinyin: "zhēnguì", zhDef: "價值高、非常難得。", enDef: "Precious / valuable", example: "趙王得了一塊珍貴的寶玉。", icon: "💎" },
+      { id: 4, word: "和氏璧", pinyin: "Héshìbì", zhDef: "歷史上極為著名的無價寶玉。", enDef: "The Heshibi (He's Jade Disc)", example: "秦王願拿十五座城來換和氏璧。", icon: "🏺" },
+      { id: 5, word: "商量", pinyin: "shāngliang", zhDef: "交換意見、討論解決方法。", enDef: "To discuss / consult", example: "趙王非常著急，馬上找大臣們商量。", icon: "🗣️" },
+      { id: 6, word: "上當", pinyin: "shàngdàng", zhDef: "受騙、中了別人的圈套。", enDef: "To be fooled / fall into a trap", example: "大臣們說秦王想騙寶玉，不能上當。", icon: "🎭" },
+      { id: 7, word: "為難", pinyin: "wéinán", zhDef: "感到難以應付或做決定。", enDef: "In a dilemma / embarrassed", example: "答應怕被騙，不答應又怕被打，趙王很為難。", icon: "😓" },
+      { id: 8, word: "機智", pinyin: "jīzhì", zhDef: "腦筋靈活，能迅速想出好辦法。", enDef: "Quick-witted / resourceful", example: "藺相如勇敢、機智，也許有辦法。", icon: "💡" },
+      { id: 9, word: "願意", pinyin: "yuànyì", zhDef: "心裡樂意去做某件事。", enDef: "To be willing", example: "我願意帶著寶玉去秦國。", icon: "🙋" },
+      { id: 10, word: "理由", pinyin: "lǐyóu", zhDef: "事情的道理或藉口。", enDef: "Reason / excuse", example: "這樣，秦國就沒有出兵的理由了。", icon: "📜" },
+      { id: 11, word: "捧著", pinyin: "pěngzhe", zhDef: "用雙手托著。", enDef: "Holding with both hands", example: "秦王捧著寶玉，一邊看一邊連連說好。", icon: "🤲" },
+      { id: 12, word: "連連", pinyin: "liánlián", zhDef: "接連不斷地。", enDef: "Repeatedly / continuously", example: "秦王一邊看一邊連連說好。", icon: "👏" },
+      { id: 13, word: "真心", pinyin: "zhēnxīn", zhDef: "真實、誠懇的心意。", enDef: "Sincere / genuine intention", example: "藺相如看出秦王並無真心。", icon: "❤️" },
+      { id: 14, word: "小毛病", pinyin: "xiǎo máobìng", zhDef: "微小的缺點或瑕疵。", enDef: "Tiny flaw / minor defect", example: "這塊寶玉有點兒小毛病，讓我指給您看。", icon: "🔍" },
+      { id: 15, word: "撞碎", pinyin: "zhuàngsuì", zhDef: "猛烈碰撞而破裂。", enDef: "To smash / shatter against", example: "我的腦袋和寶玉就一塊兒撞碎在柱子上！", icon: "💥" },
+      { id: 16, word: "連忙", pinyin: "liánmáng", zhDef: "趕緊、急忙。", enDef: "Hastily / promptly", example: "秦王怕寶玉碎了，連忙把他勸住。", icon: "⚡" },
+      { id: 17, word: "勸住", pinyin: "quànzhù", zhDef: "用話語使人停止某種舉動。", enDef: "To persuade someone to stop", example: "秦王怕寶玉碎了，連忙把他勸住。", icon: "✋" },
+      { id: 18, word: "無價之寶", pinyin: "wújià zhī bǎo", zhDef: "無法用金錢衡量的極珍貴寶物。", enDef: "Priceless treasure", example: "和氏璧是無價之寶，必須舉行隆重的典禮。", icon: "👑" },
+      { id: 19, word: "隆重", pinyin: "lóngzhòng", zhDef: "盛大而莊重。", enDef: "Grand / solemn", example: "必須舉行一個隆重的典禮，我才交出來。", icon: "🏮" },
+      { id: 20, word: "典禮", pinyin: "diǎnlǐ", zhDef: "隆重舉行的儀式。", enDef: "Ceremony", example: "秦王只好和他約定了舉行典禮的日期。", icon: "🎊" },
+      { id: 21, word: "約定", pinyin: "yuēdìng", zhDef: "商量並確定時間或條件。", enDef: "To agree upon / make an appointment", example: "秦王只好和他約定了舉行典禮的日期。", icon: "📅" },
+      { id: 22, word: "手下人", pinyin: "shǒuxiàrén", zhDef: "跟隨在身邊辦事的隨從。", enDef: "Attendants / subordinates", example: "藺相如馬上叫手下人帶著寶玉偷偷回趙國。", icon: "🏃" },
+      { id: 23, word: "偷偷", pinyin: "tōutōu", zhDef: "暗中、不讓人知道地。", enDef: "Secretly / stealthily", example: "手下人帶著寶玉，偷偷回趙國去了。", icon: "🤫" },
+      { id: 24, word: "大大方方", pinyin: "dàdàfāngfāng", zhDef: "舉止自然、毫不畏懼或拘束。", enDef: "Poised / naturally and fearlessly", example: "藺相如見了秦王，大大方方地說明真相。", icon: "🦁" },
+      { id: 25, word: "客客氣氣", pinyin: "kèkèqìqì", zhDef: "態度非常有禮貌。", enDef: "Courteously / politely", example: "秦王只得客客氣氣地送藺相如回國。", icon: "🙇" },
+      { id: 26, word: "完璧歸趙", pinyin: "wán bì guī Zhào", zhDef: "比喻把原物完好無損地歸還給主人。", enDef: "Return the jade intact to Zhao", example: "藺相如完璧歸趙立了功。", icon: "🏆" },
+      { id: 27, word: "立了功", pinyin: "lì le gōng", zhDef: "做出了重大貢獻或功勞。", enDef: "Achieved merit / rendered great service", example: "藺相如完璧歸趙立了功，趙王封他做上大夫。", icon: "🎖️" },
+      { id: 28, word: "上大夫", pinyin: "shàngdàfū", zhDef: "古代官職名稱，地位很高。", enDef: "Senior Grand Master (high-ranking official)", example: "趙王封藺相如做上大夫。", icon: "👘" }
+    ];
+
+    const EXTRA_STORY_HIGHLIGHTS = [
+      { word: "秦國", pinyin: "Qínguó", zhDef: "戰國時期強大的國家。", enDef: "State of Qin" },
+      { word: "趙國", pinyin: "Zhàoguó", zhDef: "藺相如與趙王所在的國家。", enDef: "State of Zhao" },
+      { word: "趙王", pinyin: "Zhào wáng", zhDef: "趙國的國君。", enDef: "King of Zhao" },
+      { id: 40, word: "秦王", pinyin: "Qín wáng", zhDef: "秦國的國君。", enDef: "King of Qin" },
+      { word: "寶玉", pinyin: "bǎoyù", zhDef: "珍貴的玉器。", enDef: "Precious jade" },
+      { word: "十五座城", pinyin: "shíwǔ zuò chéng", zhDef: "秦王提議用來換玉的城池數量。", enDef: "Fifteen cities" },
+      { word: "大臣們", pinyin: "dàchénmen", zhDef: "朝廷裡輔佐國君的官員。", enDef: "Ministers" },
+      { word: "著急", pinyin: "zháojí", zhDef: "心裡焦慮、不安。", enDef: "Anxious / worried" },
+      { word: "派兵", pinyin: "pài bīng", zhDef: "派遣軍隊出征。", enDef: "To dispatch troops" },
+      { word: "藺相如", pinyin: "Lìn Xiàngrú", zhDef: "勇敢機智的趙國大臣。", enDef: "Lin Xiangru" },
+      { word: "勇敢", pinyin: "yǒnggǎn", zhDef: "不怕危險、有膽量。", enDef: "Brave / courageous" },
+      { word: "帶回來", pinyin: "dài huílai", zhDef: "拿著東西回到原來的地方。", enDef: "To bring back" },
+      { word: "出兵", pinyin: "chū bīng", zhDef: "出動軍隊作戰。", enDef: "To send out troops" },
+      { word: "獻給", pinyin: "xiàngěi", zhDef: "恭敬地送給。", enDef: "To present to" },
+      { word: "一邊看一邊", pinyin: "yībiān kàn yībiān", zhDef: "同時看著並做另一件事。", enDef: "While looking..." },
+      { word: "說好", pinyin: "shuō hǎo", zhDef: "稱讚、表示讚賞。", enDef: "To praise / say it is good" },
+      { word: "上前一步", pinyin: "shàngqián yī bù", zhDef: "往前走一步。", enDef: "Step forward one pace" },
+      { word: "指給您看", pinyin: "zhǐ gěi nín kàn", zhDef: "指出來給您看。", enDef: "Point out for you to see" },
+      { word: "接過", pinyin: "jiēguò", zhDef: "伸手拿過來。", enDef: "To take over / receive" },
+      { word: "後退", pinyin: "hòutuì", zhDef: "向後移動腳步。", enDef: "To step back" },
+      { word: "拿了回來", pinyin: "ná le huílai", zhDef: "把東西取回來。", enDef: "Took back" },
+      { word: "逼我", pinyin: "bī wǒ", zhDef: "強迫我、緊逼我。", enDef: "Force me" },
+      { word: "腦袋", pinyin: "nǎodai", zhDef: "頭。", enDef: "Head" },
+      { word: "一塊兒", pinyin: "yīkuàir", zhDef: "一起、同時。", enDef: "Together" },
+      { word: "柱子上", pinyin: "zhùzi shang", zhDef: "在殿柱上面。", enDef: "Against the pillar" },
+      { word: "舉起", pinyin: "jǔqǐ", zhDef: "向上抬起。", enDef: "To lift / raise up" },
+      { word: "好商量", pinyin: "hǎo shāngliang", zhDef: "可以好好討論解決。", enDef: "Easy to negotiate" },
+      { word: "地圖", pinyin: "dìtú", zhDef: "描繪地理與城池位置的圖。", enDef: "Map" },
+      { word: "交出來", pinyin: "jiāo chūlai", zhDef: "拿出來交給別人。", enDef: "To hand over" },
+      { word: "日期", pinyin: "rìqī", zhDef: "規定的某一天。", enDef: "Date" },
+      { word: "離開", pinyin: "líkāi", zhDef: "從某人或某地走開。", enDef: "To leave" },
+      { word: "典禮那天", pinyin: "diǎnlǐ nà tiān", zhDef: "舉行典禮的日子。", enDef: "The day of the ceremony" },
+      { word: "送回", pinyin: "sònghuí", zhDef: "派人或親自送回去。", enDef: "To send back" },
+      { word: "沒有用", pinyin: "méiyǒu yòng", zhDef: "起不到作用、沒幫助。", enDef: "Of no use" },
+      { word: "沒有辦法", pinyin: "méiyǒu bànfǎ", zhDef: "想不出別的對策。", enDef: "Have no way out" },
+      { word: "回國", pinyin: "huíguó", zhDef: "回到自己的國家。", enDef: "Return to one's country" },
+      { word: "封他", pinyin: "fēng tā", zhDef: "授予他官爵或封號。", enDef: "Appointed him" }
+    ];
+
+    const REORDER_SENTENCES = [
+      { id: 1, zh: "戰國時期，秦國很強，常常進攻別的國家。", en: "During the Warring States period, Qin was very strong and often attacked other states.", chunks: ["戰國時期，", "秦國很強，", "常常進攻", "別的國家。"] },
+      { id: 2, zh: "秦王願拿十五座城來換這塊寶玉。", en: "The King of Qin was willing to offer fifteen cities to exchange for this precious jade.", chunks: ["秦王", "願拿十五座城", "來換", "這塊寶玉。"] },
+      { id: 3, zh: "趙王看到信，非常著急，馬上找大臣們商量。", en: "Seeing the letter, the King of Zhao was very anxious and immediately consulted his ministers.", chunks: ["趙王看到信，", "非常著急，", "馬上找大臣們", "商量。"] },
+      { id: 4, zh: "有人說藺相如勇敢、機智，也許有辦法。", en: "Someone said Lin Xiangru was brave and resourceful, and might have a way.", chunks: ["有人說", "藺相如勇敢、機智，", "也許", "有辦法。"] },
+      { id: 5, zh: "如果秦王不交城，我一定把玉帶回來。", en: "If the King of Qin does not hand over the cities, I will definitely bring the jade back.", chunks: ["如果秦王", "不交城，", "我一定", "把玉帶回來。"] },
+      { id: 6, zh: "這樣，秦國就沒有出兵的理由了。", en: "In this way, Qin will have no excuse to send troops.", chunks: ["這樣，", "秦國就沒有", "出兵的", "理由了。"] },
+      { id: 7, zh: "秦王捧著寶玉，一邊看一邊連連說好。", en: "Holding the jade, the King of Qin praised it repeatedly while looking at it.", chunks: ["秦王捧著寶玉，", "一邊看", "一邊", "連連說好。"] },
+      { id: 8, zh: "藺相如看出秦王並無真心，就上前一步說話。", en: "Seeing that the King of Qin was not sincere, Lin Xiangru stepped forward to speak.", chunks: ["藺相如看出", "秦王並無真心，", "就上前一步", "說話。"] },
+      { id: 9, zh: "這塊寶玉有點兒小毛病，讓我指給您看。", en: "This precious jade has a tiny flaw; let me point it out to you.", chunks: ["這塊寶玉", "有點兒小毛病，", "讓我", "指給您看。"] },
+      { id: 10, zh: "您要是逼我，我的腦袋和寶玉就一塊兒撞碎在柱子上！", en: "If you force me, my head and the jade will shatter together against the pillar!", chunks: ["您要是逼我，", "我的腦袋和寶玉", "就一塊兒", "撞碎在柱子上！"] },
+      { id: 11, zh: "秦王怕寶玉碎了，連忙把他勸住。", en: "Fearing the jade would shatter, the King of Qin hastily persuaded him to stop.", chunks: ["秦王", "怕寶玉碎了，", "連忙", "把他勸住。"] },
+      { id: 12, zh: "和氏璧是無價之寶，必須舉行一個隆重的典禮。", en: "The Heshibi is a priceless treasure; a solemn ceremony must be held.", chunks: ["和氏璧是無價之寶，", "必須舉行", "一個隆重的", "典禮。"] },
+      { id: 13, zh: "藺相如馬上叫手下人帶著寶玉，偷偷回趙國去了。", en: "Lin Xiangru immediately told his attendants to secretly take the jade back to Zhao.", chunks: ["藺相如馬上", "叫手下人帶著寶玉，", "偷偷", "回趙國去了。"] },
+      { id: 14, zh: "秦王沒有辦法，只得客客氣氣地送藺相如回國。", en: "The King of Qin had no choice but to courteously send Lin Xiangru back to his country.", chunks: ["秦王沒有辦法，", "只得", "客客氣氣地", "送藺相如回國。"] },
+      { id: 15, zh: "藺相如完璧歸趙立了功，趙王封他做上大夫。", en: "Lin Xiangru achieved merit by returning the jade intact to Zhao, and the King appointed him Shangdafu.", chunks: ["藺相如", "完璧歸趙立了功，", "趙王封他", "做上大夫。"] }
+    ];
+
+    const ALL_30_QUESTIONS = [
+      { id: 1, type: "課文理解", q: "故事發生在中國歷史上的哪一個時期？", enQ: "During which period of Chinese history does the story take place?", options: ["戰國時期", "唐朝時期", "三國時期", "漢朝時期"], ans: "戰國時期", exp: "課文開頭說明：「戰國時期，秦國很強，常常進攻別的國家。」", enExp: "The story begins during the Warring States period when Qin was very strong." },
+      { id: 2, type: "課文理解", q: "趙王得到了一塊什麼珍貴的寶玉？", enQ: "What precious jade did the King of Zhao obtain?", options: ["和氏璧", "夜明珠", "傳國玉璽", "翡翠玉佩"], ans: "和氏璧", exp: "趙王得到的珍貴寶玉叫做「和氏璧」(Héshìbì)。", enExp: "The King of Zhao obtained the precious jade called Heshibi." },
+      { id: 3, type: "課文理解", q: "秦王寫信給趙王，說願意用什麼來交換和氏璧？", enQ: "What did the King of Qin offer in exchange for the Heshibi?", options: ["十五座城", "十萬兩黃金", "五百匹戰馬", "二十座城"], ans: "十五座城", exp: "秦王寫信給趙王，願拿「十五座城」來換這塊寶玉。", enExp: "The King of Qin offered fifteen cities in exchange for the jade." },
+      { id: 4, type: "課文理解", q: "趙王收到秦王的信後，為什麼非常「為難」？", enQ: "Why was the King of Zhao in a dilemma after receiving the letter?", options: ["答應怕上當被騙，不答應又怕秦國派兵進攻", "找不到人會寫回信給秦王", "和氏璧已經不小心摔碎了", "大臣們都想把寶玉送給秦王"], ans: "答應怕上當被騙，不答應又怕秦國派兵進攻", exp: "答應怕被騙上當，不答應又怕秦國派兵攻打，所以趙王很為難。", enExp: "Agreeing risked being fooled, while refusing risked a military attack from Qin." },
+      { id: 5, type: "詞語理解", q: "「大家說秦王不過是想把寶玉騙到手，不能上當」裡的「上當」是什麼意思？", enQ: "What does '上當' (shàngdàng) mean in the context of tricking for the jade?", options: ["受騙、中了別人的圈套", "把東西當掉換錢", "爬到高處去", "答應別人的請求"], ans: "受騙、中了別人的圈套", exp: "「上當」(shàngdàng) 指受騙、中計。", enExp: "'上當' means to be deceived or fall into a trap." },
+      { id: 6, type: "課文理解", q: "在趙王為難的時候，有人推薦誰去解決問題？", enQ: "Whom did someone recommend when the King of Zhao was in trouble?", options: ["藺相如", "廉頗", "秦王", "趙王的弟弟"], ans: "藺相如", exp: "有人說「藺相如」勇敢、機智，也許有辦法。", enExp: "Someone recommended Lin Xiangru as brave and resourceful." },
+      { id: 7, type: "課文理解", q: "藺相如向趙王保證，如果秦王不交出城池，他會怎麼做？", enQ: "What did Lin Xiangru promise if Qin did not hand over the cities?", options: ["一定把寶玉完好地帶回趙國", "在秦國住下來不走了", "把寶玉送給別的國家", "向秦王借兵攻打別人"], ans: "一定把寶玉完好地帶回趙國", exp: "藺相如說：「如果秦王不交城，我一定把玉帶回來。」", enExp: "He promised he would definitely bring the jade back to Zhao." },
+      { id: 8, type: "詞語理解", q: "「秦王捧著寶玉，一邊看一邊連連說好。」句中的「連連」是什麼意思？", enQ: "What does '連連' (liánlián) mean in '連連說好'?", options: ["接連不斷地", "慢慢地", "小聲地", "生氣地"], ans: "接連不斷地", exp: "「連連」(liánlián) 表示一次又一次、接連不斷地。", enExp: "'連連' means repeatedly or continuously." },
+      { id: 9, type: "課文理解", q: "藺相如獻上寶玉後，怎樣看出秦王「並無真心」？", enQ: "How did Lin Xiangru tell the King of Qin was not sincere?", options: ["秦王只顧著稱讚寶玉，完全不提交城換璧的事", "秦王立刻下令把藺相如關起來", "秦王說這塊玉是假的", "秦王當場把地圖撕碎了"], ans: "秦王只顧著稱讚寶玉，完全不提交城換璧的事", exp: "秦王捧著寶玉連連說好，卻不提交城換璧的事，所以並無真心。", enExp: "The King praised the jade repeatedly without mentioning handing over the cities." },
+      { id: 10, type: "詞語理解", q: "選出與「機智」意思最相近的詞語：", enQ: "Which word is closest in meaning to '機智' (resourceful)?", options: ["聰明靈活", "膽小怕事", "猶豫不決", "驕傲自滿"], ans: "聰明靈活", exp: "「機智」(jīzhì) 指腦筋靈活、聰明。", enExp: "'機智' is closest to being clever and quick-witted." },
+      { id: 11, type: "課文理解", q: "藺相如用什麼理由，讓秦王把和氏璧重新交回他手上？", enQ: "What reason did Lin Xiangru give to get the jade back from the King?", options: ["說寶玉有點兒小毛病，要指給秦王看", "說要把寶玉拿去洗乾淨", "說趙王寫了另一封信在玉背面", "說要替秦王把寶玉收進盒子裡"], ans: "說寶玉有點兒小毛病，要指給秦王看", exp: "藺相如說：「這塊寶玉有點兒小毛病，讓我指給您看。」", enExp: "He claimed the jade had a tiny flaw and offered to point it out." },
+      { id: 12, type: "課文理解", q: "藺相如拿回寶玉後退了幾步，怎樣警告秦王？", enQ: "How did Lin Xiangru warn the King after stepping back?", options: ["如果逼他，就把腦袋和寶玉一起撞碎在柱子上", "如果逼他，就立刻逃跑出宮", "如果逼他，就把寶玉丟進河裡", "如果逼他，就大聲哭喊"], ans: "如果逼他，就把腦袋和寶玉一起撞碎在柱子上", exp: "藺相如說：「您要是逼我，我的腦袋和寶玉就一塊兒撞碎在柱子上！」", enExp: "He warned that his head and the jade would shatter together against the pillar." },
+      { id: 13, type: "課文理解", q: "看到藺相如舉起寶玉要往柱子上撞，秦王為什麼連忙勸住他？", enQ: "Why did the King of Qin hastily stop him from hitting the pillar?", options: ["因為秦王非常貪愛和氏璧，怕寶玉真的撞碎了", "因為秦王害怕宮殿的柱子被撞壞", "因為秦王本來就打算立刻交城", "因為大臣們在旁邊大笑"], ans: "因為秦王非常貪愛和氏璧，怕寶玉真的撞碎了", exp: "秦王怕寶玉碎了，所以連忙把他勸住。", enExp: "The King feared the precious jade would be shattered." },
+      { id: 14, type: "課文理解", q: "秦王為了穩住藺相如，叫人拿出什麼東西指給他看？", enQ: "What did the King have brought out to show the fifteen cities?", options: ["地圖（指出要給趙國的十五座城）", "一箱黃金", "趙王的親筆信", "一柄寶劍"], ans: "地圖（指出要給趙國的十五座城）", exp: "秦王叫人拿出地圖，把要給趙國的十五座城指給他看。", enExp: "The King brought out a map to point out the fifteen cities." },
+      { id: 15, type: "課文理解", q: "藺相如提出什麼條件，才肯在之後交出和氏璧？", enQ: "What condition did Lin Xiangru set before handing over the jade?", options: ["必須舉行一個隆重的典禮", "必須先請他吃一頓大餐", "必須讓秦王親自送到趙國", "必須先派兵護送他回家"], ans: "必須舉行一個隆重的典禮", exp: "藺相如說：「必須舉行一個隆重的典禮，我才交出來。」", enExp: "He insisted that a grand ceremony must be held first." },
+      { id: 16, type: "詞語理解", q: "「和氏璧是無價之寶」中的「無價之寶」是什麼意思？", enQ: "What does '無價之寶' mean?", options: ["極為珍貴、無法用金錢衡量的寶物", "沒有人願意出價買的石頭", "免費送給別人的禮物", "價錢很便宜的玉器"], ans: "極為珍貴、無法用金錢衡量的寶物", exp: "「無價之寶」(wújià zhī bǎo) 指極其珍貴的寶物。", enExp: "It means a priceless treasure beyond monetary value." },
+      { id: 17, type: "課文理解", q: "藺相如離開秦王後，馬上做了一件什麼關鍵的事？", enQ: "What crucial step did Lin Xiangru take right after leaving the King?", options: ["叫手下人帶著寶玉偷偷回趙國去了", "自己連夜騎馬逃回趙國", "把寶玉埋在秦國的花園裡", "去市場買了一塊假玉"], ans: "叫手下人帶著寶玉偷偷回趙國去了", exp: "藺相如馬上叫手下人帶著寶玉，偷偷回趙國去了。", enExp: "He immediately had attendants secretly carry the jade back to Zhao." },
+      { id: 18, type: "課文理解", q: "到了舉行典禮那天，藺相如怎樣面對秦王？", enQ: "How did Lin Xiangru face the King on the day of the ceremony?", options: ["大大方方地告訴秦王寶玉已送回趙國", "害怕得躲在角落不敢出來", "跪在地上向秦王求饒", "假裝生病沒有出席典禮"], ans: "大大方方地告訴秦王寶玉已送回趙國", exp: "典禮那天，藺相如大大方方地說寶玉已送回趙國。", enExp: "He spoke calmly and boldly, stating the jade was already sent back to Zhao." },
+      { id: 19, type: "詞語理解", q: "「藺相如見了秦王，大大方方地說……」中的「大大方方」形容什麼態度？", enQ: "What attitude does '大大方方' describe?", options: ["舉止自然、鎮定自信、毫不畏懼", "花錢非常浪費", "說話聲音很大很吵", "動作笨手笨腳"], ans: "舉止自然、鎮定自信、毫不畏懼", exp: "「大大方方」(dàdàfāngfāng) 形容自然大方、不畏懼。", enExp: "It describes acting naturally, poise, and without fear." },
+      { id: 20, type: "課文理解", q: "藺相如對秦王說「不然，您殺了我也沒有用」，這是什麼意思？", enQ: "Why did Lin Xiangru say killing him would be of no use?", options: ["寶玉已不在秦國，殺了他也得不到和氏璧", "他身上穿著刀槍不入的盔甲", "秦王不敢在典禮上動手", "趙王已經派大軍包圍秦國了"], ans: "寶玉已不在秦國，殺了他也得不到和氏璧", exp: "因為寶玉已送回趙國，殺了他也拿不到玉。", enExp: "Because the jade was already back in Zhao, killing him would not get it." },
+      { id: 21, type: "課文理解", q: "最後秦王對藺相如採取了什麼做法？", enQ: "How did the King of Qin treat Lin Xiangru in the end?", options: ["沒有辦法，只得客客氣氣地送藺相如回國", "把藺相如關進大牢", "立刻派兵攻打趙國", "真的交出了十五座城"], ans: "沒有辦法，只得客客氣氣地送藺相如回國", exp: "秦王沒有辦法，只得客客氣氣地送藺相如回國。", enExp: "With no other choice, the King politely sent him back to Zhao." },
+      { id: 22, type: "課文理解", q: "藺相如回到趙國後，趙王怎樣獎賞他？", enQ: "How did the King of Zhao reward Lin Xiangru upon his return?", options: ["封他做「上大夫」", "把和氏璧送給他", "讓他當秦國的大臣", "賞他十五座城"], ans: "封他做「上大夫」", exp: "藺相如完璧歸趙立了功，趙王封他做上大夫。", enExp: "The King of Zhao appointed him Shangdafu (Senior Grand Master)." },
+      { id: 23, type: "成語運用", q: "成語「完璧歸趙」現在通常用來比喻什麼？", enQ: "What does the idiom '完璧歸趙' commonly mean today?", options: ["把借來的物品完好無損地歸還原主", "去趙國旅遊買玉石", "把打碎的花瓶黏好", "用十五座城交換寶物"], ans: "把借來的物品完好無損地歸還原主", exp: "「完璧歸趙」比喻把原物完好無損地歸還給主人。", enExp: "It means returning something intact to its rightful owner." },
+      { id: 24, type: "句式與語法", q: "選出正確使用關聯詞「一邊……一邊……」的句子：", enQ: "Which sentence uses '一邊……一邊……' correctly?", options: ["秦王捧著寶玉，一邊看一邊連連說好。", "秦王一邊很強，一邊進攻別國。", "藺相如一邊回趙國，一邊在秦國典禮。", "趙王一邊著急，一邊和氏璧。"], ans: "秦王捧著寶玉，一邊看一邊連連說好。", exp: "「一邊……一邊……」連接兩個同時進行的動作。", enExp: "'一邊……一邊……' links two actions happening at the same time." },
+      { id: 25, type: "語境選詞", q: "這件事關係重大，我們必須先仔細（　　）一下再做決定。", enQ: "Since this is important, we must (  ) carefully before deciding.", options: ["商量", "撞碎", "進攻", "上當"], ans: "商量", exp: "「商量」(shāngliang) 指交換意見、討論。", enExp: "'商量' means to discuss or consult." },
+      { id: 26, type: "語境選詞", q: "博物館裡展出的這件古董是（　　），大家參觀時一定要小心愛護。", enQ: "This antique in the museum is a (  ), so handle with care.", options: ["無價之寶", "小毛病", "手下人", "戰國時期"], ans: "無價之寶", exp: "極為珍貴的寶物稱為「無價之寶」。", enExp: "'無價之寶' fits a priceless treasure." },
+      { id: 27, type: "語境選詞", q: "學校將在禮堂舉行（　　）的畢業典禮，邀請所有家長出席。", enQ: "The school will hold a (  ) graduation ceremony in the hall.", options: ["隆重", "偷偷", "為難", "連忙"], ans: "隆重", exp: "「隆重」(lóngzhòng) 形容典禮盛大莊重。", enExp: "'隆重' describes a grand and solemn ceremony." },
+      { id: 28, type: "人物性格", q: "從《完璧歸趙》的故事中，我們可以看出藺相如是一個怎樣的人？", enQ: "What kind of person is Lin Xiangru in this story?", options: ["勇敢機智、不畏強權、忠心愛國", "貪圖富貴、膽小怕事", "粗心大意、容易衝動", "自私自利、不顧國家"], ans: "勇敢機智、不畏強權、忠心愛國", exp: "藺相如勇敢機智、不畏強權、忠心愛國。", enExp: "He is brave, resourceful, fearless before power, and loyal to his state." },
+      { id: 29, type: "劇情順序", q: "下列事件按故事發生的先後順序排列，哪一項是正確的？", enQ: "Which order of events in the story is correct?", options: ["秦王寫信換璧 → 藺相如獻璧 → 舉璧欲撞柱 → 派人送玉回趙", "藺相如獻璧 → 秦王寫信換璧 → 派人送玉回趙 → 舉璧欲撞柱", "派人送玉回趙 → 秦王寫信換璧 → 舉璧欲撞柱 → 藺相如獻璧", "舉璧欲撞柱 → 藺相如獻璧 → 秦王寫信換璧 → 派人送玉回趙"], ans: "秦王寫信換璧 → 藺相如獻璧 → 舉璧欲撞柱 → 派人送玉回趙", exp: "先求璧、再獻璧、接著假借小毛病與撞柱威脅、最後派人送玉回趙。", enExp: "Offer to trade -> Present jade -> Threaten pillar -> Secretly send jade back." },
+      { id: 30, type: "語境選詞", q: "我們待人接物應該（　　）的，這樣別人才會喜歡和我們做朋友。", enQ: "We should be (  ) when dealing with others so people like being friends.", options: ["客客氣氣", "偷偷摸摸", "急急忙忙", "氣氣憤憤"], ans: "客客氣氣", exp: "「客客氣氣」(kèkèqìqì) 形容態度謙和有禮。", enExp: "'客客氣氣' means polite and courteous." }
+    ];
+
+    const LIANPO_GUIDE = [
+      {
+        title: "1. 誰是廉頗？(Who is Lian Po?)",
+        zh: "廉頗是趙國一位戰功顯赫的老將軍，為趙國打過很多勝仗，立下大功。",
+        en: "Lian Po was a seasoned, decorated general of Zhao who won many battles and earned great merit for the state."
+      },
+      {
+        title: "2. 為什麼廉頗一開始不服藺相如？(Why was Lian Po upset at first?)",
+        zh: "藺相如憑著「完璧歸趙」立功升為上大夫，官位比廉頗高；廉頗覺得自己出生入死打仗，藺相如只靠一張嘴就爬到他頭上，心裡很不服氣。",
+        en: "After returning the Heshibi intact, Lin Xiangru became Shangdafu—outranking Lian Po. Lian Po felt he fought life-and-death battles while Lin Xiangru only used words."
+      },
+      {
+        title: "3. 藺相如怎樣化解矛盾？(How did Lin Xiangru avoid conflict?)",
+        zh: "藺相如為了趙國的安全，處處躲避、忍讓廉頗，說秦國之所以不敢打趙國，是因為有他和廉頗兩位大臣在；若兩人相爭，就會削弱趙國。",
+        en: "For Zhao's safety, Lin Xiangru avoided confrontation, explaining that Qin dared not attack because both he and Lian Po stood strong for Zhao."
+      },
+      {
+        title: "4. 「負荊請罪」與家長共讀重點 (Negative Thorn Punishment & Parent Takeaway)",
+        zh: "廉頗知道後深受感動，光著上身、背著荊條到藺相如家請罪，兩人從此成為生死之交，成就「將相和」。家長可引導 Hugo 思考：真正的勇敢不只是爭強好勝，更懂得為大局與團隊放下成見。",
+        en: "Moved by Lin Xiangru's patriotism, Lian Po carried thorns on his bare back to apologize. Together they achieved 'harmony between general and minister'—a great lesson for Hugo on maturity, teamwork, and putting the bigger picture first."
+      }
+    ];
+
+    const STORAGE_KEY = "hugo_wanbiguizhao_missed_v2";
+    let currentAudioRate = 0.9;
+    let currentPageIdx = 0;
+    let isFullTextOverview = false;
+    let showAllPinyin = false;
+    let showEnglishTranslation = false;
+    let isAutoPlayingStory = false;
+    let selectedTwVoice = null;
+
+    let flashcardIdx = 0;
+    let isFlashcardFlipped = false;
+
+    let reorderIdx = 0;
+    let reorderBankItems = [];
+    let reorderSelectedItems = [];
+    let reorderSolvedSet = new Set();
+
+    let vtQuestions = [];
+    let vtIdx = 0;
+    let vtScore = 0;
+    let vtLocked = false;
+    let vtShowEn = false;
+
+    const ROUNDS_COUNT = 3;
+    const QUESTIONS_PER_ROUND = 10;
+    let quizRounds = [
+      ALL_30_QUESTIONS.slice(0, 10),
+      ALL_30_QUESTIONS.slice(10, 20),
+      ALL_30_QUESTIONS.slice(20, 30)
+    ];
+    let quizRoundScores = [0, 0, 0];
+    let quizRoundAnswered = [
+      Array(10).fill(false),
+      Array(10).fill(false),
+      Array(10).fill(false)
+    ];
+    let activeRoundIdx = 0;
+    let quizCurrentIdx = 0;
+    let isQuizLocked = false;
+    let quizShowEn = false;
+
+    let missedList = [];
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) missedList = JSON.parse(saved);
+    } catch (e) { missedList = []; }
+
+    function saveMissed() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(missedList)); } catch (e) {}
+      document.getElementById('missedCountLabel').textContent = missedList.length;
+    }
+
+    function recordMissedItem(itemObj) {
+      if (!missedList.some(m => m.key === itemObj.key)) {
+        missedList.unshift(itemObj);
+        saveMissed();
+      }
+    }
+
+    function isCantoneseVoice(v) {
+      const l = (v.lang || "").toLowerCase().replace("_", "-");
+      const n = (v.name || "").toLowerCase();
+      return (
+        l.includes("hk") ||
+        l.includes("mo") ||
+        l.includes("yue") ||
+        n.includes("cantonese") ||
+        n.includes("hong kong") ||
+        n.includes("macau") ||
+        n.includes("廣東") ||
+        n.includes("粵") ||
+        n.includes("sin-ji") ||
+        n.includes("sinji") ||
+        n.includes("mei-jia") ||
+        n.includes("tracyliu")
+      );
+    }
+
+    function isMandarinVoice(v) {
+      if (isCantoneseVoice(v)) return false;
+      const l = (v.lang || "").toLowerCase().replace("_", "-");
+      const n = (v.name || "").toLowerCase();
+      return (
+        l === "zh-tw" ||
+        l.startsWith("zh-tw") ||
+        l === "zh-cn" ||
+        l.startsWith("zh-cn") ||
+        l === "zh-sg" ||
+        l.startsWith("zh-sg") ||
+        l === "cmn" ||
+        l.startsWith("cmn") ||
+        n.includes("mandarin") ||
+        n.includes("taiwan") ||
+        n.includes("putonghua") ||
+        n.includes("國語") ||
+        n.includes("普通話") ||
+        n.includes("中文") ||
+        n.includes("tingting") ||
+        n.includes("meijia") ||
+        n.includes("yating") ||
+        n.includes("zhiwei") ||
+        n.includes("huihui") ||
+        n.includes("yaoyao") ||
+        n.includes("kangkang") ||
+        n.includes("xiaoxiao") ||
+        n.includes("yunxi")
+      );
+    }
+
+    function loadTaiwanMandarinVoice() {
+      if (!window.speechSynthesis) return null;
+      const voices = window.speechSynthesis.getVoices();
+      if (!voices || voices.length === 0) return selectedTwVoice;
+
+      const candidates = voices.filter(v => isMandarinVoice(v) || ((v.lang || "").toLowerCase().startsWith("zh") && !isCantoneseVoice(v)));
+      const scoreVoice = v => {
+        const l = (v.lang || "").toLowerCase().replace("_", "-");
+        const n = (v.name || "").toLowerCase();
+        let s = 0;
+        if (l === "zh-tw") s += 100;
+        else if (l.startsWith("zh-tw")) s += 90;
+        else if (n.includes("taiwan") || n.includes("meijia") || n.includes("yating") || n.includes("zhiwei")) s += 85;
+        else if (l.startsWith("cmn")) s += 75;
+        else if (l === "zh-cn" || l.startsWith("zh-cn")) s += 70;
+        else if (l.startsWith("zh-sg")) s += 65;
+        else if (l.startsWith("zh")) s += 50;
+        if (v.localService) s += 5;
+        if (v.default) s += 3;
+        return s;
+      };
+
+      candidates.sort((a, b) => scoreVoice(b) - scoreVoice(a));
+      selectedTwVoice = candidates[0] || null;
+      return selectedTwVoice;
+    }
+
+    if (window.speechSynthesis) {
+      loadTaiwanMandarinVoice();
+      window.speechSynthesis.onvoiceschanged = loadTaiwanMandarinVoice;
+    }
+
+    function speakText(text, onEnd = null) {
+      if (!window.speechSynthesis) { if (onEnd) onEnd(); return; }
+      loadTaiwanMandarinVoice();
+      try { window.speechSynthesis.cancel(); } catch (e) {}
+
+      setTimeout(() => {
+        const u = new SpeechSynthesisUtterance(text);
+        const voice = selectedTwVoice || loadTaiwanMandarinVoice();
+        if (voice && !isCantoneseVoice(voice)) {
+          u.voice = voice;
+          u.lang = voice.lang || "zh-TW";
+        } else {
+          u.lang = "zh-TW";
+        }
+        u.rate = currentAudioRate;
+        u.onend = () => { if (onEnd) onEnd(); };
+        u.onerror = () => { if (onEnd) onEnd(); };
+        try { window.speechSynthesis.resume(); } catch (e) {}
+        window.speechSynthesis.speak(u);
+      }, 45);
+    }
+
+    const CHAR_PINYIN_MAP = {
+      "戰":"zhàn","國":"guó","時":"shí","期":"qī","秦":"Qín","很":"hěn","強":"qiáng","常":"cháng","進":"jìn","攻":"gōng","別":"bié","的":"de","家":"jiā",
+      "有":"yǒu","一":"yī","回":"huí","趙":"Zhào","王":"wáng","得":"dé","了":"le","塊":"kuài","珍":"zhēn","貴":"guì","寶":"bǎo","玉":"yù","和":"hé","氏":"shì","璧":"bì",
+      "知":"zhī","道":"dào","後":"hòu","寫":"xiě","信":"xìn","給":"gěi","願":"yuàn","拿":"ná","十":"shí","五":"wǔ","座":"zuò","城":"chéng","來":"lái","換":"huàn","這":"zhè",
+      "看":"kàn","到":"dào","非":"fēi","常":"cháng","著":"zháo","急":"jí","馬":"mǎ","上":"shàng","找":"zhǎo","大":"dà","臣":"chén","們":"men","商":"shāng","量":"liàng",
+      "眾":"zhòng","人":"rén","都":"dōu","說":"shuō","不":"bù","過":"guò","是":"shì","想":"xiǎng","把":"bǎ","騙":"piàn","手":"shǒu","能":"néng","當":"dàng","可":"kě",
+      "答":"dá","應":"yìng","又":"yòu","怕":"pà","他":"tā","派":"pài","兵":"bīng","正":"zhèng","在":"zài","為":"wéi","難":"nán","候":"hòu","某":"mǒu","藺":"Lìn","相":"Xiàng","如":"rú",
+      "勇":"yǒng","敢":"gǎn","機":"jī","智":"zhì","也":"yě","許":"xǔ","辦":"bàn","法":"fǎ","將":"jiāng","來":"lái","問":"wèn","怎":"zěn","麼":"me","想":"xiǎng","會":"huì","兒":"ér",
+      "我":"wǒ","帶":"dài","著":"zhe","去":"qù","如":"rú","果":"guǒ","交":"jiāo","定":"dìng","回":"huí","樣":"yàng","就":"jiù","沒":"méi","出":"chū","理":"lǐ","由":"yóu",
+      "獻":"xiàn","捧":"pěng","邊":"biān","連":"lián","好":"hǎo","提":"tí","事":"shì","並":"bìng","無":"wú","真":"zhēn","心":"xīn","前":"qián","步":"bù",
+      "點":"diǎn","兒":"ér","小":"xiǎo","毛":"máo","病":"bìng","讓":"ràng","指":"zhǐ","您":"nín","聽":"tīng","接":"jiē","退":"tuì","幾":"jǐ","所":"suǒ","以":"yǐ",
+      "要":"yào","逼":"bī","腦":"nǎo","袋":"dai","一":"yī","塊":"kuài","兒":"ér","撞":"zhuàng","碎":"suì","柱":"zhù","子":"zi","舉":"jǔ","起":"qǐ","往":"wǎng",
+      "勸":"quàn","住":"zhù","切":"qiè","還":"hái","叫":"jiào","地":"dì","圖":"tú","必":"bì","須":"xū","行":"xíng","個":"gè","隆":"lóng","重":"zhòng","典":"diǎn","禮":"lǐ",
+      "才":"cái","只":"zhǐ","約":"yuē","日":"rì","離":"lí","開":"kāi","手":"shǒu","下":"xià","偷":"tōu","見":"jiàn","方":"fāng","已":"yǐ","送":"sòng","先":"xiān",
+      "然":"rán","殺":"shā","用":"yòng","客":"kè","氣":"qì","立":"lì","功":"gōng","封":"fēng","做":"zuò","夫":"fū"
+    };
+
+    function renderCharWithOptionalPinyin(ch) {
+      if (!showAllPinyin) return ch;
+      const py = CHAR_PINYIN_MAP[ch];
+      if (!py) return `<span class="char-ruby"><span class="char-pin pinyin-font">&nbsp;</span><span>${ch}</span></span>`;
+      return `<span class="char-ruby"><span class="char-pin pinyin-font">${py}</span><span>${ch}</span></span>`;
+    }
+
+    function buildAllHighlights() {
+      const combined = [...VOCAB_DATA, ...EXTRA_STORY_HIGHLIGHTS];
+      const map = new Map();
+      combined.forEach(item => {
+        if (!map.has(item.word)) map.set(item.word, item);
+      });
+      return Array.from(map.values()).sort((a, b) => b.word.length - a.word.length);
+    }
+    const ALL_HIGHLIGHTS = buildAllHighlights();
+
+    function highlightStoryText(text) {
+      let segs = [text];
+      ALL_HIGHLIGHTS.forEach(v => {
+        let next = [];
+        segs.forEach(s => {
+          if (typeof s === "object") { next.push(s); return; }
+          const parts = s.split(v.word);
+          parts.forEach((p, idx) => {
+            if (p) next.push(p);
+            if (idx < parts.length - 1) {
+              const renderedWord = v.word.split("").map(renderCharWithOptionalPinyin).join("");
+              const tip = `<span class="kw-tip"><strong style="color:#fcd34d;font-size:14px;">${v.word}</strong><br><span class="pinyin-font" style="color:#fde68a;">${v.pinyin}</span><br><span>${v.zhDef}</span><br><em style="color:#a8a29e;">${v.enDef}</em></span>`;
+              next.push({
+                __html: `<span tabindex="0" class="kw-wrap" onclick="speakText('${v.word}'); event.stopPropagation();">${renderedWord}${tip}</span>`
+              });
+            }
+          });
+        });
+        segs = next;
+      });
+
+      return segs.map(s => {
+        if (typeof s === "object") return s.__html;
+        return s.split("").map(renderCharWithOptionalPinyin).join("");
+      }).join("");
+    }
+
+    function switchTab(tabId) {
+      isAutoPlayingStory = false;
+      document.getElementById("autoPlayIcon").textContent = "▶";
+      document.getElementById("autoPlayLabel").textContent = "連續朗讀 Auto-Play";
+
+      ["story", "vocab", "reorder", "quiz", "lianpo", "missed"].forEach(t => {
+        document.getElementById(`tabContent-${t}`).classList.toggle("hidden", t !== tabId);
+        document.getElementById(`navTab-${t}`).className = t === tabId ? "nav-pill active" : "nav-pill";
+      });
+
+      if (tabId === "vocab") { renderFlashcard(); renderVocabDirectory(); }
+      if (tabId === "reorder") { renderReorderQuestion(); }
+      if (tabId === "quiz") {
+        startVocabTest();
+        renderQuizQuestion();
+      }
+      if (tabId === "lianpo") { renderLianPoSection(); }
+      if (tabId === "missed") { renderMissedTab(); }
+    }
+
+    function getSceneSvg(pageIdx) {
+      const jadeDisc = `
+        <g transform="translate(180, 88)">
+          <circle cx="0" cy="0" r="32" fill="#10b981" stroke="#065f46" stroke-width="3"/>
+          <circle cx="0" cy="0" r="22" fill="none" stroke="#a7f3d0" stroke-width="1.5" stroke-dasharray="4 3"/>
+          <circle cx="0" cy="0" r="9" fill="#fef3c7" stroke="#065f46" stroke-width="2.5"/>
+        </g>`;
+      const pillar = `
+        <g>
+          <rect x="278" y="16" width="26" height="154" fill="#b91c1c" stroke="#7f1d1d" stroke-width="2.5"/>
+          <rect x="272" y="12" width="38" height="9" rx="3" fill="#f59e0b" stroke="#78350f" stroke-width="2"/>
+        </g>`;
+      const linChar = (x, raisedJade = false) => `
+        <g transform="translate(${x}, 110)">
+          <path d="M-20 60 L-14 14 L14 14 L20 60 Z" fill="#1d4ed8" stroke="#1e3a8a" stroke-width="2"/>
+          <circle cx="0" cy="0" r="13" fill="#fde68a" stroke="#92400e" stroke-width="2"/>
+          <rect x="-11" y="-16" width="22" height="6" rx="2" fill="#1c1917"/>
+          ${raisedJade ? `<circle cx="22" cy="-14" r="13" fill="#10b981" stroke="#065f46" stroke-width="2"/><circle cx="22" cy="-14" r="4" fill="#fef3c7"/>` : ""}
+        </g>`;
+      const kingChar = (x, crownColor = "#f59e0b") => `
+        <g transform="translate(${x}, 110)">
+          <path d="M-22 60 L-16 14 L16 14 L22 60 Z" fill="#92400e" stroke="#451a03" stroke-width="2"/>
+          <circle cx="0" cy="0" r="13" fill="#fde68a" stroke="#92400e" stroke-width="2"/>
+          <rect x="-14" y="-17" width="28" height="7" rx="2" fill="${crownColor}" stroke="#78350f" stroke-width="1.5"/>
+        </g>`;
+
+      if (pageIdx <= 1) {
+        return `<svg viewBox="0 0 360 175" style="width:100%;height:100%;"><rect width="360" height="175" fill="#fffbeb"/>${jadeDisc}<text x="180" y="148" text-anchor="middle" font-size="13" font-weight="bold" fill="#78350f">戰國珍寶 · 和氏璧</text></svg>`;
+      }
+      if (pageIdx <= 6) {
+        return `<svg viewBox="0 0 360 175" style="width:100%;height:100%;"><rect width="360" height="175" fill="#fffbeb"/>${kingChar(110, "#f59e0b")}${linChar(245, false)}<text x="180" y="152" text-anchor="middle" font-size="12" font-weight="bold" fill="#92400e">十五座城換璧 · 藺相如請命</text></svg>`;
+      }
+      if (pageIdx <= 12) {
+        return `<svg viewBox="0 0 360 175" style="width:100%;height:100%;"><rect width="360" height="175" fill="#fffbeb"/>${linChar(115, false)}${jadeDisc}${kingChar(250, "#dc2626")}<text x="180" y="152" text-anchor="middle" font-size="12" font-weight="bold" fill="#78350f">秦王捧玉不交城 · 指小毛病</text></svg>`;
+      }
+      if (pageIdx <= 16) {
+        return `<svg viewBox="0 0 360 175" style="width:100%;height:100%;"><rect width="360" height="175" fill="#fffbeb"/>${kingChar(85, "#dc2626")}${linChar(205, true)}${pillar}<text x="145" y="30" text-anchor="middle" font-size="12" font-weight="bold" fill="#b91c1c">「腦袋和寶玉一塊兒撞碎在柱子上！」</text></svg>`;
+      }
+      return `<svg viewBox="0 0 360 175" style="width:100%;height:100%;"><rect width="360" height="175" fill="#ecfdf5"/>${linChar(130, true)}${kingChar(250, "#f59e0b")}<text x="180" y="154" text-anchor="middle" font-size="13" font-weight="bold" fill="#065f46">偷偷送玉回趙 · 完璧歸趙封上大夫</text></svg>`;
+    }
+
+    function renderStoryPage(autoPlay = true) {
+      const p = STORY_PAGES[currentPageIdx];
+      document.getElementById("storyProgressBar").style.width = `${((currentPageIdx + 1) / STORY_PAGES.length) * 100}%`;
+      document.getElementById("storyStepIndicator").textContent = `第 ${currentPageIdx + 1} 頁 / 共 ${STORY_PAGES.length} 頁`;
+      document.getElementById("sceneIllustrationContainer").innerHTML = getSceneSvg(currentPageIdx);
+
+      const zhEl = document.getElementById("storyZhText");
+      zhEl.classList.toggle("with-pinyin", showAllPinyin);
+      zhEl.innerHTML = highlightStoryText(p.zh);
+
+      const enBox = document.getElementById("storyEnBox");
+      enBox.textContent = p.en;
+      enBox.classList.toggle("hidden", !showEnglishTranslation);
+
+      document.getElementById("prevPageBtn").disabled = currentPageIdx === 0;
+      document.getElementById("nextPageBtn").disabled = currentPageIdx === STORY_PAGES.length - 1;
+      if (autoPlay) speakText(p.zh);
+    }
+
+    function nextPage() {
+      if (currentPageIdx < STORY_PAGES.length - 1) {
+        currentPageIdx++;
+        renderStoryPage(true);
+      }
+    }
+
+    function prevPage() {
+      if (currentPageIdx > 0) {
+        currentPageIdx--;
+        renderStoryPage(true);
+      }
+    }
+
+    function renderFullOverviewList() {
+      document.getElementById("fullStoryContentList").innerHTML = STORY_PAGES.map((p, i) => `
+        <div class="overview-item">
+          <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#92400e;font-weight:700;">
+            <span>第 ${i + 1} 頁</span>
+            <button onclick="speakText('${p.zh.replace(/'/g, "\\'")}')" class="btn btn-soft-amber" style="padding:4px 10px;">🔊 朗讀</button>
+          </div>
+          <p class="font-serif-tc ${showAllPinyin ? "with-pinyin" : ""}" style="font-size:22px;font-weight:700;color:#1c1917;line-height:1.9;">${highlightStoryText(p.zh)}</p>
+          ${showEnglishTranslation ? `<p style="font-size:13px;color:#57534e;font-style:italic;">${p.en}</p>` : ""}
+        </div>
+      `).join("");
+    }
+
+    function toggleStoryMode() {
+      isFullTextOverview = !isFullTextOverview;
+      document.getElementById("fullStoryOverview").classList.toggle("hidden", !isFullTextOverview);
+      document.getElementById("sequentialCardWrapper").classList.toggle("hidden", isFullTextOverview);
+      document.getElementById("overviewBtnText").textContent = isFullTextOverview ? "📖 逐頁導覽 Page View" : "📜 全文總覽 Full Text";
+      if (isFullTextOverview) renderFullOverviewList();
+    }
+
+    function toggleAllPinyin() {
+      showAllPinyin = !showAllPinyin;
+      const btn = document.getElementById("pinyinBtn");
+      btn.className = showAllPinyin ? "btn btn-toggle-on" : "btn btn-stone";
+      document.getElementById("pinyinBtnText").textContent = showAllPinyin ? "🔤 隱藏拼音 Hide Pinyin" : "🔤 顯示全部拼音 Show Pinyin";
+      renderStoryPage(false);
+      if (isFullTextOverview) renderFullOverviewList();
+    }
+
+    function toggleEnglishTranslation() {
+      showEnglishTranslation = !showEnglishTranslation;
+      const btn = document.getElementById("enBtn");
+      btn.className = showEnglishTranslation ? "btn btn-toggle-on" : "btn btn-stone";
+      document.getElementById("translationBtnText").textContent = showEnglishTranslation ? "🌐 隱藏英文 Hide English" : "🌐 顯示英文 Show English";
+      renderStoryPage(false);
+      if (isFullTextOverview) renderFullOverviewList();
+    }
+
+    function toggleAutoPlayStory() {
+      isAutoPlayingStory = !isAutoPlayingStory;
+      document.getElementById("autoPlayIcon").textContent = isAutoPlayingStory ? "⏹" : "▶";
+      document.getElementById("autoPlayLabel").textContent = isAutoPlayingStory ? "停止 Stop" : "連續朗讀 Auto-Play";
+      if (isAutoPlayingStory) {
+        const playNext = () => {
+          if (!isAutoPlayingStory) return;
+          renderStoryPage(false);
+          speakText(STORY_PAGES[currentPageIdx].zh, () => {
+            if (!isAutoPlayingStory) return;
+            if (currentPageIdx < STORY_PAGES.length - 1) {
+              currentPageIdx++;
+              setTimeout(playNext, 600);
+            } else {
+              isAutoPlayingStory = false;
+              document.getElementById("autoPlayIcon").textContent = "▶";
+              document.getElementById("autoPlayLabel").textContent = "連續朗讀 Auto-Play";
+            }
+          });
+        };
+        playNext();
+      } else {
+        try { window.speechSynthesis.cancel(); } catch (e) {}
+      }
+    }
+
+    function switchVocabMode(mode) {
+      document.getElementById("vocabSubMode-flashcard").classList.toggle("hidden", mode !== "flashcard");
+      document.getElementById("vocabSubMode-list").classList.toggle("hidden", mode === "flashcard");
+      document.getElementById("vocabModeBtn-flashcard").className = mode === "flashcard" ? "btn btn-amber" : "btn btn-stone";
+      document.getElementById("vocabModeBtn-list").className = mode !== "flashcard" ? "btn btn-amber" : "btn btn-stone";
+    }
+
+    function renderFlashcard() {
+      const item = VOCAB_DATA[flashcardIdx];
+      document.getElementById("fcCounter").textContent = `字卡 ${flashcardIdx + 1} / ${VOCAB_DATA.length}`;
+      document.getElementById("fcIcon").textContent = item.icon;
+      document.getElementById("fcFrontWord").textContent = item.word;
+      document.getElementById("fcFrontPinyin").textContent = item.pinyin;
+
+      document.getElementById("fcBackWord").textContent = item.word;
+      document.getElementById("fcBackPinyin").textContent = `[${item.pinyin}]`;
+      document.getElementById("fcBackDefinitionZh").textContent = item.zhDef;
+      document.getElementById("fcBackDefinitionEn").textContent = item.enDef;
+      document.getElementById("fcBackExample").textContent = `例句：${item.example}`;
+
+      const box = document.getElementById("flashcardBox");
+      const frontView = document.getElementById("fcFrontView");
+      const backView = document.getElementById("fcBackView");
+      const sideBadge = document.getElementById("fcSideBadge");
+
+      if (isFlashcardFlipped) {
+        box.classList.add("is-back");
+        frontView.classList.add("hidden");
+        backView.classList.remove("hidden");
+        sideBadge.textContent = "背面 · 釋義與例句";
+      } else {
+        box.classList.remove("is-back");
+        frontView.classList.remove("hidden");
+        backView.classList.add("hidden");
+        sideBadge.textContent = "正面 · 詞語與拼音";
+      }
+    }
+
+    function speakFlashcardCurrent() {
+      const item = VOCAB_DATA[flashcardIdx];
+      speakText(isFlashcardFlipped ? `${item.word}。${item.zhDef}` : item.word);
+    }
+
+    function flipFlashcard() {
+      isFlashcardFlipped = !isFlashcardFlipped;
+      renderFlashcard();
+      speakFlashcardCurrent();
+    }
+
+    function nextFlashcard() {
+      flashcardIdx = (flashcardIdx + 1) % VOCAB_DATA.length;
+      isFlashcardFlipped = false;
+      renderFlashcard();
+      speakText(VOCAB_DATA[flashcardIdx].word);
+    }
+
+    function prevFlashcard() {
+      flashcardIdx = (flashcardIdx - 1 + VOCAB_DATA.length) % VOCAB_DATA.length;
+      isFlashcardFlipped = false;
+      renderFlashcard();
+      speakText(VOCAB_DATA[flashcardIdx].word);
+    }
+
+    function renderVocabDirectory() {
+      document.getElementById("vocabSubMode-list").innerHTML = VOCAB_DATA.map(v => `
+        <div onclick="speakText('${v.word}')" class="vocab-item-card">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <span style="font-size:26px;background:#fffbeb;padding:8px;border-radius:12px;">${v.icon}</span>
+            <div>
+              <div class="font-serif-tc" style="font-size:18px;font-weight:700;color:#1c1917;">
+                ${v.word} <span class="pinyin-font" style="font-size:12px;color:#b45309;font-weight:700;">${v.pinyin}</span>
+              </div>
+              <div style="font-size:12px;color:#44403c;font-weight:600;">${v.zhDef} <span style="color:#78716c;font-weight:400;font-style:italic;">(${v.enDef})</span></div>
+            </div>
+          </div>
+          <span style="font-size:16px;">🔊</span>
+        </div>
+      `).join("");
+    }
+
+    function renderReorderQuestion() {
+      const item = REORDER_SENTENCES[reorderIdx];
+      document.getElementById("reorderNum").textContent = reorderIdx + 1;
+      document.getElementById("reorderHintEn").textContent = `英文提示：${item.en}`;
+      document.getElementById("reorderFeedback").classList.add("hidden");
+      document.getElementById("nextReorderBtn").classList.add("hidden");
+      document.getElementById("checkReorderBtn").disabled = false;
+
+      reorderSelectedItems = [];
+      let shuffled = item.chunks.map((text, idx) => ({ id: idx, text })).sort(() => 0.5 - Math.random());
+      if (shuffled.map(x => x.text).join("") === item.zh && item.chunks.length > 1) {
+        shuffled = [...shuffled.slice(1), shuffled[0]];
+      }
+      reorderBankItems = shuffled;
+      drawReorderBlocks();
+    }
+
+    function drawReorderBlocks() {
+      const tray = document.getElementById("reorderSelectedTray");
+      const bank = document.getElementById("reorderWordBank");
+
+      if (reorderSelectedItems.length === 0) {
+        tray.innerHTML = `<span style="font-size:12px;color:#a8a29e;font-style:italic;">點選下方詞語方塊組成完整句子...</span>`;
+      } else {
+        tray.innerHTML = reorderSelectedItems.map((c, idx) => `
+          <button onclick="removeReorderChunk(${idx})" class="chunk-btn-selected font-serif-tc">${c.text}</button>
+        `).join("");
+      }
+
+      bank.innerHTML = reorderBankItems.map((c, idx) => `
+        <button onclick="selectReorderChunk(${idx})" class="chunk-btn-bank font-serif-tc">${c.text}</button>
+      `).join("");
+    }
+
+    function selectReorderChunk(bankIdx) {
+      const chosen = reorderBankItems.splice(bankIdx, 1)[0];
+      reorderSelectedItems.push(chosen);
+      speakText(chosen.text);
+      drawReorderBlocks();
+    }
+
+    function removeReorderChunk(selIdx) {
+      const removed = reorderSelectedItems.splice(selIdx, 1)[0];
+      reorderBankItems.push(removed);
+      drawReorderBlocks();
+    }
+
+    function resetReorderQuestion() {
+      renderReorderQuestion();
+    }
+
+    function checkReorderAnswer() {
+      const item = REORDER_SENTENCES[reorderIdx];
+      const target = item.zh;
+      const attempt = reorderSelectedItems.map(x => x.text).join("");
+      const fb = document.getElementById("reorderFeedback");
+      fb.classList.remove("hidden");
+
+      if (attempt === target) {
+        fb.className = "fb-success";
+        fb.textContent = `🎉 答對了！完整句子：「${target}」`;
+        reorderSolvedSet.add(item.id);
+        document.getElementById("reorderSolvedCount").textContent = reorderSolvedSet.size;
+        speakText(target);
+      } else {
+        fb.className = "fb-error";
+        fb.textContent = `答錯囉！你的排列：「${attempt || "（未選詞語）"}」｜ 正確句子：「${target}」`;
+        recordMissedItem({
+          key: `reorder-${item.id}`,
+          source: "重組句子",
+          prompt: `重組句子（${item.en}）`,
+          userAns: attempt || "（未作答）",
+          correctAns: target,
+          exp: `正確語序為：${target}`,
+          audio: target
+        });
+        speakText(target);
+      }
+      document.getElementById("nextReorderBtn").classList.remove("hidden");
+    }
+
+    function nextReorderQuestion() {
+      reorderIdx = (reorderIdx + 1) % REORDER_SENTENCES.length;
+      renderReorderQuestion();
+    }
+
+    function prevReorderQuestion() {
+      reorderIdx = (reorderIdx - 1 + REORDER_SENTENCES.length) % REORDER_SENTENCES.length;
+      renderReorderQuestion();
+    }
+
+    function switchQuizMode(mode) {
+      const isVocab = mode === "vocabTest";
+      document.getElementById("vocabTestArea").classList.toggle("hidden", !isVocab);
+      document.getElementById("contentTestArea").classList.toggle("hidden", isVocab);
+      document.getElementById("quizModeBtn-vocabTest").className = isVocab ? "btn btn-amber" : "btn btn-stone";
+      document.getElementById("quizModeBtn-contentTest").className = !isVocab ? "btn btn-amber" : "btn btn-stone";
+
+      if (isVocab) {
+        if (vtQuestions.length === 0) startVocabTest();
+        else renderVocabTestQuestion();
+      } else {
+        renderQuizQuestion();
+      }
+    }
+
+    function shuffleList(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function startVocabTest() {
+      const total = VOCAB_DATA.length;
+      vtQuestions = shuffleList(VOCAB_DATA);
+      vtIdx = 0;
+      vtScore = 0;
+      vtShowEn = false;
+      document.getElementById("vtTotalNum").textContent = total;
+      document.getElementById("vtScoreTotal").textContent = total;
+      document.getElementById("vtScoreBadge").textContent = "0";
+      document.getElementById("vtRestartBtn").classList.add("hidden");
+      document.getElementById("vtGoContentBtn").classList.add("hidden");
+      renderVocabTestQuestion();
+    }
+
+    function renderVocabTestQuestion() {
+      vtLocked = false;
+      const target = vtQuestions[vtIdx];
+      document.getElementById("vtCurrentNum").textContent = vtIdx + 1;
+      document.getElementById("vtPromptText").textContent = `「${target.zhDef}」`;
+      document.getElementById("vtFeedbackBox").classList.add("hidden");
+      document.getElementById("vtNextBtn").classList.add("hidden");
+
+      const enBox = document.getElementById("vtEnglishBox");
+      enBox.textContent = `English clue: ${target.enDef}`;
+      enBox.classList.toggle("hidden", !vtShowEn);
+      document.getElementById("vtEnToggleBtn").textContent = vtShowEn ? "🌐 隱藏英文 English" : "🌐 顯示英文 English";
+
+      const wrongs = shuffleList(VOCAB_DATA.filter(v => v.word !== target.word)).slice(0, 3);
+      const opts = shuffleList([...wrongs, target]);
+      const letters = ["A", "B", "C", "D"];
+
+      document.getElementById("vtOptionsGrid").innerHTML = opts.map((opt, i) => `
+        <button onclick="submitVocabTestAnswer(this)" data-word="${opt.word}" class="vt-opt q-opt">
+          <div>
+            <div class="font-serif-tc" style="font-size:18px;font-weight:700;color:#1c1917;">${letters[i]}. ${opt.word}</div>
+            <div class="pinyin-font" style="font-size:12px;color:#b45309;font-weight:600;">${opt.pinyin}</div>
+          </div>
+          <span style="font-size:20px;">${opt.icon}</span>
+        </button>
+      `).join("");
+
+      playVocabTestAudio();
+    }
+
+    function playVocabTestAudio() {
+      const target = vtQuestions[vtIdx];
+      if (target) speakText(`${target.zhDef} 請選出對應的詞語。`);
+    }
+
+    function toggleVocabTestEnglish() {
+      vtShowEn = !vtShowEn;
+      const target = vtQuestions[vtIdx];
+      const enBox = document.getElementById("vtEnglishBox");
+      enBox.textContent = `English clue: ${target.enDef}`;
+      enBox.classList.toggle("hidden", !vtShowEn);
+      document.getElementById("vtEnToggleBtn").textContent = vtShowEn ? "🌐 隱藏英文 English" : "🌐 顯示英文 English";
+    }
+
+    function submitVocabTestAnswer(btnEl) {
+      if (vtLocked) return;
+      vtLocked = true;
+      const chosen = btnEl.getAttribute("data-word");
+      const target = vtQuestions[vtIdx];
+
+      document.querySelectorAll(".vt-opt").forEach(b => {
+        b.disabled = true;
+        const w = b.getAttribute("data-word");
+        if (w === target.word) b.classList.add("correct");
+        else if (w === chosen) b.classList.add("wrong");
+      });
+
+      const fb = document.getElementById("vtFeedbackBox");
+      fb.classList.remove("hidden");
+      if (chosen === target.word) {
+        vtScore++;
+        document.getElementById("vtScoreBadge").textContent = vtScore;
+        fb.className = "fb-success";
+        fb.innerHTML = `✅ 答對了！<strong>${target.word}</strong> [${target.pinyin}] — ${target.zhDef}`;
+      } else {
+        fb.className = "fb-error";
+        fb.innerHTML = `❌ 答錯囉！正確詞語是 <strong>${target.word}</strong> [${target.pinyin}] — ${target.zhDef}`;
+        recordMissedItem({
+          key: `vt-${target.id}`,
+          source: "字卡測驗",
+          prompt: `詞彙釋義：${target.zhDef}`,
+          userAns: chosen,
+          correctAns: `${target.word} (${target.pinyin})`,
+          exp: `${target.zhDef}（例句：${target.example}）`,
+          audio: `${target.word}。${target.zhDef}`
+        });
+      }
+
+      speakText(`${target.word}。${target.zhDef}`);
+
+      if (vtIdx < vtQuestions.length - 1) {
+        document.getElementById("vtNextBtn").classList.remove("hidden");
+      } else {
+        fb.innerHTML += `<br><br>🎉 字卡測驗完成！得分：<strong>${vtScore} / ${vtQuestions.length}</strong>。現在可以開始課文內容測驗（30題）！`;
+        document.getElementById("vtRestartBtn").classList.remove("hidden");
+        document.getElementById("vtGoContentBtn").classList.remove("hidden");
+      }
+    }
+
+    function nextVocabTestQuestion() {
+      if (vtIdx < vtQuestions.length - 1) {
+        vtIdx++;
+        renderVocabTestQuestion();
+      }
+    }
+
+    function startQuiz() {
+      quizRoundScores = [0, 0, 0];
+      quizRoundAnswered = [
+        Array(10).fill(false),
+        Array(10).fill(false),
+        Array(10).fill(false)
+      ];
+      activeRoundIdx = 0;
+      quizCurrentIdx = 0;
+      quizShowEn = false;
+      updateRoundButtons();
+      updateQuizSummaryBadges();
+      showQuizGameView();
+      renderQuizQuestion();
+    }
+
+    function updateRoundButtons() {
+      for (let r = 0; r < ROUNDS_COUNT; r++) {
+        const btn = document.getElementById(`roundBtn-${r}`);
+        const doneInRound = quizRoundAnswered[r].filter(Boolean).length;
+        const suffix = doneInRound === 10 ? ` ✓ (${quizRoundScores[r]}/10)` : ` (${doneInRound}/10)`;
+        btn.textContent = `第 ${r + 1} 輪${suffix}`;
+        btn.className = r === activeRoundIdx ? "btn btn-amber" : "btn btn-stone";
+      }
+    }
+
+    function updateQuizSummaryBadges() {
+      const totalDone = quizRoundAnswered.flat().filter(Boolean).length;
+      const totalScore = quizRoundScores.reduce((a, b) => a + b, 0);
+      document.getElementById("quizGlobalDoneCount").textContent = totalDone;
+      document.getElementById("quizTotalScoreBadge").textContent = totalScore;
+    }
+
+    function showQuizGameView() {
+      document.getElementById("quizGameArea").classList.remove("hidden");
+      document.getElementById("quizRoundCompleteArea").classList.add("hidden");
+      document.getElementById("quizScoreArea").classList.add("hidden");
+    }
+
+    function selectQuizRound(roundIdx) {
+      activeRoundIdx = roundIdx;
+      const firstUnanswered = quizRoundAnswered[roundIdx].findIndex(v => !v);
+      quizCurrentIdx = firstUnanswered >= 0 ? firstUnanswered : 0;
+      updateRoundButtons();
+      showQuizGameView();
+      renderQuizQuestion();
+    }
+
+    function replayCurrentRound() {
+      quizRoundScores[activeRoundIdx] = 0;
+      quizRoundAnswered[activeRoundIdx] = Array(10).fill(false);
+      quizCurrentIdx = 0;
+      updateRoundButtons();
+      updateQuizSummaryBadges();
+      showQuizGameView();
+      renderQuizQuestion();
+    }
+
+    function goToNextRound() {
+      if (activeRoundIdx < ROUNDS_COUNT - 1) selectQuizRound(activeRoundIdx + 1);
+      else showFinal30Score();
+    }
+
+    function showRoundCompleteView() {
+      updateRoundButtons();
+      updateQuizSummaryBadges();
+      document.getElementById("quizGameArea").classList.add("hidden");
+      document.getElementById("quizScoreArea").classList.add("hidden");
+      document.getElementById("quizRoundCompleteArea").classList.remove("hidden");
+
+      document.getElementById("quizRoundCompleteTitle").textContent = `第 ${activeRoundIdx + 1} 輪完成！`;
+      document.getElementById("quizRoundScoreText").textContent = `本輪得分：${quizRoundScores[activeRoundIdx]} / ${QUESTIONS_PER_ROUND}`;
+      document.getElementById("nextRoundBtn").textContent = activeRoundIdx < ROUNDS_COUNT - 1
+        ? `前往第 ${activeRoundIdx + 2} 輪 →`
+        : `查看 30 題總成績 🏆`;
+    }
+
+    function showFinal30Score() {
+      updateRoundButtons();
+      updateQuizSummaryBadges();
+      document.getElementById("quizGameArea").classList.add("hidden");
+      document.getElementById("quizRoundCompleteArea").classList.add("hidden");
+      document.getElementById("quizScoreArea").classList.remove("hidden");
+
+      const totalScore = quizRoundScores.reduce((a, b) => a + b, 0);
+      document.getElementById("quizFinalScoreText").textContent = `3 輪總得分：${totalScore} / 30`;
+      document.getElementById("quizRoundBreakdown").innerHTML = [0, 1, 2].map(r =>
+        `<span style="padding:6px 12px;background:#fffbeb;border:1px solid #fde68a;border-radius:10px;">第 ${r + 1} 輪：${quizRoundScores[r]} / 10</span>`
+      ).join("");
+    }
+
+    function renderQuizQuestion() {
+      isQuizLocked = false;
+      const item = quizRounds[activeRoundIdx][quizCurrentIdx];
+      document.getElementById("quizRoundLabel").textContent = `第 ${activeRoundIdx + 1} 輪`;
+      document.getElementById("quizCurrentNum").textContent = quizCurrentIdx + 1;
+      document.getElementById("quizTypeBadge").textContent = item.type;
+      document.getElementById("quizQuestionText").textContent = item.q;
+      document.getElementById("quizFeedbackBox").classList.add("hidden");
+      document.getElementById("quizNextActionArea").classList.add("hidden");
+
+      const enBox = document.getElementById("quizEnglishBox");
+      enBox.textContent = `English: ${item.enQ}`;
+      enBox.classList.toggle("hidden", !quizShowEn);
+      document.getElementById("quizEnToggleBtn").textContent = quizShowEn ? "🌐 隱藏英文 English" : "🌐 顯示英文 English";
+
+      const shuffledOpts = [...item.options].sort(() => 0.5 - Math.random());
+      const letters = ["A", "B", "C", "D"];
+      document.getElementById("quizOptionsGrid").innerHTML = shuffledOpts.map((opt, i) => `
+        <button onclick="submitQuizAnswer(this)" data-opt="${opt.replace(/"/g, "&quot;")}" class="q-opt">
+          <span class="font-serif-tc" style="font-size:16px;font-weight:700;color:#1c1917;">${letters[i]}. ${opt}</span>
+        </button>
+      `).join("");
+
+      playQuizAudio();
+    }
+
+    function playQuizAudio() {
+      const item = quizRounds[activeRoundIdx][quizCurrentIdx];
+      if (item) speakText(item.q);
+    }
+
+    function toggleQuizEnglish() {
+      quizShowEn = !quizShowEn;
+      const item = quizRounds[activeRoundIdx][quizCurrentIdx];
+      const enBox = document.getElementById("quizEnglishBox");
+      enBox.textContent = quizShowEn
+        ? (isQuizLocked ? `English Q: ${item.enQ} | A: ${item.ans} (${item.enExp})` : `English Q: ${item.enQ}`)
+        : "";
+      enBox.classList.toggle("hidden", !quizShowEn);
+      document.getElementById("quizEnToggleBtn").textContent = quizShowEn ? "🌐 隱藏英文 English" : "🌐 顯示英文 English";
+    }
+
+    function submitQuizAnswer(btnEl) {
+      if (isQuizLocked) return;
+      isQuizLocked = true;
+      const chosen = btnEl.getAttribute("data-opt");
+      const item = quizRounds[activeRoundIdx][quizCurrentIdx];
+
+      document.querySelectorAll(".q-opt").forEach(btn => {
+        btn.disabled = true;
+        const val = btn.getAttribute("data-opt");
+        if (val === item.ans) btn.classList.add("correct");
+        else if (val === chosen) btn.classList.add("wrong");
+      });
+
+      if (!quizRoundAnswered[activeRoundIdx][quizCurrentIdx]) {
+        quizRoundAnswered[activeRoundIdx][quizCurrentIdx] = true;
+        if (chosen === item.ans) quizRoundScores[activeRoundIdx]++;
+      }
+      updateRoundButtons();
+      updateQuizSummaryBadges();
+
+      if (quizShowEn) {
+        const enBox = document.getElementById("quizEnglishBox");
+        enBox.textContent = `English Q: ${item.enQ} | Answer: ${item.ans} — ${item.enExp}`;
+        enBox.classList.remove("hidden");
+      }
+
+      const fb = document.getElementById("quizFeedbackBox");
+      fb.classList.remove("hidden");
+      if (chosen === item.ans) {
+        fb.className = "fb-success";
+        fb.innerHTML = `✅ 答對了！<br><span style="font-weight:400;">${item.exp}</span>`;
+      } else {
+        fb.className = "fb-error";
+        fb.innerHTML = `❌ 答錯囉！正確答案是 <strong>${item.ans}</strong>。<br><span style="font-weight:400;">${item.exp}</span>`;
+        recordMissedItem({
+          key: `quiz-${item.id}`,
+          source: `測驗 (${item.type})`,
+          prompt: item.q,
+          userAns: chosen,
+          correctAns: item.ans,
+          exp: item.exp,
+          audio: `${item.q} 正確答案是：${item.ans}`
+        });
+      }
+
+      speakText(`正確答案是：${item.ans}。${item.exp}`);
+      document.getElementById("quizNextActionArea").classList.remove("hidden");
+    }
+
+    function proceedToNextQuestion() {
+      if (quizCurrentIdx < QUESTIONS_PER_ROUND - 1) {
+        quizCurrentIdx++;
+        renderQuizQuestion();
+      } else {
+        showRoundCompleteView();
+      }
+    }
+
+    function renderLianPoSection() {
+      document.getElementById("lianpoStepsContainer").innerHTML = LIANPO_GUIDE.map(sec => `
+        <div class="lianpo-step">
+          <div class="font-serif-tc" style="font-size:17px;font-weight:700;color:#92400e;">${sec.title}</div>
+          <p class="font-serif-tc" style="font-size:16px;font-weight:600;color:#1c1917;line-height:1.7;">${sec.zh}</p>
+          <p style="font-size:13px;color:#57534e;font-style:italic;line-height:1.5;">${sec.en}</p>
+          <div style="padding-top:4px;">
+            <button onclick="speakText('${sec.zh.replace(/'/g, "\\'")}')" class="btn btn-soft-amber" style="padding:4px 10px;">🔊 朗讀此段</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderMissedTab() {
+      const container = document.getElementById("missedItemsContainer");
+      if (missedList.length === 0) {
+        container.innerHTML = `<div style="text-align:center;padding:32px 12px;color:#78716c;font-size:14px;">🎉 目前沒有錯題！繼續保持！</div>`;
+        return;
+      }
+      container.innerHTML = missedList.map((m, idx) => `
+        <div class="missed-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <span class="pill-tag">${m.source}</span>
+            <div style="display:flex;gap:6px;">
+              <button onclick="speakText('${m.audio.replace(/'/g, "\\'")}')" class="btn btn-soft-amber" style="padding:4px 10px;">🔊 朗讀</button>
+              <button onclick="removeMissedItem(${idx})" class="btn btn-stone" style="padding:4px 10px;">✓ 已掌握</button>
+            </div>
+          </div>
+          <div class="font-serif-tc" style="font-size:16px;font-weight:700;color:#1c1917;">${m.prompt}</div>
+          <div style="font-size:12px;color:#be123c;">你的答案：${m.userAns}</div>
+          <div style="font-size:13px;color:#047857;font-weight:700;">正確答案：${m.correctAns}</div>
+          <div style="font-size:12px;color:#57534e;">解析：${m.exp}</div>
+        </div>
+      `).join("");
+    }
+
+    function removeMissedItem(idx) {
+      missedList.splice(idx, 1);
+      saveMissed();
+      renderMissedTab();
+    }
+
+    function clearAllMissed() {
+      missedList = [];
+      saveMissed();
+      renderMissedTab();
+    }
+
+    window.onload = function() {
+      document.getElementById("vocabCountLabel").textContent = VOCAB_DATA.length;
+      document.getElementById("vocabTotalCount").textContent = VOCAB_DATA.length;
+      document.getElementById("reorderNavCount").textContent = REORDER_SENTENCES.length;
+      document.getElementById("reorderTotal").textContent = REORDER_SENTENCES.length;
+      document.getElementById("missedCountLabel").textContent = missedList.length;
+      renderStoryPage(false);
+    };
+  </script>
+</body>
+</html>
