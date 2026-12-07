@@ -1,1641 +1,2785 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>學習中心 Learning Portal｜課文·詞彙·重組句子·測驗</title>
-<style>
-  :root {
-    --bg: #f6f8fb;
-    --surface: #ffffff;
-    --surface-soft: #f0f4fa;
-    --text: #162033;
-    --muted: #5c6b84;
-    --primary: #1d5fd6;
-    --primary-dark: #1546a0;
-    --primary-soft: #e8f0fe;
-    --amber-soft: #fef9e7;
-    --amber-border: #e0a800;
-    --success-bg: #ecfdf3;
-    --success-border: #16a34a;
-    --success-text: #15803d;
-    --error-bg: #fef2f2;
-    --error-border: #dc2626;
-    --error-text: #b91c1c;
-    --border: #dce3ee;
-    --radius: 14px;
-    --shadow: 0 6px 20px rgba(22, 32, 51, 0.06);
-  }
-
-  * {
-    box-sizing: border-box;
-  }
-
-  body {
-    margin: 0;
-    font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    line-height: 1.6;
-  }
-
-  /* Compact Two-Row Sticky Header */
-  .sticky-header {
-    position: sticky;
-    top: 0;
-    z-index: 40;
-    background: rgba(255, 255, 255, 0.96);
-    backdrop-filter: blur(8px);
-    border-bottom: 1px solid var(--border);
-  }
-
-  .header-row-1 {
-    max-width: 960px;
-    margin: 0 auto;
-    padding: 6px 14px;
-    min-height: 44px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-  }
-
-  .brand-group {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    min-width: 0;
-  }
-
-  .brand-badge {
-    width: 28px;
-    height: 28px;
-    border-radius: 8px;
-    background: var(--primary);
-    color: #fff;
-    font-weight: 700;
-    font-size: 0.95rem;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-  }
-
-  .portal-title {
-    font-weight: 700;
-    font-size: 0.9rem;
-    white-space: nowrap;
-  }
-
-  .dir-link {
-    font-size: 0.78rem;
-    color: var(--primary);
-    text-decoration: none;
-    padding: 4px 8px;
-    border-radius: 8px;
-    background: var(--primary-soft);
-    white-space: nowrap;
-    flex-shrink: 0;
-  }
-
-  .controls-group {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    flex-shrink: 0;
-  }
-
-  .learner-pill {
-    font-size: 0.76rem;
-    font-weight: 600;
-    color: var(--muted);
-    background: var(--surface-soft);
-    border: 1px solid var(--border);
-    padding: 3px 8px;
-    border-radius: 999px;
-    white-space: nowrap;
-  }
-
-  .rate-select {
-    font-size: 0.78rem;
-    padding: 4px 7px;
-    border-radius: 8px;
-    border: 1px solid var(--border);
-    background: var(--surface);
-    color: var(--text);
-    font-weight: 600;
-    cursor: pointer;
-    flex-shrink: 0;
-  }
-
-  .header-row-2 {
-    max-width: 960px;
-    margin: 0 auto;
-    padding: 0 14px 8px;
-    display: flex;
-    gap: 6px;
-    overflow-x: auto;
-    scrollbar-width: none;
-  }
-
-  .header-row-2::-webkit-scrollbar {
-    display: none;
-  }
-
-  .nav-tab {
-    border: 1px solid var(--border);
-    background: var(--surface);
-    color: var(--text);
-    padding: 6px 11px;
-    border-radius: 999px;
-    font-size: 0.8rem;
-    font-weight: 600;
-    cursor: pointer;
-    white-space: nowrap;
-    flex-shrink: 0;
-    transition: all 0.15s ease;
-  }
-
-  .nav-tab.active {
-    background: var(--primary);
-    color: #fff;
-    border-color: var(--primary);
-  }
-
-  .container {
-    max-width: 960px;
-    margin: 18px auto 52px;
-    padding: 0 14px;
-  }
-
-  .card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    box-shadow: var(--shadow);
-    padding: 20px;
-    margin-bottom: 16px;
-  }
-
-  .section-title {
-    margin: 0 0 4px;
-    font-size: 1.25rem;
-    font-weight: 800;
-  }
-
-  .section-sub {
-    margin: 0;
-    font-size: 0.86rem;
-    color: var(--muted);
-  }
-
-  /* Story Reader */
-  .story-toolbar {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin: 14px 0;
-  }
-
-  .tool-btn {
-    border: 1px solid var(--border);
-    background: var(--surface-soft);
-    color: var(--text);
-    padding: 7px 12px;
-    border-radius: 10px;
-    font-size: 0.84rem;
-    font-weight: 700;
-    cursor: pointer;
-  }
-
-  .tool-btn.active {
-    background: var(--primary);
-    color: #fff;
-    border-color: var(--primary);
-  }
-
-  .story-stage {
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    background: #fcfdff;
-    padding: 18px;
-  }
-
-  .scene-box {
-    background: var(--surface-soft);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 10px;
-    margin-bottom: 14px;
-    display: flex;
-    justify-content: center;
-  }
-
-  .scene-box svg {
-    width: 100%;
-    max-width: 520px;
-    height: auto;
-    border-radius: 8px;
-    display: block;
-  }
-
-  .story-text {
-    font-size: 1.18rem;
-    font-weight: 600;
-    line-height: 2;
-    margin: 0 0 8px;
-  }
-
-  .story-en {
-    font-size: 0.92rem;
-    color: var(--muted);
-    margin: 0;
-  }
-
-  .vocab-mark {
-    border-bottom: 2px dashed var(--amber-border);
-    background: var(--amber-soft);
-    padding: 1px 4px;
-    border-radius: 5px;
-    cursor: pointer;
-    font-weight: 700;
-  }
-
-  .vocab-popup {
-    margin-top: 12px;
-    padding: 12px 14px;
-    border-radius: 12px;
-    background: var(--amber-soft);
-    border: 1px solid var(--amber-border);
-    display: none;
-  }
-
-  .vocab-popup.visible {
-    display: block;
-  }
-
-  .pager-bar {
-    margin-top: 16px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    flex-wrap: wrap;
-  }
-
-  /* Vocabulary Flashcards & Grid */
-  .mode-switch {
-    display: flex;
-    gap: 8px;
-    margin: 14px 0;
-    flex-wrap: wrap;
-  }
-
-  .flashcard-wrap {
-    perspective: 1000px;
-    max-width: 520px;
-    margin: 14px auto;
-  }
-
-  .flashcard {
-    min-height: 230px;
-    border-radius: 16px;
-    border: 1.5px solid var(--border);
-    background: linear-gradient(180deg, #ffffff 0%, #f5f9ff 100%);
-    box-shadow: var(--shadow);
-    padding: 24px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    cursor: pointer;
-    transition: transform 0.2s ease;
-  }
-
-  .flashcard:hover {
-    transform: translateY(-2px);
-  }
-
-  .fc-emoji {
-    font-size: 2.2rem;
-    margin-bottom: 8px;
-  }
-
-  .fc-word {
-    font-size: 2rem;
-    font-weight: 800;
-    margin-bottom: 4px;
-  }
-
-  .fc-pinyin {
-    font-size: 1.05rem;
-    font-weight: 700;
-    color: var(--primary);
-    margin-bottom: 10px;
-  }
-
-  .fc-hint {
-    font-size: 0.82rem;
-    color: var(--muted);
-  }
-
-  .fc-def {
-    font-size: 1.1rem;
-    font-weight: 700;
-    margin-bottom: 6px;
-  }
-
-  .fc-en {
-    font-size: 0.92rem;
-    color: var(--muted);
-    margin-bottom: 10px;
-  }
-
-  .fc-example {
-    font-size: 0.92rem;
-    background: var(--surface-soft);
-    padding: 8px 12px;
-    border-radius: 10px;
-    margin-bottom: 12px;
-  }
-
-  .vocab-search {
-    width: 100%;
-    padding: 10px 12px;
-    border-radius: 10px;
-    border: 1px solid var(--border);
-    font-size: 0.92rem;
-    margin-bottom: 12px;
-  }
-
-  .vocab-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-    gap: 12px;
-  }
-
-  .vocab-tile {
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 12px;
-    background: var(--surface-soft);
-  }
-
-  /* Sentence Reordering */
-  .tray-box, .bank-box {
-    min-height: 58px;
-    border: 1.5px dashed var(--border);
-    border-radius: 12px;
-    padding: 10px;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    background: #fafcff;
-    margin-bottom: 12px;
-  }
-
-  .bank-box {
-    border-style: solid;
-    background: var(--surface-soft);
-  }
-
-  .chunk-chip {
-    border: 1.5px solid var(--primary);
-    background: #fff;
-    color: var(--text);
-    padding: 8px 12px;
-    border-radius: 10px;
-    font-size: 0.98rem;
-    font-weight: 700;
-    cursor: pointer;
-  }
-
-  .chunk-chip.placed {
-    background: var(--primary-soft);
-  }
-
-  .chunk-chip:disabled {
-    opacity: 0.35;
-    cursor: default;
-  }
-
-  /* Quiz */
-  .quiz-top-bar {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    margin-bottom: 10px;
-  }
-
-  .round-pills {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-  }
-
-  .round-pill {
-    border: 1.5px solid var(--border);
-    background: var(--surface);
-    color: var(--text);
-    padding: 7px 14px;
-    border-radius: 999px;
-    font-size: 0.84rem;
-    font-weight: 700;
-    cursor: pointer;
-  }
-
-  .round-pill.active {
-    background: var(--primary);
-    color: #fff;
-    border-color: var(--primary);
-  }
-
-  .progress-strip {
-    background: var(--surface-soft);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 10px 14px;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    font-size: 0.86rem;
-    font-weight: 700;
-    margin-bottom: 16px;
-  }
-
-  .type-badge {
-    display: inline-flex;
-    align-items: center;
-    background: var(--primary-soft);
-    color: var(--primary-dark);
-    font-size: 0.78rem;
-    font-weight: 700;
-    padding: 4px 10px;
-    border-radius: 999px;
-    margin-bottom: 10px;
-  }
-
-  .prompt-row {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 12px;
-    margin-bottom: 16px;
-  }
-
-  .question-prompt {
-    margin: 0;
-    font-size: 1.06rem;
-    font-weight: 700;
-    flex: 1;
-  }
-
-  .options-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
-  }
-
-  @media (max-width: 640px) {
-    .options-grid {
-      grid-template-columns: 1fr;
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hazel 華文學習 · 我們的心情</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #d97706;
+      --primary-light: #fef3c7;
+      --primary-dark: #92400e;
+      --accent: #0284c7;
+      --accent-light: #e0f2fe;
+      --success: #16a34a;
+      --success-light: #dcfce7;
+      --danger: #dc2626;
+      --danger-light: #fee2e2;
+      --purple: #7c3aed;
+      --purple-light: #ede9fe;
+      --radius: 14px;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
     }
-  }
 
-  .option-btn {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    width: 100%;
-    text-align: left;
-    background: var(--surface);
-    border: 1.5px solid var(--border);
-    border-radius: 12px;
-    padding: 14px 16px;
-    font-size: 1rem;
-    font-weight: 700;
-    color: var(--text);
-    cursor: pointer;
-  }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
 
-  .option-btn.correct {
-    background: var(--success-bg);
-    border-color: var(--success-border);
-    color: var(--success-text);
-  }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      padding-bottom: 44px;
+    }
 
-  .option-btn.wrong {
-    background: var(--error-bg);
-    border-color: var(--error-border);
-    color: var(--error-text);
-  }
+    /* Sticky Two-Row Header (iPad Mini Friendly) */
+    .sticky-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
 
-  .option-main {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-  }
+    .header-row-1 {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 5px 10px;
+      min-height: 42px;
+      border-bottom: 1px solid #f1f5f9;
+    }
 
-  .option-pinyin {
-    font-size: 0.82rem;
-    font-weight: 600;
-    color: var(--muted);
-  }
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
 
-  .mini-speak-btn {
-    border: 1px solid var(--border);
-    background: var(--surface-soft);
-    color: var(--text);
-    border-radius: 8px;
-    padding: 5px 8px;
-    font-size: 0.82rem;
-    cursor: pointer;
-    flex-shrink: 0;
-  }
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      color: #fff;
+      font-weight: 800;
+      font-size: 12px;
+      flex-shrink: 0;
+    }
 
-  .feedback-box {
-    margin-top: 14px;
-    padding: 13px 15px;
-    border-radius: 12px;
-    border: 1px solid var(--border);
-    background: var(--surface-soft);
-    display: none;
-  }
+    .brand-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
 
-  .feedback-box.visible {
-    display: block;
-  }
+    .dir-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      color: #334155;
+      text-decoration: none;
+      font-size: 10.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
 
-  .feedback-box.correct {
-    background: var(--success-bg);
-    border-color: var(--success-border);
-    color: var(--success-text);
-  }
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
 
-  .feedback-box.wrong {
-    background: var(--error-bg);
-    border-color: var(--error-border);
-    color: var(--error-text);
-  }
+    .learner-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-size: 10.5px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
 
-  .action-footer {
-    margin-top: 14px;
-    display: flex;
-    justify-content: flex-end;
-    gap: 10px;
-    flex-wrap: wrap;
-  }
+    .speed-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      background: #f1f5f9;
+      padding: 2px;
+      border-radius: 999px;
+    }
 
-  .primary-btn {
-    background: var(--primary);
-    color: #fff;
-    border: none;
-    border-radius: 10px;
-    padding: 9px 16px;
-    font-size: 0.9rem;
-    font-weight: 700;
-    cursor: pointer;
-  }
+    .speed-label {
+      font-size: 10.5px;
+      color: var(--muted);
+      padding-left: 4px;
+      white-space: nowrap;
+    }
 
-  .secondary-btn {
-    background: var(--surface);
-    color: var(--text);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 8px 13px;
-    font-size: 0.84rem;
-    font-weight: 700;
-    cursor: pointer;
-  }
+    .speed-btn {
+      border: none;
+      background: transparent;
+      color: #475569;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 5px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
 
-  .missed-item {
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 14px;
-    margin-bottom: 12px;
-    background: var(--surface-soft);
-  }
+    .speed-btn.active {
+      background: var(--ink);
+      color: #fff;
+    }
 
-  .voice-status {
-    font-size: 0.78rem;
-    color: var(--muted);
-    margin-top: 10px;
-  }
-</style>
+    .header-row-2 {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .header-row-2::-webkit-scrollbar {
+      display: none;
+    }
+
+    .nav-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: #334155;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: all 0.15s ease;
+    }
+
+    .nav-tab.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+      box-shadow: 0 2px 6px rgba(217, 119, 6, 0.25);
+    }
+
+    /* iPad Mini Optimized Container */
+    .container {
+      max-width: 760px;
+      margin: 12px auto 0;
+      padding: 0 12px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px;
+      box-shadow: var(--shadow);
+      margin-bottom: 12px;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-size: 16.5px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .section-sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 7px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--ink);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: #f8fafc;
+    }
+
+    .btn:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-dark);
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .btn-success {
+      background: var(--success);
+      border-color: var(--success);
+      color: #fff;
+    }
+
+    .btn-soft {
+      background: var(--primary-light);
+      border-color: #fde68a;
+      color: var(--primary-dark);
+    }
+
+    .btn-sm {
+      padding: 5px 9px;
+      font-size: 11.5px;
+      border-radius: 8px;
+    }
+
+    /* Story Tab */
+    .toolbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .toolbar-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .story-stage {
+      display: grid;
+      grid-template-columns: 225px 1fr;
+      gap: 14px;
+      align-items: center;
+    }
+
+    @media (max-width: 620px) {
+      .story-stage {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .illustration-box {
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+      border-radius: 12px;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .illustration-caption {
+      margin-top: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #0369a1;
+    }
+
+    .page-badge {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-size: 11.5px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .story-lines {
+      font-size: 19px;
+      font-weight: 700;
+      line-height: 1.75;
+      color: var(--ink);
+    }
+
+    .story-pinyin {
+      margin-top: 6px;
+      font-size: 13px;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .story-en {
+      margin-top: 6px;
+      font-size: 13px;
+      color: var(--muted);
+      background: #f8fafc;
+      padding: 7px 10px;
+      border-radius: 8px;
+      border-left: 3px solid var(--accent);
+    }
+
+    .vocab-highlight {
+      border-bottom: 2px dashed var(--primary);
+      color: var(--primary-dark);
+      background: #fffbeb;
+      padding: 0 2px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .keyword-popup {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #fffbeb;
+      border: 1px solid #fcd34d;
+      display: none;
+    }
+
+    .keyword-popup.show {
+      display: block;
+    }
+
+    .full-text-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .full-text-item {
+      padding: 10px;
+      border-radius: 10px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+    }
+
+    .nav-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Vocab Tab */
+    .mode-switch {
+      display: inline-flex;
+      background: #f1f5f9;
+      padding: 2px;
+      border-radius: 9px;
+      gap: 2px;
+    }
+
+    .mode-btn {
+      border: none;
+      background: transparent;
+      padding: 5px 10px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #475569;
+      cursor: pointer;
+    }
+
+    .mode-btn.active {
+      background: #fff;
+      color: var(--ink);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    }
+
+    .flashcard-wrap {
+      max-width: 490px;
+      margin: 8px auto;
+    }
+
+    .flashcard {
+      min-height: 270px;
+      border-radius: 16px;
+      border: 2px solid #fde68a;
+      background: linear-gradient(180deg, #fffbeb 0%, #ffffff 42%);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+    }
+
+    .front-scripts {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin: 6px 0;
+      flex-wrap: wrap;
+    }
+
+    .script-box {
+      padding: 6px 14px;
+      border-radius: 12px;
+      border: 1.5px solid #e2e8f0;
+      background: #ffffff;
+    }
+
+    .script-box.trad {
+      border-color: #f59e0b;
+      background: #fffbeb;
+    }
+
+    .script-box.simp {
+      border-color: #38bdf8;
+      background: #f0f9ff;
+    }
+
+    .script-tag {
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--muted);
+      display: block;
+    }
+
+    .script-char {
+      font-size: 32px;
+      font-weight: 800;
+      line-height: 1.2;
+      color: var(--ink);
+    }
+
+    /* Structure visual box for 8-yr non-Chinese learners */
+    .structure-box {
+      margin-top: 8px;
+      width: 100%;
+      max-width: 390px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: var(--purple-light);
+      border: 1.5px solid #c4b5fd;
+      color: #3b0764;
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .struct-diagram {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+    }
+
+    .struct-piece {
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: #ffffff;
+      border: 1px solid #a78bfa;
+      font-weight: 800;
+    }
+
+    .flashcard-pinyin {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .flashcard-hint {
+      margin-top: 8px;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .flashcard-def {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    .flashcard-en {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .flashcard-ex {
+      font-size: 13px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      border-radius: 9px;
+      width: 100%;
+      margin-bottom: 8px;
+    }
+
+    .vocab-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    @media (max-width: 560px) {
+      .vocab-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .vocab-item-card {
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 10px;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    /* Reorder Tab */
+    .tray-box {
+      min-height: 56px;
+      padding: 8px;
+      border-radius: 11px;
+      border: 2px dashed #cbd5e1;
+      background: #f8fafc;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 6px 0 10px;
+    }
+
+    .bank-box {
+      padding: 10px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 6px 0 12px;
+    }
+
+    .chunk-btn {
+      padding: 6px 10px;
+      border-radius: 9px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      color: var(--ink);
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .chunk-btn.placed {
+      background: var(--primary-light);
+      border-color: var(--primary);
+      color: var(--primary-dark);
+    }
+
+    /* Quiz Tab (Concise iPad Mini + Audio-First + Pinyin on Answer) */
+    .round-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .round-pill {
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .round-pill.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .stats-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: #f1f5f9;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .quiz-type-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--accent-light);
+      color: #0369a1;
+      margin-bottom: 6px;
+    }
+
+    .quiz-prompt {
+      font-size: 16.5px;
+      font-weight: 800;
+      margin-bottom: 10px;
+      color: var(--ink);
+    }
+
+    .audio-hero-box {
+      background: #fffbeb;
+      border: 1.5px solid #fcd34d;
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    @media (max-width: 520px) {
+      .options-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .option-btn {
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: 11px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: #fffbeb;
+    }
+
+    .option-btn.correct {
+      background: var(--success-light);
+      border-color: var(--success);
+      color: #14532d;
+    }
+
+    .option-btn.wrong {
+      background: var(--danger-light);
+      border-color: var(--danger);
+      color: #7f1d1d;
+    }
+
+    .opt-pinyin {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--accent);
+      margin-top: 2px;
+    }
+
+    .feedback-box {
+      margin-top: 10px;
+      padding: 11px 12px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      font-size: 13px;
+    }
+
+    .feedback-box.ok {
+      background: var(--success-light);
+      border-color: #86efac;
+      color: #14532d;
+    }
+
+    .feedback-box.bad {
+      background: var(--danger-light);
+      border-color: #fca5a5;
+      color: #7f1d1d;
+    }
+
+    /* Missed & Parent Dashboard */
+    .missed-card {
+      border: 1px solid #fecaca;
+      background: #fffafa;
+      border-radius: 11px;
+      padding: 11px;
+      margin-bottom: 8px;
+    }
+
+    .dash-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .dash-stat {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 10px;
+      text-align: center;
+    }
+
+    .dash-stat-num {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    .dash-stat-lbl {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .parent-box {
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+      border-radius: 11px;
+      padding: 11px;
+      margin-bottom: 12px;
+      font-size: 12.5px;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 24px 12px;
+      color: var(--muted);
+    }
+  </style>
 </head>
 <body>
   <header class="sticky-header">
     <div class="header-row-1">
       <div class="brand-group">
         <span class="brand-badge">學</span>
-        <span class="portal-title">學習中心 Learning Portal</span>
-        <a class="dir-link" href="https://jactong-san.github.io/learning/">🏠 Directory</a>
+        <span class="brand-title">學習中心 Learning Portal</span>
+        <a class="dir-link" href="https://jactong-san.github.io/learning/" target="_blank" rel="noopener">🏠 Directory</a>
       </div>
-      <div class="controls-group">
-        <span class="learner-pill">Mandarin TTS</span>
-        <select id="rateSelect" class="rate-select" aria-label="語速">
-          <option value="0.7">🔊 語速: 0.7x</option>
-          <option value="0.9" selected>🔊 語速: 0.9x</option>
-          <option value="1.2">🔊 語速: 1.2x</option>
-        </select>
+      <div class="header-controls">
+        <span class="learner-pill">Hazel · 我們的心情</span>
+        <div class="speed-group" aria-label="語速">
+          <span class="speed-label">🔊 語速:</span>
+          <button type="button" class="speed-btn" data-rate="0.7">0.7x</button>
+          <button type="button" class="speed-btn active" data-rate="0.9">0.9x</button>
+          <button type="button" class="speed-btn" data-rate="1.2">1.2x</button>
+        </div>
       </div>
     </div>
     <nav class="header-row-2" aria-label="學習分頁">
-      <button class="nav-tab active" data-tab="story">📖 課文 Story</button>
-      <button class="nav-tab" data-tab="vocab">🧠 詞彙 Vocab (<span id="vocabCountNav">0</span>)</button>
-      <button class="nav-tab" data-tab="reorder">🧩 重組句子 Reorder (<span id="reorderCountNav">0</span>)</button>
-      <button class="nav-tab" data-tab="quiz">🎯 測驗 Quiz (30題)</button>
-      <button class="nav-tab" data-tab="missed">📌 錯題 Missed (<span id="missedCountNav">0</span>)</button>
+      <button type="button" class="nav-tab active" data-tab="story">📖 課文 Story</button>
+      <button type="button" class="nav-tab" data-tab="vocab" id="tabBtnVocab">🧠 詞彙 Vocab (12)</button>
+      <button type="button" class="nav-tab" data-tab="reorder" id="tabBtnReorder">🧩 重組句子 Reorder (14)</button>
+      <button type="button" class="nav-tab" data-tab="quiz" id="tabBtnQuiz">🎯 測驗 Quiz (30題)</button>
+      <button type="button" class="nav-tab" data-tab="missed" id="tabBtnMissed">📌 錯題 &amp; 家長 Missed (0)</button>
     </nav>
   </header>
 
-  <main class="container">
-    <!-- TAB 1: STORY READER -->
-    <section id="tab-story" class="card">
-      <h1 class="section-title">📖 課文朗讀：學會分享與安慰</h1>
-      <p class="section-sub">點擊底線詞彙可聽普通話發音並查看拼音與意思；每頁約兩句，方便輕鬆閱讀。</p>
-
-      <div class="story-toolbar">
-        <button type="button" class="tool-btn" id="toggleFullTextBtn">📜 全文總覽 Full Text</button>
-        <button type="button" class="tool-btn active" id="toggleEnBtn">顯示英文 Show English</button>
-        <button type="button" class="tool-btn" id="autoPlayBtn">▶ 連續朗讀 Auto-Play</button>
-      </div>
-
-      <div id="storySingleView" class="story-stage">
-        <div class="scene-box" id="sceneIllustration"></div>
-        <p class="story-text" id="storyPassage"></p>
-        <p class="story-en" id="storyEnglish"></p>
-        <div class="vocab-popup" id="vocabPopup"></div>
-        <div class="pager-bar">
-          <button type="button" class="secondary-btn" id="prevStoryBtn">← 上一頁 Prev</button>
-          <span id="storyPageLabel" style="font-weight:700; font-size:0.88rem;">第 1 / 4 頁</span>
-          <div style="display:flex; gap:8px;">
-            <button type="button" class="secondary-btn" id="listenStoryBtn">🔊 朗讀本頁 Listen</button>
-            <button type="button" class="secondary-btn" id="nextStoryBtn">下一頁 Next →</button>
-          </div>
-        </div>
-      </div>
-
-      <div id="storyFullView" class="story-stage" style="display:none;"></div>
-    </section>
-
-    <!-- TAB 2: VOCABULARY -->
-    <section id="tab-vocab" class="card" style="display:none;">
-      <h2 class="section-title">🧠 詞彙字卡與總覽 Vocabulary</h2>
-      <p class="section-sub">切換互動翻面字卡或詞彙總覽，所有發音皆使用普通話朗讀。</p>
-
-      <div class="mode-switch">
-        <button type="button" class="tool-btn active" id="vocabModeCardsBtn">🃏 互動字卡</button>
-        <button type="button" class="tool-btn" id="vocabModeGridBtn">📚 詞彙總覽</button>
-      </div>
-
-      <div id="vocabCardsView">
-        <div class="flashcard-wrap">
-          <div class="flashcard" id="flashcardBox" title="點擊翻面"></div>
-        </div>
-        <div class="pager-bar">
-          <button type="button" class="secondary-btn" id="prevCardBtn">← 上一張</button>
-          <span id="cardIndexLabel" style="font-weight:700; font-size:0.88rem;">第 1 張</span>
-          <div style="display:flex; gap:8px;">
-            <button type="button" class="secondary-btn" id="speakCardBtn">🔊 完整朗讀</button>
-            <button type="button" class="secondary-btn" id="nextCardBtn">下一張 →</button>
-          </div>
-        </div>
-      </div>
-
-      <div id="vocabGridView" style="display:none;">
-        <input type="text" id="vocabSearchInput" class="vocab-search" placeholder="搜尋詞彙、拼音或英文意思 Search vocab..." />
-        <div class="vocab-grid" id="vocabGridList"></div>
-      </div>
-    </section>
-
-    <!-- TAB 3: SENTENCE REORDERING -->
-    <section id="tab-reorder" class="card" style="display:none;">
-      <h2 class="section-title">🧩 重組句子 Sentence Reordering</h2>
-      <p class="section-sub">點選詞組排出正確句子，作答後按「檢查答案」才可前往下一題。</p>
-
-      <div class="progress-strip" style="margin-top:12px;">
-        <span id="reorderProgress">第 1 / 12 題</span>
-        <span id="reorderStructureBadge" class="type-badge" style="margin:0;">句型練習</span>
-      </div>
-
-      <p id="reorderPromptHint" style="font-weight:700; margin:8px 0;"></p>
-      <div class="tray-box" id="reorderTray" aria-label="已選詞組區"></div>
-      <div class="bank-box" id="reorderBank" aria-label="詞組選項區"></div>
-      <div class="feedback-box" id="reorderFeedback"></div>
-
-      <div class="pager-bar">
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button type="button" class="secondary-btn" id="reorderListenBtn">🔊 聽句子提示</button>
-          <button type="button" class="secondary-btn" id="reorderResetBtn">↺ 重排 Reset</button>
-          <button type="button" class="primary-btn" id="reorderCheckBtn">✓ 檢查答案 Check</button>
-        </div>
-        <div style="display:flex; gap:8px;">
-          <button type="button" class="secondary-btn" id="reorderPrevBtn">← 上一題</button>
-          <button type="button" class="primary-btn" id="reorderNextBtn" style="display:none;">下一題 →</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- TAB 4: 3-ROUND 30-QUESTION QUIZ -->
-    <section id="tab-quiz" class="card" style="display:none;">
-      <div class="quiz-top-bar">
-        <div>
-          <h2 class="section-title">🎯 綜合測驗 Quiz（30題 · 3輪）</h2>
-          <p class="section-sub">第 1 輪先聽語音再選；作答後顯示全部選項拼音（全程使用普通話語音）</p>
-        </div>
-        <div class="round-pills" id="roundPills">
-          <button type="button" class="round-pill active" data-round="1">第 1 輪 Round 1</button>
-          <button type="button" class="round-pill" data-round="2">第 2 輪 Round 2</button>
-          <button type="button" class="round-pill" data-round="3">第 3 輪 Round 3</button>
-        </div>
-      </div>
-
-      <div class="progress-strip">
-        <span id="overallProgress">總進度: 1 / 30 題</span>
-        <span id="roundProgress">本輪第 1 / 10 題（總第 1 題）</span>
-        <span id="scoreDisplay">得分: 0 分</span>
-      </div>
-
-      <div id="questionContainer"></div>
-      <div id="feedbackBox" class="feedback-box" aria-live="polite"></div>
-
-      <div class="action-footer">
-        <button type="button" id="nextBtn" class="primary-btn" style="display:none;">下一題 Next →</button>
-      </div>
-    </section>
-
-    <!-- TAB 5: MISSED QUESTIONS -->
-    <section id="tab-missed" class="card" style="display:none;">
-      <h2 class="section-title">📌 錯題複習 Missed Questions</h2>
-      <p class="section-sub">收集「重組句子」與「測驗」答錯的題目，可聽普通話發音並標記「已掌握」。</p>
-      <div id="missedList" style="margin-top:14px;"></div>
-    </section>
-
-    <div id="voiceStatus" class="voice-status">語音引擎：普通話（Mandarin / zh-TW 優先）</div>
-  </main>
+  <main class="container" id="appMain"></main>
 
   <script>
     // =========================================================================
-    // 1. MANDARIN-ONLY SPEECH SYNTHESIS ENGINE
-    // =========================================================================
-    let currentAudioRate = 0.9;
-    const STORAGE_KEY = "learning_portal_missed_v1";
-
-    function isMandarinVoice(voice) {
-      if (!voice) return false;
-      const lang = (voice.lang || "").toLowerCase();
-      const name = (voice.name || "").toLowerCase();
-      return (
-        lang.startsWith("zh") ||
-        lang.includes("cmn") ||
-        name.includes("mandarin") ||
-        name.includes("chinese") ||
-        name.includes("taiwan") ||
-        name.includes("ting-ting") ||
-        name.includes("mei-jia") ||
-        name.includes("sin-ji")
-      );
-    }
-
-    function selectMandarinVoice() {
-      const synth = window.speechSynthesis;
-      if (!synth) return null;
-      const voices = synth.getVoices() || [];
-      const zhVoices = voices.filter(isMandarinVoice);
-      if (!zhVoices.length) return null;
-
-      return (
-        zhVoices.find(v => (v.lang || "").toLowerCase().includes("zh-tw") || (v.lang || "").toLowerCase().includes("cmn-hant")) ||
-        zhVoices.find(v => (v.lang || "").toLowerCase().includes("zh-cn") || (v.lang || "").toLowerCase().includes("cmn-hans")) ||
-        zhVoices.find(v => (v.lang || "").toLowerCase().startsWith("zh")) ||
-        zhVoices[0]
-      );
-    }
-
-    function updateVoiceStatusLabel() {
-      const el = document.getElementById("voiceStatus");
-      if (!el) return;
-      const voice = selectMandarinVoice();
-      el.textContent = voice
-        ? `普通話語音已就緒：${voice.name} (${voice.lang})`
-        : "普通話語音模式：指定 zh-TW 中文發音";
-    }
-
-    function speakMandarin(chineseOnlyText, rate = currentAudioRate, onEndCallback = null) {
-      const synth = window.speechSynthesis;
-      if (!synth || !chineseOnlyText) {
-        if (typeof onEndCallback === "function") onEndCallback();
-        return;
-      }
-
-      const cleaned = String(chineseOnlyText).replace(/[A-Za-z0-9_]+/g, "").trim();
-      if (!cleaned) {
-        if (typeof onEndCallback === "function") onEndCallback();
-        return;
-      }
-
-      try {
-        synth.cancel();
-      } catch (e) {}
-
-      const utter = new SpeechSynthesisUtterance(cleaned);
-      const voice = selectMandarinVoice();
-
-      if (voice) {
-        utter.voice = voice;
-        utter.lang = voice.lang;
-      } else {
-        utter.lang = "zh-TW";
-      }
-
-      utter.rate = rate;
-      utter.pitch = 1.0;
-
-      if (typeof onEndCallback === "function") {
-        utter.onend = onEndCallback;
-        utter.onerror = onEndCallback;
-      }
-
-      if (!voice) {
-        synth.onvoiceschanged = () => {
-          const loaded = selectMandarinVoice();
-          if (loaded) {
-            utter.voice = loaded;
-            utter.lang = loaded.lang;
-          }
-          updateVoiceStatusLabel();
-        };
-      }
-
-      try {
-        synth.speak(utter);
-      } catch (e) {
-        if (typeof onEndCallback === "function") onEndCallback();
-      }
-    }
-
-    // =========================================================================
-    // 2. LESSON DATA: STORY, VOCABULARY, REORDER SENTENCES, QUIZ (30 Qs)
+    // LESSON DATA (Traditional Chinese 繁體中文 + Simplified 簡體 + Pinyin + EN)
     // =========================================================================
     const STORY_PAGES = [
       {
         page: 1,
-        text: "今天下午，小美不小心把畫好的圖畫弄髒了，心裡覺得很傷心。她坐在位子上，眼淚快要掉下來。",
-        en: "This afternoon, Xiaomei accidentally smudged her drawing and felt very sad. Sitting at her desk, she was about to cry.",
-        highlights: ["傷心"],
-        svg: `<svg viewBox="0 0 520 150" xmlns="http://www.w3.org/2000/svg">
-          <rect width="520" height="150" rx="10" fill="#eef4ff"/>
-          <rect x="30" y="108" width="460" height="24" rx="6" fill="#c7d7f5"/>
-          <circle cx="150" cy="64" r="24" fill="#ffd9a0"/>
-          <circle cx="142" cy="60" r="3" fill="#162033"/>
-          <circle cx="158" cy="60" r="3" fill="#162033"/>
-          <path d="M142 74 Q150 67 158 74" stroke="#d9534f" stroke-width="2.5" fill="none"/>
-          <rect x="235" y="42" width="90" height="60" rx="6" fill="#fff" stroke="#8aa8e6" stroke-width="2"/>
-          <path d="M255 65 Q280 50 305 72" stroke="#1d5fd6" stroke-width="3" fill="none"/>
-          <circle cx="285" cy="74" r="10" fill="#9fb6e8" opacity="0.75"/>
-        </svg>`
+        title: "心情像天氣",
+        sceneType: "weather",
+        caption: "晴天與雨天的心情比喻",
+        lines: [
+          "心情和天氣一樣。",
+          "有時好，有時壞。"
+        ],
+        pinyin: "Xīnqíng hé tiānqì yíyàng. Yǒushí hǎo, yǒushí huài.",
+        en: "Feelings are like the weather. Sometimes good, sometimes bad.",
+        highlights: ["心情", "天氣"]
       },
       {
         page: 2,
-        text: "好朋友阿明走過來，一邊輕輕安慰她，一邊拿出自己的畫紙和彩筆。阿明說：「過去的事就讓它過去吧，我們一起重新畫！」",
-        en: "Her good friend Aming came over, comforting her gently while taking out his own paper and markers. He said, 'Let the past go, let's draw together again!'",
-        highlights: ["安慰", "過去", "一起"],
-        svg: `<svg viewBox="0 0 520 150" xmlns="http://www.w3.org/2000/svg">
-          <rect width="520" height="150" rx="10" fill="#f0fdf4"/>
-          <rect x="30" y="108" width="460" height="24" rx="6" fill="#bbf7d0"/>
-          <circle cx="170" cy="64" r="22" fill="#ffd9a0"/>
-          <circle cx="245" cy="62" r="22" fill="#ffe4b5"/>
-          <path d="M238 68 Q245 75 252 68" stroke="#15803d" stroke-width="2.5" fill="none"/>
-          <rect x="305" y="54" width="75" height="48" rx="6" fill="#fff" stroke="#16a34a" stroke-width="2"/>
-        </svg>`
+        title: "三種常見的情緒",
+        sceneType: "three_moods",
+        caption: "😄 高興 · 😠 生氣 · 😭 傷心",
+        lines: [
+          "我們有時高興，有時生氣，有時傷心。"
+        ],
+        pinyin: "Wǒmen yǒushí gāoxìng, yǒushí shēngqì, yǒushí shāngxīn.",
+        en: "Sometimes we feel 😄 happy, 😠 angry, and 😭 sad.",
+        highlights: ["高興", "生氣", "傷心"]
       },
       {
         page: 3,
-        text: "大家分工合作，有人勾線，有人塗色，還互相鼓勵。遇到不會的地方，大家都會主動幫忙，氣氛變得好溫暖。",
-        en: "Everyone cooperated, outlining, coloring, and encouraging each other. Whenever someone got stuck, others stepped in to help, making the mood warm.",
-        highlights: ["合作", "鼓勵", "幫忙"],
-        svg: `<svg viewBox="0 0 520 150" xmlns="http://www.w3.org/2000/svg">
-          <rect width="520" height="150" rx="10" fill="#fefce8"/>
-          <rect x="30" y="108" width="460" height="24" rx="6" fill="#fde68a"/>
-          <circle cx="135" cy="66" r="20" fill="#ffd9a0"/>
-          <circle cx="260" cy="66" r="20" fill="#ffe4b5"/>
-          <circle cx="385" cy="66" r="20" fill="#ffd9a0"/>
-          <circle cx="135" cy="66" r="2" fill="#162033"/><circle cx="143" cy="66" r="2" fill="#162033"/>
-          <circle cx="260" cy="66" r="2" fill="#162033"/><circle cx="268" cy="66" r="2" fill="#162033"/>
-          <circle cx="385" cy="66" r="2" fill="#162033"/><circle cx="393" cy="66" r="2" fill="#162033"/>
-        </svg>`
+        title: "高興的時候",
+        sceneType: "happy_beach",
+        caption: "😄 在海邊堆沙堡，開心大笑與跳躍",
+        lines: [
+          "高興的時候，有的人會大笑，有的人會高興地跳起來！"
+        ],
+        pinyin: "Gāoxìng de shíhou, yǒu de rén huì dàxiào, yǒu de rén huì gāoxìng de tiào qǐlái!",
+        en: "When happy, some laugh out loud, and some jump up with joy!",
+        highlights: ["高興", "大笑"]
       },
       {
         page: 4,
-        text: "圖畫完成後，全班一起分享作品，每個人臉上都帶著微笑。小美非常感謝大家的陪伴，也明白了分享與珍惜的重要。",
-        en: "After the drawing was finished, the class shared the artwork together with smiles on their faces. Xiaomei thanked everyone and understood sharing and cherishing.",
-        highlights: ["分享", "微笑", "感謝", "珍惜"],
-        svg: `<svg viewBox="0 0 520 150" xmlns="http://www.w3.org/2000/svg">
-          <rect width="520" height="150" rx="10" fill="#eff6ff"/>
-          <rect x="170" y="24" width="180" height="76" rx="10" fill="#fff" stroke="#1d5fd6" stroke-width="2.5"/>
-          <circle cx="230" cy="62" r="14" fill="#fde047"/>
-          <path d="M270 76 L295 45 L320 76 Z" fill="#4ade80"/>
-          <path d="M245 118 Q260 128 275 118" stroke="#1d5fd6" stroke-width="3" fill="none"/>
-        </svg>`
+        title: "生氣的時候",
+        sceneType: "angry_beach",
+        caption: "😠 沙堡被弄壞，有人臉紅大叫",
+        lines: [
+          "生氣的時候，有的人會臉紅，有的人還會生氣地大叫！"
+        ],
+        pinyin: "Shēngqì de shíhou, yǒu de rén huì liǎnhóng, yǒu de rén hái huì shēngqì de dàjiào!",
+        en: "When angry, some blush red, and some shout loudly!",
+        highlights: ["生氣", "臉紅", "大叫"]
+      },
+      {
+        page: 5,
+        title: "傷心的時候",
+        sceneType: "sad_clinic",
+        caption: "😭 陪小動物看病，有人不說話、有人哭",
+        lines: [
+          "傷心的時候，有的人不說話，有的人會傷心地哭。"
+        ],
+        pinyin: "Shāngxīn de shíhou, yǒu de rén bù shuōhuà, yǒu de rén huì shāngxīn de kū.",
+        en: "When sad, some stay quiet, and some cry.",
+        highlights: ["傷心"]
+      },
+      {
+        page: 6,
+        title: "壞天氣會過去",
+        sceneType: "sunny_sky",
+        caption: "⛅ 藍天白雲與明亮的陽光",
+        lines: [
+          "心情和天氣一樣，壞天氣會過去……"
+        ],
+        pinyin: "Xīnqíng hé tiānqì yíyàng, huài tiānqì huì guòqù……",
+        en: "Feelings are like weather—bad weather will pass…",
+        highlights: ["心情", "天氣", "過去"]
+      },
+      {
+        page: 7,
+        title: "壞心情也會過去",
+        sceneType: "park_joy",
+        caption: "🌈 在公園裡奔跑微笑，心情變好",
+        lines: [
+          "壞心情也會過去！"
+        ],
+        pinyin: "Huài xīnqíng yě huì guòqù!",
+        en: "Bad feelings will pass too!",
+        highlights: ["心情", "過去"]
       }
     ];
 
+    // Visual structure guide for an 8-year-old non-Chinese learner:
+    // Shows block shape (Left + Right / Top + Bottom / Single Block) + visual puzzle pieces
     const VOCAB_DATA = [
-      { word: "傷心", pinyin: "shāng xīn", emoji: "😢", def: "心裡感到難過、悲傷。", en: "sad / heartbroken", example: "玩具弄壞了，妹妹覺得很傷心。" },
-      { word: "過去", pinyin: "guò qù", emoji: "⏳", def: "已經發生的時間或經過。", en: "the past / to pass", example: "過去不開心的事就讓它過去吧。" },
-      { word: "一起", pinyin: "yì qǐ", emoji: "🤝", def: "共同、一同做某件事。", en: "together", example: "我們一起去公園畫畫吧！" },
-      { word: "幫忙", pinyin: "bāng máng", emoji: "🙋", def: "協助別人、提供幫助。", en: "to help / lend a hand", example: "看到同學需要幫忙，我立刻上前協助。" },
-      { word: "感謝", pinyin: "gǎn xiè", emoji: "🙏", def: "對別人的幫助或好意表示謝意。", en: "to thank / gratitude", example: "謝謝你陪我練習，我非常感謝你。" },
-      { word: "安慰", pinyin: "ān wèi", emoji: "🤗", def: "用言語或行動讓難過的人平靜安心。", en: "to comfort / console", example: "好朋友難過時，我們要輕輕安慰他。" },
-      { word: "分享", pinyin: "fēn xiǎng", emoji: "🎁", def: "把好東西或快樂與他人一起享受。", en: "to share", example: "大家把點心拿出來一起分享。" },
-      { word: "鼓勵", pinyin: "gǔ lì", emoji: "📣", def: "激發信心、支持他人往前走。", en: "to encourage", example: "老師和同學都給我很多鼓勵。" },
-      { word: "合作", pinyin: "hé zuò", emoji: "🧩", def: "大家分工配合完成任務。", en: "to cooperate / collaborate", example: "全組同學合作完成壁報。" },
-      { word: "珍惜", pinyin: "zhēn xī", emoji: "💎", def: "愛惜、重視人、時間或事物。", en: "to cherish / treasure", example: "我們要懂得珍惜每一天與朋友的時光。" },
-      { word: "明白", pinyin: "míng bai", emoji: "💡", def: "清楚、懂得其中的意思或道理。", en: "to understand / clear", example: "經過說明，我終於明白這句話的意思了。" },
-      { word: "微笑", pinyin: "wēi xiào", emoji: "😊", def: "露出親切、溫和的笑容。", en: "to smile", example: "他對大家露出溫暖的微笑。" }
+      {
+        word: "情",
+        simplified: "情",
+        structureType: "left-right",
+        structureLabel: "左右結構 Left + Right",
+        leftPart: "忄 (feeling)",
+        rightPart: "青 (qīng)",
+        emoji: "💛",
+        pinyin: "qíng",
+        def: "左邊「忄」＋右邊「青」；指心情或事情。",
+        en: "feeling / emotion (Left + Right puzzle)",
+        example: "我們的心情有時好，有時壞。",
+        examplePinyin: "Wǒmen de xīnqíng yǒushí hǎo, yǒushí huài.",
+        optPinyin: "qíng"
+      },
+      {
+        word: "臉",
+        simplified: "脸",
+        structureType: "left-right",
+        structureLabel: "左右結構 Left + Right",
+        leftPart: "月 (body/flesh)",
+        rightPart: "僉 (qiān)",
+        emoji: "😊",
+        pinyin: "liǎn",
+        def: "左邊「月」＋右邊「僉」；指臉部。例詞：臉紅、笑臉、洗臉。",
+        en: "face (Left + Right puzzle)",
+        example: "生氣的時候，有的人會臉紅。",
+        examplePinyin: "Shēngqì de shíhou, yǒu de rén huì liǎnhóng.",
+        optPinyin: "liǎn"
+      },
+      {
+        word: "傷",
+        simplified: "伤",
+        structureType: "left-right",
+        structureLabel: "左右結構 Left + Right",
+        leftPart: "亻 (person)",
+        rightPart: "𠃋／昜 (shāng)",
+        emoji: "😢",
+        pinyin: "shāng",
+        def: "左邊「亻」＋右邊；指傷心或受傷。",
+        en: "sad / hurt (Left + Right puzzle)",
+        example: "傷心的時候，有的人會傷心地哭。",
+        examplePinyin: "Shāngxīn de shíhou, yǒu de rén huì shāngxīn de kū.",
+        optPinyin: "shāng"
+      },
+      {
+        word: "叫",
+        simplified: "叫",
+        structureType: "left-right",
+        structureLabel: "左右結構 Left + Right",
+        leftPart: "口 (mouth)",
+        rightPart: "丩 (jiào)",
+        emoji: "📢",
+        pinyin: "jiào",
+        def: "左邊「口」＋右邊「丩」；用嘴巴喊叫。",
+        en: "shout / call (Left + Right puzzle)",
+        example: "有的人還會生氣地大叫！",
+        examplePinyin: "Yǒu de rén hái huì shēngqì de dàjiào!",
+        optPinyin: "jiào"
+      },
+      {
+        word: "心情",
+        simplified: "心情",
+        structureType: "compound-lr",
+        structureLabel: "詞彙 · 含左右結構「情」",
+        leftPart: "心 (heart)",
+        rightPart: "情 (qíng · L+R)",
+        emoji: "🌤️",
+        pinyin: "xīnqíng",
+        def: "心裡的感覺與情緒。",
+        en: "mood / feelings",
+        example: "心情和天氣一樣，有時好，有時壞。",
+        examplePinyin: "Xīnqíng hé tiānqì yíyàng, yǒushí hǎo, yǒushí huài.",
+        optPinyin: "xīnqíng"
+      },
+      {
+        word: "天氣",
+        simplified: "天气",
+        structureType: "compound-tb",
+        structureLabel: "詞彙 · 天(上下) + 氣(包圍)",
+        leftPart: "天 (sky)",
+        rightPart: "氣 (air/weather)",
+        emoji: "⛅",
+        pinyin: "tiānqì",
+        def: "晴天、下雨等天氣變化。",
+        en: "weather",
+        example: "壞天氣會過去，壞心情也會過去！",
+        examplePinyin: "Huài tiānqì huì guòqù, huài xīnqíng yě huì guòqù!",
+        optPinyin: "tiānqì"
+      },
+      {
+        word: "高興",
+        simplified: "高兴",
+        structureType: "compound-tb",
+        structureLabel: "詞彙 · 高(上下) + 興(上下)",
+        leftPart: "高 (high)",
+        rightPart: "興 (glad)",
+        emoji: "😄",
+        pinyin: "gāoxìng",
+        def: "開心、快樂。",
+        en: "happy / glad",
+        example: "有的人會高興地跳起來！",
+        examplePinyin: "Yǒu de rén huì gāoxìng de tiào qǐlái!",
+        optPinyin: "gāoxìng"
+      },
+      {
+        word: "生氣",
+        simplified: "生气",
+        structureType: "compound-single",
+        structureLabel: "詞彙 · 生(獨體) + 氣(包圍)",
+        leftPart: "生 (shēng)",
+        rightPart: "氣 (qì)",
+        emoji: "😠",
+        pinyin: "shēngqì",
+        def: "不高興、發怒。",
+        en: "angry / mad",
+        example: "我們有時高興，有時生氣，有時傷心。",
+        examplePinyin: "Wǒmen yǒushí gāoxìng, yǒushí shēngqì, yǒushí shāngxīn.",
+        optPinyin: "shēngqì"
+      },
+      {
+        word: "傷心",
+        simplified: "伤心",
+        structureType: "compound-lr",
+        structureLabel: "詞彙 · 含左右結構「傷」",
+        leftPart: "傷 (shāng · L+R)",
+        rightPart: "心 (heart)",
+        emoji: "😭",
+        pinyin: "shāngxīn",
+        def: "心裡難過、悲傷。",
+        en: "sad",
+        example: "傷心的時候，有的人不說話。",
+        examplePinyin: "Shāngxīn de shíhou, yǒu de rén bù shuōhuà.",
+        optPinyin: "shāngxīn"
+      },
+      {
+        word: "臉紅",
+        simplified: "脸红",
+        structureType: "compound-lr",
+        structureLabel: "詞彙 · 臉(左右) + 紅(左右)",
+        leftPart: "臉 (liǎn · L+R)",
+        rightPart: "紅 (hóng · L+R)",
+        emoji: "😳",
+        pinyin: "liǎnhóng",
+        def: "臉上變紅。",
+        en: "blush / red face",
+        example: "生氣的時候，有的人會臉紅。",
+        examplePinyin: "Shēngqì de shíhou, yǒu de rén huì liǎnhóng.",
+        optPinyin: "liǎnhóng"
+      },
+      {
+        word: "大叫",
+        simplified: "大叫",
+        structureType: "compound-lr",
+        structureLabel: "詞彙 · 大(獨體) + 叫(左右)",
+        leftPart: "大 (big/loud)",
+        rightPart: "叫 (jiào · L+R)",
+        emoji: "🗣️",
+        pinyin: "dàjiào",
+        def: "大聲喊叫。",
+        en: "shout loudly",
+        example: "有的人還會生氣地大叫！",
+        examplePinyin: "Yǒu de rén hái huì shēngqì de dàjiào!",
+        optPinyin: "dàjiào"
+      },
+      {
+        word: "過去",
+        simplified: "过去",
+        structureType: "compound-tb",
+        structureLabel: "詞彙 · 過(半包圍) + 去(上下)",
+        leftPart: "過 (pass)",
+        rightPart: "去 (go)",
+        emoji: "🌈",
+        pinyin: "guòqù",
+        def: "經過、過去了。",
+        en: "pass by / go past",
+        example: "壞天氣會過去，壞心情也會過去！",
+        examplePinyin: "Huài tiānqì huì guòqù, huài xīnqíng yě huì guòqù!",
+        optPinyin: "guòqù"
+      }
     ];
 
     const REORDER_SENTENCES = [
-      { id: 1, structure: "一邊……一邊……", hint: "重組成一句描寫阿明安慰小美的句子：", chunks: ["好朋友阿明走過來，", "一邊輕輕安慰她，", "一邊拿出畫紙。", "心裡很溫暖。"] },
-      { id: 2, structure: "一起……", hint: "重組成一句邀請一起畫畫的句子：", chunks: ["過去的事就讓它過去吧，", "我們一起", "重新畫一張", "漂亮的圖畫！"] },
-      { id: 3, structure: "分工合作", hint: "重組成一句描寫全組合作的句子：", chunks: ["全組同學", "分工合作，", "順利完成了", "這份作品。"] },
-      { id: 4, structure: "遇到……就……", hint: "重組成一句關於互相幫忙的句子：", chunks: ["遇到不會的地方，", "大家都會", "主動幫忙，", "氣氛非常融洽。"] },
-      { id: 5, structure: "感謝與珍惜", hint: "重組成一句表達感謝與珍惜的句子：", chunks: ["小美非常感謝", "大家的陪伴，", "也懂得了", "分享與珍惜。"] },
-      { id: 6, structure: "不要……", hint: "重組成一句提醒不要傷心的句子：", chunks: ["遇到困難時，", "不要太傷心，", "冷靜想一想", "就能找到辦法。"] },
-      { id: 7, structure: "一起分享", hint: "重組成一句描寫分享快樂的句子：", chunks: ["圖畫完成後，", "全班一起分享作品，", "臉上都帶著", "開心的微笑。"] },
-      { id: 8, structure: "互相鼓勵", hint: "重組成一句描寫互相鼓勵的句子：", chunks: ["練習的時候，", "我們互相鼓勵，", "一起進步", "得很快。"] },
-      { id: 9, structure: "終於明白", hint: "重組成一句表示終於明白的句子：", chunks: ["經過老師仔細說明，", "我終於明白", "分享的重要", "道理了。"] },
-      { id: 10, structure: "懂得珍惜", hint: "重組成一句關於珍惜時間的句子：", chunks: ["時間很快過去，", "我們要懂得", "珍惜身邊", "的每一位朋友。"] },
-      { id: 11, structure: "傷心與安慰", hint: "重組成一句描寫安慰難過朋友的句子：", chunks: ["看到好朋友傷心，", "我輕輕拍拍他，", "給他一點", "溫暖的安慰。"] },
-      { id: 12, structure: "一起走回家", hint: "重組成一句放學後一起回家的句子：", chunks: ["放學後，", "我和好朋友一起", "走回家，", "路上聊得很開心。"] }
+      {
+        id: "r1",
+        target: "心情和天氣一樣。",
+        pinyin: "Xīnqíng hé tiānqì yíyàng.",
+        chunks: ["心情", "和天氣", "一樣。"]
+      },
+      {
+        id: "r2",
+        target: "有時好，有時壞。",
+        pinyin: "Yǒushí hǎo, yǒushí huài.",
+        chunks: ["有時好，", "有時壞。"]
+      },
+      {
+        id: "r3",
+        target: "我們有時高興，有時生氣，有時傷心。",
+        pinyin: "Wǒmen yǒushí gāoxìng, yǒushí shēngqì, yǒushí shāngxīn.",
+        chunks: ["我們", "有時高興，", "有時生氣，", "有時傷心。"]
+      },
+      {
+        id: "r4",
+        target: "高興的時候，有的人會大笑，",
+        pinyin: "Gāoxìng de shíhou, yǒu de rén huì dàxiào,",
+        chunks: ["高興的時候，", "有的人", "會大笑，"]
+      },
+      {
+        id: "r5",
+        target: "有的人會高興地跳起來！",
+        pinyin: "Yǒu de rén huì gāoxìng de tiào qǐlái!",
+        chunks: ["有的人", "會高興地", "跳起來！"]
+      },
+      {
+        id: "r6",
+        target: "生氣的時候，有的人會臉紅，",
+        pinyin: "Shēngqì de shíhou, yǒu de rén huì liǎnhóng,",
+        chunks: ["生氣的時候，", "有的人", "會臉紅，"]
+      },
+      {
+        id: "r7",
+        target: "有的人還會生氣地大叫！",
+        pinyin: "Yǒu de rén hái huì shēngqì de dàjiào!",
+        chunks: ["有的人", "還會", "生氣地", "大叫！"]
+      },
+      {
+        id: "r8",
+        target: "傷心的時候，有的人不說話，",
+        pinyin: "Shāngxīn de shíhou, yǒu de rén bù shuōhuà,",
+        chunks: ["傷心的時候，", "有的人", "不說話，"]
+      },
+      {
+        id: "r9",
+        target: "有的人會傷心地哭。",
+        pinyin: "Yǒu de rén huì shāngxīn de kū.",
+        chunks: ["有的人", "會傷心地", "哭。"]
+      },
+      {
+        id: "r10",
+        target: "壞天氣會過去……",
+        pinyin: "Huài tiānqì huì guòqù……",
+        chunks: ["壞天氣", "會過去", "……"]
+      },
+      {
+        id: "r11",
+        target: "壞心情也會過去！",
+        pinyin: "Huài xīnqíng yě huì guòqù!",
+        chunks: ["壞心情", "也會", "過去！"]
+      },
+      {
+        id: "r12",
+        target: "心情和天氣不一樣，心情有忄部。",
+        pinyin: "Xīnqíng hé tiānqì bù yíyàng, xīnqíng yǒu xīn bù.",
+        chunks: ["心情和天氣", "不一樣，", "心情有", "忄部。"]
+      },
+      {
+        id: "r13",
+        target: "洗臉和笑臉都有左右結構的臉字。",
+        pinyin: "Xǐliǎn hé xiàoliǎn dōu yǒu zuǒyòu jiégòu de liǎnzì.",
+        chunks: ["洗臉和笑臉", "都有", "左右結構的", "臉字。"]
+      },
+      {
+        id: "r14",
+        target: "傷心和受傷都是左右結構的傷字。",
+        pinyin: "Shāngxīn hé shòushāng dōu shì zuǒyòu jiégòu de shāngzì.",
+        chunks: ["傷心和受傷", "都是", "左右結構的", "傷字。"]
+      }
     ];
 
+    // 30 Questions across 3 Rounds of 10:
+    // - Round 1 (10 questions): Listen first -> 4 concise choice buttons (like photo)
+    // - Round 2 & Round 3 (20 questions): Reverse style (visual/word/fill-blank/emoji-aided mood prompts -> concise choices; when answered, ALL choices show Pinyin!)
+    // Note: Never test simplified vs traditional character pairs against each other in quiz options.
     const QUIZ_QUESTIONS = [
-      { id: 1, type: "詞彙填空 · Fill in Blank", prompt: "請選出正確的詞語填空：聽到好笑的事，大家忍不住____。", options: [{ text: "大笑", pinyin: "dà xiào", speak: "大笑" }, { text: "傷心", pinyin: "shāng xīn", speak: "傷心" }, { text: "過去", pinyin: "guò qù", speak: "過去" }, { text: "不說話", pinyin: "bù shuō huà", speak: "不說話" }], answerIndex: 0, explanation: "聽到好笑的事會忍不住「大笑」（dà xiào）；「傷心」（shāng xīn）是難過的意思。" },
-      { id: 2, type: "詞彙聽辨 · Listening & Vocab", prompt: "請聽普通話語音，選出你聽到的詞語：", listenText: "傷心", options: [{ text: "傷心", pinyin: "shāng xīn", speak: "傷心" }, { text: "開心", pinyin: "kāi xīn", speak: "開心" }, { text: "小心", pinyin: "xiǎo xīn", speak: "小心" }, { text: "放心", pinyin: "fàng xīn", speak: "放心" }], answerIndex: 0, explanation: "聽到的詞語是「傷心」（shāng xīn），表示心裡感到難過、悲傷。" },
-      { id: 3, type: "課文理解 · Comprehension", prompt: "小美一開始為什麼覺得很傷心？", options: [{ text: "不小心把圖畫弄髒了", pinyin: "bù xiǎo xīn bǎ tú huà nòng zāng le", speak: "不小心把圖畫弄髒了" }, { text: "忘記帶水壺", pinyin: "wàng jì dài shuǐ hú", speak: "忘記帶水壺" }, { text: "下雨不能出門", pinyin: "xià yǔ bù néng chū mén", speak: "下雨不能出門" }, { text: "肚子餓了", pinyin: "dù zi è le", speak: "肚子餓了" }], answerIndex: 0, explanation: "課文第一頁提到小美不小心把畫好的圖畫弄髒了，所以感到「傷心」（shāng xīn）。" },
-      { id: 4, type: "詞彙聽辨 · Listening & Vocab", prompt: "請聽普通話語音，選出你聽到的詞語：", listenText: "過去", options: [{ text: "現在", pinyin: "xiàn zài", speak: "現在" }, { text: "將來", pinyin: "jiāng lái", speak: "將來" }, { text: "過去", pinyin: "guò qù", speak: "過去" }, { text: "以前", pinyin: "yǐ qián", speak: "以前" }], answerIndex: 2, explanation: "聽到的詞語是「過去」（guò qù），指已經發生的時間或經過。" },
-      { id: 5, type: "詞彙填空 · Fill in Blank", prompt: "不要再想____不開心的事了，我們一起去公園玩吧！", options: [{ text: "過去", pinyin: "guò qù", speak: "過去" }, { text: "明天", pinyin: "míng tiān", speak: "明天" }, { text: "突然", pinyin: "tū rán", speak: "突然" }, { text: "努力", pinyin: "nǔ lì", speak: "努力" }], answerIndex: 0, explanation: "「過去」（guò qù）指已經過去的事，放眼現在更開心。" },
-      { id: 6, type: "詞彙聽辨 · Listening & Vocab", prompt: "請聽普通話語音，選出你聽到的詞語：", listenText: "一起", options: [{ text: "一起", pinyin: "yì qǐ", speak: "一起" }, { text: "一定", pinyin: "yí dìng", speak: "一定" }, { text: "一樣", pinyin: "yí yàng", speak: "一樣" }, { text: "以後", pinyin: "yǐ hòu", speak: "以後" }], answerIndex: 0, explanation: "聽到的詞語是「一起」（yì qǐ），意思是共同、一同。" },
-      { id: 7, type: "課文理解 · Comprehension", prompt: "阿明走過來時，做了什麼事幫助小美？", options: [{ text: "安慰她並拿出畫紙與彩筆", pinyin: "ān wèi tā bìng ná chū huà zhǐ yǔ cǎi bǐ", speak: "安慰她並拿出畫紙與彩筆" }, { text: "請她吃冰淇淋", pinyin: "qǐng tā chī bīng qí lín", speak: "請她吃冰淇淋" }, { text: "幫她掃地", pinyin: "bāng tā sǎo dì", speak: "幫她掃地" }, { text: "帶她去圖書館", pinyin: "dài tā qù tú shū guǎn", speak: "帶她去圖書館" }], answerIndex: 0, explanation: "阿明一邊「安慰」（ān wèi）小美，一邊拿出自己的畫紙和彩筆，邀請她一起重新畫。" },
-      { id: 8, type: "詞彙聽辨 · Listening & Vocab", prompt: "請聽普通話語音，選出你聽到的詞語：", listenText: "幫忙", options: [{ text: "幫忙", pinyin: "bāng máng", speak: "幫忙" }, { text: "聊天", pinyin: "liáo tiān", speak: "聊天" }, { text: "休息", pinyin: "xiū xi", speak: "休息" }, { text: "練習", pinyin: "liàn xí", speak: "練習" }], answerIndex: 0, explanation: "聽到的詞語是「幫忙」（bāng máng），意思是協助別人、提供幫助。" },
-      { id: 9, type: "詞彙填空 · Fill in Blank", prompt: "媽媽拿著很多東西，我趕快上前____。", options: [{ text: "幫忙", pinyin: "bāng máng", speak: "幫忙" }, { text: "傷心", pinyin: "shāng xīn", speak: "傷心" }, { text: "過去", pinyin: "guò qù", speak: "過去" }, { text: "忘記", pinyin: "wàng jì", speak: "忘記" }], answerIndex: 0, explanation: "看到家人拿很多東西，上前協助就是「幫忙」（bāng máng）。" },
-      { id: 10, type: "詞彙聽辨 · Listening & Vocab", prompt: "請聽普通話語音，選出你聽到的詞語：", listenText: "感謝", options: [{ text: "感謝", pinyin: "gǎn xiè", speak: "感謝" }, { text: "道歉", pinyin: "dào qiàn", speak: "道歉" }, { text: "歡迎", pinyin: "huān yíng", speak: "歡迎" }, { text: "祝福", pinyin: "zhù fú", speak: "祝福" }], answerIndex: 0, explanation: "聽到的詞語是「感謝」（gǎn xiè），表示對別人的幫助心存謝意。" },
-      // Round 2 (11-20)
-      { id: 11, type: "詞彙填空 · Fill in Blank", prompt: "同學借給我鉛筆，我誠心地向他說____。", options: [{ text: "感謝", pinyin: "gǎn xiè", speak: "感謝" }, { text: "傷心", pinyin: "shāng xīn", speak: "傷心" }, { text: "過去", pinyin: "guò qù", speak: "過去" }, { text: "生氣", pinyin: "shēng qì", speak: "生氣" }], answerIndex: 0, explanation: "別人借東西或幫忙時，應該說「感謝」（gǎn xiè）。" },
-      { id: 12, type: "詞彙聽辨 · Listening & Vocab", prompt: "請聽普通話語音，選出你聽到的詞語：", listenText: "安慰", options: [{ text: "安慰", pinyin: "ān wèi", speak: "安慰" }, { text: "傷心", pinyin: "shāng xīn", speak: "傷心" }, { text: "擔心", pinyin: "dān xīn", speak: "擔心" }, { text: "熱心", pinyin: "rè xīn", speak: "熱心" }], answerIndex: 0, explanation: "聽到的詞語是「安慰」（ān wèi），指用言語或行動讓難過的人平靜下來。" },
-      { id: 13, type: "課文理解 · Comprehension", prompt: "大家在畫圖時，遇到了不會的地方會怎麼做？", options: [{ text: "主動幫忙並互相鼓勵", pinyin: "zhǔ dòng bāng máng bìng hù xiāng gǔ lì", speak: "主動幫忙並互相鼓勵" }, { text: "把筆丟掉", pinyin: "bǎ bǐ diū diào", speak: "把筆丟掉" }, { text: "大聲吵架", pinyin: "dà shēng chǎo jià", speak: "大聲吵架" }, { text: "趴在桌上睡覺", pinyin: "pā zài zhuō shàng shuì jiào", speak: "趴在桌上睡覺" }], answerIndex: 0, explanation: "大家分工「合作」（hé zuò），遇到不會的地方會主動「幫忙」（bāng máng）與「鼓勵」（gǔ lì）。" },
-      { id: 14, type: "詞彙填空 · Fill in Blank", prompt: "昨天的考試已經____了，今天專心準備新的功課。", options: [{ text: "過去", pinyin: "guò qù", speak: "過去" }, { text: "開始", pinyin: "kāi shǐ", speak: "開始" }, { text: "準備", pinyin: "zhǔn bèi", speak: "準備" }, { text: "決定", pinyin: "jué dìng", speak: "決定" }], answerIndex: 0, explanation: "「過去」（guò qù）表示已經結束或流逝的時間。" },
-      { id: 15, type: "詞彙聽辨 · Listening & Vocab", prompt: "請聽普通話語音，選出你聽到的詞語：", listenText: "分享", options: [{ text: "分享", pinyin: "fēn xiǎng", speak: "分享" }, { text: "傷心", pinyin: "shāng xīn", speak: "傷心" }, { text: "交換", pinyin: "jiāo huàn", speak: "交換" }, { text: "參加", pinyin: "cān jiā", speak: "參加" }], answerIndex: 0, explanation: "聽到的詞語是「分享」（fēn xiǎng），意思是把好東西或快樂與他人一起享受。" },
-      { id: 16, type: "詞彙填空 · Fill in Blank", prompt: "大家把好吃的水果拿出來____，氣氛非常愉快。", options: [{ text: "分享", pinyin: "fēn xiǎng", speak: "分享" }, { text: "傷心", pinyin: "shāng xīn", speak: "傷心" }, { text: "害怕", pinyin: "hài pà", speak: "害怕" }, { text: "抱怨", pinyin: "bào yuàn", speak: "抱怨" }], answerIndex: 0, explanation: "把好東西和大家一起享用叫做「分享」（fēn xiǎng）。" },
-      { id: 17, type: "詞彙聽辨 · Listening & Vocab", prompt: "請聽普通話語音，選出你聽到的詞語：", listenText: "鼓勵", options: [{ text: "鼓勵", pinyin: "gǔ lì", speak: "鼓勵" }, { text: "傷心", pinyin: "shāng xīn", speak: "傷心" }, { text: "批評", pinyin: "pī píng", speak: "批評" }, { text: "提醒", pinyin: "tí xǐng", speak: "提醒" }], answerIndex: 0, explanation: "聽到的詞語是「鼓勵」（gǔ lì），意思是激發信心、支持他人往前走。" },
-      { id: 18, type: "詞彙填空 · Fill in Blank", prompt: "比賽前，老師和同學都給我很多____，讓我更有信心。", options: [{ text: "鼓勵", pinyin: "gǔ lì", speak: "鼓勵" }, { text: "傷心", pinyin: "shāng xīn", speak: "傷心" }, { text: "過去", pinyin: "guò qù", speak: "過去" }, { text: "後悔", pinyin: "hòu huǐ", speak: "後悔" }], answerIndex: 0, explanation: "給予支持與信心是「鼓勵」（gǔ lì）。" },
-      { id: 19, type: "課文理解 · Comprehension", prompt: "圖畫完成後，全班一起做什麼事？", options: [{ text: "一起分享作品", pinyin: "yì qǐ fēn xiǎng zuò pǐn", speak: "一起分享作品" }, { text: "把畫藏起來", pinyin: "bǎ huà cáng qǐ lái", speak: "把畫藏起來" }, { text: "立刻放學跑走", pinyin: "lì kè fàng xué pǎo zǒu", speak: "立刻放學跑走" }, { text: "不說話", pinyin: "bù shuō huà", speak: "不說話" }], answerIndex: 0, explanation: "課文最後提到圖畫完成後，全班一起「分享」（fēn xiǎng）作品，大家都很開心。" },
-      { id: 20, type: "詞彙聽辨 · Listening & Vocab", prompt: "請聽普通話語音，選出你聽到的詞語：", listenText: "合作", options: [{ text: "合作", pinyin: "hé zuò", speak: "合作" }, { text: "傷心", pinyin: "shāng xīn", speak: "傷心" }, { text: "過去", pinyin: "guò qù", speak: "過去" }, { text: "比賽", pinyin: "bǐ sài", speak: "比賽" }], answerIndex: 0, explanation: "聽到的詞語是「合作」（hé zuò），意思是大家分工配合完成任務。" },
-      // Round 3 (21-30)
-      { id: 21, type: "詞彙填空 · Fill in Blank", prompt: "全組同學互相____，終於順利完成了這份報告。", options: [{ text: "合作", pinyin: "hé zuò", speak: "合作" }, { text: "傷心", pinyin: "shāng xīn", speak: "傷心" }, { text: "過去", pinyin: "guò qù", speak: "過去" }, { text: "爭吵", pinyin: "zhēng chǎo", speak: "爭吵" }], answerIndex: 0, explanation: "大家一起配合完成工作就是「合作」（hé zuò）。" },
-      { id: 22, type: "詞彙聽辨 · Listening & Vocab", prompt: "請聽普通話語音，選出你聽到的詞語：", listenText: "珍惜", options: [{ text: "珍惜", pinyin: "zhēn xī", speak: "珍惜" }, { text: "傷心", pinyin: "shāng xīn", speak: "傷心" }, { text: "過去", pinyin: "guò qù", speak: "過去" }, { text: "浪費", pinyin: "làng fèi", speak: "浪費" }], answerIndex: 0, explanation: "聽到的詞語是「珍惜」（zhēn xī），意思是愛惜、重視人或事物。" },
-      { id: 23, type: "詞彙填空 · Fill in Blank", prompt: "時間一去不復返，我們要懂得____每一天。", options: [{ text: "珍惜", pinyin: "zhēn xī", speak: "珍惜" }, { text: "傷心", pinyin: "shāng xīn", speak: "傷心" }, { text: "忘記", pinyin: "wàng jì", speak: "忘記" }, { text: "放棄", pinyin: "fàng qì", speak: "放棄" }], answerIndex: 0, explanation: "愛惜時間、好好把握當下是「珍惜」（zhēn xī）。" },
-      { id: 24, type: "課文理解 · Comprehension", prompt: "這個故事主要想告訴我們什麼道理？", options: [{ text: "懂得安慰、幫忙、分享與珍惜", pinyin: "dǒng de ān wèi bāng máng fēn xiǎng yǔ zhēn xī", speak: "懂得安慰幫忙分享與珍惜" }, { text: "畫畫不能用彩筆", pinyin: "huà huà bù néng yòng cǎi bǐ", speak: "畫畫不能用彩筆" }, { text: "遇到問題要自己躲起來", pinyin: "yù dào wèn tí yào zì jǐ duǒ qǐ lái", speak: "遇到問題要自己躲起來" }, { text: "不需要朋友", pinyin: "bù xū yào péng yǒu", speak: "不需要朋友" }], answerIndex: 0, explanation: "故事呈現了朋友間的「安慰」（ān wèi）、「幫忙」（bāng máng）、「分享」（fēn xiǎng）與「珍惜」（zhēn xī）。" },
-      { id: 25, type: "詞彙聽辨 · Listening & Vocab", prompt: "請聽普通話語音，選出你聽到的詞語：", listenText: "明白", options: [{ text: "明白", pinyin: "míng bai", speak: "明白" }, { text: "傷心", pinyin: "shāng xīn", speak: "傷心" }, { text: "過去", pinyin: "guò qù", speak: "過去" }, { text: "糊塗", pinyin: "hú tu", speak: "糊塗" }], answerIndex: 0, explanation: "聽到的詞語是「明白」（míng bai），意思是清楚、懂得。" },
-      { id: 26, type: "詞彙填空 · Fill in Blank", prompt: "經過老師仔細說明，我終於____這題的意思了。", options: [{ text: "明白", pinyin: "míng bai", speak: "明白" }, { text: "傷心", pinyin: "shāng xīn", speak: "傷心" }, { text: "過去", pinyin: "guò qù", speak: "過去" }, { text: "離開", pinyin: "lí kāi", speak: "離開" }], answerIndex: 0, explanation: "聽懂了道理或說明就是「明白」（míng bai）。" },
-      { id: 27, type: "詞彙填空 · Fill in Blank", prompt: "那些____的小煩惱，現在回想起來已經沒關係了。", options: [{ text: "過去", pinyin: "guò qù", speak: "過去" }, { text: "傷心", pinyin: "shāng xīn", speak: "傷心" }, { text: "現在", pinyin: "xiàn zài", speak: "現在" }, { text: "未來", pinyin: "wèi lái", speak: "未來" }], answerIndex: 0, explanation: "指已經發生的事用「過去」（guò qù）。" },
-      { id: 28, type: "詞彙聽辨 · Listening & Vocab", prompt: "請聽普通話語音，選出你聽到的詞語：", listenText: "微笑", options: [{ text: "微笑", pinyin: "wēi xiào", speak: "微笑" }, { text: "傷心", pinyin: "shāng xīn", speak: "傷心" }, { text: "大哭", pinyin: "dà kū", speak: "大哭" }, { text: "生氣", pinyin: "shēng qì", speak: "生氣" }], answerIndex: 0, explanation: "聽到的詞語是「微笑」（wēi xiào），表示露出親切、溫和的笑容。" },
-      { id: 29, type: "詞彙填空 · Fill in Blank", prompt: "他對大家露出溫暖的____，讓人覺得很親切。", options: [{ text: "微笑", pinyin: "wēi xiào", speak: "微笑" }, { text: "傷心", pinyin: "shāng xīn", speak: "傷心" }, { text: "過去", pinyin: "guò qù", speak: "過去" }, { text: "煩惱", pinyin: "fán nǎo", speak: "煩惱" }], answerIndex: 0, explanation: "親切溫和的笑容是「微笑」（wēi xiào）。" },
-      { id: 30, type: "詞彙填空 · Fill in Blank", prompt: "雖然一開始有點____，但有朋友陪伴，我很快就振作起來了。", options: [{ text: "傷心", pinyin: "shāng xīn", speak: "傷心" }, { text: "過去", pinyin: "guò qù", speak: "過去" }, { text: "驕傲", pinyin: "jiāo ào", speak: "驕傲" }, { text: "吵鬧", pinyin: "chǎo nào", speak: "吵鬧" }], answerIndex: 0, explanation: "遇到難過的事會「傷心」（shāng xīn），有朋友陪伴就能重新振作。" }
+      // ROUND 1 (Q1 - Q10): AUDIO-FIRST / LISTEN & CHOOSE WORD
+      {
+        round: 1,
+        mode: "listen_word",
+        type: "聽音選詞 · Listen & Choose Word",
+        prompt: "聽一聽詞彙發音，選出正確的詞語：",
+        speakPrompt: "聽一聽，哪一個詞語是：傷心？",
+        audioText: "傷心",
+        options: [
+          { label: "傷心", pinyin: "shāngxīn" },
+          { label: "高興", pinyin: "gāoxìng" },
+          { label: "生氣", pinyin: "shēngqì" },
+          { label: "天氣", pinyin: "tiānqì" }
+        ],
+        answer: "傷心",
+        explanation: "聽到的詞語是「傷心」（shāngxīn），意思是難過 😭。"
+      },
+      {
+        round: 1,
+        mode: "listen_word",
+        type: "聽音選詞 · Listen & Choose Word",
+        prompt: "聽一聽詞彙發音，選出正確的詞語：",
+        speakPrompt: "聽一聽，哪一個詞語是：臉紅？",
+        audioText: "臉紅",
+        options: [
+          { label: "大叫", pinyin: "dàjiào" },
+          { label: "臉紅", pinyin: "liǎnhóng" },
+          { label: "過去", pinyin: "guòqù" },
+          { label: "心情", pinyin: "xīnqíng" }
+        ],
+        answer: "臉紅",
+        explanation: "聽到的詞語是「臉紅」（liǎnhóng），生氣時有人會臉紅 😳。"
+      },
+      {
+        round: 1,
+        mode: "listen_word",
+        type: "聽音選詞 · Listen & Choose Word",
+        prompt: "聽一聽詞彙發音，選出正確的詞語：",
+        speakPrompt: "聽一聽，哪一個詞語是：高興？",
+        audioText: "高興",
+        options: [
+          { label: "生氣", pinyin: "shēngqì" },
+          { label: "傷心", pinyin: "shāngxīn" },
+          { label: "高興", pinyin: "gāoxìng" },
+          { label: "洗臉", pinyin: "xǐliǎn" }
+        ],
+        answer: "高興",
+        explanation: "聽到的詞語是「高興」（gāoxìng），意思是開心 😄。"
+      },
+      {
+        round: 1,
+        mode: "listen_word",
+        type: "聽音選詞 · Listen & Choose Word",
+        prompt: "聽一聽詞彙發音，選出正確的詞語：",
+        speakPrompt: "聽一聽，哪一個詞語是：大叫？",
+        audioText: "大叫",
+        options: [
+          { label: "大叫", pinyin: "dàjiào" },
+          { label: "大笑", pinyin: "dàxiào" },
+          { label: "過去", pinyin: "guòqù" },
+          { label: "事情", pinyin: "shìqing" }
+        ],
+        answer: "大叫",
+        explanation: "聽到的詞語是「大叫」（dàjiào），指大聲喊叫 📢。"
+      },
+      {
+        round: 1,
+        mode: "listen_word",
+        type: "聽音選詞 · Listen & Choose Word",
+        prompt: "聽一聽詞彙發音，選出正確的詞語：",
+        speakPrompt: "聽一聽，哪一個詞語是：心情？",
+        audioText: "心情",
+        options: [
+          { label: "天氣", pinyin: "tiānqì" },
+          { label: "心情", pinyin: "xīnqíng" },
+          { label: "笑臉", pinyin: "xiàoliǎn" },
+          { label: "跳起來", pinyin: "tiào qǐlái" }
+        ],
+        answer: "心情",
+        explanation: "聽到的詞語是「心情」（xīnqíng），心情像天氣一樣 🌤️。"
+      },
+      {
+        round: 1,
+        mode: "listen_word",
+        type: "聽音選詞 · Listen & Choose Word",
+        prompt: "聽一聽詞彙發音，選出正確的詞語：",
+        speakPrompt: "聽一聽，哪一個詞語是：天氣？",
+        audioText: "天氣",
+        options: [
+          { label: "過去", pinyin: "guòqù" },
+          { label: "生氣", pinyin: "shēngqì" },
+          { label: "天氣", pinyin: "tiānqì" },
+          { label: "傷心", pinyin: "shāngxīn" }
+        ],
+        answer: "天氣",
+        explanation: "聽到的詞語是「天氣」（tiānqì），晴天或下雨都是天氣 ⛅。"
+      },
+      {
+        round: 1,
+        mode: "listen_word",
+        type: "聽音選詞 · Listen & Choose Word",
+        prompt: "聽一聽詞彙發音，選出正確的詞語：",
+        speakPrompt: "聽一聽，哪一個詞語是：過去？",
+        audioText: "過去",
+        options: [
+          { label: "過去", pinyin: "guòqù" },
+          { label: "高興", pinyin: "gāoxìng" },
+          { label: "臉紅", pinyin: "liǎnhóng" },
+          { label: "不說話", pinyin: "bù shuōhuà" }
+        ],
+        answer: "過去",
+        explanation: "聽到的詞語是「過去」（guòqù），壞心情也會過去 🌈。"
+      },
+      {
+        round: 1,
+        mode: "listen_word",
+        type: "聽音選詞 · Listen & Choose Word",
+        prompt: "聽一聽詞彙發音，選出正確的詞語：",
+        speakPrompt: "聽一聽，哪一個詞語是：生氣？",
+        audioText: "生氣",
+        options: [
+          { label: "傷心", pinyin: "shāngxīn" },
+          { label: "高興", pinyin: "gāoxìng" },
+          { label: "生氣", pinyin: "shēngqì" },
+          { label: "笑臉", pinyin: "xiàoliǎn" }
+        ],
+        answer: "生氣",
+        explanation: "聽到的詞語是「生氣」（shēngqì），意思是發怒 😠。"
+      },
+      {
+        round: 1,
+        mode: "listen_word",
+        type: "聽音選詞 · Listen & Choose Word",
+        prompt: "聽一聽詞彙發音，選出正確的詞語：",
+        speakPrompt: "聽一聽，哪一個詞語是：洗臉？",
+        audioText: "洗臉",
+        options: [
+          { label: "洗臉", pinyin: "xǐliǎn" },
+          { label: "大叫", pinyin: "dàjiào" },
+          { label: "過去", pinyin: "guòqù" },
+          { label: "天氣", pinyin: "tiānqì" }
+        ],
+        answer: "洗臉",
+        explanation: "聽到的詞語是「洗臉」（xǐliǎn），早上洗臉讓臉乾淨 🧼。"
+      },
+      {
+        round: 1,
+        mode: "listen_word",
+        type: "聽音選詞 · Listen & Choose Word",
+        prompt: "聽一聽詞彙發音，選出正確的詞語：",
+        speakPrompt: "聽一聽，哪一個詞語是：大笑？",
+        audioText: "大笑",
+        options: [
+          { label: "大笑", pinyin: "dàxiào" },
+          { label: "傷心", pinyin: "shāngxīn" },
+          { label: "臉紅", pinyin: "liǎnhóng" },
+          { label: "心情", pinyin: "xīnqíng" }
+        ],
+        answer: "大笑",
+        explanation: "聽到的詞語是「大笑」（dàxiào），高興時會大笑 😄。"
+      },
+
+      // ROUND 2 (Q11 - Q20): GIVE PINYIN -> CHOOSE WORD & GIVE WORD -> CHOOSE PINYIN & EMOJI MOODS
+      {
+        round: 2,
+        mode: "pinyin_to_word",
+        type: "看拼音選詞 · Pinyin → Word",
+        prompt: "拼音是「gāoxìng」，選出正確的詞語：",
+        speakPrompt: "拼音是 gāoxìng，哪一個詞語是高興？",
+        audioText: "高興",
+        options: [
+          { label: "高興", pinyin: "gāoxìng" },
+          { label: "傷心", pinyin: "shāngxīn" },
+          { label: "生氣", pinyin: "shēngqì" },
+          { label: "過去", pinyin: "guòqù" }
+        ],
+        answer: "高興",
+        explanation: "「gāoxìng」對應的詞語是「高興」（😄 開心）。"
+      },
+      {
+        round: 2,
+        mode: "word_to_pinyin",
+        type: "看詞選拼音 · Word → Pinyin",
+        prompt: "詞語是「傷心」😭，選出正確的拼音：",
+        speakPrompt: "詞語是傷心，哪一個拼音是 shāngxīn？",
+        audioText: "傷心",
+        options: [
+          { label: "shāngxīn", pinyin: "傷心" },
+          { label: "shēngqì", pinyin: "生氣" },
+          { label: "gāoxìng", pinyin: "高興" },
+          { label: "liǎnhóng", pinyin: "臉紅" }
+        ],
+        answer: "shāngxīn",
+        explanation: "「傷心」的拼音是「shāngxīn」😭。"
+      },
+      {
+        round: 2,
+        mode: "pinyin_to_word",
+        type: "看拼音選詞 · Pinyin → Word",
+        prompt: "拼音是「liǎnhóng」，選出正確的詞語：",
+        speakPrompt: "拼音是 liǎnhóng，哪一個詞語是臉紅？",
+        audioText: "臉紅",
+        options: [
+          { label: "大叫", pinyin: "dàjiào" },
+          { label: "臉紅", pinyin: "liǎnhóng" },
+          { label: "天氣", pinyin: "tiānqì" },
+          { label: "大笑", pinyin: "dàxiào" }
+        ],
+        answer: "臉紅",
+        explanation: "「liǎnhóng」對應的詞語是「臉紅」（😳）。"
+      },
+      {
+        round: 2,
+        mode: "word_to_pinyin",
+        type: "看詞選拼音 · Word → Pinyin",
+        prompt: "詞語是「生氣」😠，選出正確的拼音：",
+        speakPrompt: "詞語是生氣，哪一個拼音是 shēngqì？",
+        audioText: "生氣",
+        options: [
+          { label: "shēngqì", pinyin: "生氣" },
+          { label: "shāngxīn", pinyin: "傷心" },
+          { label: "xīnqíng", pinyin: "心情" },
+          { label: "guòqù", pinyin: "過去" }
+        ],
+        answer: "shēngqì",
+        explanation: "「生氣」的拼音是「shēngqì」😠。"
+      },
+      {
+        round: 2,
+        mode: "pinyin_to_word",
+        type: "看拼音選詞 · Pinyin → Word",
+        prompt: "拼音是「dàjiào」，選出正確的詞語：",
+        speakPrompt: "拼音是 dàjiào，哪一個詞語是大叫？",
+        audioText: "大叫",
+        options: [
+          { label: "大叫", pinyin: "dàjiào" },
+          { label: "大笑", pinyin: "dàxiào" },
+          { label: "洗臉", pinyin: "xǐliǎn" },
+          { label: "心情", pinyin: "xīnqíng" }
+        ],
+        answer: "大叫",
+        explanation: "「dàjiào」對應的詞語是「大叫」（📢）。"
+      },
+      {
+        round: 2,
+        mode: "word_to_pinyin",
+        type: "看詞選拼音 · Word → Pinyin",
+        prompt: "詞語是「心情」🌤️，選出正確的拼音：",
+        speakPrompt: "詞語是心情，哪一個拼音是 xīnqíng？",
+        audioText: "心情",
+        options: [
+          { label: "tiānqì", pinyin: "天氣" },
+          { label: "xīnqíng", pinyin: "心情" },
+          { label: "gāoxìng", pinyin: "高興" },
+          { label: "dàjiào", pinyin: "大叫" }
+        ],
+        answer: "xīnqíng",
+        explanation: "「心情」的拼音是「xīnqíng」🌤️。"
+      },
+      {
+        round: 2,
+        mode: "pinyin_to_word",
+        type: "看拼音選詞 · Pinyin → Word",
+        prompt: "拼音是「tiānqì」，選出正確的詞語：",
+        speakPrompt: "拼音是 tiānqì，哪一個詞語是天氣？",
+        audioText: "天氣",
+        options: [
+          { label: "心情", pinyin: "xīnqíng" },
+          { label: "天氣", pinyin: "tiānqì" },
+          { label: "過去", pinyin: "guòqù" },
+          { label: "傷心", pinyin: "shāngxīn" }
+        ],
+        answer: "天氣",
+        explanation: "「tiānqì」對應的詞語是「天氣」（⛅）。"
+      },
+      {
+        round: 2,
+        mode: "word_to_pinyin",
+        type: "看詞選拼音 · Word → Pinyin",
+        prompt: "詞語是「過去」🌈，選出正確的拼音：",
+        speakPrompt: "詞語是過去，哪一個拼音是 guòqù？",
+        audioText: "過去",
+        options: [
+          { label: "guòqù", pinyin: "過去" },
+          { label: "liǎnhóng", pinyin: "臉紅" },
+          { label: "shēngqì", pinyin: "生氣" },
+          { label: "xǐliǎn", pinyin: "洗臉" }
+        ],
+        answer: "guòqù",
+        explanation: "「過去」的拼音是「guòqù」🌈。"
+      },
+      {
+        round: 2,
+        mode: "emoji_mood",
+        type: "心情小幫手 · Emoji Mood",
+        prompt: "課文中提到我們有時會有哪三種心情？（😄 😠 😭）",
+        speakPrompt: "課文中提到我們有時會有哪三種心情？高興、生氣、傷心。",
+        audioText: "我們有時高興，有時生氣，有時傷心。",
+        options: [
+          { label: "😄 高興、😠 生氣、😭 傷心", pinyin: "gāoxìng, shēngqì, shāngxīn" },
+          { label: "😄 開心、😎 帥氣、😴 想睡", pinyin: "kāixīn, shuàiqì, xiǎng shuì" },
+          { label: "😠 生氣、😷 生病、🏃 跑步", pinyin: "shēngqì, shēngbìng, pǎobù" },
+          { label: "😭 哭泣、🌧️ 下雨、☀️ 晴天", pinyin: "kūqì, xiàyǔ, qíngtiān" }
+        ],
+        answer: "😄 高興、😠 生氣、😭 傷心",
+        explanation: "課文提到三種心情：😄 高興、😠 生氣、😭 傷心。"
+      },
+      {
+        round: 2,
+        mode: "fill_blank",
+        type: "詞彙填空 · Fill in Blank",
+        prompt: "請選出正確的詞語填空：早上起床後，我會先去____，讓臉乾乾淨淨。",
+        speakPrompt: "早上起床後，我會先去洗臉，讓臉乾乾淨淨。答案是哪一個詞語？",
+        audioText: "早上起床後，我會先去洗臉，讓臉乾乾淨淨。",
+        options: [
+          { label: "洗臉", pinyin: "xǐliǎn" },
+          { label: "大叫", pinyin: "dàjiào" },
+          { label: "過去", pinyin: "guòqù" },
+          { label: "天氣", pinyin: "tiānqì" }
+        ],
+        answer: "洗臉",
+        explanation: "早上起床先去「洗臉」（xǐliǎn），讓臉乾乾淨淨。"
+      },
+
+      // ROUND 3 (Q21 - Q30): READ MEANING -> CHOOSE WORD & READ SENTENCE -> CHOOSE WORD
+      {
+        round: 3,
+        mode: "meaning_to_word",
+        type: "聽意思選詞 · Meaning → Word",
+        prompt: "意思：「心裡覺得難過、想哭 😭」，選出正確的詞語：",
+        speakPrompt: "心裡覺得難過、想哭，是哪一個詞語？",
+        audioText: "心裡覺得難過、想哭。",
+        options: [
+          { label: "傷心", pinyin: "shāngxīn" },
+          { label: "高興", pinyin: "gāoxìng" },
+          { label: "大笑", pinyin: "dàxiào" },
+          { label: "天氣", pinyin: "tiānqì" }
+        ],
+        answer: "傷心",
+        explanation: "「心裡難過、想哭」是「傷心」（shāngxīn）😭。"
+      },
+      {
+        round: 3,
+        mode: "meaning_to_word",
+        type: "聽意思選詞 · Meaning → Word",
+        prompt: "意思：「心裡覺得開心、快樂 😄」，選出正確的詞語：",
+        speakPrompt: "心裡覺得開心、快樂，是哪一個詞語？",
+        audioText: "心裡覺得開心、快樂。",
+        options: [
+          { label: "生氣", pinyin: "shēngqì" },
+          { label: "傷心", pinyin: "shāngxīn" },
+          { label: "高興", pinyin: "gāoxìng" },
+          { label: "過去", pinyin: "guòqù" }
+        ],
+        answer: "高興",
+        explanation: "「心裡開心、快樂」是「高興」（gāoxìng）😄。"
+      },
+      {
+        round: 3,
+        mode: "meaning_to_word",
+        type: "聽意思選詞 · Meaning → Word",
+        prompt: "意思：「很大聲地喊出來 📢」，選出正確的詞語：",
+        speakPrompt: "很大聲地喊出來，是哪一個詞語？",
+        audioText: "很大聲地喊出來。",
+        options: [
+          { label: "大叫", pinyin: "dàjiào" },
+          { label: "洗臉", pinyin: "xǐliǎn" },
+          { label: "心情", pinyin: "xīnqíng" },
+          { label: "過去", pinyin: "guòqù" }
+        ],
+        answer: "大叫",
+        explanation: "「很大聲地喊出來」是「大叫」（dàjiào）📢。"
+      },
+      {
+        round: 3,
+        mode: "meaning_to_word",
+        type: "聽意思選詞 · Meaning → Word",
+        prompt: "意思：「臉上變紅紅的 😳」，選出正確的詞語：",
+        speakPrompt: "臉上變紅紅的，是哪一個詞語？",
+        audioText: "臉上變紅紅的。",
+        options: [
+          { label: "臉紅", pinyin: "liǎnhóng" },
+          { label: "大笑", pinyin: "dàxiào" },
+          { label: "天氣", pinyin: "tiānqì" },
+          { label: "高興", pinyin: "gāoxìng" }
+        ],
+        answer: "臉紅",
+        explanation: "「臉上變紅紅的」是「臉紅」（liǎnhóng）😳。"
+      },
+      {
+        round: 3,
+        mode: "sentence_to_word",
+        type: "聽句子選詞 · Sentence → Word",
+        prompt: "聽句子：「高興的時候，有的人會＿＿＿！」選出句中詞語：",
+        speakPrompt: "高興的時候，有的人會大笑！選出句中的詞語。",
+        audioText: "高興的時候，有的人會大笑！",
+        options: [
+          { label: "大笑", pinyin: "dàxiào" },
+          { label: "大叫", pinyin: "dàjiào" },
+          { label: "洗臉", pinyin: "xǐliǎn" },
+          { label: "過去", pinyin: "guòqù" }
+        ],
+        answer: "大笑",
+        explanation: "句子說：「高興的時候，有的人會大笑！」"
+      },
+      {
+        round: 3,
+        mode: "sentence_to_word",
+        type: "聽句子選詞 · Sentence → Word",
+        prompt: "聽句子：「生氣的時候，有的人會＿＿＿！」選出句中詞語：",
+        speakPrompt: "生氣的時候，有的人會臉紅！選出句中的詞語。",
+        audioText: "生氣的時候，有的人會臉紅！",
+        options: [
+          { label: "臉紅", pinyin: "liǎnhóng" },
+          { label: "大笑", pinyin: "dàxiào" },
+          { label: "天氣", pinyin: "tiānqì" },
+          { label: "高興", pinyin: "gāoxìng" }
+        ],
+        answer: "臉紅",
+        explanation: "句子說：「生氣的時候，有的人會臉紅！」"
+      },
+      {
+        round: 3,
+        mode: "sentence_to_word",
+        type: "聽句子選詞 · Sentence → Word",
+        prompt: "聽句子：「生氣的時候，有的人還會生氣地＿＿＿！」選出句中詞語：",
+        speakPrompt: "生氣的時候，有的人還會生氣地大叫！選出句中的詞語。",
+        audioText: "生氣的時候，有的人還會生氣地大叫！",
+        options: [
+          { label: "大叫", pinyin: "dàjiào" },
+          { label: "洗臉", pinyin: "xǐliǎn" },
+          { label: "心情", pinyin: "xīnqíng" },
+          { label: "過去", pinyin: "guòqù" }
+        ],
+        answer: "大叫",
+        explanation: "句子說：「生氣的時候，有的人還會生氣地大叫！」"
+      },
+      {
+        round: 3,
+        mode: "sentence_to_word",
+        type: "聽句子選詞 · Sentence → Word",
+        prompt: "聽句子：「傷心的時候，有的人會＿＿＿地哭。」選出句中詞語：",
+        speakPrompt: "傷心的時候，有的人會傷心地哭。選出句中的詞語。",
+        audioText: "傷心的時候，有的人會傷心地哭。",
+        options: [
+          { label: "傷心", pinyin: "shāngxīn" },
+          { label: "高興", pinyin: "gāoxìng" },
+          { label: "生氣", pinyin: "shēngqì" },
+          { label: "天氣", pinyin: "tiānqì" }
+        ],
+        answer: "傷心",
+        explanation: "句子說：「傷心的時候，有的人會傷心地哭。」"
+      },
+      {
+        round: 3,
+        mode: "sentence_to_word",
+        type: "聽句子選詞 · Sentence → Word",
+        prompt: "聽句子：「壞天氣會過去……壞＿＿＿也會過去！」選出句中詞語：",
+        speakPrompt: "壞天氣會過去……壞心情也會過去！選出句中的詞語。",
+        audioText: "壞天氣會過去……壞心情也會過去！",
+        options: [
+          { label: "心情", pinyin: "xīnqíng" },
+          { label: "天氣", pinyin: "tiānqì" },
+          { label: "洗臉", pinyin: "xǐliǎn" },
+          { label: "大笑", pinyin: "dàxiào" }
+        ],
+        answer: "心情",
+        explanation: "句子說：「壞天氣會過去……壞心情也會過去！」"
+      },
+      {
+        round: 3,
+        mode: "sentence_to_word",
+        type: "聽句子選詞 · Sentence → Word",
+        prompt: "聽句子：「心情和＿＿＿一樣，有時好，有時壞。」選出句中詞語：",
+        speakPrompt: "心情和天氣一樣，有時好，有時壞。選出句中的詞語。",
+        audioText: "心情和天氣一樣，有時好，有時壞。",
+        options: [
+          { label: "天氣", pinyin: "tiānqì" },
+          { label: "心情", pinyin: "xīnqíng" },
+          { label: "傷心", pinyin: "shāngxīn" },
+          { label: "大叫", pinyin: "dàjiào" }
+        ],
+        answer: "天氣",
+        explanation: "句子說：「心情和天氣一樣，有時好，有時壞。」"
+      }
     ];
 
     // =========================================================================
-    // 3. STATE & PERSISTENCE
+    // STATE & PERSISTENCE (Includes Parent Dashboard Metrics)
     // =========================================================================
-    let storyPageIdx = 0;
-    let showEnglish = true;
-    let fullTextMode = false;
-    let autoPlayActive = false;
+    const STORAGE_KEY = "hazel_chinese_our_feelings_v2";
 
-    let cardIdx = 0;
-    let cardFlipped = false;
+    let state = {
+      tab: "story",
+      rate: 0.9,
+      storyPage: 0,
+      fullTextMode: false,
+      showEnglish: true,
+      autoPlaying: false,
+      activeKeyword: null,
+      vocabMode: "card",
+      cardIndex: 0,
+      cardFlipped: false,
+      reorderIndex: 0,
+      reorderPicked: [],
+      reorderChecked: null,
+      quizRound: 1,
+      quizIndexInRound: 0,
+      quizSelected: null,
+      quizScore: 0,
+      quizAttempts: 0,
+      quizAnsweredIds: [],
+      reorderAttempts: 0,
+      reorderCorrectCount: 0,
+      lastSessionAt: null,
+      missedItems: []
+    };
 
-    let reorderIdx = 0;
-    let selectedChunkIndices = [];
-    let shuffledBankIndices = [];
-    let reorderChecked = false;
-
-    let currentRound = 1;
-    let indexInRound = 0;
-    let score = 0;
-    let answeredCurrent = false;
-
-    let missedItems = loadMissed();
-
-    function loadMissed() {
+    function loadSavedState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        return raw ? JSON.parse(raw) : [];
-      } catch (e) {
-        return [];
-      }
-    }
-
-    function saveMissed() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(missedItems));
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (!parsed || typeof parsed !== "object") return;
+        if (Array.isArray(parsed.missedItems)) state.missedItems = parsed.missedItems;
+        if (typeof parsed.rate === "number") state.rate = parsed.rate;
+        if (typeof parsed.quizScore === "number") state.quizScore = parsed.quizScore;
+        if (typeof parsed.quizAttempts === "number") state.quizAttempts = parsed.quizAttempts;
+        if (Array.isArray(parsed.quizAnsweredIds)) state.quizAnsweredIds = parsed.quizAnsweredIds;
+        if (typeof parsed.reorderAttempts === "number") state.reorderAttempts = parsed.reorderAttempts;
+        if (typeof parsed.reorderCorrectCount === "number") state.reorderCorrectCount = parsed.reorderCorrectCount;
+        if (typeof parsed.lastSessionAt === "string") state.lastSessionAt = parsed.lastSessionAt;
       } catch (e) {}
-      updateBadges();
     }
 
-    function updateBadges() {
-      document.getElementById("vocabCountNav").textContent = String(VOCAB_DATA.length);
-      document.getElementById("reorderCountNav").textContent = String(REORDER_SENTENCES.length);
-      document.getElementById("missedCountNav").textContent = String(missedItems.length);
+    function touchSession() {
+      state.lastSessionAt = new Date().toLocaleString("zh-HK", { hour12: false });
+      saveState();
     }
 
-    function addMissed(entry) {
-      if (!missedItems.some(m => m.key === entry.key)) {
-        missedItems.push(entry);
-        saveMissed();
+    function saveState() {
+      try {
+        localStorage.setItem(
+          STORAGE_KEY,
+          JSON.stringify({
+            missedItems: state.missedItems,
+            rate: state.rate,
+            quizScore: state.quizScore,
+            quizAttempts: state.quizAttempts,
+            quizAnsweredIds: state.quizAnsweredIds,
+            reorderAttempts: state.reorderAttempts,
+            reorderCorrectCount: state.reorderCorrectCount,
+            lastSessionAt: state.lastSessionAt
+          })
+        );
+      } catch (e) {}
+    }
+
+    // =========================================================================
+    // MANDARIN TTS ENGINE (zh-TW priority)
+    // =========================================================================
+    let autoPlayTimer = null;
+
+    function pickExpressiveVoice(voices) {
+      if (!voices || !voices.length) return null;
+      const preferredNames = ["mei-jia", "meijia", "sin-ji", "sinji", "yating", "ting-ting", "tingting", "google 國語", "microsoft hsiuchen", "microsoft hsiaochen"];
+      const zhList = voices.filter((v) => v.lang && v.lang.toLowerCase().startsWith("zh"));
+      const twList = zhList.filter((v) => {
+        const l = v.lang.toLowerCase();
+        return l.includes("zh-tw") || l.includes("zh_tw") || l.includes("hant");
+      });
+      const pool = twList.length ? twList : zhList;
+      for (const name of preferredNames) {
+        const match = pool.find((v) => (v.name || "").toLowerCase().includes(name));
+        if (match) return match;
+      }
+      const nonCompact = pool.find((v) => !/compact|espeak/i.test(v.name || ""));
+      return nonCompact || pool[0] || null;
+    }
+
+    function speakMandarin(text, onEndCallback, opts = {}) {
+      if (!text) return;
+      if (autoPlayTimer) {
+        clearTimeout(autoPlayTimer);
+        autoPlayTimer = null;
+      }
+      if (!("speechSynthesis" in window)) {
+        if (typeof onEndCallback === "function") onEndCallback();
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
+      const chosenVoice = pickExpressiveVoice(voices);
+      if (chosenVoice) {
+        utter.voice = chosenVoice;
+        utter.lang = chosenVoice.lang;
+      } else {
+        utter.lang = "zh-TW";
+      }
+      // Lively, warm storytelling cadence instead of flat default speech
+      const style = opts.style || "lively";
+      const rateAdjust = style === "question" ? 0.96 : style === "praise" ? 1.04 : 1.0;
+      utter.rate = Math.max(0.5, Math.min(1.6, state.rate * rateAdjust));
+      utter.pitch = typeof opts.pitch === "number" ? opts.pitch : (style === "question" ? 1.14 : style === "praise" ? 1.18 : 1.08);
+      utter.volume = 1.0;
+      utter.onend = () => {
+        if (typeof onEndCallback === "function") onEndCallback();
+      };
+      utter.onerror = () => {
+        if (typeof onEndCallback === "function") onEndCallback();
+      };
+      window.speechSynthesis.speak(utter);
+    }
+
+    function stopAutoPlay() {
+      state.autoPlaying = false;
+      if (autoPlayTimer) {
+        clearTimeout(autoPlayTimer);
+        autoPlayTimer = null;
+      }
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
       }
     }
 
     // =========================================================================
-    // 4. STORY RENDERING & INTERACTION
+    // MISSED QUESTIONS HELPERS
     // =========================================================================
-    function formatHighlightedText(text, highlights) {
-      let html = text;
-      highlights.forEach(word => {
-        const safe = word.replace(/[.*+?^${}()|[\]\]/g, "\$&");
-        html = html.replace(
-          new RegExp(safe, "g"),
-          `<span class="vocab-mark" data-word="${word}">${word}</span>`
-        );
+    function recordMissed(item) {
+      const exists = state.missedItems.some((m) => m.id === item.id);
+      if (!exists) {
+        state.missedItems.unshift(item);
+      } else {
+        state.missedItems = state.missedItems.map((m) => (m.id === item.id ? item : m));
+      }
+      touchSession();
+    }
+
+    function markMastered(id) {
+      state.missedItems = state.missedItems.filter((m) => m.id !== id);
+      touchSession();
+      render();
+    }
+
+    // =========================================================================
+    // VISUAL STRUCTURE BOX FOR 8-YEAR-OLD NON-CHINESE LEARNER
+    // =========================================================================
+    function renderStructureVisual(v) {
+      return `
+        <div class="structure-box">
+          <div>🧩 ${v.structureLabel}</div>
+          <div class="struct-diagram">
+            <span class="struct-piece">${v.leftPart}</span>
+            <span>＋</span>
+            <span class="struct-piece">${v.rightPart}</span>
+          </div>
+        </div>`;
+    }
+
+    // =========================================================================
+    // SCENE SVG ILLUSTRATIONS
+    // =========================================================================
+    function renderSceneSvg(sceneType) {
+      if (sceneType === "weather") {
+        return `
+          <svg viewBox="0 0 220 140" width="100%" height="132" role="img" aria-label="晴天與雨天">
+            <rect x="0" y="0" width="110" height="140" fill="#38bdf8"/>
+            <rect x="110" y="0" width="110" height="140" fill="#64748b"/>
+            <circle cx="55" cy="44" r="20" fill="#facc15"/>
+            <circle cx="165" cy="38" r="16" fill="#cbd5e1"/>
+            <circle cx="180" cy="42" r="14" fill="#cbd5e1"/>
+            <line x1="154" y1="62" x2="147" y2="88" stroke="#bae6fd" stroke-width="2.5" stroke-linecap="round"/>
+            <line x1="169" y1="62" x2="162" y2="88" stroke="#bae6fd" stroke-width="2.5" stroke-linecap="round"/>
+            <line x1="184" y1="62" x2="177" y2="88" stroke="#bae6fd" stroke-width="2.5" stroke-linecap="round"/>
+            <text x="55" y="120" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">☀️ 晴 / 好</text>
+            <text x="165" y="120" text-anchor="middle" font-size="13" font-weight="bold" fill="#ffffff">🌧️ 雨 / 壞</text>
+          </svg>`;
+      }
+      if (sceneType === "three_moods") {
+        return `
+          <svg viewBox="0 0 220 140" width="100%" height="132" role="img" aria-label="高興、生氣、傷心">
+            <rect x="0" y="0" width="220" height="140" fill="#e0f2fe"/>
+            <circle cx="42" cy="66" r="24" fill="#fde047" stroke="#eab308" stroke-width="2"/>
+            <circle cx="35" cy="61" r="2.8" fill="#1e293b"/><circle cx="49" cy="61" r="2.8" fill="#1e293b"/>
+            <path d="M33 72 Q42 82 51 72" fill="none" stroke="#dc2626" stroke-width="2.3" stroke-linecap="round"/>
+            <circle cx="110" cy="66" r="24" fill="#fdba74" stroke="#ea580c" stroke-width="2"/>
+            <line x1="99" y1="56" x2="106" y2="61" stroke="#991b1b" stroke-width="2.3"/>
+            <line x1="121" y1="56" x2="114" y2="61" stroke="#991b1b" stroke-width="2.3"/>
+            <path d="M101 77 Q110 70 119 77" fill="none" stroke="#991b1b" stroke-width="2.3"/>
+            <circle cx="178" cy="66" r="24" fill="#bae6fd" stroke="#0284c7" stroke-width="2"/>
+            <circle cx="171" cy="61" r="2.8" fill="#1e293b"/><circle cx="185" cy="61" r="2.8" fill="#1e293b"/>
+            <path d="M170 77 Q178 69 186 77" fill="none" stroke="#0369a1" stroke-width="2.3"/>
+            <text x="42" y="116" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f172a">😄 高興</text>
+            <text x="110" y="116" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f172a">😠 生氣</text>
+            <text x="178" y="116" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f172a">😭 傷心</text>
+          </svg>`;
+      }
+      if (sceneType === "happy_beach") {
+        return `
+          <svg viewBox="0 0 220 140" width="100%" height="132" role="img" aria-label="海邊高興大笑跳躍">
+            <rect x="0" y="0" width="220" height="86" fill="#7dd3fc"/>
+            <rect x="0" y="86" width="220" height="54" fill="#fde68a"/>
+            <circle cx="184" cy="28" r="16" fill="#facc15"/>
+            <polygon points="82,86 110,54 138,86" fill="#f59e0b"/>
+            <line x1="110" y1="54" x2="110" y2="36" stroke="#78350f" stroke-width="2"/>
+            <polygon points="110,36 125,42 110,48" fill="#ef4444"/>
+            <circle cx="50" cy="48" r="11" fill="#fed7aa"/>
+            <line x1="50" y1="59" x2="50" y2="86" stroke="#ef4444" stroke-width="5"/>
+            <text x="110" y="124" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#78350f">😄 大笑 &amp; 高興地跳起來！</text>
+          </svg>`;
+      }
+      if (sceneType === "angry_beach") {
+        return `
+          <svg viewBox="0 0 220 140" width="100%" height="132" role="img" aria-label="生氣臉紅大叫">
+            <rect x="0" y="0" width="220" height="88" fill="#bae6fd"/>
+            <rect x="0" y="88" width="220" height="52" fill="#fed7aa"/>
+            <circle cx="58" cy="58" r="15" fill="#fca5a5" stroke="#dc2626" stroke-width="2"/>
+            <line x1="50" y1="52" x2="56" y2="56" stroke="#991b1b" stroke-width="2"/>
+            <line x1="66" y1="52" x2="60" y2="56" stroke="#991b1b" stroke-width="2"/>
+            <circle cx="58" cy="65" r="4.5" fill="#991b1b"/>
+            <circle cx="145" cy="78" r="13" fill="#d6d3d1"/>
+            <text x="122" y="122" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#991b1b">😠 臉紅 &amp; 生氣地大叫！</text>
+          </svg>`;
+      }
+      if (sceneType === "sad_clinic") {
+        return `
+          <svg viewBox="0 0 220 140" width="100%" height="132" role="img" aria-label="傷心不說話與哭">
+            <rect x="0" y="0" width="220" height="140" fill="#f1f5f9"/>
+            <rect x="38" y="42" width="50" height="54" rx="12" fill="#fca5a5"/>
+            <circle cx="63" cy="68" r="13" fill="#7f1d1d"/>
+            <rect x="128" y="42" width="50" height="54" rx="12" fill="#fcd34d"/>
+            <circle cx="153" cy="68" r="13" fill="#78350f"/>
+            <text x="110" y="120" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#334155">😭 不說話 · 傷心地哭</text>
+          </svg>`;
+      }
+      if (sceneType === "sunny_sky") {
+        return `
+          <svg viewBox="0 0 220 140" width="100%" height="132" role="img" aria-label="壞天氣會過去">
+            <rect x="0" y="0" width="220" height="140" fill="#38bdf8"/>
+            <circle cx="162" cy="44" r="22" fill="#fde047"/>
+            <circle cx="68" cy="58" r="16" fill="#ffffff"/>
+            <circle cx="86" cy="54" r="20" fill="#ffffff"/>
+            <circle cx="104" cy="60" r="14" fill="#ffffff"/>
+            <text x="110" y="118" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f172a">⛅ 壞天氣會過去……</text>
+          </svg>`;
+      }
+      return `
+        <svg viewBox="0 0 220 140" width="100%" height="132" role="img" aria-label="壞心情也會過去">
+          <rect x="0" y="0" width="220" height="98" fill="#bae6fd"/>
+          <rect x="0" y="98" width="220" height="42" fill="#86efac"/>
+          <circle cx="180" cy="30" r="16" fill="#facc15"/>
+          <circle cx="66" cy="70" r="12" fill="#fed7aa"/>
+          <line x1="66" y1="82" x2="66" y2="104" stroke="#ef4444" stroke-width="5"/>
+          <circle cx="122" cy="70" r="12" fill="#fed7aa"/>
+          <line x1="122" y1="82" x2="122" y2="104" stroke="#0284c7" stroke-width="5"/>
+          <text x="110" y="126" text-anchor="middle" font-size="12" font-weight="bold" fill="#14532d">🌈 壞心情也會過去！</text>
+        </svg>`;
+    }
+
+    // =========================================================================
+    // TAB 1: STORY RENDERER
+    // =========================================================================
+    function formatHighlightedLine(line, highlights) {
+      let html = line;
+      highlights.forEach((word) => {
+        if (html.includes(word)) {
+          html = html.replace(
+            word,
+            `<span class="vocab-highlight" data-kw="${word}">${word}</span>`
+          );
+        }
       });
       return html;
     }
 
-    function showVocabPopup(word) {
-      const item = VOCAB_DATA.find(v => v.word === word);
-      const popup = document.getElementById("vocabPopup");
-      if (!item) return;
-      popup.className = "vocab-popup visible";
-      popup.innerHTML = `
-        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
-          <div><strong>${item.emoji} ${item.word}</strong>（${item.pinyin}）— ${item.def}</div>
-          <button type="button" class="mini-speak-btn" id="popupSpeakBtn">🔊</button>
-        </div>
-        <div style="font-size:0.86rem; color:var(--muted); margin-top:4px;">${item.en}</div>
-      `;
-      document.getElementById("popupSpeakBtn").addEventListener("click", () => speakMandarin(item.word));
-      speakMandarin(item.word);
-    }
+    function renderStoryTab() {
+      const pageObj = STORY_PAGES[state.storyPage];
+      const activeVocab = state.activeKeyword
+        ? VOCAB_DATA.find((v) => v.word === state.activeKeyword)
+        : null;
 
-    function renderStoryPage() {
-      const pageObj = STORY_PAGES[storyPageIdx];
-      document.getElementById("sceneIllustration").innerHTML = pageObj.svg;
-      document.getElementById("storyPassage").innerHTML = formatHighlightedText(pageObj.text, pageObj.highlights);
-      const enEl = document.getElementById("storyEnglish");
-      enEl.textContent = pageObj.en;
-      enEl.style.display = showEnglish ? "block" : "none";
-      document.getElementById("storyPageLabel").textContent = `第 ${storyPageIdx + 1} / ${STORY_PAGES.length} 頁`;
-      document.getElementById("vocabPopup").className = "vocab-popup";
-
-      document.querySelectorAll("#storyPassage .vocab-mark").forEach(el => {
-        el.addEventListener("click", () => showVocabPopup(el.dataset.word));
-      });
-    }
-
-    function renderFullStory() {
-      const box = document.getElementById("storyFullView");
-      box.innerHTML = STORY_PAGES.map(p => `
-        <div style="margin-bottom:14px; padding-bottom:12px; border-bottom:1px solid var(--border);">
-          <div style="font-size:0.8rem; font-weight:700; color:var(--primary);">第 ${p.page} 段</div>
-          <p class="story-text" style="margin:4px 0;">${formatHighlightedText(p.text, p.highlights)}</p>
-          ${showEnglish ? `<p class="story-en">${p.en}</p>` : ""}
-        </div>
-      `).join("");
-
-      box.querySelectorAll(".vocab-mark").forEach(el => {
-        el.addEventListener("click", () => showVocabPopup(el.dataset.word));
-      });
-    }
-
-    function runAutoPlayFromCurrent() {
-      if (!autoPlayActive) return;
-      const pageObj = STORY_PAGES[storyPageIdx];
-      speakMandarin(pageObj.text, currentAudioRate, () => {
-        if (!autoPlayActive) return;
-        if (storyPageIdx < STORY_PAGES.length - 1) {
-          storyPageIdx += 1;
-          renderStoryPage();
-          setTimeout(runAutoPlayFromCurrent, 250);
-        } else {
-          autoPlayActive = false;
-          document.getElementById("autoPlayBtn").classList.remove("active");
-        }
-      });
-    }
-
-    // =========================================================================
-    // 5. VOCABULARY FLASHCARDS & GRID
-    // =========================================================================
-    function renderFlashcard() {
-      const item = VOCAB_DATA[cardIdx];
-      const box = document.getElementById("flashcardBox");
-      document.getElementById("cardIndexLabel").textContent = `第 ${cardIdx + 1} / ${VOCAB_DATA.length} 張`;
-
-      if (!cardFlipped) {
-        box.innerHTML = `
-          <div class="fc-emoji">${item.emoji}</div>
-          <div class="fc-word">${item.word}</div>
-          <div class="fc-pinyin">${item.pinyin}</div>
-          <div class="fc-hint">點擊卡片翻面看解釋與例句</div>
-        `;
+      let bodyHtml = "";
+      if (state.fullTextMode) {
+        bodyHtml = `
+          <div class="full-text-list">
+            ${STORY_PAGES.map(
+              (p) => `
+              <div class="full-text-item">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:3px;">
+                  <strong>第 ${p.page} 頁 · ${p.title}</strong>
+                  <button type="button" class="btn btn-sm btn-soft" data-speak-text="${p.lines.join(" ")}">🔊 朗讀</button>
+                </div>
+                <div style="font-size:17px;font-weight:700;">${p.lines.join(" ")}</div>
+                <div style="font-size:12.5px;color:var(--accent);">${p.pinyin}</div>
+                ${state.showEnglish ? `<div style="font-size:12.5px;color:var(--muted);">${p.en}</div>` : ""}
+              </div>`
+            ).join("")}
+          </div>`;
       } else {
-        box.innerHTML = `
-          <div style="font-weight:800; font-size:1.15rem; margin-bottom:4px;">${item.word}（${item.pinyin}）</div>
-          <div class="fc-def">${item.def}</div>
-          <div class="fc-en">${item.en}</div>
-          <div class="fc-example">例句：${item.example}</div>
-          <div class="fc-hint">點擊卡片翻回正面</div>
-        `;
+        bodyHtml = `
+          <div class="story-stage">
+            <div class="illustration-box">
+              ${renderSceneSvg(pageObj.sceneType)}
+              <div class="illustration-caption">${pageObj.caption}</div>
+            </div>
+            <div>
+              <span class="page-badge">第 ${pageObj.page} / ${STORY_PAGES.length} 頁 · ${pageObj.title}</span>
+              <div class="story-lines">
+                ${pageObj.lines.map((ln) => `<div>${formatHighlightedLine(ln, pageObj.highlights)}</div>`).join("")}
+              </div>
+              <div class="story-pinyin">${pageObj.pinyin}</div>
+              ${state.showEnglish ? `<div class="story-en">${pageObj.en}</div>` : ""}
+              <div class="keyword-popup ${activeVocab ? "show" : ""}" id="keywordPopup">
+                ${
+                  activeVocab
+                    ? `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+                        <div>
+                          <strong style="font-size:16px;">${activeVocab.emoji} ${activeVocab.word}</strong>
+                          <span style="color:var(--accent);font-weight:700;margin-left:5px;">(${activeVocab.pinyin})</span>
+                        </div>
+                        <button type="button" class="btn btn-sm btn-primary" data-speak-text="${activeVocab.word}">🔊 讀詞</button>
+                      </div>
+                      <div style="font-size:13px;margin-top:4px;">${activeVocab.def}</div>
+                      <div style="font-size:12px;color:var(--muted);margin-top:2px;">${activeVocab.en}</div>`
+                    : ""
+                }
+              </div>
+            </div>
+          </div>`;
       }
+
+      return `
+        <div class="card">
+          <div class="section-head">
+            <div>
+              <div class="section-title">我們的心情（課文朗讀）</div>
+              <div class="section-sub">點選底線詞彙聽發音與看解釋</div>
+            </div>
+          </div>
+          <div class="toolbar-row">
+            <div class="toolbar-group">
+              <button type="button" class="btn btn-sm ${state.fullTextMode ? "btn-primary" : ""}" id="btnFullText">
+                📜 全文總覽 Full Text
+              </button>
+              <button type="button" class="btn btn-sm ${state.showEnglish ? "btn-soft" : ""}" id="btnToggleEn">
+                ${state.showEnglish ? "隱藏英文 Hide EN" : "顯示英文 Show EN"}
+              </button>
+            </div>
+            <div class="toolbar-group">
+              <button type="button" class="btn btn-sm ${state.autoPlaying ? "btn-success" : "btn-accent"}" id="btnAutoPlay">
+                ${state.autoPlaying ? "⏹ 停止朗讀 Stop" : "▶ 連續朗讀 Auto-Play"}
+              </button>
+            </div>
+          </div>
+          ${bodyHtml}
+          ${
+            !state.fullTextMode
+              ? `<div class="nav-footer">
+                  <button type="button" class="btn" id="btnPrevPage" ${state.storyPage === 0 ? "disabled" : ""}>← 上一頁 Prev</button>
+                  <button type="button" class="btn btn-primary" id="btnListenPage">🔊 朗讀本頁 Listen</button>
+                  <button type="button" class="btn" id="btnNextPage" ${state.storyPage === STORY_PAGES.length - 1 ? "disabled" : ""}>下一頁 Next →</button>
+                </div>`
+              : ""
+          }
+        </div>`;
     }
 
-    function renderVocabGrid(filterText = "") {
-      const q = filterText.trim().toLowerCase();
-      const filtered = VOCAB_DATA.filter(v =>
-        !q ||
-        v.word.includes(q) ||
-        v.pinyin.toLowerCase().includes(q) ||
-        v.def.includes(q) ||
-        v.en.toLowerCase().includes(q)
-      );
+    // =========================================================================
+    // TAB 2: VOCABULARY (Both Trad & Simp on Front + Structure Box)
+    // =========================================================================
+    function renderVocabTab() {
+      const item = VOCAB_DATA[state.cardIndex];
 
-      document.getElementById("vocabGridList").innerHTML = filtered.map(v => `
-        <div class="vocab-tile">
-          <div style="display:flex; align-items:center; justify-content:space-between; gap:6px;">
-            <strong style="font-size:1.08rem;">${v.emoji} ${v.word}</strong>
-            <button type="button" class="mini-speak-btn grid-speak" data-word="${v.word}">🔊</button>
+      return `
+        <div class="card">
+          <div class="section-head">
+            <div>
+              <div class="section-title">詞彙與字形結構卡</div>
+              <div class="section-sub">正面同時顯示繁體與簡體，並用拼塊標示結構</div>
+            </div>
+            <div class="mode-switch">
+              <button type="button" class="mode-btn ${state.vocabMode === "card" ? "active" : ""}" id="modeCard">🃏 字卡</button>
+              <button type="button" class="mode-btn ${state.vocabMode === "list" ? "active" : ""}" id="modeList">📚 總覽</button>
+            </div>
           </div>
-          <div style="font-size:0.84rem; font-weight:700; color:var(--primary);">${v.pinyin}</div>
-          <div style="font-size:0.88rem; margin-top:4px;">${v.def}</div>
-          <div style="font-size:0.82rem; color:var(--muted); margin-top:2px;">${v.en}</div>
-        </div>
-      `).join("");
 
-      document.querySelectorAll(".grid-speak").forEach(btn => {
-        btn.addEventListener("click", () => speakMandarin(btn.dataset.word));
+          ${
+            state.vocabMode === "card"
+              ? `<div class="flashcard-wrap">
+                  <div class="flashcard" id="flashcardBox">
+                    ${
+                      !state.cardFlipped
+                        ? `<div style="font-size:28px;">${item.emoji}</div>
+                           <div class="front-scripts">
+                             <div class="script-box trad">
+                               <span class="script-tag">繁體 TRAD</span>
+                               <span class="script-char">${item.word}</span>
+                             </div>
+                             <div class="script-box simp">
+                               <span class="script-tag">簡體 SIMP</span>
+                               <span class="script-char">${item.simplified}</span>
+                             </div>
+                           </div>
+                           <div class="flashcard-pinyin">${item.pinyin}</div>
+                           ${renderStructureVisual(item)}
+                           <div class="flashcard-hint">點一下翻面看解釋與例句 Tap to flip</div>`
+                        : `<div style="font-size:24px;font-weight:800;">
+                             ${item.word} <span style="font-size:16px;color:var(--accent);">／ 簡：${item.simplified} (${item.pinyin})</span>
+                           </div>
+                           ${renderStructureVisual(item)}
+                           <div class="flashcard-def" style="margin-top:8px;">${item.def}</div>
+                           <div class="flashcard-en">${item.en}</div>
+                           <div class="flashcard-ex">
+                             <div><strong>例句：</strong>${item.example}</div>
+                             <div style="font-size:12px;color:var(--accent);">${item.examplePinyin}</div>
+                           </div>
+                           <button type="button" class="btn btn-sm btn-primary" id="btnSpeakCard">🔊 完整朗讀</button>`
+                    }
+                  </div>
+                  <div class="nav-footer">
+                    <button type="button" class="btn" id="btnPrevCard">← 上一張</button>
+                    <span style="font-size:12.5px;font-weight:700;color:var(--muted);">第 ${state.cardIndex + 1} / ${VOCAB_DATA.length} 張</span>
+                    <button type="button" class="btn" id="btnNextCard">下一張 →</button>
+                  </div>
+                </div>`
+              : `<div class="vocab-grid">
+                  ${VOCAB_DATA.map((v) => `
+                    <div class="vocab-item-card">
+                      <div style="display:flex;justify-content:space-between;align-items:center;">
+                        <div>
+                          <span>${v.emoji}</span>
+                          <strong style="font-size:16px;">${v.word}</strong>
+                          <span style="font-size:12.5px;color:#0369a1;font-weight:700;">（簡：${v.simplified}）</span>
+                          <span style="color:var(--accent);font-weight:700;font-size:12.5px;margin-left:4px;">${v.pinyin}</span>
+                        </div>
+                        <button type="button" class="btn btn-sm btn-soft" data-speak-text="${v.word}。${v.example}">🔊</button>
+                      </div>
+                      ${renderStructureVisual(v)}
+                      <div style="font-size:12.5px;">${v.def}</div>
+                      <div style="font-size:11.5px;color:var(--muted);">${v.en}</div>
+                    </div>`).join("")}
+                </div>`
+          }
+        </div>`;
+    }
+
+    // =========================================================================
+    // TAB 3: SENTENCE REORDERING (Must Check Before Proceed; Wrong -> Missed)
+    // =========================================================================
+    function renderReorderTab() {
+      const q = REORDER_SENTENCES[state.reorderIndex];
+      const availableIndices = q.chunks
+        .map((_, idx) => idx)
+        .filter((idx) => !state.reorderPicked.includes(idx));
+      const isPassed = state.reorderChecked && state.reorderChecked.correct;
+
+      return `
+        <div class="card">
+          <div class="section-head">
+            <div>
+              <div class="section-title">重組句子（第 ${state.reorderIndex + 1} / ${REORDER_SENTENCES.length} 題）</div>
+              <div class="section-sub">必須先按「檢查答案」答對後，才會出現下一題</div>
+            </div>
+            <button type="button" class="btn btn-sm btn-accent" id="btnReorderHint">🔊 聽句子提示</button>
+          </div>
+
+          <div style="font-size:12px;font-weight:700;color:var(--muted);">作答區（點已選詞塊可移回）：</div>
+          <div class="tray-box" id="reorderTray">
+            ${
+              state.reorderPicked.length === 0
+                ? `<span style="color:var(--muted);font-size:12.5px;align-self:center;">請從下方詞塊庫點選詞語排成句子…</span>`
+                : state.reorderPicked
+                    .map(
+                      (chunkIdx, pos) =>
+                        `<button type="button" class="chunk-btn placed" data-remove-pos="${pos}">${q.chunks[chunkIdx]}</button>`
+                    )
+                    .join("")
+            }
+          </div>
+
+          <div style="font-size:12px;font-weight:700;color:var(--muted);">詞塊庫：</div>
+          <div class="bank-box" id="reorderBank">
+            ${availableIndices
+              .map(
+                (chunkIdx) =>
+                  `<button type="button" class="chunk-btn" data-add-idx="${chunkIdx}">${q.chunks[chunkIdx]}</button>`
+              )
+              .join("")}
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <button type="button" class="btn" id="btnResetReorder">↺ 重排 Reset</button>
+            <button type="button" class="btn btn-primary" id="btnCheckReorder">✓ 檢查答案 Check</button>
+          </div>
+
+          ${
+            state.reorderChecked
+              ? `<div class="feedback-box ${isPassed ? "ok" : "bad"}">
+                  <div style="font-weight:800;margin-bottom:3px;">${state.reorderChecked.message}</div>
+                  <div><strong>正確句子：</strong>${q.target}</div>
+                  <div style="font-size:12px;margin-top:2px;">拼音：${q.pinyin}</div>
+                </div>`
+              : ""
+          }
+
+          <div class="nav-footer">
+            <button type="button" class="btn" id="btnPrevReorder" ${state.reorderIndex === 0 ? "disabled" : ""}>← 上一題</button>
+            ${
+              isPassed && state.reorderIndex < REORDER_SENTENCES.length - 1
+                ? `<button type="button" class="btn btn-success" id="btnNextReorder">下一題 Next →</button>`
+                : `<span style="font-size:12px;color:var(--muted);font-weight:700;">
+                     ${isPassed ? "已完成全部重組句子 🎉" : "答對後顯示「下一題」"}
+                   </span>`
+            }
+          </div>
+        </div>`;
+    }
+
+    // =========================================================================
+    // TAB 4: 30-QUESTION QUIZ (Round 1 = Audio First; Pinyin Shown on Answer)
+    // =========================================================================
+    function getRoundQuestions(roundNum) {
+      return QUIZ_QUESTIONS.filter((item) => item.round === roundNum);
+    }
+
+    function renderQuizTab() {
+      const roundList = getRoundQuestions(state.quizRound);
+      const q = roundList[state.quizIndexInRound];
+      const globalNum = (state.quizRound - 1) * 10 + state.quizIndexInRound + 1;
+      const isAnswered = state.quizSelected !== null;
+      const isCorrect = isAnswered && state.quizSelected === q.answer;
+      const isListenFirst = q.mode === "listen_first";
+
+      return `
+        <div class="card">
+          <div class="section-head">
+            <div>
+              <div class="section-title">綜合測驗 Quiz（30 題 · 3 輪）</div>
+              <div class="section-sub">第 1 輪先聽語音再選；作答後顯示全部選項拼音</div>
+            </div>
+            <div class="round-pills">
+              ${[1, 2, 3]
+                .map(
+                  (r) =>
+                    `<button type="button" class="round-pill ${state.quizRound === r ? "active" : ""}" data-round="${r}">第 ${r} 輪 Round ${r}</button>`
+                )
+                .join("")}
+            </div>
+          </div>
+
+          <div class="stats-strip">
+            <span>總進度: ${state.quizAnsweredIds.length} / ${QUIZ_QUESTIONS.length} 題</span>
+            <span>本輪第 ${state.quizIndexInRound + 1} / ${roundList.length} 題（總第 ${globalNum} 題）</span>
+            <span>得分: ${state.quizScore} 分</span>
+          </div>
+
+          <span class="quiz-type-badge">${q.type}</span>
+
+          <div class="quiz-prompt">${q.prompt}</div>
+          <div style="margin-bottom:10px;">
+            <button type="button" class="btn btn-sm btn-primary" id="btnSpeakQuizAudio">
+              🔊 朗讀題目 / 重新播放 Replay Audio
+            </button>
+          </div>
+
+          <div class="options-grid">
+            ${q.options
+              .map((optObj) => {
+                let cls = "option-btn";
+                if (isAnswered) {
+                  if (optObj.label === q.answer) cls += " correct";
+                  else if (optObj.label === state.quizSelected) cls += " wrong";
+                }
+                return `
+                  <button type="button" class="${cls}" data-opt="${encodeURIComponent(optObj.label)}" ${isAnswered ? "disabled" : ""}>
+                    <span>${optObj.label}</span>
+                    ${isAnswered ? `<span class="opt-pinyin">${optObj.pinyin}</span>` : ""}
+                  </button>`;
+              })
+              .join("")}
+          </div>
+
+          ${
+            isAnswered
+              ? `<div class="feedback-box ${isCorrect ? "ok" : "bad"}">
+                  <div style="font-weight:800;margin-bottom:3px;">
+                    ${isCorrect ? "✓ 答對了！太棒了！" : `✕ 再接再厲！正確答案是：${q.answer}`}
+                  </div>
+                  <div>${q.explanation}</div>
+                </div>
+                <div class="nav-footer">
+                  <span></span>
+                  <button type="button" class="btn btn-primary" id="btnNextQuiz">下一題 Next →</button>
+                </div>`
+              : ""
+          }
+        </div>`;
+    }
+
+    // =========================================================================
+    // TAB 5: MISSED QUESTIONS & PARENT DASHBOARD
+    // =========================================================================
+    function renderMissedTab() {
+      const accuracy =
+        state.quizAttempts > 0
+          ? `${Math.round((state.quizScore / state.quizAttempts) * 100)}%`
+          : "—";
+
+      const weakAreas = [];
+      if (state.missedItems.some((m) => m.id.startsWith("reorder_"))) {
+        weakAreas.push("重組句子語序（建議多聽句子提示再排）");
+      }
+      if (false) {
+        weakAreas.push("字形結構辨析（左右結構與部首拼塊）");
+      }
+      if (state.missedItems.some((m) => m.source.includes("第 1 輪") || m.prompt.includes("發音"))) {
+        weakAreas.push("聽音辨詞（建議調慢語速 0.7x 練習）");
+      }
+      if (state.missedItems.some((m) => m.prompt.includes("心情") || m.prompt.includes("高興") || m.prompt.includes("生氣") || m.prompt.includes("傷心"))) {
+        weakAreas.push("情緒詞彙與課文情境配對");
+      }
+
+      return `
+        <div class="card">
+          <div class="section-head">
+            <div>
+              <div class="section-title">👨‍👩‍👧 家長學習儀表板 Parent Dashboard</div>
+              <div class="section-sub">Hazel · 我們的心情 · 最近練習：${state.lastSessionAt || "尚未記錄"}</div>
+            </div>
+            <button type="button" class="btn btn-sm" id="btnResetProgress">↺ 重設紀錄</button>
+          </div>
+
+          <div class="dash-grid">
+            <div class="dash-stat">
+              <div class="dash-stat-num">${state.quizAnsweredIds.length} / 30</div>
+              <div class="dash-stat-lbl">測驗完成題數</div>
+            </div>
+            <div class="dash-stat">
+              <div class="dash-stat-num">${accuracy}</div>
+              <div class="dash-stat-lbl">測驗正確率（${state.quizScore}/${state.quizAttempts}）</div>
+            </div>
+            <div class="dash-stat">
+              <div class="dash-stat-num">${state.missedItems.length}</div>
+              <div class="dash-stat-lbl">待複習錯題數</div>
+            </div>
+          </div>
+
+          <div class="parent-box">
+            <div><strong>重組句子正確率：</strong>${state.reorderCorrectCount} / ${state.reorderAttempts} 次作答</div>
+            <div style="margin-top:4px;">
+              <strong>重點提醒：</strong>
+              ${weakAreas.length > 0 ? weakAreas.join("；") : "目前表現穩健，可繼續完成 30 題測驗與重組句子。"}
+            </div>
+          </div>
+
+          <div class="section-head" style="margin-top:8px;">
+            <div class="section-title" style="font-size:15px;">📌 錯題本 Missed Questions（${state.missedItems.length}）</div>
+          </div>
+
+          ${
+            state.missedItems.length === 0
+              ? `<div class="empty-state">
+                  <div style="font-size:32px;margin-bottom:6px;">🌟</div>
+                  <div style="font-weight:700;color:var(--ink);">目前沒有錯題！</div>
+                  <div style="font-size:12px;margin-top:3px;">重組句子或測驗答錯的題目會自動收錄在這裡。</div>
+                </div>`
+              : state.missedItems
+                  .map(
+                    (m) => `
+                  <div class="missed-card">
+                    <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:4px;">
+                      <span class="quiz-type-badge" style="margin:0;">${m.source}</span>
+                      <div style="display:flex;gap:5px;">
+                        <button type="button" class="btn btn-sm btn-soft" data-speak-text="${m.audioText || m.correctAnswer}">🔊 朗讀</button>
+                        <button type="button" class="btn btn-sm btn-success" data-master-id="${m.id}">✓ 已掌握</button>
+                      </div>
+                    </div>
+                    <div style="font-weight:700;font-size:14px;margin-bottom:4px;">${m.prompt}</div>
+                    <div style="font-size:12.5px;color:var(--danger);">你的作答：${m.userAnswer}</div>
+                    <div style="font-size:12.5px;color:var(--success);font-weight:700;">正確答案：${m.correctAnswer}</div>
+                    ${m.explanation ? `<div style="font-size:12px;color:#334155;margin-top:4px;">${m.explanation}</div>` : ""}
+                  </div>`
+                  )
+                  .join("")
+          }
+        </div>`;
+    }
+
+    // =========================================================================
+    // MAIN RENDER & EVENT BINDING
+    // =========================================================================
+    function updateHeaderBadges() {
+      document.getElementById("tabBtnVocab").textContent = `🧠 詞彙 Vocab (${VOCAB_DATA.length})`;
+      document.getElementById("tabBtnReorder").textContent = `🧩 重組句子 Reorder (${REORDER_SENTENCES.length})`;
+      document.getElementById("tabBtnQuiz").textContent = `🎯 測驗 Quiz (${QUIZ_QUESTIONS.length}題)`;
+      document.getElementById("tabBtnMissed").textContent = `📌 錯題 & 家長 Missed (${state.missedItems.length})`;
+
+      document.querySelectorAll(".nav-tab").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.tab === state.tab);
+      });
+      document.querySelectorAll(".speed-btn").forEach((btn) => {
+        btn.classList.toggle("active", parseFloat(btn.dataset.rate) === state.rate);
       });
     }
 
-    // =========================================================================
-    // 6. SENTENCE REORDERING
-    // =========================================================================
-    function initReorderQuestion() {
-      const item = REORDER_SENTENCES[reorderIdx];
-      selectedChunkIndices = [];
-      reorderChecked = false;
-
-      const indices = item.chunks.map((_, i) => i);
-      for (let i = indices.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [indices[i], indices[j]] = [indices[j], indices[i]];
-      }
-      // Avoid accidental already-sorted order when possible
-      if (indices.every((val, idx) => val === idx) && indices.length > 1) {
-        [indices[0], indices[1]] = [indices[1], indices[0]];
-      }
-      shuffledBankIndices = indices;
-
-      document.getElementById("reorderProgress").textContent = `第 ${reorderIdx + 1} / ${REORDER_SENTENCES.length} 題`;
-      document.getElementById("reorderStructureBadge").textContent = `句型：${item.structure}`;
-      document.getElementById("reorderPromptHint").textContent = item.hint;
-      document.getElementById("reorderFeedback").className = "feedback-box";
-      document.getElementById("reorderFeedback").innerHTML = "";
-      document.getElementById("reorderNextBtn").style.display = "none";
-
-      renderReorderChips();
+    function runAutoPlayStep() {
+      if (!state.autoPlaying) return;
+      const pageObj = STORY_PAGES[state.storyPage];
+      render();
+      speakMandarin(pageObj.lines.join("。"), () => {
+        if (!state.autoPlaying) return;
+        autoPlayTimer = setTimeout(() => {
+          if (!state.autoPlaying) return;
+          if (state.storyPage < STORY_PAGES.length - 1) {
+            state.storyPage += 1;
+            state.activeKeyword = null;
+            runAutoPlayStep();
+          } else {
+            stopAutoPlay();
+            render();
+          }
+        }, 650);
+      });
     }
 
-    function renderReorderChips() {
-      const item = REORDER_SENTENCES[reorderIdx];
-      const tray = document.getElementById("reorderTray");
-      const bank = document.getElementById("reorderBank");
+    function render() {
+      updateHeaderBadges();
+      const main = document.getElementById("appMain");
+      if (state.tab === "story") main.innerHTML = renderStoryTab();
+      else if (state.tab === "vocab") main.innerHTML = renderVocabTab();
+      else if (state.tab === "reorder") main.innerHTML = renderReorderTab();
+      else if (state.tab === "quiz") main.innerHTML = renderQuizTab();
+      else if (state.tab === "missed") main.innerHTML = renderMissedTab();
 
-      tray.innerHTML = selectedChunkIndices.length
-        ? selectedChunkIndices.map((chunkIdx, pos) => `
-            <button type="button" class="chunk-chip placed" data-pos="${pos}">${item.chunks[chunkIdx]}</button>
-          `).join("")
-        : `<span style="color:var(--muted); font-size:0.88rem;">請點選下方詞組排成句子...</span>`;
+      bindTabEvents();
+    }
 
-      bank.innerHTML = shuffledBankIndices.map(chunkIdx => {
-        const used = selectedChunkIndices.includes(chunkIdx);
-        return `<button type="button" class="chunk-chip" data-chunk="${chunkIdx}" ${used ? "disabled" : ""}>${item.chunks[chunkIdx]}</button>`;
-      }).join("");
-
-      tray.querySelectorAll(".chunk-chip").forEach(btn => {
-        btn.addEventListener("click", () => {
-          if (reorderChecked) return;
-          const pos = Number(btn.dataset.pos);
-          selectedChunkIndices.splice(pos, 1);
-          renderReorderChips();
+    function bindTabEvents() {
+      document.querySelectorAll("[data-speak-text]").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          speakMandarin(btn.dataset.speakText);
         });
       });
 
-      bank.querySelectorAll(".chunk-chip").forEach(btn => {
-        btn.addEventListener("click", () => {
-          if (reorderChecked) return;
-          const chunkIdx = Number(btn.dataset.chunk);
-          if (!selectedChunkIndices.includes(chunkIdx)) {
-            selectedChunkIndices.push(chunkIdx);
-            speakMandarin(item.chunks[chunkIdx]);
-            renderReorderChips();
+      if (state.tab === "story") {
+        const btnFull = document.getElementById("btnFullText");
+        if (btnFull) {
+          btnFull.addEventListener("click", () => {
+            stopAutoPlay();
+            state.fullTextMode = !state.fullTextMode;
+            render();
+          });
+        }
+        const btnEn = document.getElementById("btnToggleEn");
+        if (btnEn) {
+          btnEn.addEventListener("click", () => {
+            state.showEnglish = !state.showEnglish;
+            render();
+          });
+        }
+        const btnAuto = document.getElementById("btnAutoPlay");
+        if (btnAuto) {
+          btnAuto.addEventListener("click", () => {
+            if (state.autoPlaying) {
+              stopAutoPlay();
+              render();
+            } else {
+              state.fullTextMode = false;
+              state.autoPlaying = true;
+              runAutoPlayStep();
+            }
+          });
+        }
+        const btnPrev = document.getElementById("btnPrevPage");
+        if (btnPrev) {
+          btnPrev.addEventListener("click", () => {
+            stopAutoPlay();
+            if (state.storyPage > 0) {
+              state.storyPage -= 1;
+              state.activeKeyword = null;
+              render();
+            }
+          });
+        }
+        const btnNext = document.getElementById("btnNextPage");
+        if (btnNext) {
+          btnNext.addEventListener("click", () => {
+            stopAutoPlay();
+            if (state.storyPage < STORY_PAGES.length - 1) {
+              state.storyPage += 1;
+              state.activeKeyword = null;
+              render();
+            }
+          });
+        }
+        const btnListen = document.getElementById("btnListenPage");
+        if (btnListen) {
+          btnListen.addEventListener("click", () => {
+            const p = STORY_PAGES[state.storyPage];
+            speakMandarin(p.lines.join("。"));
+          });
+        }
+        document.querySelectorAll(".vocab-highlight").forEach((span) => {
+          span.addEventListener("click", () => {
+            const kw = span.dataset.kw;
+            state.activeKeyword = state.activeKeyword === kw ? null : kw;
+            if (state.activeKeyword) speakMandarin(kw);
+            render();
+          });
+        });
+      }
+
+      if (state.tab === "vocab") {
+        document.getElementById("modeCard").addEventListener("click", () => {
+          state.vocabMode = "card";
+          state.cardFlipped = false;
+          render();
+        });
+        document.getElementById("modeList").addEventListener("click", () => {
+          state.vocabMode = "list";
+          render();
+        });
+        const fc = document.getElementById("flashcardBox");
+        if (fc) {
+          fc.addEventListener("click", () => {
+            state.cardFlipped = !state.cardFlipped;
+            render();
+            if (state.cardFlipped) {
+              speakMandarin(VOCAB_DATA[state.cardIndex].word);
+            }
+          });
+        }
+        const btnSpeakCard = document.getElementById("btnSpeakCard");
+        if (btnSpeakCard) {
+          btnSpeakCard.addEventListener("click", (e) => {
+            e.stopPropagation();
+            const v = VOCAB_DATA[state.cardIndex];
+            speakMandarin(`${v.word}。${v.def}。例句：${v.example}`);
+          });
+        }
+        const btnPrevCard = document.getElementById("btnPrevCard");
+        if (btnPrevCard) {
+          btnPrevCard.addEventListener("click", () => {
+            state.cardIndex = (state.cardIndex - 1 + VOCAB_DATA.length) % VOCAB_DATA.length;
+            state.cardFlipped = false;
+            render();
+          });
+        }
+        const btnNextCard = document.getElementById("btnNextCard");
+        if (btnNextCard) {
+          btnNextCard.addEventListener("click", () => {
+            state.cardIndex = (state.cardIndex + 1) % VOCAB_DATA.length;
+            state.cardFlipped = false;
+            render();
+          });
+        }
+      }
+
+      if (state.tab === "reorder") {
+        const q = REORDER_SENTENCES[state.reorderIndex];
+        document.getElementById("btnReorderHint").addEventListener("click", () => {
+          speakMandarin(q.target);
+        });
+        document.querySelectorAll("[data-add-idx]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const idx = parseInt(btn.dataset.addIdx, 10);
+            state.reorderPicked.push(idx);
+            state.reorderChecked = null;
+            speakMandarin(q.chunks[idx]);
+            render();
+          });
+        });
+        document.querySelectorAll("[data-remove-pos]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const pos = parseInt(btn.dataset.removePos, 10);
+            state.reorderPicked.splice(pos, 1);
+            state.reorderChecked = null;
+            render();
+          });
+        });
+        document.getElementById("btnResetReorder").addEventListener("click", () => {
+          state.reorderPicked = [];
+          state.reorderChecked = null;
+          render();
+        });
+        document.getElementById("btnCheckReorder").addEventListener("click", () => {
+          const built = state.reorderPicked.map((i) => q.chunks[i]).join("");
+          const isOk = built === q.target;
+          state.reorderAttempts += 1;
+          if (isOk) {
+            state.reorderCorrectCount += 1;
+          } else {
+            recordMissed({
+              id: `reorder_${q.id}`,
+              source: "重組句子 Reorder",
+              prompt: `重組句子（拼音：${q.pinyin}）`,
+              userAnswer: built || "（尚未排列）",
+              correctAnswer: q.target,
+              explanation: `正確排列為：${q.target}`,
+              audioText: q.target
+            });
+          }
+          touchSession();
+          state.reorderChecked = {
+            correct: isOk,
+            message: isOk ? "✓ 句子排列完全正確！可以按「下一題」了！" : "✕ 順序還差一點，已加入錯題本；請再試一次！"
+          };
+          speakMandarin(isOk ? q.target : `正確句子是：${q.target}`);
+          render();
+        });
+        document.getElementById("btnPrevReorder").addEventListener("click", () => {
+          if (state.reorderIndex > 0) {
+            state.reorderIndex -= 1;
+            state.reorderPicked = [];
+            state.reorderChecked = null;
+            render();
           }
         });
-      });
-    }
-
-    function checkReorderAnswer() {
-      if (reorderChecked) return;
-      const item = REORDER_SENTENCES[reorderIdx];
-      const targetSentence = item.chunks.join("");
-      const userSentence = selectedChunkIndices.map(i => item.chunks[i]).join("");
-      const fb = document.getElementById("reorderFeedback");
-
-      if (!selectedChunkIndices.length) {
-        fb.className = "feedback-box visible wrong";
-        fb.innerHTML = "請先點選詞組排出句子再檢查。";
-        return;
-      }
-
-      reorderChecked = true;
-      const isCorrect = userSentence === targetSentence;
-
-      if (isCorrect) {
-        fb.className = "feedback-box visible correct";
-        fb.innerHTML = `<div><strong>✅ 答對了！</strong> 完整句子：${targetSentence}</div>`;
-      } else {
-        fb.className = "feedback-box visible wrong";
-        fb.innerHTML = `
-          <div><strong>❌ 再試一次！</strong></div>
-          <div style="margin-top:4px;">你的排列：${userSentence}</div>
-          <div style="margin-top:4px;">正確句子：<strong>${targetSentence}</strong></div>
-        `;
-        addMissed({
-          key: `reorder-${item.id}`,
-          label: `重組第 ${item.id} 題（${item.structure}）`,
-          prompt: item.hint,
-          chosenText: userSentence,
-          correctText: targetSentence,
-          explanation: `正確句序為：${targetSentence}`
-        });
-      }
-
-      speakMandarin(targetSentence);
-      document.getElementById("reorderNextBtn").style.display = "inline-block";
-    }
-
-    // =========================================================================
-    // 7. 3-ROUND 30-QUESTION QUIZ
-    // =========================================================================
-    function getGlobalQuestionIndex() {
-      return (currentRound - 1) * 10 + indexInRound;
-    }
-
-    function renderQuestion() {
-      answeredCurrent = false;
-      const feedbackBox = document.getElementById("feedbackBox");
-      const nextBtn = document.getElementById("nextBtn");
-      feedbackBox.className = "feedback-box";
-      feedbackBox.innerHTML = "";
-      nextBtn.style.display = "none";
-
-      const gIdx = getGlobalQuestionIndex();
-      const q = QUIZ_QUESTIONS[gIdx];
-
-      document.getElementById("overallProgress").textContent = `總進度: ${gIdx + 1} / 30 題`;
-      document.getElementById("roundProgress").textContent = `本輪第 ${indexInRound + 1} / 10 題（總第 ${gIdx + 1} 題）`;
-      document.getElementById("scoreDisplay").textContent = `得分: ${score} 分`;
-
-      document.querySelectorAll(".round-pill").forEach(pill => {
-        pill.classList.toggle("active", Number(pill.dataset.round) === currentRound);
-      });
-
-      const listenTarget = q.listenText || q.options[q.answerIndex].speak;
-
-      document.getElementById("questionContainer").innerHTML = `
-        <div class="type-badge">${q.type}</div>
-        <div class="prompt-row">
-          <p class="question-prompt">${q.prompt}</p>
-          <button type="button" class="secondary-btn" id="listenPromptBtn">🔊 聽普通話語音</button>
-        </div>
-        <div class="options-grid" id="optionsGrid"></div>
-      `;
-
-      document.getElementById("listenPromptBtn").addEventListener("click", () => speakMandarin(listenTarget));
-
-      if (currentRound === 1 && q.listenText) {
-        setTimeout(() => speakMandarin(q.listenText), 120);
-      }
-
-      const optionsGrid = document.getElementById("optionsGrid");
-      q.options.forEach((opt, idx) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "option-btn";
-        btn.innerHTML = `
-          <span class="option-main">
-            <span>${opt.text}</span>
-            <span class="option-pinyin" style="display:none;">${opt.pinyin}</span>
-          </span>
-          <button type="button" class="mini-speak-btn" title="聽普通話發音" aria-label="聽${opt.text}普通話發音">🔊</button>
-        `;
-
-        btn.querySelector(".mini-speak-btn").addEventListener("click", (ev) => {
-          ev.stopPropagation();
-          speakMandarin(opt.speak);
-        });
-
-        btn.addEventListener("click", () => handleSelectOption(q, idx, btn));
-        optionsGrid.appendChild(btn);
-      });
-    }
-
-    function handleSelectOption(q, chosenIdx, clickedBtn) {
-      if (answeredCurrent) return;
-      answeredCurrent = true;
-
-      const allBtns = Array.from(document.querySelectorAll("#optionsGrid .option-btn"));
-      allBtns.forEach((b, i) => {
-        b.disabled = true;
-        const py = b.querySelector(".option-pinyin");
-        if (py) py.style.display = "block";
-        if (i === q.answerIndex) b.classList.add("correct");
-      });
-
-      const chosenOpt = q.options[chosenIdx];
-      const correctOpt = q.options[q.answerIndex];
-      const feedbackBox = document.getElementById("feedbackBox");
-
-      if (chosenIdx === q.answerIndex) {
-        score += 1;
-        clickedBtn.classList.add("correct");
-        feedbackBox.className = "feedback-box visible correct";
-        feedbackBox.innerHTML = `
-          <div><strong>✅ 答對了！</strong> 正確答案是「${correctOpt.text}」（${correctOpt.pinyin}）。</div>
-          <div style="margin-top:6px;">${q.explanation}</div>
-        `;
-      } else {
-        clickedBtn.classList.add("wrong");
-        addMissed({
-          key: `quiz-${q.id}`,
-          label: `測驗第 ${q.id} 題`,
-          prompt: q.prompt,
-          chosenText: chosenOpt.text,
-          correctText: `${correctOpt.text} (${correctOpt.pinyin})`,
-          explanation: q.explanation
-        });
-        feedbackBox.className = "feedback-box visible wrong";
-        feedbackBox.innerHTML = `
-          <div><strong>❌ 再接再厲！</strong> 你選了「${chosenOpt.text}」，正確答案是「${correctOpt.text}」（${correctOpt.pinyin}）。</div>
-          <div style="margin-top:6px;">${q.explanation}</div>
-        `;
-      }
-
-      speakMandarin(correctOpt.speak);
-      document.getElementById("scoreDisplay").textContent = `得分: ${score} 分`;
-      document.getElementById("nextBtn").style.display = "inline-block";
-    }
-
-    function goNextQuestion() {
-      if (!answeredCurrent) return;
-      if (indexInRound < 9) {
-        indexInRound += 1;
-      } else if (currentRound < 3) {
-        currentRound += 1;
-        indexInRound = 0;
-      } else {
-        currentRound = 1;
-        indexInRound = 0;
-      }
-      renderQuestion();
-    }
-
-    // =========================================================================
-    // 8. MISSED QUESTIONS REVIEW
-    // =========================================================================
-    function renderMissedList() {
-      const listEl = document.getElementById("missedList");
-      if (!missedItems.length) {
-        listEl.innerHTML = `<p style="color:var(--muted);">目前沒有錯題，太棒了！</p>`;
-        return;
-      }
-
-      listEl.innerHTML = missedItems.map(item => `
-        <div class="missed-item">
-          <div><strong>${item.label}：</strong>${item.prompt}</div>
-          <div style="margin-top:6px; font-size:0.9rem;">
-            你的作答：<span style="color:var(--error-text); font-weight:700;">${item.chosenText}</span> ｜
-            正確答案：<span style="color:var(--success-text); font-weight:700;">${item.correctText}</span>
-          </div>
-          <div style="margin-top:6px; font-size:0.86rem; color:var(--muted);">${item.explanation}</div>
-          <div style="margin-top:10px; display:flex; gap:8px; flex-wrap:wrap;">
-            <button type="button" class="secondary-btn speak-m" data-speak="${item.correctText}">🔊 聽普通話發音</button>
-            <button type="button" class="secondary-btn master-m" data-key="${item.key}">✓ 已掌握 Mark Mastered</button>
-          </div>
-        </div>
-      `).join("");
-
-      listEl.querySelectorAll(".speak-m").forEach(btn => {
-        btn.addEventListener("click", () => speakMandarin(btn.dataset.speak));
-      });
-
-      listEl.querySelectorAll(".master-m").forEach(btn => {
-        btn.addEventListener("click", () => {
-          missedItems = missedItems.filter(m => m.key !== btn.dataset.key);
-          saveMissed();
-          renderMissedList();
-        });
-      });
-    }
-
-    // =========================================================================
-    // 9. TAB SWITCHING & EVENT LISTENERS
-    // =========================================================================
-    function switchTab(tabName) {
-      autoPlayActive = false;
-      document.getElementById("autoPlayBtn").classList.remove("active");
-      try { window.speechSynthesis.cancel(); } catch (e) {}
-
-      document.querySelectorAll(".nav-tab").forEach(t => t.classList.toggle("active", t.dataset.tab === tabName));
-      ["story", "vocab", "reorder", "quiz", "missed"].forEach(name => {
-        document.getElementById(`tab-${name}`).style.display = name === tabName ? "block" : "none";
-      });
-
-      if (tabName === "story") {
-        if (fullTextMode) renderFullStory();
-        else renderStoryPage();
-      } else if (tabName === "vocab") {
-        renderFlashcard();
-        renderVocabGrid(document.getElementById("vocabSearchInput").value);
-      } else if (tabName === "reorder") {
-        renderReorderChips();
-      } else if (tabName === "quiz") {
-        renderQuestion();
-      } else if (tabName === "missed") {
-        renderMissedList();
-      }
-    }
-
-    document.querySelectorAll(".nav-tab").forEach(tab => {
-      tab.addEventListener("click", () => switchTab(tab.dataset.tab));
-    });
-
-    document.getElementById("rateSelect").addEventListener("change", (e) => {
-      currentAudioRate = parseFloat(e.target.value) || 0.9;
-    });
-
-    // Story listeners
-    document.getElementById("toggleFullTextBtn").addEventListener("click", (e) => {
-      fullTextMode = !fullTextMode;
-      e.target.classList.toggle("active", fullTextMode);
-      document.getElementById("storySingleView").style.display = fullTextMode ? "none" : "block";
-      document.getElementById("storyFullView").style.display = fullTextMode ? "block" : "none";
-      if (fullTextMode) renderFullStory();
-      else renderStoryPage();
-    });
-
-    document.getElementById("toggleEnBtn").addEventListener("click", (e) => {
-      showEnglish = !showEnglish;
-      e.target.classList.toggle("active", showEnglish);
-      if (fullTextMode) renderFullStory();
-      else renderStoryPage();
-    });
-
-    document.getElementById("autoPlayBtn").addEventListener("click", (e) => {
-      autoPlayActive = !autoPlayActive;
-      e.target.classList.toggle("active", autoPlayActive);
-      if (autoPlayActive) {
-        if (fullTextMode) {
-          fullTextMode = false;
-          document.getElementById("toggleFullTextBtn").classList.remove("active");
-          document.getElementById("storySingleView").style.display = "block";
-          document.getElementById("storyFullView").style.display = "none";
-          renderStoryPage();
+        const btnNextReorder = document.getElementById("btnNextReorder");
+        if (btnNextReorder) {
+          btnNextReorder.addEventListener("click", () => {
+            if (state.reorderIndex < REORDER_SENTENCES.length - 1) {
+              state.reorderIndex += 1;
+              state.reorderPicked = [];
+              state.reorderChecked = null;
+              render();
+            }
+          });
         }
-        runAutoPlayFromCurrent();
-      } else {
-        try { window.speechSynthesis.cancel(); } catch (err) {}
       }
-    });
 
-    document.getElementById("prevStoryBtn").addEventListener("click", () => {
-      storyPageIdx = (storyPageIdx - 1 + STORY_PAGES.length) % STORY_PAGES.length;
-      renderStoryPage();
-    });
+      if (state.tab === "quiz") {
+        document.querySelectorAll(".round-pill").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.quizRound = parseInt(btn.dataset.round, 10);
+            state.quizIndexInRound = 0;
+            state.quizSelected = null;
+            render();
+          });
+        });
+        const btnAudio = document.getElementById("btnSpeakQuizAudio");
+        if (btnAudio) {
+          const roundList = getRoundQuestions(state.quizRound);
+          const curQ = roundList[state.quizIndexInRound];
+          btnAudio.addEventListener("click", () => {
+            speakMandarin(curQ.speakPrompt || curQ.audioText || curQ.speakOnView, null, { style: 'question', pitch: 1.14 });
+          });
+        }
+        document.querySelectorAll(".option-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            if (state.quizSelected !== null) return;
+            const roundList = getRoundQuestions(state.quizRound);
+            const curQ = roundList[state.quizIndexInRound];
+            const chosen = decodeURIComponent(btn.dataset.opt);
+            state.quizSelected = chosen;
+            state.quizAttempts += 1;
 
-    document.getElementById("nextStoryBtn").addEventListener("click", () => {
-      storyPageIdx = (storyPageIdx + 1) % STORY_PAGES.length;
-      renderStoryPage();
-    });
+            const qUid = `quiz_r${state.quizRound}_q${state.quizIndexInRound}`;
+            const firstTime = !state.quizAnsweredIds.includes(qUid);
+            if (firstTime) {
+              state.quizAnsweredIds.push(qUid);
+            }
 
-    document.getElementById("listenStoryBtn").addEventListener("click", () => {
-      speakMandarin(STORY_PAGES[storyPageIdx].text);
-    });
+            if (chosen === curQ.answer) {
+              if (firstTime) state.quizScore += 1;
+              speakMandarin(`答對了！${curQ.answer}！`, null, { style: 'praise', pitch: 1.18 });
+            } else {
+              recordMissed({
+                id: qUid,
+                source: `測驗第 ${state.quizRound} 輪`,
+                prompt: curQ.prompt,
+                userAnswer: chosen,
+                correctAnswer: curQ.answer,
+                explanation: curQ.explanation,
+                audioText: curQ.audioText || curQ.answer
+              });
+              speakMandarin(`正確答案是：${curQ.answer}。${curQ.explanation}`);
+            }
+            touchSession();
+            render();
+          });
+        });
+        const btnNextQuiz = document.getElementById("btnNextQuiz");
+        if (btnNextQuiz) {
+          btnNextQuiz.addEventListener("click", () => {
+            if ("speechSynthesis" in window) {
+              window.speechSynthesis.cancel();
+            }
+            const roundList = getRoundQuestions(state.quizRound);
+            state.quizSelected = null;
+            if (state.quizIndexInRound < roundList.length - 1) {
+              state.quizIndexInRound += 1;
+            } else if (state.quizRound < 3) {
+              state.quizRound += 1;
+              state.quizIndexInRound = 0;
+            } else {
+              state.quizRound = 1;
+              state.quizIndexInRound = 0;
+            }
+            render();
+            const nextRoundList = getRoundQuestions(state.quizRound);
+            const nextQ = nextRoundList[state.quizIndexInRound];
+            const questionAudio = nextQ ? (nextQ.speakPrompt || nextQ.audioText) : "";
+            if (questionAudio) {
+              setTimeout(() => {
+                speakMandarin(questionAudio, null, { style: "question", pitch: 1.14 });
+              }, 80);
+            }
+          });
+        }
+      }
 
-    // Vocab listeners
-    document.getElementById("vocabModeCardsBtn").addEventListener("click", () => {
-      document.getElementById("vocabModeCardsBtn").classList.add("active");
-      document.getElementById("vocabModeGridBtn").classList.remove("active");
-      document.getElementById("vocabCardsView").style.display = "block";
-      document.getElementById("vocabGridView").style.display = "none";
-      renderFlashcard();
-    });
+      if (state.tab === "missed") {
+        document.querySelectorAll("[data-master-id]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            markMastered(btn.dataset.masterId);
+          });
+        });
+        const btnReset = document.getElementById("btnResetProgress");
+        if (btnReset) {
+          btnReset.addEventListener("click", () => {
+            state.missedItems = [];
+            state.quizScore = 0;
+            state.quizAttempts = 0;
+            state.quizAnsweredIds = [];
+            state.reorderAttempts = 0;
+            state.reorderCorrectCount = 0;
+            state.lastSessionAt = null;
+            saveState();
+            render();
+          });
+        }
+      }
+    }
 
-    document.getElementById("vocabModeGridBtn").addEventListener("click", () => {
-      document.getElementById("vocabModeGridBtn").classList.add("active");
-      document.getElementById("vocabModeCardsBtn").classList.remove("active");
-      document.getElementById("vocabGridView").style.display = "block";
-      document.getElementById("vocabCardsView").style.display = "none";
-      renderVocabGrid(document.getElementById("vocabSearchInput").value);
-    });
-
-    document.getElementById("flashcardBox").addEventListener("click", () => {
-      cardFlipped = !cardFlipped;
-      renderFlashcard();
-    });
-
-    document.getElementById("prevCardBtn").addEventListener("click", () => {
-      cardIdx = (cardIdx - 1 + VOCAB_DATA.length) % VOCAB_DATA.length;
-      cardFlipped = false;
-      renderFlashcard();
-    });
-
-    document.getElementById("nextCardBtn").addEventListener("click", () => {
-      cardIdx = (cardIdx + 1) % VOCAB_DATA.length;
-      cardFlipped = false;
-      renderFlashcard();
-    });
-
-    document.getElementById("speakCardBtn").addEventListener("click", () => {
-      const v = VOCAB_DATA[cardIdx];
-      speakMandarin(`${v.word}。${v.example}`);
-    });
-
-    document.getElementById("vocabSearchInput").addEventListener("input", (e) => {
-      renderVocabGrid(e.target.value);
-    });
-
-    // Reorder listeners
-    document.getElementById("reorderListenBtn").addEventListener("click", () => {
-      speakMandarin(REORDER_SENTENCES[reorderIdx].chunks.join(""));
-    });
-
-    document.getElementById("reorderResetBtn").addEventListener("click", () => {
-      if (reorderChecked) return;
-      selectedChunkIndices = [];
-      renderReorderChips();
-    });
-
-    document.getElementById("reorderCheckBtn").addEventListener("click", checkReorderAnswer);
-
-    document.getElementById("reorderPrevBtn").addEventListener("click", () => {
-      reorderIdx = (reorderIdx - 1 + REORDER_SENTENCES.length) % REORDER_SENTENCES.length;
-      initReorderQuestion();
-    });
-
-    document.getElementById("reorderNextBtn").addEventListener("click", () => {
-      reorderIdx = (reorderIdx + 1) % REORDER_SENTENCES.length;
-      initReorderQuestion();
-    });
-
-    // Quiz listeners
-    document.querySelectorAll(".round-pill").forEach(pill => {
-      pill.addEventListener("click", () => {
-        currentRound = Number(pill.dataset.round);
-        indexInRound = 0;
-        renderQuestion();
+    document.querySelectorAll(".nav-tab").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        stopAutoPlay();
+        state.tab = btn.dataset.tab;
+        render();
       });
     });
 
-    document.getElementById("nextBtn").addEventListener("click", goNextQuestion);
+    document.querySelectorAll(".speed-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.rate = parseFloat(btn.dataset.rate);
+        saveState();
+        render();
+      });
+    });
 
-    if (window.speechSynthesis) {
-      window.speechSynthesis.onvoiceschanged = updateVoiceStatusLabel;
+    if ("speechSynthesis" in window) {
+      window.speechSynthesis.onvoiceschanged = () => {};
     }
 
-    // Boot
-    updateBadges();
-    updateVoiceStatusLabel();
-    renderStoryPage();
-    renderFlashcard();
-    initReorderQuestion();
+    loadSavedState();
+    render();
   </script>
 </body>
 </html>
