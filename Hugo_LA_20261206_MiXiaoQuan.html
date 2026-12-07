@@ -1,0 +1,2118 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hugo 華文學習 · 米小圈就是我 & 練一練 (v2.2)</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #4f46e5;
+      --primary-light: #eef2ff;
+      --primary-dark: #3730a3;
+      --accent: #0284c7;
+      --accent-light: #e0f2fe;
+      --success: #16a34a;
+      --success-light: #dcfce7;
+      --danger: #dc2626;
+      --danger-light: #fee2e2;
+      --amber: #d97706;
+      --amber-light: #fef3c7;
+      --radius: 14px;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      padding-bottom: 44px;
+    }
+
+    /* Compact Two-Row Sticky Header */
+    .sticky-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.97);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .header-row-1 {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 5px 10px;
+      min-height: 42px;
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      background: linear-gradient(135deg, #4f46e5, #0284c7);
+      color: #fff;
+      font-weight: 800;
+      font-size: 12px;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .dir-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      color: #334155;
+      text-decoration: none;
+      font-size: 10.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .learner-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-size: 10.5px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .voice-select {
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: #334155;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 999px;
+      max-width: 112px;
+      cursor: pointer;
+    }
+
+    .speed-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      background: #f1f5f9;
+      padding: 2px;
+      border-radius: 999px;
+    }
+
+    .speed-label {
+      font-size: 10.5px;
+      color: var(--muted);
+      padding-left: 4px;
+      white-space: nowrap;
+    }
+
+    .speed-btn {
+      border: none;
+      background: transparent;
+      color: #475569;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 5px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .speed-btn.active {
+      background: var(--ink);
+      color: #fff;
+    }
+
+    .header-row-2 {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .header-row-2::-webkit-scrollbar {
+      display: none;
+    }
+
+    .nav-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: #334155;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: all 0.15s ease;
+    }
+
+    .nav-tab.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+      box-shadow: 0 2px 6px rgba(79, 70, 229, 0.25);
+    }
+
+    /* Container with iPad Mini Landscape optimization */
+    .container {
+      max-width: 820px;
+      margin: 12px auto 0;
+      padding: 0 12px;
+    }
+
+    @media (orientation: landscape) and (max-width: 1080px) {
+      .container {
+        max-width: 990px;
+        margin-top: 8px;
+      }
+      .card {
+        padding: 12px 16px;
+      }
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px;
+      box-shadow: var(--shadow);
+      margin-bottom: 12px;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-size: 16.5px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .section-sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 7px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--ink);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: #f8fafc;
+    }
+
+    .btn:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-dark);
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .btn-success {
+      background: var(--success);
+      border-color: var(--success);
+      color: #fff;
+    }
+
+    .btn-soft {
+      background: var(--primary-light);
+      border-color: #c7d2fe;
+      color: var(--primary-dark);
+    }
+
+    .btn-sm {
+      padding: 5px 9px;
+      font-size: 11.5px;
+      border-radius: 8px;
+    }
+
+    /* Story Tab - Bigger Words + Character-Aligned Ruby Pinyin */
+    .toolbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .toolbar-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .story-stage {
+      display: grid;
+      grid-template-columns: 205px 1fr;
+      gap: 16px;
+      align-items: center;
+    }
+
+    @media (max-width: 620px) {
+      .story-stage {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .illustration-box {
+      background: #eef2ff;
+      border: 1px solid #c7d2fe;
+      border-radius: 12px;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .illustration-caption {
+      margin-top: 4px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--primary-dark);
+      text-align: center;
+    }
+
+    .page-badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .story-ruby-lines {
+      font-size: 27px;
+      font-weight: 800;
+      line-height: 2.35;
+      color: var(--ink);
+      letter-spacing: 0.02em;
+    }
+
+    .story-ruby-lines.hide-pinyin ruby rt {
+      visibility: hidden;
+      opacity: 0;
+    }
+
+    .story-ruby-lines.hide-pinyin {
+      line-height: 1.85;
+    }
+
+    ruby {
+      ruby-align: center;
+      margin: 0 1px;
+    }
+
+    ruby rt {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0;
+      line-height: 1.1;
+    }
+
+    .vocab-highlight {
+      border-bottom: 2.5px dashed var(--amber);
+      color: var(--primary-dark);
+      background: #fef3c7;
+      padding: 1px 3px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+    .vocab-highlight:hover, .vocab-highlight.active-kw {
+      background: #fde68a;
+      border-bottom-style: solid;
+    }
+
+    .story-en {
+      margin-top: 10px;
+      font-size: 13.5px;
+      color: var(--muted);
+      background: #f8fafc;
+      padding: 8px 11px;
+      border-radius: 9px;
+      border-left: 3px solid var(--primary);
+    }
+
+    .keyword-popup {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #eef2ff;
+      border: 1px solid #a5b4fc;
+      display: none;
+    }
+
+    .keyword-popup.show {
+      display: block;
+    }
+
+    .full-text-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .full-text-item {
+      padding: 10px;
+      border-radius: 10px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+    }
+
+    .nav-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Vocab Tab */
+    .mode-switch {
+      display: inline-flex;
+      background: #f1f5f9;
+      padding: 2px;
+      border-radius: 9px;
+      gap: 2px;
+    }
+
+    .mode-btn {
+      border: none;
+      background: transparent;
+      padding: 5px 10px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #475569;
+      cursor: pointer;
+    }
+
+    .mode-btn.active {
+      background: #fff;
+      color: var(--ink);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    }
+
+    .flashcard-wrap {
+      max-width: 560px;
+      margin: 8px auto;
+    }
+
+    .flashcard {
+      min-height: 270px;
+      border-radius: 16px;
+      border: 2px solid #c7d2fe;
+      background: linear-gradient(180deg, #eef2ff 0%, #ffffff 42%);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+    }
+
+    .flashcard-word {
+      font-size: 38px;
+      font-weight: 800;
+      color: var(--ink);
+      margin: 6px 0 2px;
+    }
+
+    .flashcard-pinyin {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .flashcard-hint {
+      margin-top: 8px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .flashcard-def {
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    .flashcard-en {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .flashcard-ex {
+      font-size: 17px;
+      line-height: 2.1;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      border-radius: 10px;
+      width: 100%;
+      margin-bottom: 10px;
+    }
+
+    .flashcard-ex ruby rt {
+      font-size: 11.5px;
+      color: var(--primary-dark);
+    }
+
+    .vocab-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    @media (max-width: 560px) {
+      .vocab-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .vocab-item-card {
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 10px;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    /* Reorder Tab */
+    .tray-box {
+      min-height: 58px;
+      padding: 9px;
+      border-radius: 11px;
+      border: 2px dashed #cbd5e1;
+      background: #f8fafc;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin: 6px 0 10px;
+    }
+
+    .bank-box {
+      padding: 10px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin: 6px 0 12px;
+    }
+
+    .chunk-btn {
+      padding: 8px 13px;
+      border-radius: 10px;
+      border: 1.5px solid #cbd5e1;
+      background: #fff;
+      color: var(--ink);
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .chunk-btn.placed {
+      background: var(--primary-light);
+      border-color: var(--primary);
+      color: var(--primary-dark);
+    }
+
+    /* Quiz Tab (3 Rounds + iPad Mini Landscape + Bigger Answer Wordings) */
+    .round-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .round-pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      color: #334155;
+      cursor: pointer;
+    }
+
+    .round-pill.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .quiz-progress-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--muted);
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      padding: 7px 10px;
+      border-radius: 10px;
+      margin-bottom: 10px;
+    }
+
+    .quiz-type-badge {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--amber-light);
+      color: #92400e;
+      font-size: 11.5px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .quiz-prompt {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 10px;
+      line-height: 1.45;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 9px;
+    }
+
+    @media (orientation: landscape) and (min-width: 700px) {
+      .options-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+      }
+    }
+
+    .option-btn {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      text-align: left;
+      padding: 13px 16px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--ink);
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .option-btn .opt-label {
+      font-size: 22px;
+      line-height: 1.35;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: #eef2ff;
+    }
+
+    .option-btn.correct {
+      background: var(--success-light);
+      border-color: var(--success);
+      color: #14532d;
+    }
+
+    .option-btn.wrong {
+      background: var(--danger-light);
+      border-color: var(--danger);
+      color: #7f1d1d;
+    }
+
+    .opt-pinyin {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-top: 4px;
+    }
+
+    .opt-en {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #475569;
+      margin-top: 2px;
+    }
+
+    .feedback-box {
+      margin-top: 12px;
+      padding: 11px 12px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      font-size: 13.5px;
+    }
+
+    .feedback-box.ok {
+      background: var(--success-light);
+      border-color: #86efac;
+      color: #14532d;
+    }
+
+    .feedback-box.bad {
+      background: var(--danger-light);
+      border-color: #fca5a5;
+      color: #7f1d1d;
+    }
+
+    /* Missed Tab */
+    .missed-card {
+      border: 1px solid #fecaca;
+      background: #fffafa;
+      border-radius: 11px;
+      padding: 11px;
+      margin-bottom: 8px;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 24px 12px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <header class="sticky-header">
+    <div class="header-row-1">
+      <div class="brand-group">
+        <span class="brand-badge">學</span>
+        <span class="brand-title">學習中心 Learning Portal</span>
+        <a class="dir-link" href="https://jactong-san.github.io/learning/" target="_blank" rel="noopener">🏠 Directory</a>
+      </div>
+      <div class="header-controls">
+        <span class="learner-pill">Hugo · 華文</span>
+        <select id="voiceSelector" class="voice-select" title="選擇普通話語音" aria-label="選擇普通話語音"></select>
+        <div class="speed-group" aria-label="語速">
+          <span class="speed-label">🔊</span>
+          <button type="button" class="speed-btn" data-rate="0.7">0.7x</button>
+          <button type="button" class="speed-btn active" data-rate="0.9">0.9x</button>
+          <button type="button" class="speed-btn" data-rate="1.2">1.2x</button>
+        </div>
+      </div>
+    </div>
+    <nav class="header-row-2" aria-label="學習分頁">
+      <button type="button" class="nav-tab active" data-tab="story">📖 課文 Story (20頁)</button>
+      <button type="button" class="nav-tab" data-tab="vocab" id="tabBtnVocab">🧠 詞彙 Vocab (28)</button>
+      <button type="button" class="nav-tab" data-tab="reorder" id="tabBtnReorder">🧩 重組句子 Reorder (14)</button>
+      <button type="button" class="nav-tab" data-tab="quiz" id="tabBtnQuiz">🎯 測驗 Quiz (30題)</button>
+      <button type="button" class="nav-tab" data-tab="missed" id="tabBtnMissed">📌 錯題 Missed (0)</button>
+    </nav>
+  </header>
+
+  <main class="container" id="appMain"></main>
+
+  <script>
+    // =========================================================================
+    // 1. 20 STORY PAGES WITH CHARACTER-ALIGNED RUBY PINYIN
+    // Format: [char, pinyin] pairs so Pinyin sits directly over each character
+    // =========================================================================
+    const STORY_PAGES = [
+      {
+        page: 1,
+        title: "米小圈就是我",
+        sceneType: "name_laugh",
+        caption: "8月20日 星期三 · 自我介紹",
+        tokens: [["我","wǒ"],["叫","jiào"],["米","mǐ"],["小","xiǎo"],["圈","quān"],["，",""],["這","zhè"],["真","zhēn"],["是","shì"],["一","yí"],["個","gè"],["古","gǔ"],["怪","guài"],["到","dào"],["不","bù"],["能","néng"],["再","zài"],["古","gǔ"],["怪","guài"],["的","de"],["名","míng"],["字","zi"],["啦","la"],["！",""]],
+        en: "My name is Mi Xiaoquan—this really is a name so weird it couldn't possibly be any weirder!",
+        highlights: ["古怪", "名字"]
+      },
+      {
+        page: 2,
+        title: "倒楣的名字",
+        sceneType: "name_laugh",
+        caption: "別的小朋友一定會笑瘋掉",
+        tokens: [["如","rú"],["果","guǒ"],["別","bié"],["的","de"],["小","xiǎo"],["朋","péng"],["友","you"],["叫","jiào"],["這","zhè"],["個","ge"],["名","míng"],["字","zi"],["，",""],["我","wǒ"],["是","shì"],["一","yí"],["定","dìng"],["會","huì"],["笑","xiào"],["瘋","fēng"],["掉","diào"],["的","de"],["，",""],["但","dàn"],["倒","dǎo"],["楣","méi"],["的","de"],["是","shì"],["這","zhè"],["個","ge"],["名","míng"],["字","zi"],["是","shì"],["我","wǒ"],["的","de"],["。",""]],
+        en: "If another kid had this name, I would definitely laugh myself crazy, yet the unlucky thing is this name is mine.",
+        highlights: ["如果", "笑瘋掉", "倒楣"]
+      },
+      {
+        page: 3,
+        title: "究竟是誰起的？",
+        sceneType: "name_laugh",
+        caption: "米小圈越想越生氣",
+        tokens: [["究","jiū"],["竟","jìng"],["是","shì"],["誰","shéi"],["給","gěi"],["我","wǒ"],["起","qǐ"],["的","de"],["這","zhè"],["個","ge"],["名","míng"],["字","zi"],["呢","ne"],["？",""],["智","zhì"],["商","shāng"],["好","hǎo"],["低","dī"],["呀","ya"],["！",""]],
+        en: "Who on earth gave me this name? Such a low IQ!",
+        highlights: ["究竟", "智商"]
+      },
+      {
+        page: 4,
+        title: "老爸暴跳如雷",
+        sceneType: "dad_drawing",
+        caption: "原來起名字的人就是老爸",
+        tokens: [["老","lǎo"],["爸","bà"],["聽","tīng"],["我","wǒ"],["說","shuō"],["完","wán"],["，",""],["暴","bào"],["跳","tiào"],["如","rú"],["雷","léi"],["。",""],["原","yuán"],["來","lái"],["是","shì"],["他","tā"],["，",""],["嘻","xī"],["嘻","xī"],["…",""],["…",""]],
+        en: "When Dad finished listening to me, he flew into a rage. Turns out it was him, hehe…",
+        highlights: ["暴跳如雷", "原來"]
+      },
+      {
+        page: 5,
+        title: "被稱為傑作？",
+        sceneType: "dad_drawing",
+        caption: "容易被人嘲笑的名字",
+        tokens: [["這","zhè"],["麼","me"],["容","róng"],["易","yì"],["被","bèi"],["人","rén"],["嘲","cháo"],["笑","xiào"],["的","de"],["名","míng"],["字","zi"],["竟","jìng"],["然","rán"],["被","bèi"],["老","lǎo"],["爸","bà"],["稱","chēng"],["為","wéi"],["傑","jié"],["作","zuò"],["？",""],["真","zhēn"],["是","shì"],["的","de"],["。",""]],
+        en: "A name so easily mocked by others was actually called a masterpiece by Dad? Honestly!",
+        highlights: ["容易", "嘲笑", "竟然", "傑作"]
+      },
+      {
+        page: 6,
+        title: "特意去問老爸",
+        sceneType: "painter_boy",
+        caption: "真的很丟人耶！",
+        tokens: [["今","jīn"],["天","tiān"],["我","wǒ"],["特","tè"],["意","yì"],["跑","pǎo"],["去","qù"],["問","wèn"],["老","lǎo"],["爸","bà"],["，",""],["為","wèi"],["什","shén"],["麼","me"],["會","huì"],["給","gěi"],["我","wǒ"],["起","qǐ"],["一","yí"],["個","gè"],["這","zhè"],["麼","me"],["奇","qí"],["怪","guài"],["的","de"],["名","míng"],["字","zi"],["，",""],["真","zhēn"],["的","de"],["很","hěn"],["丟","diū"],["人","rén"],["耶","ye"],["！",""]],
+        en: "Today I specially ran over to ask Dad why he gave me such a strange name—it's really embarrassing!",
+        highlights: ["特意", "奇怪", "丟人"]
+      },
+      {
+        page: 7,
+        title: "爬到圖紙上畫圈",
+        sceneType: "dad_drawing",
+        caption: "小時候在圖紙上畫了一個小圈",
+        tokens: [["老","lǎo"],["爸","bà"],["給","gěi"],["出","chū"],["的","de"],["答","dá"],["案","àn"],["是","shì"],["：",""],["在","zài"],["我","wǒ"],["很","hěn"],["小","xiǎo"],["很","hěn"],["小","xiǎo"],["的","de"],["時","shí"],["候","hou"],["，",""],["有","yǒu"],["一","yí"],["次","cì"],["我","wǒ"],["爬","pá"],["到","dào"],["他","tā"],["的","de"],["圖","tú"],["紙","zhǐ"],["上","shàng"],["畫","huà"],["了","le"],["一","yí"],["個","gè"],["小","xiǎo"],["圈","quān"],["。",""]],
+        en: "Dad's answer was: when I was very, very little, once I crawled onto his drawing paper and drew a little circle.",
+        highlights: ["答案", "圖紙"]
+      },
+      {
+        page: 8,
+        title: "名字從此產生",
+        sceneType: "dad_drawing",
+        caption: "「米小圈」就這樣誕生了",
+        tokens: [["就","jiù"],["因","yīn"],["為","wèi"],["畫","huà"],["了","le"],["那","nà"],["個","ge"],["小","xiǎo"],["圈","quān"],["，",""],["我","wǒ"],["的","de"],["名","míng"],["字","zi"],["從","cóng"],["此","cǐ"],["產","chǎn"],["生","shēng"],["了","le"],["。",""]],
+        en: "Just because I drew that little circle, my name came into being from then on.",
+        highlights: ["產生"]
+      },
+      {
+        page: 9,
+        title: "米小狗、米小雞？",
+        sceneType: "name_laugh",
+        caption: "如果當時畫的是小動物呢？",
+        tokens: [["可","kě"],["是","shì"],["如","rú"],["果","guǒ"],["當","dāng"],["時","shí"],["我","wǒ"],["畫","huà"],["的","de"],["是","shì"],["一","yì"],["條","tiáo"],["小","xiǎo"],["狗","gǒu"],["或","huò"],["者","zhě"],["一","yì"],["隻","zhī"],["小","xiǎo"],["雞","jī"],["，",""],["那","nà"],["我","wǒ"],["是","shì"],["否","fǒu"],["該","gāi"],["叫","jiào"],["米","mǐ"],["小","xiǎo"],["狗","gǒu"],["、",""],["米","mǐ"],["小","xiǎo"],["雞","jī"],["呢","ne"],["？",""]],
+        en: "But if at that time I had drawn a puppy or a chick, should I have been called Mi Xiaogou or Mi Xiaoji?",
+        highlights: ["當時", "或者", "是否"]
+      },
+      {
+        page: 10,
+        title: "起名字太隨便",
+        sceneType: "painter_boy",
+        caption: "米小圈覺得老爸太不慎重",
+        tokens: [["給","gěi"],["小","xiǎo"],["孩","hái"],["子","zi"],["起","qǐ"],["名","míng"],["字","zi"],["怎","zěn"],["麼","me"],["可","kě"],["以","yǐ"],["這","zhè"],["麼","me"],["隨","suí"],["便","biàn"],["呢","ne"],["，",""],["真","zhēn"],["是","shì"],["的","de"],["！",""]],
+        en: "How can naming a child be so careless and casual? Honestly!",
+        highlights: ["隨便"]
+      },
+      {
+        page: 11,
+        title: "畫畫天才",
+        sceneType: "painter_boy",
+        caption: "老爸誇米小圈有天分",
+        tokens: [["「",""],["這","zhè"],["怎","zěn"],["麼","me"],["會","huì"],["是","shì"],["隨","suí"],["便","biàn"],["呢","ne"],["？",""],["你","nǐ"],["那","nà"],["麼","me"],["小","xiǎo"],["就","jiù"],["能","néng"],["畫","huà"],["出","chū"],["一","yí"],["個","gè"],["小","xiǎo"],["圈","quān"],["，",""],["這","zhè"],["說","shuō"],["明","míng"],["你","nǐ"],["是","shì"],["一","yí"],["個","gè"],["畫","huà"],["畫","huà"],["天","tiān"],["才","cái"],["！",""],["」",""]],
+        en: "'How could that be careless? You could draw a circle when you were so small—that proves you are a painting genius!'",
+        highlights: ["說明", "天才"]
+      },
+      {
+        page: 12,
+        title: "特別著名的畫家",
+        sceneType: "painter_laugh",
+        caption: "老爸的預言",
+        tokens: [["「",""],["以","yǐ"],["後","hòu"],["肯","kěn"],["定","dìng"],["會","huì"],["成","chéng"],["為","wéi"],["一","yí"],["位","wèi"],["特","tè"],["別","bié"],["特","tè"],["別","bié"],["著","zhù"],["名","míng"],["的","de"],["畫","huà"],["家","jiā"],["。",""],["」",""],["老","lǎo"],["爸","bà"],["這","zhè"],["樣","yàng"],["說","shuō"],["。",""]],
+        en: "'In the future you will definitely become a very, very famous painter,' Dad said like this.",
+        highlights: ["肯定", "成為", "著名", "畫家"]
+      },
+      {
+        page: 13,
+        title: "懷疑地問",
+        sceneType: "painter_boy",
+        caption: "米小圈半信半疑",
+        tokens: [["「",""],["老","lǎo"],["爸","bà"],["，",""],["不","bú"],["會","huì"],["吧","ba"],["，",""],["我","wǒ"],["能","néng"],["成","chéng"],["為","wéi"],["畫","huà"],["家","jiā"],["？",""],["」",""],["我","wǒ"],["很","hěn"],["懷","huái"],["疑","yí"],["地","de"],["問","wèn"],["。",""]],
+        en: "'Dad, no way, can I become a painter?' I asked very doubtfully.",
+        highlights: ["懷疑", "畫家"]
+      },
+      {
+        page: 14,
+        title: "特別著名的那種",
+        sceneType: "painter_laugh",
+        caption: "老爸點頭確認",
+        tokens: [["「",""],["嗯","ng"],["，",""],["而","ér"],["且","qiě"],["是","shì"],["特","tè"],["別","bié"],["特","tè"],["別","bié"],["著","zhù"],["名","míng"],["的","de"],["那","nà"],["種","zhǒng"],["。",""],["」",""],["「",""],["真","zhēn"],["的","de"],["？",""],["」",""]],
+        en: "'Mhm, and the especially, especially famous kind.' 'Really?'",
+        highlights: ["而且", "著名"]
+      },
+      {
+        page: 15,
+        title: "因為你是我的兒子",
+        sceneType: "painter_laugh",
+        caption: "老爸得意地大笑",
+        tokens: [["「",""],["當","dāng"],["然","rán"],["，",""],["因","yīn"],["為","wèi"],["你","nǐ"],["是","shì"],["我","wǒ"],["的","de"],["兒","ér"],["子","zi"],["嘛","ma"],["，",""],["哈","hā"],["哈","hā"],["哈","hā"],["…",""],["…",""],["」",""]],
+        en: "'Of course, because you are my son, hahaha…'",
+        highlights: ["當然"]
+      },
+      {
+        page: 16,
+        title: "恐怖的笑聲",
+        sceneType: "painter_laugh",
+        caption: "彷彿成為大畫家的是老爸",
+        tokens: [["老","lǎo"],["爸","bà"],["的","de"],["笑","xiào"],["聲","shēng"],["好","hǎo"],["恐","kǒng"],["怖","bù"],["，",""],["彷","fǎng"],["彿","fú"],["成","chéng"],["為","wéi"],["著","zhù"],["名","míng"],["畫","huà"],["家","jiā"],["的","de"],["不","bú"],["是","shì"],["我","wǒ"],["，",""],["而","ér"],["是","shì"],["他","tā"],["。",""]],
+        en: "Dad's laugh sounded so scary, as if the one becoming a famous painter wasn't me, but him.",
+        highlights: ["恐怖", "彷彿"]
+      },
+      {
+        page: 17,
+        title: "鼓勵未來的畫家",
+        sceneType: "edison_mistake",
+        caption: "愛迪生畫雞蛋的故事？",
+        tokens: [["老","lǎo"],["爸","bà"],["為","wèi"],["了","le"],["鼓","gǔ"],["勵","lì"],["我","wǒ"],["這","zhè"],["個","ge"],["未","wèi"],["來","lái"],["的","de"],["畫","huà"],["家","jiā"],["，",""],["給","gěi"],["我","wǒ"],["講","jiǎng"],["了","le"],["一","yí"],["個","gè"],["愛","ài"],["迪","dí"],["生","shēng"],["畫","huà"],["雞","jī"],["蛋","dàn"],["的","de"],["故","gù"],["事","shi"],["。",""]],
+        en: "In order to encourage me, this future painter, Dad told me a story about Edison painting eggs.",
+        highlights: ["鼓勵", "未來"]
+      },
+      {
+        page: 18,
+        title: "達·芬奇發明電燈？",
+        sceneType: "edison_mistake",
+        caption: "米小圈馬上發現不對勁",
+        tokens: [["「",""],["等","děng"],["一","yi"],["等","děng"],["，",""],["老","lǎo"],["爸","bà"],["，",""],["那","nà"],["達","dá"],["·",""],["芬","fēn"],["奇","qí"],["是","shì"],["發","fā"],["明","míng"],["電","diàn"],["燈","dēng"],["的","de"],["那","nà"],["個","ge"],["人","rén"],["嗎","ma"],["？",""],["」",""]],
+        en: "'Wait a second, Dad—then was Leonardo da Vinci the one who invented the electric light?'",
+        highlights: ["發明"]
+      },
+      {
+        page: 19,
+        title: "口誤口誤……",
+        sceneType: "edison_mistake",
+        caption: "老爸撓了撓頭哈哈大笑",
+        tokens: [["老","lǎo"],["爸","bà"],["撓","náo"],["了","le"],["撓","náo"],["頭","tóu"],["：",""],["「",""],["是","shì"],["達","dá"],["·",""],["芬","fēn"],["奇","qí"],["畫","huà"],["雞","jī"],["蛋","dàn"],["，",""],["愛","ài"],["迪","dí"],["生","shēng"],["發","fā"],["明","míng"],["電","diàn"],["燈","dēng"],["，",""],["口","kǒu"],["誤","wù"],["口","kǒu"],["誤","wù"],["…",""],["…",""],["」",""]],
+        en: "Dad scratched his head: 'Leonardo da Vinci painted eggs, Edison invented the electric light—slip of the tongue, slip of the tongue…'",
+        highlights: ["口誤"]
+      },
+      {
+        page: 20,
+        title: "稀奇古怪的家夥",
+        sceneType: "edison_mistake",
+        caption: "這就是我的老爸",
+        tokens: [["唉","ài"],["…",""],["…",""],["這","zhè"],["就","jiù"],["是","shì"],["我","wǒ"],["的","de"],["老","lǎo"],["爸","bà"],["，",""],["一","yí"],["個","gè"],["經","jīng"],["常","cháng"],["犯","fàn"],["各","gè"],["種","zhǒng"],["稀","xī"],["奇","qí"],["古","gǔ"],["怪","guài"],["錯","cuò"],["誤","wù"],["的","de"],["家","jiā"],["夥","huo"],["。",""]],
+        en: "Sigh… that's my Dad, a fellow who often makes all kinds of bizarre and quirky mistakes.",
+        highlights: ["經常", "稀奇古怪", "錯誤"]
+      }
+    ];
+
+    // =========================================================================
+    // 2. EXPANDED VOCABULARY (28 words from story + 練一練)
+    // =========================================================================
+    const VOCAB_DATA = [
+      { word: "古怪", emoji: "🙃", pinyin: "gǔguài", def: "跟一般人不一樣、奇怪。", en: "weird / strange", exTokens: [["這",""],["真",""],["是",""],["一",""],["個",""],["古","gǔ"],["怪","guài"],["的",""],["名",""],["字",""],["。",""]], exPlain: "這真是一個古怪的名字。" },
+      { word: "倒楣", emoji: "😣", pinyin: "dǎoméi", def: "遇事不利、運氣不好。", en: "unlucky", exTokens: [["真",""],["倒","dǎo"],["楣","méi"],["，",""],["下",""],["雨",""],["忘",""],["帶",""],["傘",""],["了",""],["。",""]], exPlain: "真倒楣，下雨忘帶傘了。" },
+      { word: "究竟", emoji: "❓", pinyin: "jiūjìng", def: "到底、追究原因。", en: "after all / what on earth", exTokens: [["究","jiū"],["竟","jìng"],["是",""],["誰",""],["起",""],["的",""],["名",""],["字",""],["呢",""],["？",""]], exPlain: "究竟是誰起的名字呢？" },
+      { word: "智商", emoji: "🧠", pinyin: "zhìshāng", def: "衡量智力高低的數值。", en: "IQ / intelligence", exTokens: [["他",""],["愛",""],["動",""],["腦",""],["筋",""],["，",""],["智","zhì"],["商","shāng"],["很",""],["高",""],["。",""]], exPlain: "他愛動腦筋，智商很高。" },
+      { word: "暴跳如雷", emoji: "⚡", pinyin: "bàotiào-rúléi", def: "形容非常生氣、大發雷霆。", en: "furious / flying into a rage", exTokens: [["老",""],["爸",""],["聽",""],["完",""],["後",""],["暴","bào"],["跳","tiào"],["如","rú"],["雷","léi"],["。",""]], exPlain: "老爸聽完後暴跳如雷。" },
+      { word: "嘲笑", emoji: "😜", pinyin: "cháoxiào", def: "用言語或態度取笑別人。", en: "mock / laugh at", exTokens: [["我",""],["們",""],["不",""],["應",""],["該",""],["嘲","cháo"],["笑","xiào"],["別",""],["人",""],["。",""]], exPlain: "我們不應該嘲笑別人。" },
+      { word: "竟然", emoji: "😲", pinyin: "jìngrán", def: "表示出乎意料之外。", en: "unexpectedly / actually", exTokens: [["這",""],["個",""],["名",""],["字",""],["竟","jìng"],["然","rán"],["被",""],["稱",""],["為",""],["傑",""],["作",""],["。",""]], exPlain: "這個名字竟然被稱為傑作。" },
+      { word: "傑作", emoji: "🏆", pinyin: "jiézuò", def: "特別出色、優秀的作品。", en: "masterpiece", exTokens: [["這",""],["幅",""],["畫",""],["是",""],["畫",""],["家",""],["的",""],["傑","jié"],["作","zuò"],["。",""]], exPlain: "這幅畫是畫家的傑作。" },
+      { word: "特意", emoji: "🎯", pinyin: "tèyì", def: "特地、專門為了某件事。", en: "specially / intentionally", exTokens: [["今",""],["天",""],["我",""],["特","tè"],["意","yì"],["跑",""],["去",""],["問",""],["老",""],["爸",""],["。",""]], exPlain: "今天我特意跑去問老爸。" },
+      { word: "丟人", emoji: "😳", pinyin: "diūrén", def: "失去體面、難為情。", en: "embarrassing / lose face", exTokens: [["被",""],["大",""],["家",""],["取",""],["笑",""],["真",""],["丟","diū"],["人","rén"],["。",""]], exPlain: "被大家取笑真丟人。" },
+      { word: "圖紙", emoji: "📐", pinyin: "túzhǐ", def: "用來畫圖或設計的紙張。", en: "drawing paper / blueprint", exTokens: [["我",""],["爬",""],["到",""],["老",""],["爸",""],["的",""],["圖","tú"],["紙","zhǐ"],["上",""],["畫",""],["圈",""],["。",""]], exPlain: "我爬到老爸的圖紙上畫圈。" },
+      { word: "產生", emoji: "✨", pinyin: "chǎnshēng", def: "出現、形成新的事物。", en: "come into being / emerge", exTokens: [["我",""],["的",""],["名",""],["字",""],["從",""],["此",""],["產","chǎn"],["生","shēng"],["了",""],["。",""]], exPlain: "我的名字從此產生了。" },
+      { word: "隨便", emoji: "🤷", pinyin: "suíbiàn", def: "草率馬虎、不慎重。", en: "careless / casual", exTokens: [["起",""],["名",""],["字",""],["不",""],["可",""],["以",""],["這",""],["麼",""],["隨","suí"],["便","biàn"],["。",""]], exPlain: "起名字不可以這麼隨便。" },
+      { word: "天才", emoji: "🌟", pinyin: "tiāncái", def: "有卓越創造力與天分的人。", en: "genius", exTokens: [["老",""],["爸",""],["誇",""],["我",""],["是",""],["畫",""],["畫",""],["天","tiān"],["才","cái"],["。",""]], exPlain: "老爸誇我是畫畫天才。" },
+      { word: "肯定", emoji: "👍", pinyin: "kěndìng", def: "一定、毫無疑問。", en: "definitely / certain", exTokens: [["努",""],["力",""],["學",""],["習",""],["肯","kěn"],["定","dìng"],["會",""],["進",""],["步",""],["。",""]], exPlain: "努力學習肯定會進步。" },
+      { word: "著名", emoji: "⭐", pinyin: "zhùmíng", def: "非常有名的、出名的。", en: "famous / well-known", exTokens: [["他",""],["成",""],["為",""],["了",""],["著","zhù"],["名","míng"],["的",""],["畫",""],["家",""],["。",""]], exPlain: "他成為了著名的畫家。" },
+      { word: "懷疑", emoji: "🤨", pinyin: "huáiyí", def: "心裡存疑、不太相信。", en: "doubt / suspect", exTokens: [["我",""],["很",""],["懷","huái"],["疑","yí"],["地",""],["問",""],["老",""],["爸",""],["。",""]], exPlain: "我很懷疑地問老爸。" },
+      { word: "恐怖", emoji: "😱", pinyin: "kǒngbù", def: "令人感到害怕、驚恐。", en: "scary / terrifying", exTokens: [["老",""],["爸",""],["的",""],["笑",""],["聲",""],["聽",""],["起",""],["來",""],["好",""],["恐","kǒng"],["怖","bù"],["。",""]], exPlain: "老爸的笑聲聽起來好恐怖。" },
+      { word: "彷彿", emoji: "💭", pinyin: "fǎngfú", def: "好像、似乎。", en: "as if / seem", exTokens: [["白",""],["雲",""],["彷","fǎng"],["彿","fú"],["軟",""],["軟",""],["的",""],["棉",""],["花",""],["糖",""],["。",""]], exPlain: "白雲彷彿軟軟的棉花糖。" },
+      { word: "鼓勵", emoji: "💪", pinyin: "gǔlì", def: "激發信心與勇氣。", en: "encourage", exTokens: [["老",""],["爸",""],["講",""],["故",""],["事",""],["鼓","gǔ"],["勵","lì"],["我",""],["畫",""],["畫",""],["。",""]], exPlain: "老爸講故事鼓勵我畫畫。" },
+      { word: "口誤", emoji: "🙊", pinyin: "kǒuwù", def: "說話時不小心說錯了。", en: "slip of the tongue", exTokens: [["老",""],["爸",""],["說",""],["錯",""],["人",""],["物",""],["，",""],["原",""],["來",""],["是",""],["口","kǒu"],["誤","wù"],["。",""]], exPlain: "老爸說錯人物，原來是口誤。" },
+      { word: "稀奇古怪", emoji: "🎭", pinyin: "xīqí-gǔguài", def: "很少見、非常奇特怪異。", en: "bizarre / quirky", exTokens: [["他",""],["常",""],["犯",""],["稀","xī"],["奇","qí"],["古","gǔ"],["怪","guài"],["的",""],["錯",""],["誤",""],["。",""]], exPlain: "他常犯稀奇古怪的錯誤。" },
+      { word: "說不準", emoji: "🤔", pinyin: "shuō bù zhǔn", def: "不能確定、拿不定主意。", en: "hard to say / uncertain", exTokens: [["明",""],["天",""],["會",""],["不",""],["會",""],["下",""],["雨",""],["還",""],["說","shuō"],["不","bù"],["準","zhǔn"],["。",""]], exPlain: "明天會不會下雨還說不準。" },
+      { word: "綠油油", emoji: "🌿", pinyin: "lǜ yóuyóu", def: "形容草木或禾苗濃綠有光澤。", en: "lush green", exTokens: [["田",""],["裡",""],["的",""],["禾",""],["苗",""],["長",""],["得",""],["綠","lǜ"],["油","yóu"],["油","yóu"],["的",""],["。",""]], exPlain: "田裡的禾苗長得綠油油的。" },
+      { word: "麥子", emoji: "🌾", pinyin: "màizi", def: "小麥或大麥等穀物。", en: "wheat", exTokens: [["農",""],["夫",""],["收",""],["割",""],["金",""],["黃",""],["的",""],["麥","mài"],["子","zi"],["。",""]], exPlain: "農夫收割金黃的麥子。" },
+      { word: "禾苗", emoji: "🌱", pinyin: "hémiáo", def: "剛剛長出來的穀類幼苗。", en: "crop seedlings", exTokens: [["春",""],["雨",""],["讓",""],["禾","hé"],["苗","miáo"],["快",""],["快",""],["長",""],["高",""],["。",""]], exPlain: "春雨讓禾苗快快長高。" },
+      { word: "石磨", emoji: "⚙️", pinyin: "shímò", def: "用石頭製成、用來磨穀物的工具。", en: "stone mill", exTokens: [["師",""],["父",""],["用",""],["石","shí"],["磨","mò"],["把",""],["麥",""],["子",""],["磨",""],["成",""],["麵",""],["粉",""],["。",""]], exPlain: "師父用石磨把麥子磨成麵粉。" },
+      { word: "絆倒", emoji: "🥿", pinyin: "bàndǎo", def: "被東西勾住腳而摔倒。", en: "trip / stumble", exTokens: [["走",""],["路",""],["小",""],["心",""],["，",""],["別",""],["被",""],["石",""],["頭",""],["絆","bàn"],["倒","dǎo"],["。",""]], exPlain: "走路小心，別被石頭絆倒。" }
+    ];
+
+
+    // Complete dictionary for every underlined word in the story (ensures click & hover always show meaning)
+    const STORY_GLOSSARY = {
+      "名字": { word: "名字", emoji: "🏷️", pinyin: "míngzi", def: "人或事物的名稱。", en: "name" },
+      "如果": { word: "如果", emoji: "🤔", pinyin: "rúguǒ", def: "假設、假如。", en: "if / in case" },
+      "笑瘋掉": { word: "笑瘋掉", emoji: "😂", pinyin: "xiào fēng diào", def: "形容笑得非常厲害、停不下來。", en: "laugh oneself crazy" },
+      "原來": { word: "原來", emoji: "💡", pinyin: "yuánlái", def: "表示發現了以前不知道的情況。", en: "turns out / originally" },
+      "容易": { word: "容易", emoji: "👌", pinyin: "róngyì", def: "做起來不費事、很可能發生。", en: "easy / likely" },
+      "奇怪": { word: "奇怪", emoji: "❓", pinyin: "qíguài", def: "跟平常不一樣、令人覺得奇異。", en: "strange / odd" },
+      "答案": { word: "答案", emoji: "📝", pinyin: "dá'àn", def: "對問題所做的解答或回覆。", en: "answer / reply" },
+      "當時": { word: "當時", emoji: "⏰", pinyin: "dāngshí", def: "就在那個時候。", en: "at that time" },
+      "或者": { word: "或者", emoji: "🔀", pinyin: "huòzhě", def: "表示選擇關係、或是。", en: "or / either" },
+      "是否": { word: "是否", emoji: "⚖️", pinyin: "shìfǒu", def: "是不是。", en: "whether or not" },
+      "說明": { word: "說明", emoji: "📢", pinyin: "shuōmíng", def: "解釋清楚、證明。", en: "prove / explain" },
+      "成為": { word: "成為", emoji: "🌱", pinyin: "chéngwéi", def: "變成（某種身分或事物）。", en: "become" },
+      "畫家": { word: "畫家", emoji: "🎨", pinyin: "huàjiā", def: "專門從事繪畫創作的人。", en: "painter / artist" },
+      "而且": { word: "而且", emoji: "➕", pinyin: "érqiě", def: "表示更進一步、並且。", en: "moreover / and also" },
+      "當然": { word: "當然", emoji: "💯", pinyin: "dāngrán", def: "理所當然、毫無疑問。", en: "of course / naturally" },
+      "未來": { word: "未來", emoji: "🚀", pinyin: "wèilái", def: "將來、還沒有到來的時間。", en: "future" },
+      "發明": { word: "發明", emoji: "💡", pinyin: "fāmíng", def: "創造出從前沒有的新事物或方法。", en: "invent" },
+      "經常": { word: "經常", emoji: "🔄", pinyin: "jīngcháng", def: "常常、時常。", en: "often / frequently" },
+      "錯誤": { word: "錯誤", emoji: "❌", pinyin: "cuòwù", def: "不正確的地方、過失。", en: "mistake / error" }
+    };
+
+    function lookupWordInfo(kw) {
+      if (!kw) return null;
+      return VOCAB_DATA.find((v) => v.word === kw) || STORY_GLOSSARY[kw] || null;
+    }
+
+    // =========================================================================
+    // 3. SENTENCE REORDERING (14 sentences, shuffled initially!)
+    // =========================================================================
+    const REORDER_SENTENCES = [
+      { id: "r1", target: "我叫米小圈，這真是一個古怪的名字。", pinyin: "Wǒ jiào Mǐ Xiǎoquān, zhè zhēn shì yí gè gǔguài de míngzi.", en: "My name is Mi Xiaoquan—this really is a weird name.", chunks: ["我叫米小圈，", "這真是", "一個古怪的", "名字。"] },
+      { id: "r2", target: "究竟是誰給我起的這個名字呢？", pinyin: "Jiūjìng shì shéi gěi wǒ qǐ de zhè ge míngzi ne?", en: "Who on earth gave me this name?", chunks: ["究竟是誰", "給我起的", "這個名字", "呢？"] },
+      { id: "r3", target: "老爸聽我說完，暴跳如雷。", pinyin: "Lǎobà tīng wǒ shuōwán, bàotiào-rúléi.", en: "When Dad finished listening to me, he flew into a rage.", chunks: ["老爸", "聽我說完，", "暴跳如雷。"] },
+      { id: "r4", target: "今天我特意跑去問老爸。", pinyin: "Jīntiān wǒ tèyì pǎo qù wèn lǎobà.", en: "Today I specially ran over to ask Dad.", chunks: ["今天我", "特意跑去", "問老爸。"] },
+      { id: "r5", target: "給小孩子起名字怎麼可以這麼隨便呢？", pinyin: "Gěi xiǎoháizi qǐ míngzi zěnme kěyǐ zhè me suíbiàn ne?", en: "How can naming a child be so careless?", chunks: ["給小孩子起名字", "怎麼可以", "這麼隨便", "呢？"] },
+      { id: "r6", target: "老爸為了鼓勵我，給我講了一個故事。", pinyin: "Lǎobà wèile gǔlì wǒ, gěi wǒ jiǎng le yí gè gùshi.", en: "To encourage me, Dad told me a story.", chunks: ["老爸為了鼓勵我，", "給我講了", "一個故事。"] },
+      { id: "r7", target: "是達·芬奇畫雞蛋，愛迪生發明電燈。", pinyin: "Shì Dá·Fēnqí huà jīdàn, Àidíshēng fāmíng diàndēng.", en: "Da Vinci painted eggs, and Edison invented the electric light.", chunks: ["是達·芬奇", "畫雞蛋，", "愛迪生", "發明電燈。"] },
+      { id: "r8", target: "綠油油的禾苗在風中輕輕擺動。", pinyin: "Lǜ yóuyóu de hémiáo zài fēng zhōng qīngqīng bǎidòng.", en: "The lush green seedlings sway gently in the breeze.", chunks: ["綠油油的禾苗", "在風中", "輕輕擺動。"] },
+      { id: "r9", target: "師父用石磨把麥子磨成麵粉。", pinyin: "Shīfu yòng shímò bǎ màizi móchéng miànfěn.", en: "The master uses a stone mill to grind wheat into flour.", chunks: ["師父用石磨", "把麥子", "磨成麵粉。"] },
+      { id: "r10", target: "他端著碗走路，不小心被絆倒了。", pinyin: "Tā duānzhe wǎn zǒulù, bù xiǎoxīn bèi bàndǎo le.", en: "He was walking carrying a bowl and accidentally tripped.", chunks: ["他端著碗走路，", "不小心", "被絆倒了。"] },
+      { id: "r11", target: "碗掉在地上，打碎了。", pinyin: "Wǎn diào zài dìshang, dǎsuì le.", en: "The bowl fell onto the ground and broke into pieces.", chunks: ["碗掉在地上，", "打碎了。"] },
+      { id: "r12", target: "這件事算不算，現在還說不準。", pinyin: "Zhè jiàn shì suàn bú suàn, xiànzài hái shuō bù zhǔn.", en: "Whether this counts or not is still hard to say right now.", chunks: ["這件事算不算，", "現在還", "說不準。"] },
+      { id: "r13", target: "出門前，我們要準備好雨傘。", pinyin: "Chūmén qián, wǒmen yào zhǔnbèi hǎo yǔsǎn.", en: "Before going out, we should get our umbrellas ready.", chunks: ["出門前，", "我們要", "準備好雨傘。"] },
+      { id: "r14", target: "農夫看到熟人，笑著打招呼。", pinyin: "Nóngfū kàndào shúrén, xiàozhe dǎ zhāohu.", en: "Seeing an acquaintance, the farmer smiled and said hello.", chunks: ["農夫看到熟人，", "笑著打招呼。"] }
+    ];
+
+    // =========================================================================
+    // 4. 30-QUESTION QUIZ (3 Rounds, reads prompt + choices on enter, Pinyin + EN after answer)
+    // =========================================================================
+    const QUIZ_QUESTIONS = [
+      // Round 1 (10 questions: Story & Reading Comprehension)
+      { id: "q1", round: 1, type: "課文理解 · Story Comprehension", prompt: "米小圈的名字是怎麼來的？", enPrompt: "How did Mi Xiaoquan get his name?", options: [{ label: "小時候爬到圖紙上畫了個小圈", pinyin: "xiǎoshíhou pá dào túzhǐ shàng huà le gè xiǎoquān", en: "Crawled onto drawing paper and drew a small circle" }, { label: "在學校比賽得了第一名", pinyin: "zài xuéxiào bǐsài dé le dì-yī míng", en: "Won first place in a school contest" }, { label: "跟著奶奶去買菜起的", pinyin: "gēnzhe nǎinai qù mǎicài qǐ de", en: "Named while grocery shopping with Grandma" }, { label: "老師在課堂上隨口取的", pinyin: "lǎoshī zài kètáng shàng suíkǒu qǔ de", en: "Casually named by a teacher in class" }], answer: "小時候爬到圖紙上畫了個小圈", explanation: "老爸說米小圈小時候爬到圖紙上畫了一個小圈，名字因此產生。" },
+      { id: "q2", round: 1, type: "課文理解 · Story Comprehension", prompt: "米小圈說完名字的事後，老爸有什麼反應？", enPrompt: "How did Dad react after Mi Xiaoquan finished talking about his name?", options: [{ label: "暴跳如雷", pinyin: "bàotiào-rúléi", en: "Flew into a rage / got furious" }, { label: "倒頭就睡", pinyin: "dàotóu jiù shuì", en: "Fell straight asleep" }, { label: "安靜寫信", pinyin: "ānjìng xiěxìn", en: "Quietly wrote a letter" }, { label: "出門買票", pinyin: "chūmén mǎipiào", en: "Went out to buy tickets" }], answer: "暴跳如雷", explanation: "暴跳如雷（bàotiào-rúléi）形容非常生氣、大發雷霆。" },
+      { id: "q3", round: 1, type: "詞語理解 · Vocabulary Meaning", prompt: "「暴跳如雷」的意思最接近哪一項？", enPrompt: "Which meaning is closest to \"flying into a rage / furious\"?", options: [{ label: "非常生氣發怒", pinyin: "fēicháng shēngqì fānù", en: "Extremely angry and furious" }, { label: "非常害怕躲藏", pinyin: "fēicháng hàipà duǒcáng", en: "Very scared and hiding" }, { label: "非常安靜看書", pinyin: "fēicháng ānjìng kànshū", en: "Reading quietly" }, { label: "非常開心唱歌", pinyin: "fēicháng kāixīn chànggē", en: "Singing happily" }], answer: "非常生氣發怒", explanation: "暴跳如雷的意思是非常生氣發怒。" },
+      { id: "q4", round: 1, type: "課文理解 · Story Comprehension", prompt: "老爸講故事時犯了什麼「口誤」？", enPrompt: "What \"slip of the tongue\" did Dad make while telling the story?", options: [{ label: "把畫雞蛋的人說成愛迪生", pinyin: "bǎ huà jīdàn de rén shuōchéng Àidíshēng", en: "Said Edison was the one who painted eggs" }, { label: "把星期三說成星期一", pinyin: "bǎ xīngqīsān shuōchéng xīngqīyī", en: "Called Wednesday Monday" }, { label: "把米小圈說成王小明", pinyin: "bǎ Mǐ Xiǎoquān shuōchéng Wáng Xiǎomíng", en: "Called Mi Xiaoquan Wang Xiaoming" }, { label: "把麵粉說成白糖", pinyin: "bǎ miànfěn shuōchéng báitáng", en: "Called flour white sugar" }], answer: "把畫雞蛋的人說成愛迪生", explanation: "達·芬奇畫雞蛋，愛迪生發明電燈，老爸說反了是口誤。" },
+      { id: "q5", round: 1, type: "課文理解 · Story Comprehension", prompt: "米小圈覺得自己的名字怎樣？", enPrompt: "How does Mi Xiaoquan feel about his own name?", options: [{ label: "古怪又容易被人嘲笑", pinyin: "gǔguài yòu róngyì bèi rén cháoxiào", en: "Weird and easy to be laughed at" }, { label: "最普通也最受歡迎", pinyin: "zuì pǔtōng yě zuì shòu huānyíng", en: "Most ordinary and popular" }, { label: "又長又難寫的英文名", pinyin: "yòu cháng yòu nán xiě de Yīngwén míng", en: "A long, hard-to-spell English name" }, { label: "老師送的獎品名稱", pinyin: "lǎoshī sòng de jiǎngpǐn míngchēng", en: "The name of a prize from a teacher" }], answer: "古怪又容易被人嘲笑", explanation: "米小圈覺得名字古怪，很容易被人嘲笑。" },
+      { id: "q6", round: 1, type: "詞語理解 · Vocabulary Meaning", prompt: "「究竟」在「究竟是誰給我起的這個名字呢？」中是什麼意思？", options: [{ label: "到底", pinyin: "dàodǐ", en: "After all / on earth" }, { label: "慢慢地", pinyin: "mànmàn de", en: "Slowly" }, { label: "偷偷地", pinyin: "tōutōu de", en: "Secretly" }, { label: "假裝", pinyin: "jiǎzhuāng", en: "Pretend" }], answer: "到底", explanation: "究竟（jiūjìng）在問句中表示追問「到底」。" },
+      { id: "q7", round: 1, type: "課文理解 · Story Comprehension", prompt: "老爸說米小圈以後會成為什麼？", enPrompt: "What did Dad say Mi Xiaoquan would become in the future?", options: [{ label: "特別特別著名的畫家", pinyin: "tèbié tèbié zhùmíng de huàjiā", en: "A very, very famous painter" }, { label: "太空火箭駕駛員", pinyin: "tàikōng huǒjiàn jiàshǐyuán", en: "A space rocket pilot" }, { label: "足球世界冠軍", pinyin: "zúqiú shìjiè guànjūn", en: "A world soccer champion" }, { label: "森林動物醫生", pinyin: "sēnlín dòngwù yīshēng", en: "A forest animal doctor" }], answer: "特別特別著名的畫家", explanation: "老爸說米小圈是畫畫天才，以後肯定會成為特別著名的畫家。" },
+      { id: "q8", round: 1, type: "詞語理解 · Vocabulary Meaning", prompt: "「鼓勵」的意思是哪一項？", enPrompt: "Which option means \"to encourage\"?", options: [{ label: "支持並激發信心", pinyin: "zhīchí bìng jīfā xìnxīn", en: "Support and inspire confidence" }, { label: "大聲責罵批評", pinyin: "dàshēng zémà pīpíng", en: "Scold and criticize loudly" }, { label: "假裝沒有看見", pinyin: "jiǎzhuāng méiyǒu kànjiàn", en: "Pretend not to see" }, { label: "把東西藏起來", pinyin: "bǎ dōngxi cáng qǐlái", en: "Hide things away" }], answer: "支持並激發信心", explanation: "鼓勵（gǔlì）是指給予支持並激發對方的信心。" },
+      { id: "q9", round: 1, type: "詞語理解 · Vocabulary Meaning", prompt: "「隨便」在「起名字怎麼可以這麼隨便」中是什麼意思？", options: [{ label: "草率、不慎重", pinyin: "cǎoshuài, bú shènzhòng", en: "Careless and not thoughtful" }, { label: "非常認真仔細", pinyin: "fēicháng rènzhēn zǐxì", en: "Very serious and careful" }, { label: "偷偷摸摸", pinyin: "tōutōu mōmō", en: "Sneaky" }, { label: "非常安靜", pinyin: "fēicháng ānjìng", en: "Very quiet" }], answer: "草率、不慎重", explanation: "隨便（suíbiàn）在這裡指做事草率、不慎重。" },
+      { id: "q10", round: 1, type: "課文理解 · Story Comprehension", prompt: "米小圈怎樣形容自己的老爸？", enPrompt: "How does Mi Xiaoquan describe his dad?", options: [{ label: "經常犯稀奇古怪錯誤的家夥", pinyin: "jīngcháng fàn xīqí-gǔguài cuòwù de jiāhuo", en: "A guy who often makes bizarre mistakes" }, { label: "從不說話的木頭人", pinyin: "cóngbù shuōhuà de mùtóurén", en: "A wooden person who never talks" }, { label: "每天只睡覺的懶貓", pinyin: "měitiān zhǐ shuìjiào de lǎnmāo", en: "A lazy cat sleeping all day" }, { label: "住在山洞裡的巨人", pinyin: "zhù zài shāndòng lǐ de jùrén", en: "A giant living in a cave" }], answer: "經常犯稀奇古怪錯誤的家夥", explanation: "課文最後說老爸是一個經常犯各種稀奇古怪錯誤的家夥。" },
+
+      // Round 2 (10 questions: 練一練 Vocabulary & Usage)
+      { id: "q11", round: 2, type: "練一練詞彙 · Vocab Usage", prompt: "「綠油油」最適合用來形容哪一樣事物？", options: [{ label: "田裡的禾苗", pinyin: "tián lǐ de hémiáo", en: "Crop seedlings in the field" }, { label: "紅通通的蘋果", pinyin: "hóngtōngtōng de píngguǒ", en: "Bright red apples" }, { label: "黑漆漆的夜晚", pinyin: "hēiqīqī de yèwǎn", en: "Pitch-black night" }, { label: "白茫茫的雪地", pinyin: "báimángmáng de xuědì", en: "Vast white snowfield" }], answer: "田裡的禾苗", explanation: "綠油油（lǜ yóuyóu）形容草木或禾苗濃綠有光澤。" },
+      { id: "q12", round: 2, type: "練一練詞彙 · Vocab Usage", prompt: "把「麥子」磨碎後，可以變成什麼？", enPrompt: "After grinding wheat, what can it turn into?", options: [{ label: "麵粉", pinyin: "miànfěn", en: "Flour" }, { label: "冰塊", pinyin: "bīngkuài", en: "Ice cubes" }, { label: "橡皮擦", pinyin: "xiàngpícā", en: "Erasers" }, { label: "玻璃珠", pinyin: "bōlizhū", en: "Glass marbles" }], answer: "麵粉", explanation: "麥子（màizi）磨碎後可以製成麵粉（miànfěn）。" },
+      { id: "q13", round: 2, type: "練一練詞彙 · Vocab Usage", prompt: "以前用來磨穀物的傳統工具叫什麼？", enPrompt: "What is the traditional tool used in the past to grind grains?", options: [{ label: "石磨", pinyin: "shímò", en: "Stone mill" }, { label: "電風扇", pinyin: "diànfēngshàn", en: "Electric fan" }, { label: "指南針", pinyin: "zhǐnánzhēn", en: "Compass" }, { label: "放大鏡", pinyin: "fàngdàjìng", en: "Magnifying glass" }], answer: "石磨", explanation: "石磨（shímò）是用石頭製成的研磨工具。" },
+      { id: "q14", round: 2, type: "練一練詞彙 · Vocab Usage", prompt: "「說不準」的意思是哪一項？", enPrompt: "Which option means \"uncertain / hard to say\"?", options: [{ label: "不能確定", pinyin: "bù néng quèdìng", en: "Uncertain / hard to say" }, { label: "聲音很大", pinyin: "shēngyīn hěn dà", en: "Very loud voice" }, { label: "非常準確", pinyin: "fēicháng zhǔnquè", en: "Very accurate" }, { label: "已經忘記", pinyin: "yǐjīng wàngjì", en: "Already forgotten" }], answer: "不能確定", explanation: "說不準（shuō bù zhǔn）表示拿不定主意、不能確定。" },
+      { id: "q15", round: 2, type: "練一練詞彙 · Vocab Usage", prompt: "走路不小心被石頭勾住腳摔倒，叫做什麼？", enPrompt: "What is it called when you accidentally catch your foot on a stone while walking and fall?", options: [{ label: "絆倒", pinyin: "bàndǎo", en: "Trip / stumble" }, { label: "起飛", pinyin: "qǐfēi", en: "Take off" }, { label: "游泳", pinyin: "yóuyǒng", en: "Swim" }, { label: "寫字", pinyin: "xiězì", en: "Write characters" }], answer: "絆倒", explanation: "絆倒（bàndǎo）指被東西勾住腳而摔倒。" },
+      { id: "q16", round: 2, type: "練一練詞彙 · Vocab Usage", prompt: "玻璃杯掉在地上破成許多小塊，叫做什麼？", enPrompt: "What is it called when a glass cup falls to the ground and breaks into many small pieces?", options: [{ label: "打碎", pinyin: "dǎsuì", en: "Smash / break into pieces" }, { label: "黏好", pinyin: "niánhǎo", en: "Glue together" }, { label: "摺疊", pinyin: "zhédié", en: "Fold up" }, { label: "吹乾", pinyin: "chuīgān", en: "Blow dry" }], answer: "打碎", explanation: "打碎（dǎsuì）指物體撞擊後破碎成小塊。" },
+      { id: "q17", round: 2, type: "練一練詞彙 · Vocab Usage", prompt: "雙手捧著湯碗或盤子往前走，叫做什麼？", enPrompt: "What is it called when you walk forward holding a soup bowl or plate level with both hands?", options: [{ label: "端著", pinyin: "duānzhe", en: "Carrying level with hands" }, { label: "踢著", pinyin: "tīzhe", en: "Kicking" }, { label: "咬著", pinyin: "yǎozhe", en: "Biting" }, { label: "蓋著", pinyin: "gàizhe", en: "Covering" }], answer: "端著", explanation: "端著（duānzhe）指平穩地捧著或拿著。" },
+      { id: "q18", round: 2, type: "練一練詞彙 · Vocab Usage", prompt: "出門旅行前，先把衣服和用品放進背包，叫做什麼？", enPrompt: "Before going on a trip, putting clothes and supplies into a backpack first is called what?", options: [{ label: "準備", pinyin: "zhǔnbèi", en: "Prepare / get ready" }, { label: "打碎", pinyin: "dǎsuì", en: "Break into pieces" }, { label: "絆倒", pinyin: "bàndǎo", en: "Trip over" }, { label: "熟人", pinyin: "shúrén", en: "Acquaintance" }], answer: "準備", explanation: "準備（zhǔnbèi）指事先安排或收拾妥當。" },
+      { id: "q19", round: 2, type: "練一練詞彙 · Vocab Usage", prompt: "在路上遇到認識、常來往的朋友，叫做什麼？", enPrompt: "Meeting a friend on the street whom you know and often see is called what?", options: [{ label: "熟人", pinyin: "shúrén", en: "Acquaintance / familiar person" }, { label: "陌生人", pinyin: "mòshēngrén", en: "Stranger" }, { label: "外星人", pinyin: "wàixīngrén", en: "Alien" }, { label: "機器人", pinyin: "jīqìrén", en: "Robot" }], answer: "熟人", explanation: "熟人（shúrén）指認識、熟悉的人。" },
+      { id: "q20", round: 2, type: "練一練詞彙 · Vocab Usage", prompt: "「所以」通常用來表示什麼關係？", options: [{ label: "結果", pinyin: "jiéguǒ", en: "Result / consequence" }, { label: "時間", pinyin: "shíjiān", en: "Time" }, { label: "顏色", pinyin: "yánsè", en: "Color" }, { label: "地點", pinyin: "dìdiǎn", en: "Location" }], answer: "結果", explanation: "所以（suǒyǐ）常接在原因之後，引出結果。" },
+
+      // Round 3 (10 questions: Listening & Pinyin Check)
+      { id: "q21", round: 3, type: "聽音辨詞 · Listening", prompt: "聽一聽語音，選出聽到的詞語。", speakPrompt: "請聽：綠油油。", audioText: "綠油油", options: [{ label: "綠油油", pinyin: "lǜ yóuyóu", en: "Lush green" }, { label: "說不準", pinyin: "shuō bù zhǔn", en: "Uncertain" }, { label: "麥子", pinyin: "màizi", en: "Wheat" }, { label: "禾苗", pinyin: "hémiáo", en: "Crop seedlings" }], answer: "綠油油", explanation: "綠油油（lǜ yóuyóu）形容植物濃綠有光澤。" },
+      { id: "q22", round: 3, type: "聽音辨詞 · Listening", prompt: "聽一聽語音，選出聽到的詞語。", speakPrompt: "請聽：師父。", audioText: "師父", options: [{ label: "師父", pinyin: "shīfu", en: "Master / skilled craftsman" }, { label: "熟人", pinyin: "shúrén", en: "Acquaintance" }, { label: "石磨", pinyin: "shímò", en: "Stone mill" }, { label: "麵粉", pinyin: "miànfěn", en: "Flour" }], answer: "師父", explanation: "師父（shīfu）是對有技藝的人或老師傅的尊稱。" },
+      { id: "q23", round: 3, type: "聽音辨詞 · Listening", prompt: "聽一聽語音，選出聽到的詞語。", speakPrompt: "請聽：準備。", audioText: "準備", options: [{ label: "準備", pinyin: "zhǔnbèi", en: "Prepare" }, { label: "端著", pinyin: "duānzhe", en: "Carrying" }, { label: "絆倒", pinyin: "bàndǎo", en: "Trip" }, { label: "打碎", pinyin: "dǎsuì", en: "Smash" }], answer: "準備", explanation: "準備（zhǔnbèi）是事先安排妥當。" },
+      { id: "q24", round: 3, type: "聽音辨詞 · Listening", prompt: "聽一聽語音，選出聽到的詞語。", speakPrompt: "請聽：暴跳如雷。", audioText: "暴跳如雷", options: [{ label: "暴跳如雷", pinyin: "bàotiào-rúléi", en: "Furious / flying into a rage" }, { label: "嘲笑", pinyin: "cháoxiào", en: "Mock / laugh at" }, { label: "傑作", pinyin: "jiézuò", en: "Masterpiece" }, { label: "鼓勵", pinyin: "gǔlì", en: "Encourage" }], answer: "暴跳如雷", explanation: "暴跳如雷（bàotiào-rúléi）形容非常生氣。" },
+      { id: "q25", round: 3, type: "拼音配對 · Pinyin Match", prompt: "哪一個詞語的拼音是「màizi」？", speakPrompt: "聽一聽，選出哪一個詞語是：麥子。", options: [{ label: "麥子", pinyin: "màizi", en: "Wheat" }, { label: "禾苗", pinyin: "hémiáo", en: "Crop seedlings" }, { label: "石磨", pinyin: "shímò", en: "Stone mill" }, { label: "麵粉", pinyin: "miànfěn", en: "Flour" }], answer: "麥子", explanation: "麥子（màizi）指小麥或大麥等穀物。" },
+      { id: "q26", round: 3, type: "拼音配對 · Pinyin Match", prompt: "哪一個詞語的拼音是「duānzhe」？", speakPrompt: "聽一聽，選出哪一個詞語是：端著。", options: [{ label: "端著", pinyin: "duānzhe", en: "Carrying with hands" }, { label: "準備", pinyin: "zhǔnbèi", en: "Prepare" }, { label: "打碎", pinyin: "dǎsuì", en: "Smash" }, { label: "絆倒", pinyin: "bàndǎo", en: "Trip" }], answer: "端著", explanation: "端著（duānzhe）指平穩地捧著。" },
+      { id: "q27", round: 3, type: "拼音配對 · Pinyin Match", prompt: "哪一個詞語的拼音是「shúrén」？", speakPrompt: "聽一聽，選出哪一個詞語是：熟人。", options: [{ label: "熟人", pinyin: "shúrén", en: "Acquaintance" }, { label: "師父", pinyin: "shīfu", en: "Master" }, { label: "所以", pinyin: "suǒyǐ", en: "Therefore" }, { label: "說不準", pinyin: "shuō bù zhǔn", en: "Uncertain" }], answer: "熟人", explanation: "熟人（shúrén）指認識、熟悉的人。" },
+      { id: "q28", round: 3, type: "拼音配對 · Pinyin Match", prompt: "哪一個詞語的拼音是「jiūjìng」？", speakPrompt: "聽一聽，選出哪一個詞語是：究竟。", options: [{ label: "究竟", pinyin: "jiūjìng", en: "After all / on earth" }, { label: "古怪", pinyin: "gǔguài", en: "Weird" }, { label: "著名", pinyin: "zhùmíng", en: "Famous" }, { label: "口誤", pinyin: "kǒuwù", en: "Slip of the tongue" }], answer: "究竟", explanation: "究竟（jiūjìng）表示追問「到底」。" },
+      { id: "q29", round: 3, type: "拼音配對 · Pinyin Match", prompt: "哪一個詞語的拼音是「dǎsuì」？", speakPrompt: "聽一聽，選出哪一個詞語是：打碎。", options: [{ label: "打碎", pinyin: "dǎsuì", en: "Smash / shatter" }, { label: "絆倒", pinyin: "bàndǎo", en: "Trip" }, { label: "端著", pinyin: "duānzhe", en: "Carrying" }, { label: "準備", pinyin: "zhǔnbèi", en: "Prepare" }], answer: "打碎", explanation: "打碎（dǎsuì）指撞擊後破碎。" },
+      { id: "q30", round: 3, type: "拼音配對 · Pinyin Match", prompt: "哪一個詞語的拼音是「miànfěn」？", speakPrompt: "聽一聽，選出哪一個詞語是：麵粉。", options: [{ label: "麵粉", pinyin: "miànfěn", en: "Flour" }, { label: "麥子", pinyin: "màizi", en: "Wheat" }, { label: "禾苗", pinyin: "hémiáo", en: "Crop seedlings" }, { label: "石磨", pinyin: "shímò", en: "Stone mill" }], answer: "麵粉", explanation: "麵粉（miànfěn）是用麥子磨成的粉。" }
+    ];
+
+    // =========================================================================
+    // STATE & PERSISTENCE
+    // =========================================================================
+    const STORAGE_KEY = "hugo_chinese_mi_xiaoquan_v2";
+
+    let state = {
+      tab: "story",
+      rate: 0.9,
+      selectedVoiceURI: "",
+      storyPage: 0,
+      fullTextMode: false,
+      showPinyin: true,
+      showEnglish: true,
+      autoPlaying: false,
+      activeKeyword: null,
+      vocabMode: "card",
+      cardIndex: 0,
+      cardFlipped: false,
+      reorderIndex: 0,
+      reorderOrder: [],
+      reorderPicked: [],
+      reorderChecked: null,
+      quizRound: 1,
+      quizIndexInRound: 0,
+      quizSelected: null,
+      quizScore: 0,
+      lastSpokenQuizId: null,
+      missedItems: []
+    };
+
+    function createShuffledOrder(len) {
+      const arr = Array.from({ length: len }, (_, i) => i);
+      if (len <= 1) return arr;
+      for (let i = len - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      // Guarantee it is not identical to [0, 1, 2, ...]
+      const isSame = arr.every((v, idx) => v === idx);
+      if (isSame) {
+        [arr[0], arr[1]] = [arr[1], arr[0]];
+      }
+      return arr;
+    }
+
+    function initReorderQuestion(idx) {
+      state.reorderIndex = idx;
+      state.reorderOrder = createShuffledOrder(REORDER_SENTENCES[idx].chunks.length);
+      state.reorderPicked = [];
+      state.reorderChecked = null;
+    }
+
+    function loadSavedState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.missedItems)) state.missedItems = parsed.missedItems;
+          if (parsed && typeof parsed.rate === "number") state.rate = parsed.rate;
+          if (parsed && typeof parsed.selectedVoiceURI === "string") state.selectedVoiceURI = parsed.selectedVoiceURI;
+        }
+      } catch (e) {}
+      initReorderQuestion(0);
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(
+          STORAGE_KEY,
+          JSON.stringify({
+            missedItems: state.missedItems,
+            rate: state.rate,
+            selectedVoiceURI: state.selectedVoiceURI
+          })
+        );
+      } catch (e) {}
+    }
+
+    // =========================================================================
+    // MANDARIN TTS ENGINE (Warm, natural voice priority + selectable voice)
+    // =========================================================================
+    let autoPlayTimer = null;
+
+    function getMandarinVoices() {
+      if (!("speechSynthesis" in window) || !window.speechSynthesis.getVoices) return [];
+      const all = window.speechSynthesis.getVoices() || [];
+      return all.filter((v) => v.lang && v.lang.toLowerCase().startsWith("zh"));
+    }
+
+    function pickBestMandarinVoice(voices) {
+      if (!voices || !voices.length) return null;
+      if (state.selectedVoiceURI) {
+        const manual = voices.find((v) => v.voiceURI === state.selectedVoiceURI);
+        if (manual) return manual;
+      }
+      // Prioritize warm, natural Apple/Google/Microsoft voices; avoid robotic compact voices
+      const preferredNames = [
+        "mei-jia", "meijia", "yating", "ting-ting", "tingting",
+        "google 國語", "google 普通话", "microsoft hsiaochen", "microsoft hsiuchen",
+        "microsoft yunxi", "microsoft xiaoxiao", "sin-ji", "sinji"
+      ];
+      const twList = voices.filter((v) => {
+        const l = v.lang.toLowerCase();
+        return l.includes("zh-tw") || l.includes("zh_tw") || l.includes("hant");
+      });
+      const cnList = voices.filter((v) => {
+        const l = v.lang.toLowerCase();
+        return l.includes("zh-cn") || l.includes("zh_cn") || l.includes("hans");
+      });
+      const pool = [...twList, ...cnList, ...voices];
+
+      for (const name of preferredNames) {
+        const match = pool.find((v) => (v.name || "").toLowerCase().includes(name) && !/compact/i.test(v.name || ""));
+        if (match) return match;
+      }
+      const nonCompact = pool.find((v) => !/compact|espeak|eloquence/i.test(v.name || ""));
+      return nonCompact || pool[0] || null;
+    }
+
+    function populateVoiceSelector() {
+      const sel = document.getElementById("voiceSelector");
+      if (!sel) return;
+      const zhVoices = getMandarinVoices();
+      const best = pickBestMandarinVoice(zhVoices);
+      if (!zhVoices.length) {
+        sel.innerHTML = `<option value="">預設國語</option>`;
+        return;
+      }
+      sel.innerHTML = zhVoices
+        .map((v) => {
+          const cleanName = v.name.replace(/Microsoft |Google |Apple /gi, "").slice(0, 14);
+          const isSel = best && v.voiceURI === best.voiceURI ? "selected" : "";
+          return `<option value="${v.voiceURI}" ${isSel}>🎙️ ${cleanName}</option>`;
+        })
+        .join("");
+    }
+
+    function sanitizeChineseSpeech(rawText) {
+      if (!rawText) return "";
+      // Remove parenthetical Latin/Pinyin annotations such as （shímò） or (bàotiào-rúléi) so TTS never reads them in English
+      return String(rawText)
+        .replace(/[（(][A-Za-zÀ-ÿāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜüÜ·\s\-'’]+[）)]/g, "")
+        .replace(/「[A-Za-zÀ-ÿāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜüÜ\s\-'’]+」/g, "")
+        .replace(/\s{2,}/g, " ")
+        .trim();
+    }
+
+    function speakMandarin(rawText, onEndCallback, opts = {}) {
+      const text = sanitizeChineseSpeech(rawText);
+      if (!text) {
+        if (typeof onEndCallback === "function") onEndCallback();
+        return;
+      }
+      if (autoPlayTimer) {
+        clearTimeout(autoPlayTimer);
+        autoPlayTimer = null;
+      }
+      if (!("speechSynthesis" in window)) {
+        if (typeof onEndCallback === "function") onEndCallback();
+        return;
+      }
+
+      let finished = false;
+      const finishOnce = () => {
+        if (finished) return;
+        finished = true;
+        if (typeof onEndCallback === "function") onEndCallback();
+      };
+      const timeoutMs = Math.max(5000, Math.min(18000, text.length * 320 + 2500));
+      const safetyTimer = setTimeout(finishOnce, timeoutMs);
+
+      try {
+        if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
+          window.speechSynthesis.cancel();
+        }
+        const utter = new SpeechSynthesisUtterance(text);
+        const voices = getMandarinVoices();
+        const voice = pickBestMandarinVoice(voices);
+        if (voice) {
+          utter.voice = voice;
+          utter.lang = voice.lang;
+        } else {
+          utter.lang = "zh-TW";
+        }
+        utter.rate = Math.max(0.55, Math.min(1.5, state.rate * (opts.rateScale || 0.96)));
+        utter.pitch = typeof opts.pitch === "number" ? opts.pitch : 1.03;
+        utter.volume = 1.0;
+        utter.onend = () => {
+          clearTimeout(safetyTimer);
+          finishOnce();
+        };
+        utter.onerror = () => {
+          clearTimeout(safetyTimer);
+          finishOnce();
+        };
+        window.speechSynthesis.speak(utter);
+      } catch (e) {
+        clearTimeout(safetyTimer);
+        finishOnce();
+      }
+    }
+
+    function stopAutoPlay() {
+      state.autoPlaying = false;
+      if (autoPlayTimer) {
+        clearTimeout(autoPlayTimer);
+        autoPlayTimer = null;
+      }
+      if ("speechSynthesis" in window) {
+        try { window.speechSynthesis.cancel(); } catch (e) {}
+      }
+    }
+
+    // =========================================================================
+    // RUBY RENDERER HELPER
+    // =========================================================================
+    function renderRubyTokens(tokens, highlights = []) {
+      const plain = tokens.map((t) => t[0]).join("");
+      const highlightMask = new Array(tokens.length).fill(false);
+
+      highlights.forEach((kw) => {
+        if (!kw) return;
+        let startIdx = 0;
+        while (startIdx < plain.length) {
+          const found = plain.indexOf(kw, startIdx);
+          if (found === -1) break;
+          for (let k = found; k < found + kw.length; k++) {
+            highlightMask[k] = kw;
+          }
+          startIdx = found + kw.length;
+        }
+      });
+
+      let html = "";
+      let i = 0;
+      while (i < tokens.length) {
+        const kw = highlightMask[i];
+        if (kw) {
+          let group = "";
+          while (i < tokens.length && highlightMask[i] === kw) {
+            const [ch, py] = tokens[i];
+            group += py ? `<ruby>${ch}<rt>${py}</rt></ruby>` : ch;
+            i++;
+          }
+          html += `<span class="vocab-highlight" data-kw="${kw}">${group}</span>`;
+        } else {
+          const [ch, py] = tokens[i];
+          html += py ? `<ruby>${ch}<rt>${py}</rt></ruby>` : ch;
+          i++;
+        }
+      }
+      return html;
+    }
+
+    function pagePlainText(pageObj) {
+      return pageObj.tokens.map((t) => t[0]).join("");
+    }
+
+    // =========================================================================
+    // MISSED QUESTIONS HELPERS
+    // =========================================================================
+    function recordMissed(item) {
+      const exists = state.missedItems.some((m) => m.id === item.id);
+      if (!exists) state.missedItems.unshift(item);
+      else state.missedItems = state.missedItems.map((m) => (m.id === item.id ? item : m));
+      saveState();
+    }
+
+    function markMastered(id) {
+      state.missedItems = state.missedItems.filter((m) => m.id !== id);
+      saveState();
+      render();
+    }
+
+    // =========================================================================
+    // SCENE ILLUSTRATIONS (Inline SVG)
+    // =========================================================================
+    function renderSceneSvg(sceneType) {
+      if (sceneType === "name_laugh") {
+        return `<svg viewBox="0 0 220 130" width="100%" height="122" role="img" aria-label="米小圈與同學們"><rect x="0" y="0" width="220" height="130" fill="#eef2ff"/><circle cx="62" cy="54" r="20" fill="#fde68a" stroke="#d97706" stroke-width="2"/><circle cx="55" cy="50" r="2.5" fill="#0f172a"/><circle cx="69" cy="50" r="2.5" fill="#0f172a"/><path d="M54 61 Q62 69 70 61" fill="none" stroke="#dc2626" stroke-width="2.2"/><circle cx="152" cy="54" r="20" fill="#bae6fd" stroke="#0284c7" stroke-width="2"/><circle cx="145" cy="50" r="2.5" fill="#0f172a"/><circle cx="159" cy="50" r="2.5" fill="#0f172a"/><path d="M144 62 Q152 55 160 62" fill="none" stroke="#0369a1" stroke-width="2.2"/><text x="110" y="112" text-anchor="middle" font-size="12" font-weight="bold" fill="#3730a3">8月20日 · 古怪的名字</text></svg>`;
+      }
+      if (sceneType === "dad_drawing") {
+        return `<svg viewBox="0 0 220 130" width="100%" height="122" role="img" aria-label="老爸與圖紙"><rect x="0" y="0" width="220" height="130" fill="#fef3c7"/><rect x="40" y="34" width="64" height="52" rx="6" fill="#ffffff" stroke="#64748b" stroke-width="2"/><circle cx="72" cy="60" r="14" fill="none" stroke="#4f46e5" stroke-width="3"/><polygon points="154,28 142,56 156,56 146,84 172,50 157,50" fill="#f59e0b"/><text x="110" y="112" text-anchor="middle" font-size="12" font-weight="bold" fill="#92400e">圖紙小圈 · 暴跳如雷</text></svg>`;
+      }
+      if (sceneType === "painter_boy") {
+        return `<svg viewBox="0 0 220 130" width="100%" height="122" role="img" aria-label="小圈與老爸"><rect x="0" y="0" width="220" height="130" fill="#e0f2fe"/><circle cx="70" cy="58" r="22" fill="#fed7aa" stroke="#ea580c" stroke-width="2"/><circle cx="150" cy="58" r="22" fill="#fef08a" stroke="#ca8a04" stroke-width="2"/><text x="110" y="112" text-anchor="middle" font-size="12" font-weight="bold" fill="#0369a1">特意問老爸 · 名字由來</text></svg>`;
+      }
+      if (sceneType === "painter_laugh") {
+        return `<svg viewBox="0 0 220 130" width="100%" height="122" role="img" aria-label="畫家與笑聲"><rect x="0" y="0" width="220" height="130" fill="#ede9fe"/><rect x="52" y="36" width="44" height="50" rx="4" fill="#ffffff" stroke="#7c3aed" stroke-width="2"/><circle cx="156" cy="54" r="20" fill="#fde68a" stroke="#7c3aed" stroke-width="2"/><text x="110" y="112" text-anchor="middle" font-size="12" font-weight="bold" fill="#5b21b6">著名畫家？哈哈哈……</text></svg>`;
+      }
+      return `<svg viewBox="0 0 220 130" width="100%" height="122" role="img" aria-label="口誤與稀奇古怪"><rect x="0" y="0" width="220" height="130" fill="#dcfce7"/><circle cx="110" cy="52" r="22" fill="#fef08a" stroke="#16a34a" stroke-width="2"/><text x="110" y="112" text-anchor="middle" font-size="12" font-weight="bold" fill="#14532d">達·芬奇 vs 愛迪生 · 口誤</text></svg>`;
+    }
+
+    // =========================================================================
+    // TAB 1: STORY READER (20 Pages, Bigger Text, Show/Hide Pinyin Above Words)
+    // =========================================================================
+    function renderStoryTab() {
+      const pageObj = STORY_PAGES[state.storyPage];
+      const activeVocab = lookupWordInfo(state.activeKeyword);
+
+      let bodyHtml = "";
+      if (state.fullTextMode) {
+        bodyHtml = `
+          <div class="full-text-list">
+            ${STORY_PAGES.map(
+              (p) => `
+              <div class="full-text-item">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+                  <strong>第 ${p.page} 頁 · ${p.title}</strong>
+                  <button type="button" class="btn btn-sm btn-soft" data-speak-text="${pagePlainText(p)}">🔊 朗讀</button>
+                </div>
+                <div class="story-ruby-lines ${state.showPinyin ? "" : "hide-pinyin"}" style="font-size:21px;">
+                  ${renderRubyTokens(p.tokens, p.highlights)}
+                </div>
+                ${state.showEnglish ? `<div style="font-size:12.5px;color:var(--muted);margin-top:4px;">${p.en}</div>` : ""}
+              </div>`
+            ).join("")}
+          </div>`;
+      } else {
+        bodyHtml = `
+          <div class="story-stage">
+            <div class="illustration-box">
+              ${renderSceneSvg(pageObj.sceneType)}
+              <div class="illustration-caption">${pageObj.caption}</div>
+            </div>
+            <div>
+              <span class="page-badge">第 ${pageObj.page} / ${STORY_PAGES.length} 頁 · ${pageObj.title}</span>
+              <div class="story-ruby-lines ${state.showPinyin ? "" : "hide-pinyin"}">
+                ${renderRubyTokens(pageObj.tokens, pageObj.highlights)}
+              </div>
+              ${state.showEnglish ? `<div class="story-en">${pageObj.en}</div>` : ""}
+              <div class="keyword-popup ${activeVocab ? "show" : ""}" id="keywordPopup">
+                ${
+                  activeVocab
+                    ? `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+                        <div>
+                          <strong style="font-size:17px;">${activeVocab.emoji} ${activeVocab.word}</strong>
+                          <span style="color:var(--accent);font-weight:700;margin-left:5px;">(${activeVocab.pinyin})</span>
+                        </div>
+                        <button type="button" class="btn btn-sm btn-primary" data-speak-text="${activeVocab.word}。${activeVocab.def}">🔊 讀詞</button>
+                      </div>
+                      <div style="font-size:13.5px;margin-top:4px;">${activeVocab.def}</div>
+                      <div style="font-size:12.5px;color:var(--muted);margin-top:2px;">${activeVocab.en}</div>`
+                    : ""
+                }
+              </div>
+            </div>
+          </div>`;
+      }
+
+      return `
+        <div class="card">
+          <div class="section-head">
+            <div>
+              <div class="section-title">米小圈就是我（共 ${STORY_PAGES.length} 頁）</div>
+              <div class="section-sub">點選底線重點詞語聽發音與看解釋</div>
+            </div>
+          </div>
+          <div class="toolbar-row">
+            <div class="toolbar-group">
+              <button type="button" class="btn btn-sm ${state.showPinyin ? "btn-primary" : ""}" id="btnTogglePinyin">${state.showPinyin ? "🔤 隱藏拼音 Hide Pinyin" : "🔤 顯示拼音 Show Pinyin"}</button>
+              <button type="button" class="btn btn-sm ${state.showEnglish ? "btn-soft" : ""}" id="btnToggleEn">${state.showEnglish ? "隱藏英文 Hide EN" : "顯示英文 Show EN"}</button>
+              <button type="button" class="btn btn-sm ${state.fullTextMode ? "btn-primary" : ""}" id="btnFullText">📜 全文總覽</button>
+            </div>
+            <div class="toolbar-group">
+              <button type="button" class="btn btn-sm ${state.autoPlaying ? "btn-success" : "btn-accent"}" id="btnAutoPlay">${state.autoPlaying ? "⏹ 停止朗讀 Stop" : "▶ 連續朗讀 Auto-Play"}</button>
+            </div>
+          </div>
+          ${bodyHtml}
+          ${
+            !state.fullTextMode
+              ? `<div class="nav-footer">
+                  <button type="button" class="btn" id="btnPrevPage" ${state.storyPage === 0 ? "disabled" : ""}>← 上一頁 Prev</button>
+                  <button type="button" class="btn btn-primary" id="btnListenPage">🔊 朗讀本頁 Listen</button>
+                  <button type="button" class="btn" id="btnNextPage" ${state.storyPage === STORY_PAGES.length - 1 ? "disabled" : ""}>下一頁 Next →</button>
+                </div>`
+              : ""
+          }
+        </div>`;
+    }
+
+    // =========================================================================
+    // TAB 2: VOCABULARY (Auto-read on flip + bold keyword with ruby pinyin only)
+    // =========================================================================
+    function renderSampleSentenceHtml(v) {
+      return v.exTokens
+        .map(([ch, py]) => (py ? `<ruby><strong>${ch}</strong><rt>${py}</rt></ruby>` : ch))
+        .join("");
+    }
+
+    function renderVocabTab() {
+      const item = VOCAB_DATA[state.cardIndex];
+      return `
+        <div class="card">
+          <div class="section-head">
+            <div>
+              <div class="section-title">課文重點詞彙與「練一練」（${VOCAB_DATA.length} 詞）</div>
+              <div class="section-sub">點擊字卡翻面會自動朗讀詞語、解釋與例句</div>
+            </div>
+            <div class="mode-switch">
+              <button type="button" class="mode-btn ${state.vocabMode === "card" ? "active" : ""}" id="modeCard">🃏 互動字卡</button>
+              <button type="button" class="mode-btn ${state.vocabMode === "list" ? "active" : ""}" id="modeList">📚 詞彙總覽</button>
+            </div>
+          </div>
+
+          ${
+            state.vocabMode === "card"
+              ? `<div class="flashcard-wrap">
+                  <div class="flashcard" id="flashcardBox">
+                    ${
+                      !state.cardFlipped
+                        ? `<div style="font-size:32px;">${item.emoji}</div>
+                           <div class="flashcard-word">${item.word}</div>
+                           <div class="flashcard-pinyin">${item.pinyin}</div>
+                           <div class="flashcard-hint">點擊翻面並自動朗讀 Tap to flip & listen</div>`
+                        : `<div style="font-size:26px;font-weight:800;">${item.word} <span style="font-size:16px;color:var(--accent);">(${item.pinyin})</span></div>
+                           <div class="flashcard-def" style="margin-top:8px;">${item.def}</div>
+                           <div class="flashcard-en">${item.en}</div>
+                           <div class="flashcard-ex">
+                             <strong>例句：</strong>${renderSampleSentenceHtml(item)}
+                           </div>
+                           <button type="button" class="btn btn-sm btn-primary" id="btnSpeakCard">🔊 再聽一次 Re-listen</button>`
+                    }
+                  </div>
+                  <div class="nav-footer">
+                    <button type="button" class="btn" id="btnPrevCard">← 上一張</button>
+                    <span style="font-size:12.5px;font-weight:700;color:var(--muted);">第 ${state.cardIndex + 1} / ${VOCAB_DATA.length} 張</span>
+                    <button type="button" class="btn" id="btnNextCard">下一張 →</button>
+                  </div>
+                </div>`
+              : `<div class="vocab-grid">
+                  ${VOCAB_DATA.map(
+                    (v) => `
+                    <div class="vocab-item-card">
+                      <div style="display:flex;justify-content:space-between;align-items:center;">
+                        <div>
+                          <span>${v.emoji}</span>
+                          <strong style="font-size:16.5px;">${v.word}</strong>
+                          <span style="color:var(--accent);font-weight:700;font-size:12.5px;margin-left:4px;">${v.pinyin}</span>
+                        </div>
+                        <button type="button" class="btn btn-sm btn-soft" data-speak-text="${v.word}。${v.def}。${v.exPlain}">🔊</button>
+                      </div>
+                      <div style="font-size:13px;">${v.def}</div>
+                      <div style="font-size:12px;color:var(--muted);">${v.en}</div>
+                      <div style="font-size:13.5px;margin-top:2px;">例：${renderSampleSentenceHtml(v)}</div>
+                    </div>`
+                  ).join("")}
+                </div>`
+          }
+        </div>`;
+    }
+
+    // =========================================================================
+    // TAB 3: SENTENCE REORDERING (Shuffled initially!)
+    // =========================================================================
+    function renderReorderTab() {
+      const q = REORDER_SENTENCES[state.reorderIndex];
+      const availableIndices = state.reorderOrder.filter((idx) => !state.reorderPicked.includes(idx));
+      const isPassed = state.reorderChecked && state.reorderChecked.correct;
+
+      return `
+        <div class="card">
+          <div class="section-head">
+            <div>
+              <div class="section-title">重組句子（第 ${state.reorderIndex + 1} / ${REORDER_SENTENCES.length} 題）</div>
+              <div class="section-sub">詞塊已隨機打亂，排好後請按「檢查答案」</div>
+            </div>
+            <button type="button" class="btn btn-sm btn-accent" id="btnReorderHint">🔊 聽句子提示</button>
+          </div>
+
+          <div style="font-size:12px;font-weight:700;color:var(--muted);">作答區（點已選詞塊可移回）：</div>
+          <div class="tray-box" id="reorderTray">
+            ${
+              state.reorderPicked.length === 0
+                ? `<span style="color:var(--muted);font-size:13px;align-self:center;">請從下方詞塊庫點選詞語排成句子…</span>`
+                : state.reorderPicked.map((chunkIdx, pos) => `<button type="button" class="chunk-btn placed" data-remove-pos="${pos}">${q.chunks[chunkIdx]}</button>`).join("")
+            }
+          </div>
+
+          <div style="font-size:12px;font-weight:700;color:var(--muted);">詞塊庫（已隨機打亂）：</div>
+          <div class="bank-box" id="reorderBank">
+            ${availableIndices.map((chunkIdx) => `<button type="button" class="chunk-btn" data-add-idx="${chunkIdx}">${q.chunks[chunkIdx]}</button>`).join("")}
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <button type="button" class="btn" id="btnResetReorder">↺ 重排 Reset</button>
+            <button type="button" class="btn btn-primary" id="btnCheckReorder">✓ 檢查答案 Check</button>
+          </div>
+
+          ${
+            state.reorderChecked
+              ? `<div class="feedback-box ${isPassed ? "ok" : "bad"}">
+                  <div style="font-weight:800;margin-bottom:3px;">${state.reorderChecked.message}</div>
+                  <div><strong>正確句子：</strong>${q.target}</div>
+                  <div style="font-size:12.5px;margin-top:2px;">拼音：${q.pinyin}</div>
+                  <div style="font-size:13px;margin-top:3px;font-weight:600;">英文：${q.en}</div>
+                </div>`
+              : ""
+          }
+
+          <div class="nav-footer">
+            <button type="button" class="btn" id="btnPrevReorder" ${state.reorderIndex === 0 ? "disabled" : ""}>← 上一題</button>
+            ${
+              isPassed && state.reorderIndex < REORDER_SENTENCES.length - 1
+                ? `<button type="button" class="btn btn-success" id="btnNextReorder">下一題 Next →</button>`
+                : `<span style="font-size:12px;color:var(--muted);font-weight:700;">${isPassed ? "已完成全部重組句子 🎉" : "答對後顯示「下一題」"}</span>`
+            }
+          </div>
+        </div>`;
+    }
+
+    // =========================================================================
+    // TAB 4: 3-ROUND QUIZ (Auto-reads prompt + all choices; Pinyin + EN + definition after answer)
+    // =========================================================================
+    function shuffleArray(list) {
+      const copy = list.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    let randomizedRounds = { 1: [], 2: [], 3: [] };
+
+    function buildRandomizedQuizSession() {
+      [1, 2, 3].forEach((r) => {
+        const roundQs = shuffleArray(QUIZ_QUESTIONS.filter((q) => q.round === r)).map((q) => ({
+          ...q,
+          options: shuffleArray(q.options)
+        }));
+        randomizedRounds[r] = roundQs;
+      });
+    }
+
+    function getRoundQuestions(roundNum) {
+      if (!randomizedRounds[roundNum] || !randomizedRounds[roundNum].length) {
+        buildRandomizedQuizSession();
+      }
+      return randomizedRounds[roundNum];
+    }
+
+    function buildQuizQuestionSpeech(q) {
+      // Round 3 listening questions: ONLY speak the target word—do NOT read the prompt or the 4 options before answering!
+      if (q.round === 3 && q.audioText) {
+        return q.audioText;
+      }
+      const spokenPrompt = q.speakPrompt || q.prompt;
+      if (q.round === 3) {
+        return spokenPrompt;
+      }
+      const labels = ["一", "二", "三", "四"];
+      const optsText = q.options.map((o, idx) => `選項${labels[idx]}：${o.label}`).join("。");
+      return `${spokenPrompt}。${optsText}。`;
+    }
+
+    function buildQuizPostAnswerSpeech(q, isCorrect) {
+      const prefix = isCorrect ? `答對了！${q.answer}。${q.explanation}` : `正確答案是：${q.answer}。${q.explanation}`;
+      // In Round 3, after choosing an answer, speak all 4 options so Hugo can compare their pronunciations!
+      if (q.round === 3) {
+        const labels = ["一", "二", "三", "四"];
+        const allOptsSpeech = q.options.map((o, idx) => `選項${labels[idx]}：${o.label}`).join("。");
+        return `${prefix}。四個選項分別是：${allOptsSpeech}。`;
+      }
+      return prefix;
+    }
+
+    function renderQuizTab() {
+      const roundList = getRoundQuestions(state.quizRound);
+      const q = roundList[state.quizIndexInRound] || roundList[0];
+      const overallNumber = (state.quizRound - 1) * 10 + state.quizIndexInRound + 1;
+      const isAnswered = state.quizSelected !== null;
+      const isCorrect = isAnswered && state.quizSelected === q.answer;
+
+      return `
+        <div class="card">
+          <div class="section-head">
+            <div>
+              <div class="section-title">綜合測驗 Quiz（30 題 · 3 輪）</div>
+              <div class="section-sub">進入題目自動朗讀題目與選項；作答後顯示拼音、英文與解釋</div>
+            </div>
+            <button type="button" class="btn btn-sm btn-accent" id="btnReplayQuizAudio">${q.round === 3 && q.audioText ? "🔊 再聽一次詞語 Replay Word" : "🔊 重聽題目 Replay"}</button>
+          </div>
+
+          <div class="round-pills">
+            ${[1, 2, 3]
+              .map(
+                (r) => `<button type="button" class="round-pill ${state.quizRound === r ? "active" : ""}" data-round="${r}">第 ${r} 輪 Round ${r}</button>`
+              )
+              .join("")}
+          </div>
+
+          <div class="quiz-progress-bar">
+            <span>總進度: ${overallNumber} / ${QUIZ_QUESTIONS.length} 題</span>
+            <span>本輪第 ${state.quizIndexInRound + 1} / ${roundList.length} 題</span>
+            <span>得分: ${state.quizScore} 分</span>
+          </div>
+
+          <span class="quiz-type-badge">${q.type}</span>
+          <div class="quiz-prompt">${q.prompt}</div>${q.enPrompt ? `<div style="font-size:13.5px;color:var(--muted);font-weight:600;margin-top:-6px;margin-bottom:10px;">${q.enPrompt}</div>` : ""}
+
+          <div class="options-grid">
+            ${q.options
+              .map((optObj) => {
+                let cls = "option-btn";
+                if (isAnswered) {
+                  if (optObj.label === q.answer) cls += " correct";
+                  else if (optObj.label === state.quizSelected) cls += " wrong";
+                }
+                return `
+                  <button type="button" class="${cls}" data-opt="${encodeURIComponent(optObj.label)}" ${isAnswered ? "disabled" : ""}>
+                    <span class="opt-label">${optObj.label}</span>
+                    ${isAnswered ? `<span class="opt-pinyin">${optObj.pinyin}</span>` : ""}
+                    ${isAnswered && optObj.en ? `<span class="opt-en">${optObj.en}</span>` : ""}
+                  </button>`;
+              })
+              .join("")}
+          </div>
+
+          ${
+            isAnswered
+              ? `<div class="feedback-box ${isCorrect ? "ok" : "bad"}">
+                  <div style="font-weight:800;margin-bottom:3px;">
+                    ${isCorrect ? "✓ 答對了！太棒了！" : `✕ 再接再厲！正確答案是：${q.answer}`}
+                  </div>
+                  <div>${q.explanation}</div>
+                </div>
+                <div class="nav-footer">
+                  <span></span>
+                  <button type="button" class="btn btn-primary" id="btnNextQuiz">下一題 Next →</button>
+                </div>`
+              : ""
+          }
+        </div>`;
+    }
+
+    // =========================================================================
+    // TAB 5: MISSED QUESTIONS REVIEW
+    // =========================================================================
+    function renderMissedTab() {
+      return `
+        <div class="card">
+          <div class="section-head">
+            <div>
+              <div class="section-title">錯題複習本 Missed Questions（${state.missedItems.length}）</div>
+              <div class="section-sub">重組句子或測驗答錯的題目會自動收錄在這裡</div>
+            </div>
+          </div>
+
+          ${
+            state.missedItems.length === 0
+              ? `<div class="empty-state">
+                  <div style="font-size:32px;margin-bottom:6px;">🌟</div>
+                  <div style="font-weight:700;color:var(--ink);">目前沒有錯題！</div>
+                  <div style="font-size:12px;margin-top:3px;">去「重組句子」或「測驗」練習吧。</div>
+                </div>`
+              : state.missedItems
+                  .map(
+                    (m) => `
+                  <div class="missed-card">
+                    <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:4px;">
+                      <span class="quiz-type-badge" style="margin:0;">${m.source}</span>
+                      <div style="display:flex;gap:5px;">
+                        <button type="button" class="btn btn-sm btn-soft" data-speak-text="${m.audioText || m.correctAnswer}">🔊 朗讀</button>
+                        <button type="button" class="btn btn-sm btn-success" data-master-id="${m.id}">✓ 已掌握</button>
+                      </div>
+                    </div>
+                    <div style="font-weight:700;font-size:14px;margin-bottom:4px;">${m.prompt}</div>
+                    <div style="font-size:12.5px;color:var(--danger);">你的作答：${m.userAnswer}</div>
+                    <div style="font-size:12.5px;color:var(--success);font-weight:700;">正確答案：${m.correctAnswer}</div>
+                    ${m.explanation ? `<div style="font-size:12px;color:#334155;margin-top:4px;">${m.explanation}</div>` : ""}
+                  </div>`
+                  )
+                  .join("")
+          }
+        </div>`;
+    }
+
+    // =========================================================================
+    // MAIN RENDER & EVENT BINDING
+    // =========================================================================
+    function updateHeaderBadges() {
+      document.getElementById("tabBtnVocab").textContent = `🧠 詞彙 Vocab (${VOCAB_DATA.length})`;
+      document.getElementById("tabBtnReorder").textContent = `🧩 重組句子 Reorder (${REORDER_SENTENCES.length})`;
+      document.getElementById("tabBtnQuiz").textContent = `🎯 測驗 Quiz (${QUIZ_QUESTIONS.length}題)`;
+      document.getElementById("tabBtnMissed").textContent = `📌 錯題 Missed (${state.missedItems.length})`;
+
+      document.querySelectorAll(".nav-tab").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.tab === state.tab);
+      });
+      document.querySelectorAll(".speed-btn").forEach((btn) => {
+        btn.classList.toggle("active", parseFloat(btn.dataset.rate) === state.rate);
+      });
+    }
+
+    function runAutoPlayStep() {
+      if (!state.autoPlaying) return;
+      const pageObj = STORY_PAGES[state.storyPage];
+      render();
+      speakMandarin(pagePlainText(pageObj), () => {
+        if (!state.autoPlaying) return;
+        autoPlayTimer = setTimeout(() => {
+          if (!state.autoPlaying) return;
+          if (state.storyPage < STORY_PAGES.length - 1) {
+            state.storyPage += 1;
+            state.activeKeyword = null;
+            runAutoPlayStep();
+          } else {
+            stopAutoPlay();
+            render();
+          }
+        }, 650);
+      });
+    }
+
+    function render() {
+      updateHeaderBadges();
+      const main = document.getElementById("appMain");
+      if (state.tab === "story") main.innerHTML = renderStoryTab();
+      else if (state.tab === "vocab") main.innerHTML = renderVocabTab();
+      else if (state.tab === "reorder") main.innerHTML = renderReorderTab();
+      else if (state.tab === "quiz") main.innerHTML = renderQuizTab();
+      else if (state.tab === "missed") main.innerHTML = renderMissedTab();
+
+      bindTabEvents();
+
+      // Auto-read quiz question & all choices when entering an unanswered question
+      if (state.tab === "quiz" && state.quizSelected === null) {
+        const roundList = getRoundQuestions(state.quizRound);
+        const curQ = roundList[state.quizIndexInRound] || roundList[0];
+        if (curQ && state.lastSpokenQuizId !== curQ.id) {
+          state.lastSpokenQuizId = curQ.id;
+          speakMandarin(buildQuizQuestionSpeech(curQ));
+        }
+      }
+    }
+
+    function bindTabEvents() {
+      document.querySelectorAll(".nav-tab").forEach((btn) => {
+        btn.onclick = () => {
+          stopAutoPlay();
+          state.tab = btn.dataset.tab;
+          if (state.tab === "quiz") state.lastSpokenQuizId = null;
+          render();
+        };
+      });
+
+      document.querySelectorAll(".speed-btn").forEach((btn) => {
+        btn.onclick = () => {
+          state.rate = parseFloat(btn.dataset.rate);
+          saveState();
+          render();
+        };
+      });
+
+      const voiceSel = document.getElementById("voiceSelector");
+      if (voiceSel) {
+        voiceSel.onchange = () => {
+          state.selectedVoiceURI = voiceSel.value;
+          saveState();
+          speakMandarin("你好，我們開始學習吧！");
+        };
+      }
+
+      document.querySelectorAll("[data-speak-text]").forEach((btn) => {
+        btn.onclick = (e) => {
+          e.stopPropagation();
+          speakMandarin(btn.dataset.speakText);
+        };
+      });
+
+      if (state.tab === "story") {
+        const btnPinyin = document.getElementById("btnTogglePinyin");
+        if (btnPinyin) btnPinyin.onclick = () => { state.showPinyin = !state.showPinyin; render(); };
+        const btnFull = document.getElementById("btnFullText");
+        if (btnFull) btnFull.onclick = () => { stopAutoPlay(); state.fullTextMode = !state.fullTextMode; render(); };
+        const btnEn = document.getElementById("btnToggleEn");
+        if (btnEn) btnEn.onclick = () => { state.showEnglish = !state.showEnglish; render(); };
+        const btnAuto = document.getElementById("btnAutoPlay");
+        if (btnAuto) btnAuto.onclick = () => {
+          if (state.autoPlaying) { stopAutoPlay(); render(); }
+          else { state.fullTextMode = false; state.autoPlaying = true; runAutoPlayStep(); }
+        };
+        const btnPrev = document.getElementById("btnPrevPage");
+        if (btnPrev) btnPrev.onclick = () => { stopAutoPlay(); if (state.storyPage > 0) { state.storyPage -= 1; state.activeKeyword = null; render(); } };
+        const btnNext = document.getElementById("btnNextPage");
+        if (btnNext) btnNext.onclick = () => { stopAutoPlay(); if (state.storyPage < STORY_PAGES.length - 1) { state.storyPage += 1; state.activeKeyword = null; render(); } };
+        const btnListen = document.getElementById("btnListenPage");
+        if (btnListen) btnListen.onclick = () => { const p = STORY_PAGES[state.storyPage]; speakMandarin(pagePlainText(p)); };
+
+        document.querySelectorAll(".vocab-highlight").forEach((span) => {
+          span.title = "點擊或懸停查看詞義與發音";
+          span.onmouseenter = () => {
+            const kw = span.dataset.kw;
+            if (state.activeKeyword !== kw) {
+              state.activeKeyword = kw;
+              render();
+            }
+          };
+          span.onclick = () => {
+            const kw = span.dataset.kw;
+            state.activeKeyword = kw;
+            speakMandarin(kw);
+            render();
+          };
+        });
+      }
+
+      if (state.tab === "vocab") {
+        document.getElementById("modeCard").onclick = () => { state.vocabMode = "card"; state.cardFlipped = false; render(); };
+        document.getElementById("modeList").onclick = () => { state.vocabMode = "list"; render(); };
+        const fc = document.getElementById("flashcardBox");
+        if (fc) fc.onclick = () => {
+          state.cardFlipped = !state.cardFlipped;
+          render();
+          const v = VOCAB_DATA[state.cardIndex];
+          if (state.cardFlipped) {
+            speakMandarin(`${v.word}。${v.def}。例句：${v.exPlain}`);
+          } else {
+            speakMandarin(v.word);
+          }
+        };
+        const btnSpeakCard = document.getElementById("btnSpeakCard");
+        if (btnSpeakCard) btnSpeakCard.onclick = (e) => {
+          e.stopPropagation();
+          const v = VOCAB_DATA[state.cardIndex];
+          speakMandarin(`${v.word}。${v.def}。例句：${v.exPlain}`);
+        };
+        document.getElementById("btnPrevCard").onclick = () => {
+          state.cardIndex = (state.cardIndex - 1 + VOCAB_DATA.length) % VOCAB_DATA.length;
+          state.cardFlipped = false;
+          render();
+        };
+        document.getElementById("btnNextCard").onclick = () => {
+          state.cardIndex = (state.cardIndex + 1) % VOCAB_DATA.length;
+          state.cardFlipped = false;
+          render();
+        };
+      }
+
+      if (state.tab === "reorder") {
+        const q = REORDER_SENTENCES[state.reorderIndex];
+        document.getElementById("btnReorderHint").onclick = () => speakMandarin(q.target);
+
+        document.querySelectorAll("[data-add-idx]").forEach((btn) => {
+          btn.onclick = () => {
+            const idx = parseInt(btn.dataset.addIdx, 10);
+            state.reorderPicked.push(idx);
+            state.reorderChecked = null;
+            speakMandarin(q.chunks[idx]);
+            render();
+          };
+        });
+
+        document.querySelectorAll("[data-remove-pos]").forEach((btn) => {
+          btn.onclick = () => {
+            const pos = parseInt(btn.dataset.removePos, 10);
+            state.reorderPicked.splice(pos, 1);
+            state.reorderChecked = null;
+            render();
+          };
+        });
+
+        document.getElementById("btnResetReorder").onclick = () => {
+          initReorderQuestion(state.reorderIndex);
+          render();
+        };
+
+        document.getElementById("btnCheckReorder").onclick = () => {
+          const built = state.reorderPicked.map((i) => q.chunks[i]).join("");
+          const isOk = built === q.target;
+          if (!isOk) {
+            recordMissed({
+              id: `reorder_${q.id}`,
+              source: "重組句子 Reorder",
+              prompt: `重組句子（拼音：${q.pinyin}）`,
+              userAnswer: built || "（尚未排列）",
+              correctAnswer: q.target,
+              explanation: `正確排列為：${q.target}`,
+              audioText: q.target
+            });
+          }
+          state.reorderChecked = {
+            correct: isOk,
+            message: isOk ? "✓ 句子排列完全正確！可以按「下一題」了！" : "✕ 順序還差一點，已加入錯題本；請再試一次！"
+          };
+          speakMandarin(isOk ? q.target : `正確句子是：${q.target}`);
+          render();
+        };
+
+        document.getElementById("btnPrevReorder").onclick = () => {
+          if (state.reorderIndex > 0) {
+            initReorderQuestion(state.reorderIndex - 1);
+            render();
+          }
+        };
+
+        const btnNextReorder = document.getElementById("btnNextReorder");
+        if (btnNextReorder) btnNextReorder.onclick = () => {
+          if (state.reorderIndex < REORDER_SENTENCES.length - 1) {
+            initReorderQuestion(state.reorderIndex + 1);
+            render();
+          }
+        };
+      }
+
+      if (state.tab === "quiz") {
+        const roundList = getRoundQuestions(state.quizRound);
+        const curQ = roundList[state.quizIndexInRound] || roundList[0];
+
+        document.querySelectorAll(".round-pill").forEach((btn) => {
+          btn.onclick = () => {
+            stopAutoPlay();
+            state.quizRound = parseInt(btn.dataset.round, 10);
+            state.quizIndexInRound = 0;
+            state.quizSelected = null;
+            state.lastSpokenQuizId = null;
+            render();
+          };
+        });
+
+        document.getElementById("btnReplayQuizAudio").onclick = () => {
+          speakMandarin(buildQuizQuestionSpeech(curQ));
+        };
+
+        document.querySelectorAll(".option-btn").forEach((btn) => {
+          btn.onclick = () => {
+            if (state.quizSelected !== null) return;
+            const chosen = decodeURIComponent(btn.dataset.opt);
+            state.quizSelected = chosen;
+            const isRight = chosen === curQ.answer;
+            if (isRight) {
+              state.quizScore += 1;
+            } else {
+              recordMissed({
+                id: curQ.id,
+                source: `測驗第 ${state.quizRound} 輪`,
+                prompt: curQ.prompt,
+                userAnswer: chosen,
+                correctAnswer: curQ.answer,
+                explanation: curQ.explanation,
+                audioText: curQ.audioText || curQ.answer
+              });
+            }
+            speakMandarin(buildQuizPostAnswerSpeech(curQ, isRight));
+            render();
+          };
+        });
+
+        const btnNextQuiz = document.getElementById("btnNextQuiz");
+        if (btnNextQuiz) {
+          btnNextQuiz.onclick = () => {
+            stopAutoPlay();
+            state.quizSelected = null;
+            state.lastSpokenQuizId = null;
+            if (state.quizIndexInRound < roundList.length - 1) {
+              state.quizIndexInRound += 1;
+            } else if (state.quizRound < 3) {
+              state.quizRound += 1;
+              state.quizIndexInRound = 0;
+            } else {
+              buildRandomizedQuizSession();
+              state.quizRound = 1;
+              state.quizIndexInRound = 0;
+            }
+            render();
+          };
+        }
+      }
+
+      if (state.tab === "missed") {
+        document.querySelectorAll("[data-master-id]").forEach((btn) => {
+          btn.onclick = () => markMastered(btn.dataset.masterId);
+        });
+      }
+    }
+
+    if ("speechSynthesis" in window) {
+      window.speechSynthesis.onvoiceschanged = () => {
+        populateVoiceSelector();
+      };
+    }
+
+    loadSavedState();
+    buildRandomizedQuizSession();
+    populateVoiceSelector();
+    render();
+  </script>
+</body>
+</html>
