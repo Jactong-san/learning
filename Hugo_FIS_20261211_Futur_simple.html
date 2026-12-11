@@ -1,0 +1,3865 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hugo's French Studio — Le Futur Simple</title>
+  <style>
+    /* =========================================================================
+       SELF-CONTAINED DESIGN SYSTEM & RESPONSIVE STYLES (ZERO EXTERNAL CDNs)
+       ========================================================================= */
+    :root {
+      --bg: #f6f8fc;
+      --surface: #ffffff;
+      --surface-subtle: #f1f5f9;
+      --ink: #0f172a;
+      --ink-muted: #475569;
+      --ink-soft: #64748b;
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --primary-soft: #eef2ff;
+      --emerald: #059669;
+      --emerald-soft: #ecfdf5;
+      --emerald-border: #a7f3d0;
+      --rose: #e11d48;
+      --rose-soft: #fff1f2;
+      --rose-border: #fecdd3;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --amber-border: #fde68a;
+      --border: #e2e8f0;
+      --radius-sm: 10px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-xl: 26px;
+      --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-sm: 0 4px 14px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 12px 28px rgba(15, 23, 42, 0.08);
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      font-family: var(--font-sans);
+      background-color: var(--bg);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    /* Compact Single-Line Sticky Header + Dedicated Second-Row Tab Strip */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow-xs);
+    }
+
+    .header-top-row {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 4px 12px;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+
+    .fr-badge {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      background: linear-gradient(135deg, #4f46e5 0%, #2563eb 55%, #e11d48 100%);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 11px;
+      letter-spacing: 0.04em;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .app-title {
+      margin: 0;
+      font-size: 13.5px;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    @media (min-width: 640px) {
+      .app-title {
+        font-size: 15px;
+      }
+    }
+
+    .header-top-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .dir-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 8px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .dir-link:hover {
+      background: #e2e8f0;
+      color: var(--ink);
+    }
+
+    .header-nav-row {
+      border-top: 1px solid #eef2f6;
+      background: #f8fafc;
+    }
+
+    .tab-strip {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 5px 12px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      overflow-x: auto;
+      white-space: nowrap;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    .tab-strip::-webkit-scrollbar {
+      display: none;
+    }
+
+    .nav-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 10px;
+      border-radius: 9px;
+      border: 1px solid #e2e8f0;
+      background: #ffffff;
+      color: var(--ink-muted);
+      font-size: 11.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    @media (min-width: 640px) {
+      .nav-tab {
+        padding: 6px 12px;
+        font-size: 12px;
+      }
+    }
+
+    .nav-tab:hover {
+      background: var(--surface-subtle);
+      color: var(--ink);
+    }
+
+    .nav-tab.is-active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .badge-count {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 17px;
+      height: 17px;
+      padding: 0 4px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 800;
+      background: var(--rose-soft);
+      color: var(--rose);
+    }
+
+    .nav-tab.is-active .badge-count {
+      background: rgba(255, 255, 255, 0.25);
+      color: #ffffff;
+    }
+
+    .auto-audio-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 9px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .auto-audio-pill.is-on {
+      background: var(--emerald-soft);
+      color: #065f46;
+      border-color: var(--emerald-border);
+    }
+
+    .auto-audio-pill.is-off {
+      background: var(--surface-subtle);
+      color: var(--ink-muted);
+    }
+
+    /* Main & Cards */
+    .main-container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px 14px 36px;
+    }
+
+    @media (min-width: 640px) {
+      .main-container {
+        padding: 26px 24px 44px;
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-xs);
+      padding: 18px;
+    }
+
+    @media (min-width: 640px) {
+      .card {
+        padding: 24px;
+      }
+    }
+
+    .card-elevated {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-sm);
+      padding: 20px;
+    }
+
+    @media (min-width: 640px) {
+      .card-elevated {
+        padding: 28px;
+      }
+    }
+
+    /* Buttons & Pills */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 15px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      font-size: 13px;
+      font-weight: 700;
+      transition: transform 0.08s ease, background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn:active:not(:disabled) {
+      transform: scale(0.985);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background: var(--surface-subtle);
+      color: var(--ink);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: #e2e8f0;
+    }
+
+    .btn-success {
+      background: var(--emerald);
+      color: #ffffff;
+    }
+
+    .btn-success:hover:not(:disabled) {
+      background: #047857;
+    }
+
+    .btn-soft-amber {
+      background: var(--amber-soft);
+      color: #92400e;
+      border-color: var(--amber-border);
+    }
+
+    .btn-soft-rose {
+      background: var(--rose-soft);
+      color: #9f1239;
+      border-color: var(--rose-border);
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--ink-muted);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .pill.is-active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    /* 3D Flashcard */
+    .flash-stage {
+      perspective: 1200px;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .flash-card-3d {
+      position: relative;
+      min-height: 345px;
+      width: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+    }
+
+    .flash-card-3d.is-flipped {
+      transform: rotateY(180deg);
+    }
+
+    .flash-face {
+      position: relative;
+      min-height: 345px;
+      width: 100%;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: var(--radius-xl);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-md);
+    }
+
+    .flash-front {
+      background: var(--surface);
+    }
+
+    .flash-back {
+      position: absolute;
+      inset: 0;
+      transform: rotateY(180deg);
+      background: linear-gradient(145deg, #0f172a 0%, #1e1b4b 100%);
+      color: #ffffff;
+      border-color: #1e293b;
+    }
+
+    /* Grids & Helpers */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 640px) {
+      .grid-2 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    @media (min-width: 640px) {
+      .grid-4 {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary) 0%, var(--emerald) 100%);
+      transition: width 0.25s ease;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      padding: 13px 15px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-size: 14px;
+      font-weight: 600;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .option-btn:hover {
+      border-color: #a5b4fc;
+      background: #f8faff;
+    }
+
+    .option-btn.is-selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .option-btn.is-correct {
+      border-color: var(--emerald);
+      background: var(--emerald-soft);
+      color: #064e3b;
+    }
+
+    .option-btn.is-wrong {
+      border-color: var(--rose);
+      background: var(--rose-soft);
+      color: #881337;
+    }
+
+    .option-letter {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .option-btn.is-correct .option-letter {
+      background: var(--emerald);
+      border-color: var(--emerald);
+      color: #ffffff;
+    }
+
+    .option-btn.is-wrong .option-letter {
+      background: var(--rose);
+      border-color: var(--rose);
+      color: #ffffff;
+    }
+
+    .feedback-box {
+      border-radius: 18px;
+      padding: 16px 18px;
+      border: 1.5px solid var(--border);
+      margin-top: 14px;
+    }
+
+    .feedback-box.is-correct {
+      background: var(--emerald-soft);
+      border-color: var(--emerald-border);
+    }
+
+    .feedback-box.is-wrong {
+      background: var(--rose-soft);
+      border-color: var(--rose-border);
+    }
+
+    .tense-cue {
+      color: #6b7280;
+      font-size: 0.8em;
+      font-weight: 600;
+      margin-left: 5px;
+    }
+
+    /* Spacious Single-Column Vertical Conjugation Matrices */
+    .conj-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .matrix-scroll {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--surface);
+    }
+
+    .conj-matrix {
+      width: 100%;
+      min-width: 720px;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 13.5px;
+    }
+
+    .conj-matrix th {
+      background: #f1f5f9;
+      color: var(--ink-muted);
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: lowercase;
+      letter-spacing: 0.02em;
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1.5px solid var(--border);
+      border-right: 1px solid #e2e8f0;
+      white-space: nowrap;
+    }
+
+    .conj-matrix th:last-child,
+    .conj-matrix td:last-child {
+      border-right: none;
+    }
+
+    .conj-matrix td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      border-right: 1px solid #eef2f6;
+      vertical-align: middle;
+      white-space: nowrap;
+    }
+
+    .conj-matrix tr:last-child td {
+      border-bottom: none;
+    }
+
+    .conj-matrix .sticky-verb-col {
+      position: sticky;
+      left: 0;
+      z-index: 2;
+      background: #f8fafc;
+      font-weight: 800;
+      color: var(--ink);
+      border-right: 1.5px solid #cbd5e1;
+      min-width: 128px;
+    }
+
+    .conj-matrix th.sticky-verb-col {
+      z-index: 3;
+      background: #e2e8f0;
+      color: var(--ink);
+      text-transform: none;
+    }
+
+    .matrix-cell-btn {
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 7px 10px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink);
+      font-size: 13.5px;
+      font-weight: 600;
+      text-align: left;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .matrix-cell-btn:hover {
+      background: var(--primary-soft);
+      border-color: #c7d2fe;
+    }
+
+    .matrix-cell-btn.is-worksheet {
+      background: var(--emerald-soft);
+      border-color: var(--emerald-border);
+      color: #064e3b;
+      font-weight: 700;
+    }
+
+    .matrix-cell-btn.is-worksheet:hover {
+      background: #d1fae5;
+      border-color: #6ee7b7;
+    }
+
+    .fut-ending {
+      color: var(--primary);
+      font-weight: 800;
+    }
+
+    .matrix-cell-btn.is-worksheet .fut-ending {
+      color: #047857;
+      font-weight: 800;
+    }
+
+    .ws-star {
+      font-size: 10px;
+      font-weight: 800;
+      color: #047857;
+      background: #ffffff;
+      border: 1px solid var(--emerald-border);
+      border-radius: 999px;
+      padding: 1px 6px;
+    }
+
+    .ending-pills-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    @media (min-width: 640px) {
+      .ending-pills-grid {
+        grid-template-columns: repeat(6, 1fr);
+      }
+    }
+
+    .ending-pill-card {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      text-align: center;
+    }
+
+    .app-footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 14px 16px;
+      font-size: 12px;
+      color: var(--ink-soft);
+    }
+
+    .footer-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .error-banner {
+      background: var(--rose-soft);
+      border: 1.5px solid var(--rose-border);
+      color: #881337;
+      border-radius: 16px;
+      padding: 18px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Row 1: Slim Compact Header (~44px) | Row 2: Dedicated Scrollable Tab Strip -->
+  <header class="app-header">
+    <div class="header-top-row">
+      <div class="brand-group">
+        <span class="fr-badge" aria-hidden="true">FR</span>
+        <h1 class="app-title">Hugo's French Studio — Le Futur Simple</h1>
+      </div>
+
+      <div class="header-top-actions">
+        <a
+          href="https://jactong-san.github.io/learning/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="dir-link"
+        >
+          🏠 Directory
+        </a>
+        <button type="button" id="header-auto-audio-btn" class="auto-audio-pill is-on" title="Toggle French Auto-Audio">
+          🔊 Auto ON
+        </button>
+      </div>
+    </div>
+
+    <div class="header-nav-row">
+      <nav class="tab-strip" aria-label="Main Learning Sections">
+        <button type="button" data-tab="flashcards" class="nav-tab">🃏 Flashcards</button>
+        <button type="button" data-tab="chunks" class="nav-tab">🧩 Chunks</button>
+        <button type="button" data-tab="conjugation" class="nav-tab">⚡ Conjugation</button>
+        <button type="button" data-tab="lab" class="nav-tab">🧪 Practice Lab</button>
+        <button type="button" data-tab="missed" class="nav-tab">
+          <span>📌 Missed</span>
+          <span id="missed-badge" class="badge-count">0</span>
+        </button>
+        <button type="button" data-tab="summary" class="nav-tab">📊 Parent Summary</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main id="app-root" class="main-container"></main>
+
+  <!-- Footer -->
+  <footer class="app-footer">
+    <div class="footer-inner">
+      <span>Worksheet: <em>Liste de phrases — LE FUTUR SIMPLE</em></span>
+      <span id="tts-status">fr-FR Speech Ready</span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* =====================================================================
+         WORKSHEET DATA ARRAYS — LE FUTUR SIMPLE (HUGO)
+         ===================================================================== */
+
+      const VOCAB_DATA = [
+        {
+          id: "vc-1",
+          category: "verbs",
+          type: "-ER Verb (Futur Simple)",
+          french: "manger → je mangerai",
+          ipa: "/mɑ̃.ʒe → ʒə mɑ̃.ʒə.ʁe/",
+          english: "to eat → I will eat / I'll eat",
+          chinese: "吃 → 我將吃",
+          exampleFr: "Je mangerai une pomme à la récréation.",
+          exampleEn: "I'll eat an apple at break time.",
+          tip: "Keep the full infinitive 'manger' and add '-ai' for 'je' → je mangerai."
+        },
+        {
+          id: "vc-2",
+          category: "verbs",
+          type: "-IR Verb (Futur Simple)",
+          french: "finir → tu finiras",
+          ipa: "/fi.niʁ → ty fi.ni.ʁa/",
+          english: "to finish → you will finish",
+          chinese: "完成 → 你將完成",
+          exampleFr: "Tu finiras tes devoirs avant le dîner.",
+          exampleEn: "You will finish your homework before dinner.",
+          tip: "Regular -IR verbs keep the infinitive 'finir' + '-as' for 'tu' → tu finiras."
+        },
+        {
+          id: "vc-3",
+          category: "verbs",
+          type: "-ER Verb (Futur Simple)",
+          french: "jouer → il jouera",
+          ipa: "/ʒwe → il ʒu.ʁa/",
+          english: "to play → he will play / he'll play",
+          chinese: "玩 / 踢 → 他將踢",
+          exampleFr: "Il jouera au football ce week-end avec ses amis.",
+          exampleEn: "He'll play football this weekend with his friends.",
+          tip: "Note the silent 'e' in 'jouera' (pronounced /ʒu.ʁa/) and 'jouer au + sport'."
+        },
+        {
+          id: "vc-4",
+          category: "verbs",
+          type: "-IR Verb (Futur Simple)",
+          french: "choisir → elle choisira",
+          ipa: "/ʃwa.ziʁ → ɛl ʃwa.zi.ʁa/",
+          english: "to choose → she will choose",
+          chinese: "選擇 → 她將選擇",
+          exampleFr: "Elle choisira un livre à la bibliothèque.",
+          exampleEn: "She will choose a book at the library.",
+          tip: "Keep the full infinitive 'choisir' + '-a' for 'elle' → elle choisira."
+        },
+        {
+          id: "vc-5",
+          category: "verbs",
+          type: "-RE Verb Trap (Futur Simple)",
+          french: "prendre → nous prendrons",
+          ipa: "/pʁɑ̃dʁ → nu pʁɑ̃.dʁɔ̃/",
+          english: "to take → we will take / we'll take",
+          chinese: "乘搭 → 我們將乘搭",
+          exampleFr: "Nous prendrons le bus pour aller à l'école demain.",
+          exampleEn: "We'll take the bus to go to school tomorrow.",
+          tip: "Drop the final '-e' from 'prendre' → stem 'prendr-' + '-ons' = nous prendrons."
+        },
+        {
+          id: "vc-6",
+          category: "verbs",
+          type: "-ER Verb (Futur Simple)",
+          french: "regarder → nous regarderons",
+          ipa: "/ʁə.ɡaʁ.de → nu ʁə.ɡaʁ.də.ʁɔ̃/",
+          english: "to watch → we will watch",
+          chinese: "看 → 我們將看",
+          exampleFr: "Nous regarderons un film ce soir.",
+          exampleEn: "We will watch a movie tonight.",
+          tip: "Use '-ons' for 'nous' (nous regarderons), not '-ont' (ils regarderont)."
+        },
+        {
+          id: "vc-7",
+          category: "verbs",
+          type: "-ER Verb (Futur Simple)",
+          french: "écouter → vous écouterez",
+          ipa: "/e.ku.te → vu.z‿e.ku.tə.ʁe/",
+          english: "to listen → you (pl.) will listen",
+          chinese: "聽 → 你們將聽",
+          exampleFr: "Vous écouterez de la musique dans votre chambre.",
+          exampleEn: "You (pl.) will listen to music in your bedroom.",
+          tip: "Keep the full infinitive 'écouter' + '-ez' for 'vous' → vous écouterez."
+        },
+        {
+          id: "vc-8",
+          category: "verbs",
+          type: "-RE Verb Trap (Futur Simple)",
+          french: "vendre → ils vendront",
+          ipa: "/vɑ̃dʁ → il vɑ̃.dʁɔ̃/",
+          english: "to sell → they will sell",
+          chinese: "賣 → 他們將賣",
+          exampleFr: "Ils vendront leurs vieux jouets au marché.",
+          exampleEn: "They will sell their old toys at the market.",
+          tip: "Drop the final '-e' from 'vendre' → stem 'vendr-' + '-ont' = ils vendront."
+        },
+        {
+          id: "vc-9",
+          category: "nouns",
+          type: "Time & Place",
+          french: "à la récréation",
+          ipa: "/a la ʁe.kʁe.a.sjɔ̃/",
+          english: "at break time / at recess",
+          chinese: "在小息時間",
+          exampleFr: "Je mangerai une pomme à la récréation.",
+          exampleEn: "I'll eat an apple at break time.",
+          tip: "Feminine singular noun → 'à la récréation' with acute accents on 'é'."
+        },
+        {
+          id: "vc-10",
+          category: "nouns",
+          type: "Time Expression",
+          french: "avant le dîner",
+          ipa: "/a.vɑ̃ lə di.ne/",
+          english: "before dinner",
+          chinese: "晚飯前",
+          exampleFr: "Tu finiras tes devoirs avant le dîner.",
+          exampleEn: "You will finish your homework before dinner.",
+          tip: "'Dîner' has a circumflex accent on the 'î'."
+        },
+        {
+          id: "vc-11",
+          category: "nouns",
+          type: "Time Expression",
+          french: "ce week-end / ce soir / demain",
+          ipa: "/sə wi.kɛnd · sə swaʁ · də.mɛ̃/",
+          english: "this weekend / tonight / tomorrow",
+          chinese: "這個週末 / 今晚 / 明天",
+          exampleFr: "Nous regarderons un film ce soir.",
+          exampleEn: "We will watch a movie tonight.",
+          tip: "Common future time markers that trigger le futur simple."
+        },
+        {
+          id: "vc-12",
+          category: "nouns",
+          type: "Place (f.)",
+          french: "à la bibliothèque",
+          ipa: "/a la bi.bli.jɔ.tɛk/",
+          english: "at the library",
+          chinese: "在圖書館",
+          exampleFr: "Elle choisira un livre à la bibliothèque.",
+          exampleEn: "She will choose a book at the library.",
+          tip: "Spell carefully: 'th' and grave accent 'è' → bibliothèque."
+        },
+        {
+          id: "vc-13",
+          category: "nouns",
+          type: "Place (Vowel)",
+          french: "à l'école",
+          ipa: "/a le.kɔl/",
+          english: "to / at school",
+          chinese: "去 / 在學校",
+          exampleFr: "Nous prendrons le bus pour aller à l'école demain.",
+          exampleEn: "We'll take the bus to go to school tomorrow.",
+          tip: "Use 'à l'' before a vowel sound and acute accent 'é' in 'école'."
+        },
+        {
+          id: "vc-14",
+          category: "nouns",
+          type: "Place & Possessive",
+          french: "leurs vieux jouets au marché",
+          ipa: "/lœʁ vjø ʒwɛ o maʁ.ʃe/",
+          english: "their old toys at the market",
+          chinese: "他們在市場上的舊玩具",
+          exampleFr: "Ils vendront leurs vieux jouets au marché.",
+          exampleEn: "They will sell their old toys at the market.",
+          tip: "Plural 'leurs' agrees with 'vieux jouets'; 'à + le' contracts to 'au marché'."
+        }
+      ];
+
+      const CONJUGATION_MATRICES = [
+        {
+          id: "matrix-er",
+          title: "-ER Verbs Matrix (Keep full infinitive + add ending)",
+          subtitle: "Stem = full infinitive (manger-, jouer-, regarder-, écouter-) · Tap any cell to hear fr-FR audio",
+          note: "Never drop the '-er' in le futur simple! Highlighted green cells appear directly on Hugo's worksheet.",
+          verbs: [
+            {
+              infinitive: "manger",
+              meaning: "to eat",
+              cells: [
+                { pron: "je", stem: "je manger", end: "ai", speak: "je mangerai", worksheet: true },
+                { pron: "tu", stem: "tu manger", end: "as", speak: "tu mangeras" },
+                { pron: "il / elle", stem: "il manger", end: "a", speak: "il mangera" },
+                { pron: "nous", stem: "nous manger", end: "ons", speak: "nous mangerons" },
+                { pron: "vous", stem: "vous manger", end: "ez", speak: "vous mangerez" },
+                { pron: "ils / elles", stem: "ils manger", end: "ont", speak: "ils mangeront" }
+              ]
+            },
+            {
+              infinitive: "jouer",
+              meaning: "to play",
+              cells: [
+                { pron: "je", stem: "je jouer", end: "ai", speak: "je jouerai" },
+                { pron: "tu", stem: "tu jouer", end: "as", speak: "tu joueras" },
+                { pron: "il / elle", stem: "il jouer", end: "a", speak: "il jouera", worksheet: true },
+                { pron: "nous", stem: "nous jouer", end: "ons", speak: "nous jouerons" },
+                { pron: "vous", stem: "vous jouer", end: "ez", speak: "vous jouerez" },
+                { pron: "ils / elles", stem: "ils jouer", end: "ont", speak: "ils joueront" }
+              ]
+            },
+            {
+              infinitive: "regarder",
+              meaning: "to watch",
+              cells: [
+                { pron: "je", stem: "je regarder", end: "ai", speak: "je regarderai" },
+                { pron: "tu", stem: "tu regarder", end: "as", speak: "tu regarderas" },
+                { pron: "il / elle", stem: "il regarder", end: "a", speak: "il regardera" },
+                { pron: "nous", stem: "nous regarder", end: "ons", speak: "nous regarderons", worksheet: true },
+                { pron: "vous", stem: "vous regarder", end: "ez", speak: "vous regarderez" },
+                { pron: "ils / elles", stem: "ils regarder", end: "ont", speak: "ils regarderont" }
+              ]
+            },
+            {
+              infinitive: "écouter",
+              meaning: "to listen",
+              cells: [
+                { pron: "j'", stem: "j'écouter", end: "ai", speak: "j'écouterai" },
+                { pron: "tu", stem: "tu écouter", end: "as", speak: "tu écouteras" },
+                { pron: "il / elle", stem: "il écouter", end: "a", speak: "il écoutera" },
+                { pron: "nous", stem: "nous écouter", end: "ons", speak: "nous écouterons" },
+                { pron: "vous", stem: "vous écouter", end: "ez", speak: "vous écouterez", worksheet: true },
+                { pron: "ils / elles", stem: "ils écouter", end: "ont", speak: "ils écouteront" }
+              ]
+            }
+          ]
+        },
+        {
+          id: "matrix-ir",
+          title: "-IR Verbs Matrix (Keep full infinitive + add ending)",
+          subtitle: "Stem = full infinitive (finir-, choisir-) · Tap any cell to hear fr-FR audio",
+          note: "Regular -IR verbs keep the entire infinitive ('finir', 'choisir') before adding -ai, -as, -a, -ons, -ez, -ont.",
+          verbs: [
+            {
+              infinitive: "finir",
+              meaning: "to finish",
+              cells: [
+                { pron: "je", stem: "je finir", end: "ai", speak: "je finirai" },
+                { pron: "tu", stem: "tu finir", end: "as", speak: "tu finiras", worksheet: true },
+                { pron: "il / elle", stem: "il finir", end: "a", speak: "il finira" },
+                { pron: "nous", stem: "nous finir", end: "ons", speak: "nous finirons" },
+                { pron: "vous", stem: "vous finir", end: "ez", speak: "vous finirez" },
+                { pron: "ils / elles", stem: "ils finir", end: "ont", speak: "ils finiront" }
+              ]
+            },
+            {
+              infinitive: "choisir",
+              meaning: "to choose",
+              cells: [
+                { pron: "je", stem: "je choisir", end: "ai", speak: "je choisirai" },
+                { pron: "tu", stem: "tu choisir", end: "as", speak: "tu choisiras" },
+                { pron: "il / elle", stem: "elle choisir", end: "a", speak: "elle choisira", worksheet: true },
+                { pron: "nous", stem: "nous choisir", end: "ons", speak: "nous choisirons" },
+                { pron: "vous", stem: "vous choisir", end: "ez", speak: "vous choisirez" },
+                { pron: "ils / elles", stem: "ils choisir", end: "ont", speak: "ils choisiront" }
+              ]
+            }
+          ]
+        },
+        {
+          id: "matrix-re",
+          title: "-RE Verbs Matrix (Drop final -e before adding ending)",
+          subtitle: "Trap Alert: prendre → prendr- | vendre → vendr- · Tap any cell to hear fr-FR audio",
+          note: "Always drop the silent final '-e' of '-re' infinitives ('nous prendrons', 'ils vendront' — never 'prendrerons').",
+          verbs: [
+            {
+              infinitive: "prendre",
+              meaning: "to take (prendr-)",
+              cells: [
+                { pron: "je", stem: "je prendr", end: "ai", speak: "je prendrai" },
+                { pron: "tu", stem: "tu prendr", end: "as", speak: "tu prendras" },
+                { pron: "il / elle", stem: "il prendr", end: "a", speak: "il prendra" },
+                { pron: "nous", stem: "nous prendr", end: "ons", speak: "nous prendrons", worksheet: true },
+                { pron: "vous", stem: "vous prendr", end: "ez", speak: "vous prendrez" },
+                { pron: "ils / elles", stem: "ils prendr", end: "ont", speak: "ils prendront" }
+              ]
+            },
+            {
+              infinitive: "vendre",
+              meaning: "to sell (vendr-)",
+              cells: [
+                { pron: "je", stem: "je vendr", end: "ai", speak: "je vendrai" },
+                { pron: "tu", stem: "tu vendr", end: "as", speak: "tu vendras" },
+                { pron: "il / elle", stem: "il vendr", end: "a", speak: "il vendra" },
+                { pron: "nous", stem: "nous vendr", end: "ons", speak: "nous vendrons" },
+                { pron: "vous", stem: "vous vendr", end: "ez", speak: "vous vendrez" },
+                { pron: "ils / elles", stem: "ils vendr", end: "ont", speak: "ils vendront", worksheet: true }
+              ]
+            }
+          ]
+        }
+      ];
+
+      const WORKSHEET_PREPOSITIONS = [
+        { label: "at break time", fr: "à la récréation", rule: "à la + feminine singular" },
+        { label: "before dinner", fr: "avant le dîner", rule: "avant + noun (circumflex î)" },
+        { label: "this weekend / play football", fr: "jouer au football ce week-end", rule: "jouer au + sport" },
+        { label: "at the library", fr: "à la bibliothèque", rule: "à la + feminine singular (grave è)" },
+        { label: "to / at school tomorrow", fr: "pour aller à l'école demain", rule: "pour + infinitive; à l' + vowel" },
+        { label: "tonight / listen to music", fr: "écouter de la musique ce soir", rule: "écouter de la (no 'à')" },
+        { label: "at the market", fr: "au marché", rule: "à + le contracts to au" }
+      ];
+
+      const CHUNK_PHRASES = [
+        {
+          id: "cp-1",
+          label: "Sentence #1",
+          english: "I'll eat an apple at break time.",
+          french: "Je mangerai une pomme à la récréation.",
+          chunks: [
+            { fr: "Je mangerai", en: "I'll eat / I will eat" },
+            { fr: "une pomme", en: "an apple" },
+            { fr: "à la récréation.", en: "at break time." }
+          ]
+        },
+        {
+          id: "cp-2",
+          label: "Sentence #2",
+          english: "You will finish your homework before dinner.",
+          french: "Tu finiras tes devoirs avant le dîner.",
+          chunks: [
+            { fr: "Tu finiras", en: "You will finish" },
+            { fr: "tes devoirs", en: "your homework" },
+            { fr: "avant le dîner.", en: "before dinner." }
+          ]
+        },
+        {
+          id: "cp-3",
+          label: "Sentence #3",
+          english: "He'll play football this weekend with his friends.",
+          french: "Il jouera au football ce week-end avec ses amis.",
+          chunks: [
+            { fr: "Il jouera", en: "He'll play" },
+            { fr: "au football", en: "football" },
+            { fr: "ce week-end", en: "this weekend" },
+            { fr: "avec ses amis.", en: "with his friends." }
+          ]
+        },
+        {
+          id: "cp-4",
+          label: "Sentence #4",
+          english: "She will choose a book at the library.",
+          french: "Elle choisira un livre à la bibliothèque.",
+          chunks: [
+            { fr: "Elle choisira", en: "She will choose" },
+            { fr: "un livre", en: "a book" },
+            { fr: "à la bibliothèque.", en: "at the library." }
+          ]
+        },
+        {
+          id: "cp-5",
+          label: "Sentence #5",
+          english: "We'll take the bus to go to school tomorrow.",
+          french: "Nous prendrons le bus pour aller à l'école demain.",
+          chunks: [
+            { fr: "Nous prendrons", en: "We'll take" },
+            { fr: "le bus", en: "the bus" },
+            { fr: "pour aller", en: "to go" },
+            { fr: "à l'école", en: "to school" },
+            { fr: "demain.", en: "tomorrow." }
+          ]
+        },
+        {
+          id: "cp-6",
+          label: "Sentence #6",
+          english: "We will watch a movie tonight.",
+          french: "Nous regarderons un film ce soir.",
+          chunks: [
+            { fr: "Nous regarderons", en: "We will watch" },
+            { fr: "un film", en: "a movie / film" },
+            { fr: "ce soir.", en: "tonight." }
+          ]
+        },
+        {
+          id: "cp-7",
+          label: "Sentence #7",
+          english: "You (pl.) will listen to music in your bedroom.",
+          french: "Vous écouterez de la musique dans votre chambre.",
+          chunks: [
+            { fr: "Vous écouterez", en: "You (pl.) will listen to" },
+            { fr: "de la musique", en: "music" },
+            { fr: "dans votre chambre.", en: "in your bedroom." }
+          ]
+        },
+        {
+          id: "cp-8",
+          label: "Sentence #8",
+          english: "They will sell their old toys at the market.",
+          french: "Ils vendront leurs vieux jouets au marché.",
+          chunks: [
+            { fr: "Ils vendront", en: "They will sell" },
+            { fr: "leurs vieux jouets", en: "their old toys" },
+            { fr: "au marché.", en: "at the market." }
+          ]
+        }
+      ];
+
+      const CONJUGATION_CARDS = [
+        {
+          title: "Futur Simple Endings (All Verbs)",
+          subtitle: "Add directly to the futur stem (-ai, -as, -a, -ons, -ez, -ont)",
+          note: "Notice the endings come from 'avoir' in the present tense: j'ai, tu as, il a, nous avons, vous avez, ils ont.",
+          rows: [
+            { who: "je / j'", fr: "je mangerai", en: "-ai (I will eat)" },
+            { who: "tu", fr: "tu finiras", en: "-as (you will finish)" },
+            { who: "il / elle / on", fr: "il jouera / elle choisira", en: "-a (he/she will play/choose)" },
+            { who: "nous", fr: "nous regarderons", en: "-ons (we will watch)" },
+            { who: "vous", fr: "vous écouterez", en: "-ez (you pl. will listen)" },
+            { who: "ils / elles", fr: "ils vendront", en: "-ont (they will sell)" }
+          ]
+        },
+        {
+          title: "-ER Verbs: Manger, Jouer, Regarder, Écouter",
+          subtitle: "Stem = Full Infinitive (keep the '-er')",
+          note: "Never drop the '-er' in le futur simple! Write 'je mangerai', 'il jouera', 'nous regarderons', 'vous écouterez'.",
+          rows: [
+            { who: "manger (je)", fr: "je mangerai", en: "I will eat" },
+            { who: "jouer (il)", fr: "il jouera", en: "he will play" },
+            { who: "regarder (nous)", fr: "nous regarderons", en: "we will watch" },
+            { who: "écouter (vous)", fr: "vous écouterez", en: "you (pl.) will listen" },
+            { who: "jouer (ils)", fr: "ils joueront", en: "they will play" },
+            { who: "manger (tu)", fr: "tu mangeras", en: "you will eat" }
+          ]
+        },
+        {
+          title: "-IR Verbs: Finir & Choisir",
+          subtitle: "Stem = Full Infinitive (keep the '-ir')",
+          note: "Regular -IR verbs keep the whole infinitive: 'tu finiras' (not finira), 'elle choisira'.",
+          rows: [
+            { who: "finir (je)", fr: "je finirai", en: "I will finish" },
+            { who: "finir (tu)", fr: "tu finiras", en: "you will finish" },
+            { who: "finir (nous)", fr: "nous finirons", en: "we will finish" },
+            { who: "choisir (elle)", fr: "elle choisira", en: "she will choose" },
+            { who: "choisir (vous)", fr: "vous choisirez", en: "you (pl.) will choose" },
+            { who: "choisir (ils)", fr: "ils choisiront", en: "they will choose" }
+          ]
+        },
+        {
+          title: "-RE Verbs: Prendre & Vendre (Trap!)",
+          subtitle: "Drop the final '-e' before adding futur endings",
+          note: "'Prendre' → 'prendr-' (nous prendrons); 'Vendre' → 'vendr-' (ils vendront). Never keep the silent '-e'!",
+          rows: [
+            { who: "prendre (je)", fr: "je prendrai", en: "I will take" },
+            { who: "prendre (nous)", fr: "nous prendrons", en: "we will take" },
+            { who: "prendre (vous)", fr: "vous prendrez", en: "you (pl.) will take" },
+            { who: "vendre (il)", fr: "il vendra", en: "he will sell" },
+            { who: "vendre (nous)", fr: "nous vendrons", en: "we will sell" },
+            { who: "vendre (ils)", fr: "ils vendront", en: "they will sell" }
+          ]
+        },
+        {
+          title: "Prepositions & Places on the Worksheet",
+          subtitle: "à la + feminine | à l' + vowel | au (à + le) + masculine",
+          note: "Memorize: 'à la récréation', 'à la bibliothèque', 'à l'école', and 'au marché'.",
+          rows: [
+            { who: "at break time", fr: "à la récréation", en: "à la + f. noun" },
+            { who: "at the library", fr: "à la bibliothèque", en: "à la + f. noun" },
+            { who: "to / at school", fr: "à l'école", en: "à l' + vowel" },
+            { who: "at the market", fr: "au marché", en: "à + le = au" },
+            { who: "play football", fr: "jouer au football", en: "jouer au + sport" },
+            { who: "in your bedroom", fr: "dans votre chambre", en: "dans + room" }
+          ]
+        },
+        {
+          title: "Possessives & Agreement Traps",
+          subtitle: "ses amis, leurs vieux jouets, de la musique",
+          note: "'Leurs' agrees in number with 'vieux jouets' (plural). 'Vieux' stays 'vieux' in masc. sg. and masc. pl.",
+          rows: [
+            { who: "your homework", fr: "tes devoirs", en: "plural possessive 'tes'" },
+            { who: "his friends", fr: "ses amis", en: "plural possessive 'ses'" },
+            { who: "their old toys", fr: "leurs vieux jouets", en: "plural 'leurs' + 'vieux'" },
+            { who: "listen to music", fr: "écouter de la musique", en: "partitive 'de la'" },
+            { who: "before dinner", fr: "avant le dîner", en: "preposition 'avant'" },
+            { who: "to go to school", fr: "pour aller à l'école", en: "'pour' + infinitive" }
+          ]
+        }
+      ];
+
+      /* 60 Unique Questions for Hugo's 60-Q Drill (20 x 3 Rounds)
+         - Zero meta-questions referencing worksheet numbers
+         - Small grey (future tense) tag on English translation prompts */
+      const DRILL_60_QUESTIONS = [
+        {
+          id: 1,
+          category: "Futur Simple (-ER)",
+          question: "Translate: 'I'll eat an apple at break time.'",
+          tenseCue: "(future tense)",
+          options: [
+            "Je mange une pomme à la récréation.",
+            "Je mangerai une pomme à la récréation.",
+            "Je mangerais une pomme à la récréation.",
+            "J'ai mangé une pomme à la récréation."
+          ],
+          correct: 1,
+          frSentence: "Je mangerai une pomme à la récréation.",
+          enSentence: "I'll eat an apple at break time.",
+          explanation: "For **je** in *le futur simple*, add **-ai** to the infinitive **manger** → **je mangerai** (no final '-s').",
+          vocab: [{ fr: "je mangerai", en: "I will eat" }, { fr: "à la récréation", en: "at break time" }]
+        },
+        {
+          id: 2,
+          category: "Futur Simple (-IR)",
+          question: "Complete with *le futur simple*: 'Tu _____ tes devoirs avant le dîner.'",
+          options: ["finis", "finira", "finiras", "finirez"],
+          correct: 2,
+          frSentence: "Tu finiras tes devoirs avant le dîner.",
+          enSentence: "You will finish your homework before dinner.",
+          explanation: "With **tu** in *le futur simple*, always end with **-as** → **tu finiras**.",
+          vocab: [{ fr: "tu finiras", en: "you will finish" }, { fr: "avant le dîner", en: "before dinner" }]
+        },
+        {
+          id: 3,
+          category: "Futur Simple (-ER)",
+          question: "Translate: 'He'll play football this weekend with his friends.'",
+          tenseCue: "(future tense)",
+          options: [
+            "Il jouera au football ce week-end avec ses amis.",
+            "Il joueras au football ce week-end avec ses amis.",
+            "Il joue au football ce week-end avec ses amis.",
+            "Il joueront au football ce week-end avec ses amis."
+          ],
+          correct: 0,
+          frSentence: "Il jouera au football ce week-end avec ses amis.",
+          enSentence: "He'll play football this weekend with his friends.",
+          explanation: "With **il/elle**, *le futur simple* ends in **-a** (**il jouera**), and sports take **jouer au**.",
+          vocab: [{ fr: "il jouera", en: "he will play" }, { fr: "avec ses amis", en: "with his friends" }]
+        },
+        {
+          id: 4,
+          category: "Futur Simple (-IR)",
+          question: "Complete with *le futur simple*: 'Elle _____ un livre à la bibliothèque.'",
+          options: ["choisit", "choisiras", "choisira", "choisiront"],
+          correct: 2,
+          frSentence: "Elle choisira un livre à la bibliothèque.",
+          enSentence: "She will choose a book at the library.",
+          explanation: "Infinitive **choisir** + **-a** for **elle** gives **elle choisira**.",
+          vocab: [{ fr: "elle choisira", en: "she will choose" }, { fr: "à la bibliothèque", en: "at the library" }]
+        },
+        {
+          id: 5,
+          category: "Futur Simple (-RE Trap)",
+          question: "Translate: 'We'll take the bus to go to school tomorrow.'",
+          tenseCue: "(future tense)",
+          options: [
+            "Nous prendrons le bus pour aller à l'école demain.",
+            "Nous prenons le bus pour aller à l'école demain.",
+            "Nous prendrerons le bus pour aller à l'école demain.",
+            "Nous prendront le bus pour aller à l'école demain."
+          ],
+          correct: 0,
+          frSentence: "Nous prendrons le bus pour aller à l'école demain.",
+          enSentence: "We'll take the bus to go to school tomorrow.",
+          explanation: "**Prendre** is an **-re** verb: drop the final **-e** to form the stem **prendr-**, then add **-ons** → **nous prendrons**.",
+          vocab: [{ fr: "nous prendrons", en: "we will take" }, { fr: "demain", en: "tomorrow" }]
+        },
+        {
+          id: 6,
+          category: "Futur Simple (-ER)",
+          question: "Translate: 'We will watch a movie tonight.'",
+          tenseCue: "(future tense)",
+          options: [
+            "Nous regardons un film ce soir.",
+            "Nous regarderons un film ce soir.",
+            "Nous regarderont un film ce soir.",
+            "Nous regarderez un film ce soir."
+          ],
+          correct: 1,
+          frSentence: "Nous regarderons un film ce soir.",
+          enSentence: "We will watch a movie tonight.",
+          explanation: "Infinitive **regarder** + **-ons** for **nous** → **nous regarderons** (not '-ont').",
+          vocab: [{ fr: "nous regarderons", en: "we will watch" }, { fr: "ce soir", en: "tonight" }]
+        },
+        {
+          id: 7,
+          category: "Futur Simple (-ER)",
+          question: "Translate: 'You (pl.) will listen to music in your bedroom.'",
+          tenseCue: "(future tense)",
+          options: [
+            "Vous écoutez de la musique dans votre chambre.",
+            "Vous écouterez de la musique dans votre chambre.",
+            "Vous écouterais de la musique dans votre chambre.",
+            "Vous écouterons de la musique dans votre chambre."
+          ],
+          correct: 1,
+          frSentence: "Vous écouterez de la musique dans votre chambre.",
+          enSentence: "You (pl.) will listen to music in your bedroom.",
+          explanation: "With **vous**, *le futur simple* takes **-ez** on the infinitive → **vous écouterez**.",
+          vocab: [{ fr: "vous écouterez", en: "you (pl.) will listen" }, { fr: "dans votre chambre", en: "in your bedroom" }]
+        },
+        {
+          id: 8,
+          category: "Futur Simple (-RE Trap)",
+          question: "Translate: 'They will sell their old toys at the market.'",
+          tenseCue: "(future tense)",
+          options: [
+            "Ils vendront leurs vieux jouets au marché.",
+            "Ils vendreront leurs vieux jouets au marché.",
+            "Ils vendrons leurs vieux jouets au marché.",
+            "Ils vendent leurs vieux jouets au marché."
+          ],
+          correct: 0,
+          frSentence: "Ils vendront leurs vieux jouets au marché.",
+          enSentence: "They will sell their old toys at the market.",
+          explanation: "Drop the **-e** from **vendre** → **vendr-**, then add **-ont** for **ils** → **ils vendront** (not '-ons').",
+          vocab: [{ fr: "ils vendront", en: "they will sell" }, { fr: "au marché", en: "at the market" }]
+        },
+        {
+          id: 9,
+          category: "Stem & Ending",
+          question: "Which ending goes with 'je' in *le futur simple*?",
+          options: ["-as", "-ai", "-a", "-ez"],
+          correct: 1,
+          frSentence: "Je mangerai une pomme à la récréation.",
+          enSentence: "I'll eat an apple at break time.",
+          explanation: "The **je** ending in *le futur simple* is **-ai** (e.g., **je mangerai**).",
+          vocab: [{ fr: "je mangerai", en: "I will eat" }]
+        },
+        {
+          id: 10,
+          category: "Stem & Ending",
+          question: "Which ending goes with 'tu' in *le futur simple*?",
+          options: ["-ai", "-a", "-as", "-ons"],
+          correct: 2,
+          frSentence: "Tu finiras tes devoirs avant le dîner.",
+          enSentence: "You will finish your homework before dinner.",
+          explanation: "The **tu** ending in *le futur simple* always has an **-s**: **-as** (**tu finiras**).",
+          vocab: [{ fr: "tu finiras", en: "you will finish" }]
+        },
+        {
+          id: 11,
+          category: "Stem & Ending",
+          question: "Which ending goes with 'il / elle' in *le futur simple*?",
+          options: ["-as", "-a", "-ai", "-ont"],
+          correct: 1,
+          frSentence: "Elle choisira un livre à la bibliothèque.",
+          enSentence: "She will choose a book at the library.",
+          explanation: "The **il / elle** ending in *le futur simple* is **-a** (**il jouera**, **elle choisira**).",
+          vocab: [{ fr: "elle choisira", en: "she will choose" }]
+        },
+        {
+          id: 12,
+          category: "Stem & Ending",
+          question: "Do not confuse '-ons' and '-ont': which form matches 'ils vendront'?",
+          options: ["nous vendrons", "ils vendront", "vous vendrez", "tu vendras"],
+          correct: 1,
+          frSentence: "Ils vendront leurs vieux jouets au marché.",
+          enSentence: "They will sell their old toys at the market.",
+          explanation: "**Nous** takes **-ons** (**nous prendrons**); **ils/elles** takes **-ont** (**ils vendront**).",
+          vocab: [{ fr: "ils vendront", en: "they will sell" }]
+        },
+        {
+          id: 13,
+          category: "-RE Stem Rule",
+          question: "What is the correct futur simple stem of 'prendre'?",
+          options: ["prendre-", "prendr-", "prend-", "pren-"],
+          correct: 1,
+          frSentence: "Nous prendrons le bus pour aller à l'école demain.",
+          enSentence: "We'll take the bus to go to school tomorrow.",
+          explanation: "For **-re** verbs, drop the final **-e**: **prendre → prendr-**.",
+          vocab: [{ fr: "nous prendrons", en: "we will take" }]
+        },
+        {
+          id: 14,
+          category: "-RE Stem Rule",
+          question: "What is the correct futur simple stem of 'vendre'?",
+          options: ["vendre-", "vend-", "vendr-", "ven-"],
+          correct: 2,
+          frSentence: "Ils vendront leurs vieux jouets au marché.",
+          enSentence: "They will sell their old toys at the market.",
+          explanation: "Drop the final **-e** of **vendre** → **vendr-** (**ils vendront**).",
+          vocab: [{ fr: "ils vendront", en: "they will sell" }]
+        },
+        {
+          id: 15,
+          category: "Prepositions",
+          question: "Complete: 'Je mangerai une pomme _____ récréation.'",
+          options: ["au", "à la", "à l'", "aux"],
+          correct: 1,
+          frSentence: "Je mangerai une pomme à la récréation.",
+          enSentence: "I'll eat an apple at break time.",
+          explanation: "**Récréation** is feminine singular, so 'at break time' is **à la récréation**.",
+          vocab: [{ fr: "à la récréation", en: "at break time" }]
+        },
+        {
+          id: 16,
+          category: "Prepositions",
+          question: "Complete: 'Ils vendront leurs vieux jouets _____ marché.'",
+          options: ["à la", "à l'", "au", "en"],
+          correct: 2,
+          frSentence: "Ils vendront leurs vieux jouets au marché.",
+          enSentence: "They will sell their old toys at the market.",
+          explanation: "**Marché** is masculine singular (**le marché**), so **à + le** contracts to **au marché**.",
+          vocab: [{ fr: "au marché", en: "at the market" }]
+        },
+        {
+          id: 17,
+          category: "Prepositions",
+          question: "Complete: 'Nous prendrons le bus pour aller _____ école demain.'",
+          options: ["au", "à la", "à l'", "dans"],
+          correct: 2,
+          frSentence: "Nous prendrons le bus pour aller à l'école demain.",
+          enSentence: "We'll take the bus to go to school tomorrow.",
+          explanation: "**École** begins with a vowel sound, so use **à l'école**.",
+          vocab: [{ fr: "à l'école", en: "to / at school" }]
+        },
+        {
+          id: 18,
+          category: "Prepositions",
+          question: "Complete: 'Elle choisira un livre _____ bibliothèque.'",
+          options: ["au", "à la", "à l'", "du"],
+          correct: 1,
+          frSentence: "Elle choisira un livre à la bibliothèque.",
+          enSentence: "She will choose a book at the library.",
+          explanation: "**Bibliothèque** is feminine singular → **à la bibliothèque**.",
+          vocab: [{ fr: "à la bibliothèque", en: "at the library" }]
+        },
+        {
+          id: 19,
+          category: "Sports & Prepositions",
+          question: "How do you say 'play football' in French?",
+          options: ["jouer le football", "jouer au football", "jouer à la football", "jouer de football"],
+          correct: 1,
+          frSentence: "Il jouera au football ce week-end avec ses amis.",
+          enSentence: "He'll play football this weekend with his friends.",
+          explanation: "With sports, use **jouer à + article** → **jouer au football**.",
+          vocab: [{ fr: "jouer au football", en: "to play football" }]
+        },
+        {
+          id: 20,
+          category: "Music & Partitive",
+          question: "Complete: 'Vous écouterez _____ musique dans votre chambre.'",
+          options: ["à la", "de la", "du", "au"],
+          correct: 1,
+          frSentence: "Vous écouterez de la musique dans votre chambre.",
+          enSentence: "You (pl.) will listen to music in your bedroom.",
+          explanation: "In French, **écouter** takes a direct object with partitive **de la musique** (no 'à').",
+          vocab: [{ fr: "de la musique", en: "music" }]
+        },
+        {
+          id: 21,
+          category: "Possessives",
+          question: "Complete: 'Ils vendront _____ vieux jouets au marché.' (their)",
+          options: ["leur", "leurs", "ses", "nos"],
+          correct: 1,
+          frSentence: "Ils vendront leurs vieux jouets au marché.",
+          enSentence: "They will sell their old toys at the market.",
+          explanation: "Because **vieux jouets** is plural, 'their' must take an **-s**: **leurs vieux jouets**.",
+          vocab: [{ fr: "leurs vieux jouets", en: "their old toys" }]
+        },
+        {
+          id: 22,
+          category: "Possessives",
+          question: "Complete: 'Il jouera au football ce week-end avec _____ amis.' (his)",
+          options: ["son", "sa", "ses", "leur"],
+          correct: 2,
+          frSentence: "Il jouera au football ce week-end avec ses amis.",
+          enSentence: "He'll play football this weekend with his friends.",
+          explanation: "**Amis** is plural, so 'his' is **ses amis**.",
+          vocab: [{ fr: "ses amis", en: "his friends" }]
+        },
+        {
+          id: 23,
+          category: "Possessives",
+          question: "Complete: 'Tu finiras _____ devoirs avant le dîner.' (your)",
+          options: ["ton", "ta", "tes", "vos"],
+          correct: 2,
+          frSentence: "Tu finiras tes devoirs avant le dîner.",
+          enSentence: "You will finish your homework before dinner.",
+          explanation: "**Devoirs** is plural, so 'your' (singular tu) is **tes devoirs**.",
+          vocab: [{ fr: "tes devoirs", en: "your homework" }]
+        },
+        {
+          id: 24,
+          category: "Possessives",
+          question: "Complete: 'Vous écouterez de la musique dans _____ chambre.' (your, pl.)",
+          options: ["vos", "votre", "tes", "notre"],
+          correct: 1,
+          frSentence: "Vous écouterez de la musique dans votre chambre.",
+          enSentence: "You (pl.) will listen to music in your bedroom.",
+          explanation: "**Chambre** is singular, so 'your' (plural vous) is **votre chambre**.",
+          vocab: [{ fr: "votre chambre", en: "your bedroom" }]
+        },
+        {
+          id: 25,
+          category: "Purpose",
+          question: "Complete: 'Nous prendrons le bus _____ aller à l'école demain.'",
+          options: ["parce que", "pour", "avant", "avec"],
+          correct: 1,
+          frSentence: "Nous prendrons le bus pour aller à l'école demain.",
+          enSentence: "We'll take the bus to go to school tomorrow.",
+          explanation: "Use **pour + infinitive** (**pour aller**) to express purpose ('to go').",
+          vocab: [{ fr: "pour aller", en: "to go / in order to go" }]
+        },
+        {
+          id: 26,
+          category: "Vocabulary",
+          question: "What does 'avant le dîner' mean?",
+          options: ["after lunch", "before dinner", "during breakfast", "tonight"],
+          correct: 1,
+          frSentence: "Tu finiras tes devoirs avant le dîner.",
+          enSentence: "You will finish your homework before dinner.",
+          explanation: "**Avant** = before; **le dîner** = dinner.",
+          vocab: [{ fr: "avant le dîner", en: "before dinner" }]
+        },
+        {
+          id: 27,
+          category: "Vocabulary",
+          question: "What does 'à la récréation' mean?",
+          options: ["at the library", "at break time", "at the market", "at school"],
+          correct: 1,
+          frSentence: "Je mangerai une pomme à la récréation.",
+          enSentence: "I'll eat an apple at break time.",
+          explanation: "**La récréation** means school break time / recess.",
+          vocab: [{ fr: "la récréation", en: "break time" }]
+        },
+        {
+          id: 28,
+          category: "Vocabulary",
+          question: "What does 'ce soir' mean?",
+          options: ["tomorrow", "this weekend", "tonight", "before dinner"],
+          correct: 2,
+          frSentence: "Nous regarderons un film ce soir.",
+          enSentence: "We will watch a movie tonight.",
+          explanation: "**Ce soir** means 'tonight / this evening'.",
+          vocab: [{ fr: "ce soir", en: "tonight" }]
+        },
+        {
+          id: 29,
+          category: "Vocabulary",
+          question: "What does 'demain' mean?",
+          options: ["yesterday", "today", "tomorrow", "tonight"],
+          correct: 2,
+          frSentence: "Nous prendrons le bus pour aller à l'école demain.",
+          enSentence: "We'll take the bus to go to school tomorrow.",
+          explanation: "**Demain** means 'tomorrow'.",
+          vocab: [{ fr: "demain", en: "tomorrow" }]
+        },
+        {
+          id: 30,
+          category: "Vocabulary",
+          question: "What are 'des vieux jouets'?",
+          options: ["new books", "old toys", "red apples", "old friends"],
+          correct: 1,
+          frSentence: "Ils vendront leurs vieux jouets au marché.",
+          enSentence: "They will sell their old toys at the market.",
+          explanation: "**Vieux** = old; **jouets** = toys.",
+          vocab: [{ fr: "vieux jouets", en: "old toys" }]
+        },
+        {
+          id: 31,
+          category: "French → English",
+          question: "Translate into English: 'Tu finiras tes devoirs avant le dîner.'",
+          options: [
+            "You finish your homework after dinner.",
+            "You will finish your homework before dinner.",
+            "We will finish our homework before dinner.",
+            "You will choose your books before dinner."
+          ],
+          correct: 1,
+          frSentence: "Tu finiras tes devoirs avant le dîner.",
+          enSentence: "You will finish your homework before dinner.",
+          explanation: "**Tu finiras** = you will finish; **avant le dîner** = before dinner.",
+          vocab: [{ fr: "tu finiras", en: "you will finish" }]
+        },
+        {
+          id: 32,
+          category: "French → English",
+          question: "Translate into English: 'Elle choisira un livre à la bibliothèque.'",
+          options: [
+            "She will read a book at school.",
+            "She will choose a book at the library.",
+            "She chooses a book at the market.",
+            "He will sell a book at the library."
+          ],
+          correct: 1,
+          frSentence: "Elle choisira un livre à la bibliothèque.",
+          enSentence: "She will choose a book at the library.",
+          explanation: "**Elle choisira** = she will choose; **à la bibliothèque** = at the library.",
+          vocab: [{ fr: "elle choisira", en: "she will choose" }]
+        },
+        {
+          id: 33,
+          category: "French → English",
+          question: "Translate into English: 'Nous regarderons un film ce soir.'",
+          options: [
+            "We are watching a movie tonight.",
+            "We will watch a movie tonight.",
+            "They will watch a movie tomorrow.",
+            "We will listen to music tonight."
+          ],
+          correct: 1,
+          frSentence: "Nous regarderons un film ce soir.",
+          enSentence: "We will watch a movie tonight.",
+          explanation: "**Nous regarderons** = we will watch; **ce soir** = tonight.",
+          vocab: [{ fr: "nous regarderons", en: "we will watch" }]
+        },
+        {
+          id: 34,
+          category: "French → English",
+          question: "Translate into English: 'Ils vendront leurs vieux jouets au marché.'",
+          options: [
+            "They will buy new toys at the market.",
+            "They will sell their old toys at the market.",
+            "We will sell our old toys at school.",
+            "They sell their old books at the market."
+          ],
+          correct: 1,
+          frSentence: "Ils vendront leurs vieux jouets au marché.",
+          enSentence: "They will sell their old toys at the market.",
+          explanation: "**Ils vendront** = they will sell; **leurs vieux jouets au marché** = their old toys at the market.",
+          vocab: [{ fr: "ils vendront", en: "they will sell" }]
+        },
+        {
+          id: 35,
+          category: "Conjugation Practice",
+          question: "How do you say 'we will eat' in French?",
+          tenseCue: "(future tense)",
+          options: ["nous mangeons", "nous mangerons", "nous mangeront", "nous mangerez"],
+          correct: 1,
+          frSentence: "Nous mangerons une pomme à la récréation.",
+          enSentence: "We will eat an apple at break time.",
+          explanation: "Infinitive **manger** + **-ons** → **nous mangerons**.",
+          vocab: [{ fr: "nous mangerons", en: "we will eat" }]
+        },
+        {
+          id: 36,
+          category: "Conjugation Practice",
+          question: "How do you say 'they will finish' in French?",
+          tenseCue: "(future tense)",
+          options: ["ils finissent", "ils finirons", "ils finiront", "ils finirez"],
+          correct: 2,
+          frSentence: "Ils finiront leurs devoirs avant le dîner.",
+          enSentence: "They will finish their homework before dinner.",
+          explanation: "Infinitive **finir** + **-ont** for **ils** → **ils finiront**.",
+          vocab: [{ fr: "ils finiront", en: "they will finish" }]
+        },
+        {
+          id: 37,
+          category: "Conjugation Practice",
+          question: "How do you say 'you (sg.) will play' in French?",
+          tenseCue: "(future tense)",
+          options: ["tu joues", "tu jouera", "tu joueras", "tu jouerez"],
+          correct: 2,
+          frSentence: "Tu joueras au football ce week-end.",
+          enSentence: "You will play football this weekend.",
+          explanation: "Infinitive **jouer** + **-as** for **tu** → **tu joueras**.",
+          vocab: [{ fr: "tu joueras", en: "you will play" }]
+        },
+        {
+          id: 38,
+          category: "Conjugation Practice",
+          question: "How do you say 'I will choose' in French?",
+          tenseCue: "(future tense)",
+          options: ["je choisis", "je choisirai", "je choisiras", "je choisira"],
+          correct: 1,
+          frSentence: "Je choisirai un livre à la bibliothèque.",
+          enSentence: "I will choose a book at the library.",
+          explanation: "Infinitive **choisir** + **-ai** for **je** → **je choisirai**.",
+          vocab: [{ fr: "je choisirai", en: "I will choose" }]
+        },
+        {
+          id: 39,
+          category: "Conjugation Practice",
+          question: "How do you say 'he will take the bus' in French?",
+          tenseCue: "(future tense)",
+          options: ["il prend le bus", "il prendra le bus", "il prendras le bus", "il prendrera le bus"],
+          correct: 1,
+          frSentence: "Il prendra le bus pour aller à l'école demain.",
+          enSentence: "He will take the bus to go to school tomorrow.",
+          explanation: "Drop **-e** from **prendre** → **prendr-** + **-a** = **il prendra**.",
+          vocab: [{ fr: "il prendra", en: "he will take" }]
+        },
+        {
+          id: 40,
+          category: "Conjugation Practice",
+          question: "How do you say 'she will watch a movie' in French?",
+          tenseCue: "(future tense)",
+          options: ["elle regarde un film", "elle regardera un film", "elle regarderas un film", "elle regarderont un film"],
+          correct: 1,
+          frSentence: "Elle regardera un film ce soir.",
+          enSentence: "She will watch a movie tonight.",
+          explanation: "Infinitive **regarder** + **-a** for **elle** → **elle regardera**.",
+          vocab: [{ fr: "elle regardera", en: "she will watch" }]
+        },
+        {
+          id: 41,
+          category: "Conjugation Practice",
+          question: "How do you say 'I will listen to music' in French?",
+          tenseCue: "(future tense)",
+          options: ["j'écoute de la musique", "j'écouterai de la musique", "j'écouteras de la musique", "j'écouterez de la musique"],
+          correct: 1,
+          frSentence: "J'écouterai de la musique dans ma chambre.",
+          enSentence: "I will listen to music in my bedroom.",
+          explanation: "**Je** elides to **j'** before a vowel, plus **écouterai** → **j'écouterai**.",
+          vocab: [{ fr: "j'écouterai", en: "I will listen" }]
+        },
+        {
+          id: 42,
+          category: "Conjugation Practice",
+          question: "How do you say 'you (pl.) will sell' in French?",
+          tenseCue: "(future tense)",
+          options: ["vous vendez", "vous vendrez", "vous vendrerez", "vous vendrons"],
+          correct: 1,
+          frSentence: "Vous vendrez vos vieux jouets au marché.",
+          enSentence: "You (pl.) will sell your old toys at the market.",
+          explanation: "Drop **-e** from **vendre** → **vendr-** + **-ez** = **vous vendrez**.",
+          vocab: [{ fr: "vous vendrez", en: "you (pl.) will sell" }]
+        },
+        {
+          id: 43,
+          category: "Prepositions & Places",
+          question: "Complete: 'dans _____ chambre' (in your bedroom, pl.)",
+          options: ["votre", "vos", "le", "au"],
+          correct: 0,
+          frSentence: "Vous écouterez de la musique dans votre chambre.",
+          enSentence: "You (pl.) will listen to music in your bedroom.",
+          explanation: "Use **dans votre chambre**.",
+          vocab: [{ fr: "dans votre chambre", en: "in your bedroom" }]
+        },
+        {
+          id: 44,
+          category: "Spelling & Accents",
+          question: "Which spelling is right for 'dinner'?",
+          options: ["le diner", "le dîner", "le díner", "le dìner"],
+          correct: 1,
+          frSentence: "Tu finiras tes devoirs avant le dîner.",
+          enSentence: "You will finish your homework before dinner.",
+          explanation: "**Le dîner** takes a circumflex accent on the **î**.",
+          vocab: [{ fr: "le dîner", en: "dinner" }]
+        },
+        {
+          id: 45,
+          category: "Spelling & Accents",
+          question: "Which spelling is right for 'library'?",
+          options: ["la bibliotheque", "la bibliothèque", "la bibliothéque", "la biblothèque"],
+          correct: 1,
+          frSentence: "Elle choisira un livre à la bibliothèque.",
+          enSentence: "She will choose a book at the library.",
+          explanation: "**La bibliothèque** has **th** and a grave accent **è**.",
+          vocab: [{ fr: "la bibliothèque", en: "the library" }]
+        },
+        {
+          id: 46,
+          category: "Spelling & Accents",
+          question: "Which spelling is right for 'at the market'?",
+          options: ["au marche", "au marché", "au marchè", "à le marché"],
+          correct: 1,
+          frSentence: "Ils vendront leurs vieux jouets au marché.",
+          enSentence: "They will sell their old toys at the market.",
+          explanation: "**Au marché** ends with an acute accent **é**.",
+          vocab: [{ fr: "au marché", en: "at the market" }]
+        },
+        {
+          id: 47,
+          category: "Sentence Completion",
+          question: "Complete: 'Je mangerai _____ pomme à la récréation.'",
+          options: ["un", "une", "des", "le"],
+          correct: 1,
+          frSentence: "Je mangerai une pomme à la récréation.",
+          enSentence: "I'll eat an apple at break time.",
+          explanation: "**Pomme** is feminine singular → **une pomme**.",
+          vocab: [{ fr: "une pomme", en: "an apple" }]
+        },
+        {
+          id: 48,
+          category: "Sentence Completion",
+          question: "Complete: 'Elle choisira _____ livre à la bibliothèque.'",
+          options: ["un", "une", "des", "à"],
+          correct: 0,
+          frSentence: "Elle choisira un livre à la bibliothèque.",
+          enSentence: "She will choose a book at the library.",
+          explanation: "**Livre** (book) is masculine singular → **un livre**.",
+          vocab: [{ fr: "un livre", en: "a book" }]
+        },
+        {
+          id: 49,
+          category: "Sentence Completion",
+          question: "Complete: 'Nous regarderons _____ film ce soir.'",
+          options: ["une", "un", "la", "des"],
+          correct: 1,
+          frSentence: "Nous regarderons un film ce soir.",
+          enSentence: "We will watch a movie tonight.",
+          explanation: "**Film** is masculine singular → **un film**.",
+          vocab: [{ fr: "un film", en: "a movie" }]
+        },
+        {
+          id: 50,
+          category: "Sentence Completion",
+          question: "Complete: 'Nous prendrons _____ bus pour aller à l'école demain.'",
+          options: ["la", "le", "les", "un"],
+          correct: 1,
+          frSentence: "Nous prendrons le bus pour aller à l'école demain.",
+          enSentence: "We'll take the bus to go to school tomorrow.",
+          explanation: "**Bus** is masculine singular → **le bus**.",
+          vocab: [{ fr: "le bus", en: "the bus" }]
+        },
+        {
+          id: 51,
+          category: "Spot the Error",
+          question: "Which sentence is grammatically RIGHT?",
+          options: [
+            "Nous prendrerons le bus demain.",
+            "Nous prendrons le bus demain.",
+            "Nous prendront le bus demain.",
+            "Nous prenons le bus demain (future)."
+          ],
+          correct: 1,
+          frSentence: "Nous prendrons le bus pour aller à l'école demain.",
+          enSentence: "We'll take the bus to go to school tomorrow.",
+          explanation: "Drop **-e** from **prendre** → **nous prendrons**.",
+          vocab: [{ fr: "nous prendrons", en: "we will take" }]
+        },
+        {
+          id: 52,
+          category: "Spot the Error",
+          question: "Which sentence is grammatically RIGHT?",
+          options: [
+            "Ils vendrons leurs vieux jouets au marché.",
+            "Ils vendreront leurs vieux jouets au marché.",
+            "Ils vendront leurs vieux jouets au marché.",
+            "Ils vendront leur vieux jouets au marché."
+          ],
+          correct: 2,
+          frSentence: "Ils vendront leurs vieux jouets au marché.",
+          enSentence: "They will sell their old toys at the market.",
+          explanation: "**Ils** takes **-ont** (**vendront**) and plural **jouets** takes **leurs**.",
+          vocab: [{ fr: "ils vendront", en: "they will sell" }]
+        },
+        {
+          id: 53,
+          category: "Spot the Error",
+          question: "Which sentence is grammatically RIGHT?",
+          options: [
+            "Tu finira tes devoirs avant le dîner.",
+            "Tu finiras tes devoirs avant le dîner.",
+            "Tu finirai tes devoirs avant le dîner.",
+            "Tu finiras ton devoirs avant le dîner."
+          ],
+          correct: 1,
+          frSentence: "Tu finiras tes devoirs avant le dîner.",
+          enSentence: "You will finish your homework before dinner.",
+          explanation: "**Tu** requires **-as** (**finiras**) and plural **devoirs** requires **tes**.",
+          vocab: [{ fr: "tu finiras", en: "you will finish" }]
+        },
+        {
+          id: 54,
+          category: "Spot the Error",
+          question: "Which sentence is grammatically RIGHT?",
+          options: [
+            "Je mangerais une pomme à la récréation (future).",
+            "Je mangerai une pomme à la récréation.",
+            "Je mangera une pomme à la récréation.",
+            "Je mangerai une pomme au récréation."
+          ],
+          correct: 1,
+          frSentence: "Je mangerai une pomme à la récréation.",
+          enSentence: "I'll eat an apple at break time.",
+          explanation: "**Je** in *le futur simple* ends in **-ai** (without '-s'), and **récréation** takes **à la**.",
+          vocab: [{ fr: "je mangerai", en: "I will eat" }]
+        },
+        {
+          id: 55,
+          category: "Vocabulary",
+          question: "What does 'ce week-end' mean?",
+          options: ["next month", "this weekend", "every day", "tonight"],
+          correct: 1,
+          frSentence: "Il jouera au football ce week-end avec ses amis.",
+          enSentence: "He'll play football this weekend with his friends.",
+          explanation: "**Ce week-end** means 'this weekend'.",
+          vocab: [{ fr: "ce week-end", en: "this weekend" }]
+        },
+        {
+          id: 56,
+          category: "Vocabulary",
+          question: "What does 'avec ses amis' mean?",
+          options: ["with his parents", "with his friends", "with her sister", "with their toys"],
+          correct: 1,
+          frSentence: "Il jouera au football ce week-end avec ses amis.",
+          enSentence: "He'll play football this weekend with his friends.",
+          explanation: "**Avec** = with; **ses amis** = his/her friends.",
+          vocab: [{ fr: "avec ses amis", en: "with his friends" }]
+        },
+        {
+          id: 57,
+          category: "Conjugation Practice",
+          question: "Complete: 'Ils _____ un film ce soir.' (will watch)",
+          options: ["regarderons", "regarderont", "regarderez", "regardera"],
+          correct: 1,
+          frSentence: "Ils regarderont un film ce soir.",
+          enSentence: "They will watch a movie tonight.",
+          explanation: "With **ils**, use **-ont** → **ils regarderont**.",
+          vocab: [{ fr: "ils regarderont", en: "they will watch" }]
+        },
+        {
+          id: 58,
+          category: "Conjugation Practice",
+          question: "Complete: 'Vous _____ un livre à la bibliothèque.' (will choose)",
+          options: ["choisirez", "choisiront", "choisiras", "choisirons"],
+          correct: 0,
+          frSentence: "Vous choisirez un livre à la bibliothèque.",
+          enSentence: "You (pl.) will choose a book at the library.",
+          explanation: "With **vous**, use **-ez** → **vous choisirez**.",
+          vocab: [{ fr: "vous choisirez", en: "you (pl.) will choose" }]
+        },
+        {
+          id: 59,
+          category: "Conjugation Practice",
+          question: "Complete: 'Nous _____ de la musique ce soir.' (will listen to)",
+          options: ["écouteront", "écouterons", "écouterez", "écouterai"],
+          correct: 1,
+          frSentence: "Nous écouterons de la musique ce soir.",
+          enSentence: "We will listen to music tonight.",
+          explanation: "With **nous**, use **-ons** → **nous écouterons**.",
+          vocab: [{ fr: "nous écouterons", en: "we will listen" }]
+        },
+        {
+          id: 60,
+          category: "Conjugation Practice",
+          question: "Complete: 'Tu _____ le bus demain.' (will take)",
+          options: ["prendra", "prendras", "prendrerai", "prendrez"],
+          correct: 1,
+          frSentence: "Tu prendras le bus pour aller à l'école demain.",
+          enSentence: "You will take the bus to go to school tomorrow.",
+          explanation: "Drop **-e** from **prendre** → **prendr-** + **-as** = **tu prendras**.",
+          vocab: [{ fr: "tu prendras", en: "you will take" }]
+        }
+      ];
+
+      /* Spoiler-Free Accent Test (uses blank _____ + English meaning cue, never leaks accented target word) */
+      const ACCENT_DRILLS = [
+        {
+          id: "ad-1",
+          meaningCue: "break time / recess (after 'à la _____')",
+          prompt: "In 'à la _____' (meaning: at break time), pick the right vowel spelling:",
+          options: ["recreation", "récréation", "rècrèation", "récreation"],
+          correct: 1,
+          frSentence: "Je mangerai une pomme à la récréation.",
+          enSentence: "I'll eat an apple at break time.",
+          explanation: "**Récréation** has two acute accents (**é**): **récréation**."
+        },
+        {
+          id: "ad-2",
+          meaningCue: "dinner (after 'avant le _____')",
+          prompt: "In 'avant le _____' (meaning: before dinner), pick the right accent:",
+          options: ["diner", "dîner", "díner", "dìner"],
+          correct: 1,
+          frSentence: "Tu finiras tes devoirs avant le dîner.",
+          enSentence: "You will finish your homework before dinner.",
+          explanation: "**Dîner** uses a circumflex accent on the **î**."
+        },
+        {
+          id: "ad-3",
+          meaningCue: "library (after 'à la _____')",
+          prompt: "In 'à la _____' (meaning: at the library), pick the right spelling:",
+          options: ["bibliotheque", "bibliothèque", "bibliothéque", "biblothèque"],
+          correct: 1,
+          frSentence: "Elle choisira un livre à la bibliothèque.",
+          enSentence: "She will choose a book at the library.",
+          explanation: "**Bibliothèque** takes a grave accent **è** and **th**."
+        },
+        {
+          id: "ad-4",
+          meaningCue: "school (after 'à l'_____')",
+          prompt: "In 'à l'_____' (meaning: at / to school), pick the right spelling:",
+          options: ["ecole", "école", "ècole", "êcole"],
+          correct: 1,
+          frSentence: "Nous prendrons le bus pour aller à l'école demain.",
+          enSentence: "We'll take the bus to go to school tomorrow.",
+          explanation: "**École** starts with an acute accent **é**."
+        },
+        {
+          id: "ad-5",
+          meaningCue: "you (pl.) will listen (after 'Vous _____')",
+          prompt: "In 'Vous _____' (meaning: you will listen), pick the right spelling:",
+          options: ["ecouterez", "écouterez", "ècouterez", "écouteréz"],
+          correct: 1,
+          frSentence: "Vous écouterez de la musique dans votre chambre.",
+          enSentence: "You (pl.) will listen to music in your bedroom.",
+          explanation: "**Écouterez** starts with **é** and ends with **-ez** (no accent on the ending)."
+        },
+        {
+          id: "ad-6",
+          meaningCue: "at the market (after 'au _____')",
+          prompt: "In 'au _____' (meaning: at the market), pick the right spelling:",
+          options: ["marche", "marché", "marchè", "marchê"],
+          correct: 1,
+          frSentence: "Ils vendront leurs vieux jouets au marché.",
+          enSentence: "They will sell their old toys at the market.",
+          explanation: "**Marché** ends with an acute accent **é**."
+        },
+        {
+          id: "ad-7",
+          meaningCue: "at / to (before 'la récréation' or 'l'école')",
+          prompt: "Pick the preposition meaning 'at / to' before 'la récréation':",
+          options: ["a", "à", "â", "ä"],
+          correct: 1,
+          frSentence: "Je mangerai une pomme à la récréation.",
+          enSentence: "I'll eat an apple at break time.",
+          explanation: "The preposition **à** takes a grave accent (**à**) to distinguish it from 'il a' (he has)."
+        }
+      ];
+
+      /* Hint-Free Spelling & Typing Trainer */
+      const SPELLING_DRILLS = [
+        { id: "sd-1", english: "I'll eat an apple at break time.", french: "Je mangerai une pomme à la récréation." },
+        { id: "sd-2", english: "You will finish your homework before dinner.", french: "Tu finiras tes devoirs avant le dîner." },
+        { id: "sd-3", english: "He'll play football this weekend with his friends.", french: "Il jouera au football ce week-end avec ses amis." },
+        { id: "sd-4", english: "She will choose a book at the library.", french: "Elle choisira un livre à la bibliothèque." },
+        { id: "sd-5", english: "We'll take the bus to go to school tomorrow.", french: "Nous prendrons le bus pour aller à l'école demain." },
+        { id: "sd-6", english: "We will watch a movie tonight.", french: "Nous regarderons un film ce soir." },
+        { id: "sd-7", english: "You (pl.) will listen to music in your bedroom.", french: "Vous écouterez de la musique dans votre chambre." },
+        { id: "sd-8", english: "They will sell their old toys at the market.", french: "Ils vendront leurs vieux jouets au marché." }
+      ];
+
+      /* Word Rearrangement (with 1-3 tricky distractors) */
+      const REARRANGE_DRILLS = [
+        {
+          id: "rd-1",
+          english: "I'll eat an apple at break time.",
+          target: ["Je", "mangerai", "une", "pomme", "à", "la", "récréation."],
+          distractors: ["mangerais", "au"]
+        },
+        {
+          id: "rd-2",
+          english: "You will finish your homework before dinner.",
+          target: ["Tu", "finiras", "tes", "devoirs", "avant", "le", "dîner."],
+          distractors: ["finira", "ton"]
+        },
+        {
+          id: "rd-3",
+          english: "He'll play football this weekend with his friends.",
+          target: ["Il", "jouera", "au", "football", "ce", "week-end", "avec", "ses", "amis."],
+          distractors: ["joueras", "le"]
+        },
+        {
+          id: "rd-4",
+          english: "She will choose a book at the library.",
+          target: ["Elle", "choisira", "un", "livre", "à", "la", "bibliothèque."],
+          distractors: ["choisiras", "au"]
+        },
+        {
+          id: "rd-5",
+          english: "We'll take the bus to go to school tomorrow.",
+          target: ["Nous", "prendrons", "le", "bus", "pour", "aller", "à", "l'école", "demain."],
+          distractors: ["prendrerons", "au"]
+        },
+        {
+          id: "rd-6",
+          english: "We will watch a movie tonight.",
+          target: ["Nous", "regarderons", "un", "film", "ce", "soir."],
+          distractors: ["regarderont", "une"]
+        },
+        {
+          id: "rd-7",
+          english: "You (pl.) will listen to music in your bedroom.",
+          target: ["Vous", "écouterez", "de", "la", "musique", "dans", "votre", "chambre."],
+          distractors: ["écouterais", "à"]
+        },
+        {
+          id: "rd-8",
+          english: "They will sell their old toys at the market.",
+          target: ["Ils", "vendront", "leurs", "vieux", "jouets", "au", "marché."],
+          distractors: ["vendrons", "leur"]
+        }
+      ];
+
+      const ACCENT_KEYS = ["é", "è", "ê", "ë", "à", "â", "ç", "ù", "û", "î", "ï", "ô"];
+
+      /* =====================================================================
+         STATE & PERSISTENCE
+         ===================================================================== */
+
+      const STORAGE_KEY = "hugos_french_futur_simple_v1";
+
+      function makeDefaultState() {
+        const allIdx = Array.from({ length: DRILL_60_QUESTIONS.length }, (_, i) => i);
+        const s = {
+          activeTab: "flashcards",
+          autoAudio: true,
+          // Flashcards
+          flashIndex: 0,
+          flashFlipped: false,
+          flashListMode: false,
+          flashFilter: "all",
+          // Chunks
+          chunkIndex: 0,
+          chunkSlow: false,
+          activeChunkTile: null,
+          // Practice Lab sub-mode: 'drill60' | 'accent' | 'spelling' | 'rearrange'
+          labMode: "drill60",
+          // 60-Q Drill (20 x 3 rounds)
+          drillRound: 0,
+          drillPos: 0,
+          drillRounds: [allIdx.slice(0, 20), allIdx.slice(20, 40), allIdx.slice(40, 60)],
+          drillReviewedRounds: [false, false, false],
+          drillAnswers: {}, // { [qId]: chosenIndex }
+          // Accent Test
+          accentPos: 0,
+          accentChoice: null,
+          accentChecked: false,
+          // Spelling Trainer
+          spellPos: 0,
+          spellText: "",
+          spellChecked: false,
+          // Word Rearrange
+          rearrangePos: 0,
+          rearrangePool: [],
+          rearrangePicked: [],
+          rearrangeChecked: null,
+          // Stats for Parent Summary
+          stats: {
+            drillChecked: 0,
+            drillCorrect: 0,
+            accentChecked: 0,
+            accentCorrect: 0,
+            spellChecked: 0,
+            spellCorrect: 0,
+            rearrangeChecked: 0,
+            rearrangeCorrect: 0
+          },
+          // Missed items map
+          missed: {}
+        };
+        setupRearrangeTiles(s, 0);
+        return s;
+      }
+
+      function shuffleCopy(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+      }
+
+      function setupRearrangeTiles(targetState, idx) {
+        const item = REARRANGE_DRILLS[idx % REARRANGE_DRILLS.length];
+        const tiles = [
+          ...item.target.map((w, i) => ({ uid: `t-${idx}-${i}-${Math.random().toString(36).slice(2, 6)}`, word: w })),
+          ...item.distractors.map((w, i) => ({ uid: `d-${idx}-${i}-${Math.random().toString(36).slice(2, 6)}`, word: w }))
+        ];
+        targetState.rearrangePos = idx % REARRANGE_DRILLS.length;
+        targetState.rearrangePool = shuffleCopy(tiles);
+        targetState.rearrangePicked = [];
+        targetState.rearrangeChecked = null;
+      }
+
+      function loadSavedState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return makeDefaultState();
+          const parsed = JSON.parse(raw);
+          const base = makeDefaultState();
+          const merged = {
+            ...base,
+            ...parsed,
+            stats: { ...base.stats, ...(parsed && parsed.stats ? parsed.stats : {}) },
+            missed: parsed && typeof parsed.missed === "object" && parsed.missed !== null ? parsed.missed : {},
+            drillAnswers: parsed && typeof parsed.drillAnswers === "object" && parsed.drillAnswers !== null ? parsed.drillAnswers : {},
+            drillReviewedRounds: Array.isArray(parsed && parsed.drillReviewedRounds) && parsed.drillReviewedRounds.length === 3
+              ? parsed.drillReviewedRounds
+              : base.drillReviewedRounds,
+            drillRounds: Array.isArray(parsed && parsed.drillRounds) && parsed.drillRounds.length === 3
+              ? parsed.drillRounds
+              : base.drillRounds
+          };
+          if (!Array.isArray(merged.rearrangePool) || merged.rearrangePool.length === 0) {
+            setupRearrangeTiles(merged, merged.rearrangePos || 0);
+          }
+          return merged;
+        } catch (err) {
+          console.warn("State load fallback:", err);
+          return makeDefaultState();
+        }
+      }
+
+      let state = loadSavedState();
+
+      function persistState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (err) {
+          console.warn("State save warning:", err);
+        }
+        refreshBadges();
+      }
+
+      /* =====================================================================
+         FRENCH SPEECH SYNTHESIS (fr-FR)
+         ===================================================================== */
+
+      let voicesCache = [];
+
+      function loadFrenchVoices() {
+        try {
+          if ("speechSynthesis" in window) {
+            voicesCache = window.speechSynthesis.getVoices() || [];
+          }
+        } catch (e) {
+          voicesCache = [];
+        }
+      }
+
+      if ("speechSynthesis" in window) {
+        loadFrenchVoices();
+        window.speechSynthesis.onvoiceschanged = loadFrenchVoices;
+      }
+
+      function pickFrVoice() {
+        if (!voicesCache.length) loadFrenchVoices();
+        if (!voicesCache.length) return null;
+        return (
+          voicesCache.find(v => v.lang && v.lang.toLowerCase() === "fr-fr") ||
+          voicesCache.find(v => v.lang && v.lang.toLowerCase().startsWith("fr-fr")) ||
+          voicesCache.find(v => v.lang && v.lang.toLowerCase().startsWith("fr")) ||
+          null
+        );
+      }
+
+      function speakFr(text, rate) {
+        if (!text || !text.trim()) return;
+        try {
+          if (!("speechSynthesis" in window)) {
+            setTtsStatus("Speech not supported in browser");
+            return;
+          }
+          window.speechSynthesis.cancel();
+          const cleanText = text.replace(/→/g, ",");
+          const utter = new SpeechSynthesisUtterance(cleanText.trim());
+          utter.lang = "fr-FR";
+          utter.rate = typeof rate === "number" ? rate : 0.9;
+          utter.pitch = 1.0;
+          const voice = pickFrVoice();
+          if (voice) utter.voice = voice;
+          window.speechSynthesis.speak(utter);
+          setTtsStatus(`Speaking fr-FR (${utter.rate}x)`);
+        } catch (err) {
+          console.warn("TTS error:", err);
+        }
+      }
+
+      function setTtsStatus(msg) {
+        const el = document.getElementById("tts-status");
+        if (el) el.textContent = msg;
+      }
+
+      /* =====================================================================
+         TEXT ESCAPING, BOLD FORMATTER & MISSED ITEMS
+         ===================================================================== */
+
+      function esc(str) {
+        if (str === null || str === undefined) return "";
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function fmtBold(str) {
+        return esc(str || "").replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+      }
+
+      function addMissed(entry) {
+        if (!entry || !entry.key) return;
+        state.missed[entry.key] = {
+          key: entry.key,
+          source: entry.source || "Practice Lab",
+          prompt: entry.prompt || "",
+          userAnswer: entry.userAnswer || "",
+          correctAnswer: entry.correctAnswer || "",
+          frSentence: entry.frSentence || "",
+          enSentence: entry.enSentence || "",
+          explanation: entry.explanation || "",
+          updatedAt: Date.now()
+        };
+      }
+
+      function removeMissed(key) {
+        if (key && Object.prototype.hasOwnProperty.call(state.missed, key)) {
+          delete state.missed[key];
+        }
+      }
+
+      function recordStat(modePrefix, isRight) {
+        const checkedKey = `${modePrefix}Checked`;
+        const correctKey = `${modePrefix}Correct`;
+        state.stats[checkedKey] = (state.stats[checkedKey] || 0) + 1;
+        if (isRight) {
+          state.stats[correctKey] = (state.stats[correctKey] || 0) + 1;
+        }
+      }
+
+      function refreshBadges() {
+        const badge = document.getElementById("missed-badge");
+        if (badge) {
+          badge.textContent = String(Object.keys(state.missed).length);
+        }
+        const autoBtn = document.getElementById("header-auto-audio-btn");
+        if (autoBtn) {
+          autoBtn.className = `auto-audio-pill ${state.autoAudio ? "is-on" : "is-off"}`;
+          autoBtn.textContent = state.autoAudio ? "🔊 Auto ON" : "🔇 Auto OFF";
+        }
+        document.querySelectorAll(".nav-tab").forEach(btn => {
+          const isAct = btn.getAttribute("data-tab") === state.activeTab;
+          btn.classList.toggle("is-active", isAct);
+        });
+      }
+
+      /* =====================================================================
+         RENDERERS FOR ALL 6 TABS
+         ===================================================================== */
+
+      function getFilteredFlashcards() {
+        if (state.flashFilter === "all") return VOCAB_DATA;
+        return VOCAB_DATA.filter(c => c.category === state.flashFilter);
+      }
+
+      function renderFlashcards() {
+        const cards = getFilteredFlashcards();
+        if (state.flashIndex >= cards.length) state.flashIndex = 0;
+        const card = cards[state.flashIndex] || VOCAB_DATA[0];
+
+        const filters = [
+          { id: "all", label: `All (${VOCAB_DATA.length})` },
+          { id: "verbs", label: "Futur Simple Verbs (8)" },
+          { id: "nouns", label: "Places, Time & Nouns (6)" }
+        ];
+
+        return `
+          <section style="display:flex;flex-direction:column;gap:18px;">
+            <div class="card" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
+              <div style="display:flex;flex-wrap:wrap;gap:6px;">
+                ${filters.map(f => `
+                  <button type="button" data-fc-filter="${f.id}" class="pill ${state.flashFilter === f.id ? "is-active" : ""}">
+                    ${esc(f.label)}
+                  </button>
+                `).join("")}
+              </div>
+              <div style="display:flex;align-items:center;gap:10px;">
+                <span style="font-size:12px;font-weight:700;color:var(--ink-muted);">
+                  ${state.flashIndex + 1} / ${cards.length}
+                </span>
+                <button type="button" id="fc-toggle-list" class="btn btn-secondary">
+                  ${state.flashListMode ? "🃏 Card View" : "📋 List View"}
+                </button>
+              </div>
+            </div>
+
+            ${state.flashListMode ? `
+              <div class="grid-2">
+                ${cards.map((item, idx) => `
+                  <div class="card" style="display:flex;flex-direction:column;gap:10px;">
+                    <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px;">
+                      <div>
+                        <div style="font-size:16px;font-weight:800;">${esc(item.french)}</div>
+                        <div style="font-size:12px;color:var(--primary);font-family:var(--font-mono);">${esc(item.ipa)}</div>
+                      </div>
+                      <div style="display:flex;gap:6px;flex-shrink:0;">
+                        <button type="button" data-speak-txt="${esc(item.french)}" data-speak-rate="0.9" class="btn btn-secondary" style="padding:6px 10px;font-size:12px;">🔊 0.9x</button>
+                        <button type="button" data-speak-txt="${esc(item.french)}" data-speak-rate="0.5" class="btn btn-secondary" style="padding:6px 10px;font-size:12px;">🐢 0.5x</button>
+                      </div>
+                    </div>
+                    <div style="font-size:14px;font-weight:700;">${esc(item.english)} <span style="color:var(--ink-soft);font-weight:500;">· ${esc(item.chinese)}</span></div>
+                    <div style="font-size:12px;color:var(--ink-muted);background:var(--surface-subtle);padding:10px;border-radius:12px;">
+                      <strong>${esc(item.exampleFr)}</strong> — ${esc(item.exampleEn)}
+                    </div>
+                    <button type="button" data-fc-jump="${idx}" class="btn btn-secondary" style="align-self:flex-start;padding:5px 11px;font-size:12px;">Open in 3D Card</button>
+                  </div>
+                `).join("")}
+              </div>
+            ` : `
+              <div class="flash-stage">
+                <div id="flash-3d-card" class="flash-card-3d ${state.flashFlipped ? "is-flipped" : ""}">
+                  <div class="flash-face flash-front">
+                    <div style="display:flex;align-items:center;justify-content:space-between;">
+                      <span class="pill" style="background:var(--primary-soft);color:var(--primary);border-color:#c7d2fe;">${esc(card.type)}</span>
+                      <span style="font-size:12px;color:var(--ink-soft);font-weight:600;">Tap card to flip</span>
+                    </div>
+
+                    <div style="text-align:center;padding:20px 0;">
+                      <div style="font-size:clamp(21px,4vw,32px);font-weight:800;color:var(--ink);">${esc(card.french)}</div>
+                      <div style="margin-top:8px;font-size:14px;font-family:var(--font-mono);color:var(--primary);">${esc(card.ipa)}</div>
+                    </div>
+
+                    <div data-no-flip="1" style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding-top:12px;border-top:1px solid var(--border);">
+                      <button type="button" id="fc-speak-norm" class="btn btn-primary">🔊 Normal (0.9x)</button>
+                      <button type="button" id="fc-speak-slow" class="btn btn-secondary">🐢 Slow (0.5x)</button>
+                      <button type="button" id="fc-flip-btn" class="btn btn-soft-amber">↻ Flip Meaning</button>
+                    </div>
+                  </div>
+
+                  <div class="flash-face flash-back">
+                    <div style="display:flex;align-items:center;justify-content:space-between;">
+                      <span style="font-size:12px;font-weight:700;color:#a5b4fc;">${esc(card.french)}</span>
+                      <button type="button" id="fc-unflip-btn" data-no-flip="1" class="btn" style="background:rgba(255,255,255,0.14);color:#fff;padding:5px 11px;font-size:12px;">↻ Front</button>
+                    </div>
+
+                    <div style="display:flex;flex-direction:column;gap:12px;margin:12px 0;">
+                      <div>
+                        <div style="font-size:11px;text-transform:uppercase;letter-spacing:0.06em;color:#94a3b8;font-weight:700;">Meaning</div>
+                        <div style="font-size:19px;font-weight:800;">${esc(card.english)}</div>
+                        <div style="font-size:15px;color:#fcd34d;font-weight:600;">${esc(card.chinese)}</div>
+                      </div>
+                      <div style="background:rgba(255,255,255,0.09);border:1px solid rgba(255,255,255,0.14);border-radius:14px;padding:12px;">
+                        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+                          <span style="font-size:11px;font-weight:700;color:#c7d2fe;">EXAMPLE</span>
+                          <button type="button" id="fc-speak-ex" data-no-flip="1" class="btn" style="background:rgba(255,255,255,0.16);color:#fff;padding:3px 9px;font-size:11px;">🔊 Listen</button>
+                        </div>
+                        <div style="font-size:14px;font-weight:700;">${esc(card.exampleFr)}</div>
+                        <div style="font-size:12px;color:#cbd5e1;">${esc(card.exampleEn)}</div>
+                      </div>
+                      <div style="background:rgba(251,191,36,0.16);border:1px solid rgba(251,191,36,0.35);border-radius:12px;padding:10px 12px;font-size:12.5px;color:#fef3c7;">
+                        <strong>Tip:</strong> ${esc(card.tip)}
+                      </div>
+                    </div>
+
+                    <div style="font-size:12px;color:#94a3b8;">Card ${state.flashIndex + 1} of ${cards.length}</div>
+                  </div>
+                </div>
+
+                <div style="display:flex;justify-content:space-between;gap:12px;margin-top:14px;">
+                  <button type="button" id="fc-prev" class="btn btn-secondary">← Previous</button>
+                  <button type="button" id="fc-next" class="btn btn-primary">Next Card →</button>
+                </div>
+              </div>
+            `}
+          </section>
+        `;
+      }
+
+      function renderChunks() {
+        const phrase = CHUNK_PHRASES[state.chunkIndex] || CHUNK_PHRASES[0];
+        const rate = state.chunkSlow ? 0.5 : 0.9;
+
+        return `
+          <section style="display:flex;flex-direction:column;gap:18px;">
+            <div class="card" style="display:flex;flex-direction:column;gap:12px;">
+              <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
+                <div>
+                  <h2 style="margin:0;font-size:18px;font-weight:800;">Dictation & Sentence Chunks</h2>
+                  <p style="margin:2px 0 0;font-size:13px;color:var(--ink-muted);">Tap any French chunk to hear pronunciation and see its English meaning.</p>
+                </div>
+                <button type="button" id="chunk-speed-btn" class="btn ${state.chunkSlow ? "btn-soft-amber" : "btn-secondary"}">
+                  ${state.chunkSlow ? "🐢 Slow (0.5x) ON" : "🔊 Normal (0.9x)"}
+                </button>
+              </div>
+
+              <div style="display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;">
+                ${CHUNK_PHRASES.map((p, i) => `
+                  <button type="button" data-cp-select="${i}" class="pill ${i === state.chunkIndex ? "is-active" : ""}" style="white-space:nowrap;">
+                    ${esc(p.label)}
+                  </button>
+                `).join("")}
+              </div>
+            </div>
+
+            <div class="card-elevated" style="display:flex;flex-direction:column;gap:18px;">
+              <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid var(--border);padding-bottom:14px;">
+                <span class="pill" style="background:var(--primary-soft);color:var(--primary);border-color:#c7d2fe;">${esc(phrase.label)}</span>
+                <div style="display:flex;flex-wrap:wrap;gap:8px;">
+                  <button type="button" id="cp-read-full" class="btn btn-primary">🔊 Full Sentence (0.9x)</button>
+                  <button type="button" id="cp-read-slow" class="btn btn-secondary">🐢 Slow Dictation (0.5x)</button>
+                </div>
+              </div>
+
+              <div>
+                <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:var(--ink-soft);">English</div>
+                <div style="font-size:17px;font-weight:800;margin-top:2px;">${esc(phrase.english)}</div>
+                <div style="margin-top:8px;padding:10px 14px;border-radius:12px;background:var(--primary-soft);color:#312e81;font-weight:700;font-size:14px;">
+                  ${esc(phrase.french)}
+                </div>
+              </div>
+
+              <div>
+                <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:var(--ink-soft);margin-bottom:8px;">
+                  Chunks (Tap to speak at ${rate}x)
+                </div>
+                <div style="display:flex;flex-wrap:wrap;gap:10px;">
+                  ${phrase.chunks.map((ch, idx) => {
+                    const active = state.activeChunkTile === idx;
+                    return `
+                      <button
+                        type="button"
+                        data-cp-chunk="${idx}"
+                        style="text-align:left;padding:11px 14px;border-radius:14px;border:1.5px solid ${active ? "var(--primary)" : "var(--border)"};background:${active ? "var(--primary)" : "var(--surface-subtle)"};color:${active ? "#fff" : "var(--ink)"};"
+                      >
+                        <div style="font-size:15px;font-weight:800;">🔊 ${esc(ch.fr)}</div>
+                        <div style="font-size:12px;opacity:0.85;margin-top:2px;">${esc(ch.en)}</div>
+                      </button>
+                    `;
+                  }).join("")}
+                </div>
+              </div>
+
+              <div style="display:flex;align-items:center;justify-content:space-between;padding-top:12px;border-top:1px solid var(--border);">
+                <button type="button" id="cp-prev" class="btn btn-secondary">← Previous</button>
+                <span style="font-size:12px;font-weight:700;color:var(--ink-muted);">Sentence ${state.chunkIndex + 1} / ${CHUNK_PHRASES.length}</span>
+                <button type="button" id="cp-next" class="btn btn-primary">Next Sentence →</button>
+              </div>
+            </div>
+          </section>
+        `;
+      }
+
+      function renderConjugation() {
+        const endings = [
+          { pron: "je / j'", end: "-ai", ex: "je mangerai" },
+          { pron: "tu", end: "-as", ex: "tu finiras" },
+          { pron: "il / elle", end: "-a", ex: "il jouera" },
+          { pron: "nous", end: "-ons", ex: "nous prendrons" },
+          { pron: "vous", end: "-ez", ex: "vous écouterez" },
+          { pron: "ils / elles", end: "-ont", ex: "ils vendront" }
+        ];
+
+        return `
+          <section class="conj-stack">
+            <!-- Card 1: Futur Simple Endings & Key Rules -->
+            <article class="card" style="display:flex;flex-direction:column;gap:14px;">
+              <div>
+                <h2 style="margin:0;font-size:18px;font-weight:800;">Futur Simple Endings &amp; Key Rules</h2>
+                <p style="margin:4px 0 0;font-size:13px;color:var(--ink-muted);">
+                  Every verb in <em>le futur simple</em> uses these 6 endings (from <em>avoir</em>: <strong>ai, as, a, ons, ez, ont</strong>). Tap any example or matrix cell to hear <code style="font-family:var(--font-mono);color:var(--primary);font-weight:700;">fr-FR</code> audio.
+                </p>
+              </div>
+
+              <div class="ending-pills-grid">
+                ${endings.map(e => `
+                  <button type="button" data-speak-txt="${esc(e.ex)}" data-speak-rate="0.9" class="ending-pill-card" style="cursor:pointer;">
+                    <div style="font-size:11.5px;font-weight:700;color:var(--ink-soft);">${esc(e.pron)}</div>
+                    <div style="font-size:18px;font-weight:800;color:var(--primary);margin:2px 0;">${esc(e.end)}</div>
+                    <div style="font-size:11.5px;font-weight:700;color:var(--ink);">🔊 ${esc(e.ex)}</div>
+                  </button>
+                `).join("")}
+              </div>
+
+              <div style="background:var(--amber-soft);border:1px solid var(--amber-border);border-radius:12px;padding:10px 14px;font-size:12.5px;color:#78350f;">
+                <strong>3 Golden Rules:</strong> (1) Keep full infinitive for <strong>-ER</strong> and <strong>-IR</strong> verbs. (2) Drop final <strong>-e</strong> for <strong>-RE</strong> verbs (<em>prendre → prendr-</em>, <em>vendre → vendr-</em>). (3) Don't mix up <strong>nous -ons</strong> vs. <strong>ils/elles -ont</strong>.
+              </div>
+            </article>
+
+            <!-- Cards 2, 3, 4: Spacious Single-Column Vertical Conjugation Matrices -->
+            ${CONJUGATION_MATRICES.map(group => `
+              <article class="card" style="display:flex;flex-direction:column;gap:14px;">
+                <div style="display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:8px;">
+                  <div>
+                    <h3 style="margin:0;font-size:17px;font-weight:800;">${esc(group.title)}</h3>
+                    <div style="font-size:12.5px;color:var(--primary);font-weight:700;margin-top:3px;">${esc(group.subtitle)}</div>
+                  </div>
+                  <span class="pill" style="background:var(--emerald-soft);color:#065f46;border-color:var(--emerald-border);font-size:11px;">
+                    ★ Worksheet Sentence Form
+                  </span>
+                </div>
+
+                <div class="matrix-scroll">
+                  <table class="conj-matrix">
+                    <thead>
+                      <tr>
+                        <th class="sticky-verb-col">Verb</th>
+                        <th>je / j'</th>
+                        <th>tu</th>
+                        <th>il / elle</th>
+                        <th>nous</th>
+                        <th>vous</th>
+                        <th>ils / elles</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      ${group.verbs.map(v => `
+                        <tr>
+                          <td class="sticky-verb-col">
+                            <div style="font-size:14px;font-weight:800;">${esc(v.infinitive)}</div>
+                            <div style="font-size:11px;font-weight:600;color:var(--ink-soft);">${esc(v.meaning)}</div>
+                          </td>
+                          ${v.cells.map(cell => `
+                            <td>
+                              <button
+                                type="button"
+                                data-speak-txt="${esc(cell.speak)}"
+                                data-speak-rate="0.9"
+                                class="matrix-cell-btn ${cell.worksheet ? "is-worksheet" : ""}"
+                                title="Listen to ${esc(cell.speak)}"
+                              >
+                                <span>${esc(cell.stem)}<span class="fut-ending">${esc(cell.end)}</span></span>
+                                ${cell.worksheet ? `<span class="ws-star">★</span>` : `<span style="font-size:11px;opacity:0.55;">🔊</span>`}
+                              </button>
+                            </td>
+                          `).join("")}
+                        </tr>
+                      `).join("")}
+                    </tbody>
+                  </table>
+                </div>
+
+                <div style="background:var(--surface-subtle);border:1px solid var(--border);border-radius:12px;padding:10px 14px;font-size:12.5px;color:var(--ink-muted);">
+                  <strong>Tip:</strong> ${esc(group.note)}
+                </div>
+              </article>
+            `).join("")}
+
+            <!-- Card 5: Worksheet Prepositions & Time Expressions -->
+            <article class="card" style="display:flex;flex-direction:column;gap:12px;">
+              <div>
+                <h3 style="margin:0;font-size:17px;font-weight:800;">Worksheet Prepositions &amp; Time Expressions</h3>
+                <p style="margin:3px 0 0;font-size:12.5px;color:var(--ink-muted);">Tap any phrase to hear pronunciation.</p>
+              </div>
+
+              <div style="border:1px solid var(--border);border-radius:14px;overflow:hidden;">
+                ${WORKSHEET_PREPOSITIONS.map((p, idx) => `
+                  <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;background:${idx % 2 === 0 ? "#ffffff" : "#f8fafc"};border-top:${idx === 0 ? "none" : "1px solid var(--border)"};">
+                    <span style="font-size:12.5px;font-weight:700;color:var(--ink-muted);min-width:160px;">${esc(p.label)}</span>
+                    <button type="button" data-speak-txt="${esc(p.fr)}" data-speak-rate="0.9" style="background:none;border:none;padding:0;color:var(--primary);font-weight:800;font-size:14px;text-decoration:underline;">
+                      🔊 ${esc(p.fr)}
+                    </button>
+                    <span style="font-size:12px;color:var(--ink-soft);">${esc(p.rule)}</span>
+                  </div>
+                `).join("")}
+              </div>
+            </article>
+          </section>
+        `;
+      }
+
+      function renderPracticeLab() {
+        const modes = [
+          { id: "drill60", label: "🎯 60-Q Drill (20×3)" },
+          { id: "accent", label: "✨ Accent Test" },
+          { id: "spelling", label: "⌨️ Spelling Trainer" },
+          { id: "rearrange", label: "🧱 Word Rearrange" }
+        ];
+
+        return `
+          <section style="display:flex;flex-direction:column;gap:18px;">
+            <div class="card" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
+              <div style="display:flex;flex-wrap:wrap;gap:8px;">
+                ${modes.map(m => `
+                  <button type="button" data-lab-mode="${m.id}" class="pill ${state.labMode === m.id ? "is-active" : ""}">
+                    ${esc(m.label)}
+                  </button>
+                `).join("")}
+              </div>
+              <button type="button" id="lab-to-summary" class="btn btn-secondary" style="font-size:12px;">
+                📊 Parent Summary
+              </button>
+            </div>
+
+            <div class="card-elevated">
+              ${state.labMode === "drill60" ? renderDrill60SubMode() : ""}
+              ${state.labMode === "accent" ? renderAccentSubMode() : ""}
+              ${state.labMode === "spelling" ? renderSpellingSubMode() : ""}
+              ${state.labMode === "rearrange" ? renderRearrangeSubMode() : ""}
+            </div>
+          </section>
+        `;
+      }
+
+      function renderDrill60SubMode() {
+        const rIdx = state.drillRound;
+        const roundIndices = state.drillRounds[rIdx] || [];
+        const qIdx = roundIndices[state.drillPos] ?? 0;
+        const q = DRILL_60_QUESTIONS[qIdx] || DRILL_60_QUESTIONS[0];
+
+        const hasChosen = Object.prototype.hasOwnProperty.call(state.drillAnswers, q.id);
+        const chosenOpt = hasChosen ? state.drillAnswers[q.id] : null;
+        const isCorrect = hasChosen && chosenOpt === q.correct;
+
+        const reviewedRounds = state.drillReviewedRounds.filter(Boolean).length;
+        const coveragePct = Math.round((reviewedRounds / 3) * 100);
+        const letters = ["A", "B", "C", "D"];
+        const isLastInRound = state.drillPos === 19;
+
+        return `
+          <div style="display:flex;flex-direction:column;gap:18px;">
+            <div style="background:var(--surface-subtle);border:1px solid var(--border);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:12px;">
+              <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
+                <div>
+                  <h3 style="margin:0;font-size:17px;font-weight:800;">60-Question Futur Simple Drill (3 Rounds × 20)</h3>
+                  <p style="margin:2px 0 0;font-size:12.5px;color:var(--ink-muted);">Check your answer on each question before moving to the next question.</p>
+                </div>
+                <button type="button" id="drill-reshuffle-btn" class="btn btn-soft-amber" style="font-size:12px;">
+                  🎲 Reshuffle All 60 Qs
+                </button>
+              </div>
+
+              <div>
+                <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;margin-bottom:5px;">
+                  <span>Cycle Coverage (${reviewedRounds}/3 rounds reviewed)</span>
+                  <span style="color:var(--primary);">${coveragePct}%</span>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill" style="width:${coveragePct}%;"></div>
+                </div>
+              </div>
+
+              <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
+                <div style="display:flex;gap:6px;">
+                  ${[0, 1, 2].map(idx => `
+                    <button type="button" data-drill-round="${idx}" class="pill ${idx === rIdx ? "is-active" : ""}">
+                      Round ${idx + 1} ${state.drillReviewedRounds[idx] ? "✓" : ""}
+                    </button>
+                  `).join("")}
+                </div>
+                <span style="font-size:12px;font-weight:700;color:var(--ink-muted);">
+                  Q ${state.drillPos + 1} / 20 in Round ${rIdx + 1}
+                </span>
+              </div>
+            </div>
+
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+              <span class="pill" style="background:#fff;">${esc(q.category)}</span>
+              <span style="font-size:12px;font-weight:700;color:${hasChosen ? "var(--emerald)" : "var(--amber)"};">
+                ${hasChosen ? "✓ Checked" : "Pick an option to check"}
+              </span>
+            </div>
+
+            <div style="font-size:18px;font-weight:800;color:var(--ink);">
+              ${esc(q.question)}${q.tenseCue ? `<span class="tense-cue">${esc(q.tenseCue)}</span>` : ""}
+            </div>
+
+            <div class="grid-2">
+              ${q.options.map((opt, oIdx) => {
+                let cls = "option-btn";
+                if (hasChosen) {
+                  if (oIdx === q.correct) cls += " is-correct";
+                  else if (oIdx === chosenOpt) cls += " is-wrong";
+                }
+                return `
+                  <button type="button" data-drill-opt="${oIdx}" class="${cls}">
+                    <span class="option-letter">${letters[oIdx]}</span>
+                    <span>${esc(opt)}</span>
+                  </button>
+                `;
+              }).join("")}
+            </div>
+
+            ${hasChosen ? `
+              <div class="feedback-box ${isCorrect ? "is-correct" : "is-wrong"}">
+                <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
+                  <strong style="font-size:15px;color:${isCorrect ? "#065f46" : "#9f1239"};">
+                    ${isCorrect ? "✓ Correct!" : "✗ Not quite — saved to Missed Review"}
+                  </strong>
+                  <div style="display:flex;gap:6px;">
+                    <button type="button" data-speak-txt="${esc(q.frSentence)}" data-speak-rate="0.9" class="btn btn-secondary" style="padding:5px 10px;font-size:12px;">🔊 0.9x</button>
+                    <button type="button" data-speak-txt="${esc(q.frSentence)}" data-speak-rate="0.5" class="btn btn-secondary" style="padding:5px 10px;font-size:12px;">🐢 0.5x</button>
+                  </div>
+                </div>
+
+                <div style="font-size:14px;font-weight:800;color:var(--ink);">FR: ${esc(q.frSentence)}</div>
+                <div style="font-size:13px;color:var(--ink-muted);margin-top:2px;">EN: ${esc(q.enSentence)}</div>
+                <div style="font-size:13px;color:var(--ink);margin-top:8px;">${fmtBold(q.explanation)}</div>
+
+                ${Array.isArray(q.vocab) && q.vocab.length ? `
+                  <div style="margin-top:10px;padding-top:10px;border-top:1px solid rgba(15,23,42,0.1);font-size:12px;">
+                    <strong>Key Vocabulary:</strong>
+                    ${q.vocab.map(v => `<span style="display:inline-block;margin-left:8px;background:rgba(255,255,255,0.75);padding:2px 8px;border-radius:8px;"><strong>${esc(v.fr)}</strong> = ${esc(v.en)}</span>`).join("")}
+                  </div>
+                ` : ""}
+              </div>
+
+              <div style="display:flex;justify-content:flex-end;margin-top:6px;">
+                <button type="button" id="drill-next-btn" class="btn btn-primary">
+                  ${isLastInRound ? "Complete Round & View Parent Summary →" : "Next Question →"}
+                </button>
+              </div>
+            ` : ""}
+          </div>
+        `;
+      }
+
+      function renderAccentSubMode() {
+        const item = ACCENT_DRILLS[state.accentPos] || ACCENT_DRILLS[0];
+        const hasPick = state.accentChoice !== null;
+        const checked = Boolean(state.accentChecked && hasPick);
+        const isRight = checked && state.accentChoice === item.correct;
+        const letters = ["A", "B", "C", "D"];
+        const isLast = state.accentPos === ACCENT_DRILLS.length - 1;
+
+        return `
+          <div style="display:flex;flex-direction:column;gap:16px;">
+            <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
+              <span class="pill" style="background:var(--primary-soft);color:var(--primary);border-color:#c7d2fe;">
+                Spoiler-Free Accent Test · ${state.accentPos + 1} / ${ACCENT_DRILLS.length}
+              </span>
+              <span style="font-size:12px;font-weight:700;color:var(--ink-muted);">Cue: ${esc(item.meaningCue)}</span>
+            </div>
+
+            <div style="font-size:18px;font-weight:800;">${esc(item.prompt)}</div>
+
+            <div class="grid-4">
+              ${item.options.map((opt, idx) => {
+                let cls = "option-btn";
+                if (!checked && idx === state.accentChoice) cls += " is-selected";
+                if (checked) {
+                  if (idx === item.correct) cls += " is-correct";
+                  else if (idx === state.accentChoice) cls += " is-wrong";
+                }
+                return `
+                  <button type="button" data-acc-opt="${idx}" class="${cls}" style="justify-content:center;flex-direction:column;gap:4px;padding:16px;">
+                    <span style="font-size:11px;color:var(--ink-soft);font-weight:800;">${letters[idx]}</span>
+                    <span style="font-size:19px;font-weight:800;">${esc(opt)}</span>
+                  </button>
+                `;
+              }).join("")}
+            </div>
+
+            ${!checked ? `
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:6px;">
+                <span style="font-size:12px;color:var(--amber);font-weight:700;">Check answer first to unlock Next Question.</span>
+                <button type="button" id="acc-check-btn" class="btn btn-primary" ${!hasPick ? "disabled" : ""}>✓ Check Answer</button>
+              </div>
+            ` : `
+              <div class="feedback-box ${isRight ? "is-correct" : "is-wrong"}">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                  <strong style="color:${isRight ? "#065f46" : "#9f1239"};">${isRight ? "✓ Great accent check!" : "✗ Added to Missed Review"}</strong>
+                  <button type="button" data-speak-txt="${esc(item.frSentence)}" data-speak-rate="0.9" class="btn btn-secondary" style="padding:5px 10px;font-size:12px;">🔊 Listen</button>
+                </div>
+                <div style="font-size:14px;font-weight:800;margin-top:8px;">FR: ${esc(item.frSentence)}</div>
+                <div style="font-size:12.5px;color:var(--ink-muted);">EN: ${esc(item.enSentence)}</div>
+                <div style="font-size:13px;margin-top:6px;">${fmtBold(item.explanation)}</div>
+              </div>
+              <div style="display:flex;justify-content:flex-end;">
+                <button type="button" id="acc-next-btn" class="btn btn-primary">
+                  ${isLast ? "Finish Accent Test & View Summary →" : "Next Question →"}
+                </button>
+              </div>
+            `}
+          </div>
+        `;
+      }
+
+      function renderSpellingSubMode() {
+        const item = SPELLING_DRILLS[state.spellPos] || SPELLING_DRILLS[0];
+        const isRight = state.spellChecked && state.spellText.trim().toLowerCase() === item.french.trim().toLowerCase();
+        const isLast = state.spellPos === SPELLING_DRILLS.length - 1;
+
+        return `
+          <div style="display:flex;flex-direction:column;gap:16px;">
+            <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
+              <span class="pill" style="background:var(--primary-soft);color:var(--primary);border-color:#c7d2fe;">
+                Spelling & Typing Trainer · ${state.spellPos + 1} / ${SPELLING_DRILLS.length}
+              </span>
+              <div style="display:flex;gap:6px;">
+                <button type="button" id="spell-listen-btn" class="btn btn-secondary" style="font-size:12px;">🔊 Listen (0.9x)</button>
+                <button type="button" id="spell-slow-btn" class="btn btn-secondary" style="font-size:12px;">🐢 Slow (0.5x)</button>
+              </div>
+            </div>
+
+            <div>
+              <div style="font-size:11px;font-weight:700;text-transform:uppercase;color:var(--ink-soft);">Type in French</div>
+              <div style="font-size:20px;font-weight:800;margin-top:2px;">
+                "${esc(item.english)}"<span class="tense-cue">(future tense)</span>
+              </div>
+            </div>
+
+            <div style="display:flex;flex-wrap:wrap;gap:6px;">
+              ${ACCENT_KEYS.map(k => `
+                <button type="button" data-acc-key="${esc(k)}" class="btn btn-secondary" style="width:36px;height:36px;padding:0;font-size:15px;">${esc(k)}</button>
+              `).join("")}
+            </div>
+
+            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+              <input
+                id="spell-input"
+                type="text"
+                value="${esc(state.spellText)}"
+                placeholder="Type French sentence..."
+                autocomplete="off"
+                autocapitalize="none"
+                spellcheck="false"
+                style="flex:1;min-width:200px;padding:11px 14px;border-radius:12px;border:1.5px solid #cbd5e1;font-size:14px;font-weight:700;"
+              />
+              <button type="button" id="spell-check-btn" class="btn btn-primary">✓ Check Answer</button>
+            </div>
+
+            ${state.spellChecked ? `
+              <div class="feedback-box ${isRight ? "is-correct" : "is-wrong"}">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                  <strong style="color:${isRight ? "#065f46" : "#9f1239"};">
+                    ${isRight ? "✓ Exact spelling & accents!" : "✗ Marked wrong & saved to Missed Review"}
+                  </strong>
+                  <button type="button" data-speak-txt="${esc(item.french)}" data-speak-rate="0.9" class="btn btn-secondary" style="padding:5px 10px;font-size:12px;">🔊 Listen</button>
+                </div>
+                <div style="font-size:14px;font-weight:800;margin-top:6px;">Target: ${esc(item.french)}</div>
+                <div style="font-size:12.5px;color:var(--ink-muted);margin-top:2px;">Your entry: ${esc(state.spellText || "(blank)")}</div>
+              </div>
+              <div style="display:flex;justify-content:flex-end;">
+                <button type="button" id="spell-next-btn" class="btn btn-primary">
+                  ${isLast ? "Finish Spelling & View Summary →" : "Next Question →"}
+                </button>
+              </div>
+            ` : `
+              <div style="font-size:12px;color:var(--amber);font-weight:700;">Listen and type your answer, then click Check Answer (if unsure, click Check Answer to see the solution).</div>
+            `}
+          </div>
+        `;
+      }
+
+      function renderRearrangeSubMode() {
+        const item = REARRANGE_DRILLS[state.rearrangePos] || REARRANGE_DRILLS[0];
+        const checked = state.rearrangeChecked !== null;
+        const isRight = state.rearrangeChecked === true;
+        const isLast = state.rearrangePos === REARRANGE_DRILLS.length - 1;
+
+        return `
+          <div style="display:flex;flex-direction:column;gap:16px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;">
+              <span class="pill" style="background:var(--primary-soft);color:var(--primary);border-color:#c7d2fe;">
+                Word Rearrange · ${state.rearrangePos + 1} / ${REARRANGE_DRILLS.length}
+              </span>
+              <span style="font-size:12px;color:var(--ink-muted);">Includes distractor words</span>
+            </div>
+
+            <div style="font-size:18px;font-weight:800;">
+              ${esc(item.english)}<span class="tense-cue">(future tense)</span>
+            </div>
+
+            <div>
+              <div style="font-size:12px;font-weight:700;color:var(--ink-muted);margin-bottom:6px;">Placed Tiles (tap to remove):</div>
+              <div style="min-height:66px;padding:10px;border-radius:14px;border:2px dashed #c7d2fe;background:#f8faff;display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+                ${state.rearrangePicked.length === 0
+                  ? `<span style="font-size:13px;color:var(--ink-soft);">Tap tiles below to build the French sentence...</span>`
+                  : state.rearrangePicked.map((t, idx) => `
+                      <button type="button" data-rr-remove="${idx}" class="btn btn-primary" style="padding:7px 12px;font-size:13px;">${esc(t.word)}</button>
+                    `).join("")}
+              </div>
+            </div>
+
+            <div>
+              <div style="font-size:12px;font-weight:700;color:var(--ink-muted);margin-bottom:6px;">Available Tiles:</div>
+              <div style="display:flex;flex-wrap:wrap;gap:8px;">
+                ${state.rearrangePool.map((t, idx) => `
+                  <button type="button" data-rr-add="${idx}" class="btn btn-secondary" style="padding:7px 12px;font-size:13px;">${esc(t.word)}</button>
+                `).join("")}
+              </div>
+            </div>
+
+            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+              <button type="button" id="rr-check-btn" class="btn btn-success">✓ Check Order</button>
+              <button type="button" id="rr-reset-btn" class="btn btn-secondary">↺ Reset</button>
+            </div>
+
+            ${checked ? `
+              <div class="feedback-box ${isRight ? "is-correct" : "is-wrong"}">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                  <strong style="color:${isRight ? "#065f46" : "#9f1239"};">${isRight ? "✓ Great word order!" : "✗ Try again next time (saved to Missed Review)"}</strong>
+                  <button type="button" data-speak-txt="${esc(item.target.join(" "))}" data-speak-rate="0.9" class="btn btn-secondary" style="padding:5px 10px;font-size:12px;">🔊 Listen</button>
+                </div>
+                <div style="font-size:14px;font-weight:800;margin-top:8px;">Target: ${esc(item.target.join(" "))}</div>
+              </div>
+              <div style="display:flex;justify-content:flex-end;">
+                <button type="button" id="rr-next-btn" class="btn btn-primary">
+                  ${isLast ? "Finish Rearrange & View Summary →" : "Next Question →"}
+                </button>
+              </div>
+            ` : `
+              <div style="font-size:12px;color:var(--amber);font-weight:700;">Click Check Order before moving to the next question.</div>
+            `}
+          </div>
+        `;
+      }
+
+      function renderMissedReview() {
+        const list = Object.values(state.missed).sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+
+        return `
+          <section style="display:flex;flex-direction:column;gap:18px;">
+            <div class="card" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
+              <div>
+                <h2 style="margin:0;font-size:18px;font-weight:800;">Missed Review (${list.length})</h2>
+                <p style="margin:4px 0 0;font-size:13px;color:var(--ink-muted);">Questions Hugo missed across Practice Lab modes, with audio replay and explanations.</p>
+              </div>
+              ${list.length > 0 ? `<button type="button" id="missed-clear-btn" class="btn btn-soft-rose">Clear All Missed</button>` : ""}
+            </div>
+
+            ${list.length === 0 ? `
+              <div class="card-elevated" style="text-align:center;padding:40px 20px;">
+                <div style="font-size:32px;">🌟</div>
+                <h3 style="margin:8px 0 4px;font-size:17px;font-weight:800;">No missed items right now!</h3>
+                <p style="margin:0;font-size:13px;color:var(--ink-muted);">Practice in 🧪 Practice Lab — any missed item will be saved here automatically.</p>
+              </div>
+            ` : `
+              <div style="display:flex;flex-direction:column;gap:12px;">
+                ${list.map(m => `
+                  <article class="card" style="display:flex;flex-direction:column;gap:10px;">
+                    <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
+                      <span class="pill" style="background:var(--rose-soft);color:var(--rose);border-color:var(--rose-border);">${esc(m.source)}</span>
+                      <div style="display:flex;gap:8px;">
+                        ${m.frSentence ? `<button type="button" data-speak-txt="${esc(m.frSentence)}" data-speak-rate="0.9" class="btn btn-secondary" style="padding:5px 10px;font-size:12px;">🔊 Replay</button>` : ""}
+                        <button type="button" data-missed-done="${esc(m.key)}" class="btn btn-secondary" style="padding:5px 10px;font-size:12px;color:#065f46;background:var(--emerald-soft);border-color:var(--emerald-border);">✓ Mark Mastered</button>
+                      </div>
+                    </div>
+
+                    <div style="font-size:15px;font-weight:800;">${esc(m.prompt)}</div>
+
+                    <div class="grid-2" style="font-size:13px;">
+                      <div style="padding:10px 12px;border-radius:12px;background:var(--rose-soft);border:1px solid var(--rose-border);">
+                        <strong>Hugo's Entry:</strong> ${esc(m.userAnswer)}
+                      </div>
+                      <div style="padding:10px 12px;border-radius:12px;background:var(--emerald-soft);border:1px solid var(--emerald-border);">
+                        <strong>Correct Answer:</strong> ${esc(m.correctAnswer)}
+                      </div>
+                    </div>
+
+                    ${m.explanation ? `<div style="font-size:13px;color:var(--ink-muted);">${fmtBold(m.explanation)}</div>` : ""}
+                  </article>
+                `).join("")}
+              </div>
+            `}
+          </section>
+        `;
+      }
+
+      function buildSummaryReportText() {
+        const st = state.stats;
+        const totChecked = (st.drillChecked || 0) + (st.accentChecked || 0) + (st.spellChecked || 0) + (st.rearrangeChecked || 0);
+        const totCorrect = (st.drillCorrect || 0) + (st.accentCorrect || 0) + (st.spellCorrect || 0) + (st.rearrangeCorrect || 0);
+        const overallPct = totChecked > 0 ? Math.round((totCorrect / totChecked) * 100) : 0;
+        const roundsDone = state.drillReviewedRounds.filter(Boolean).length;
+        const missedArr = Object.values(state.missed);
+
+        const fmt = (c, t) => (t > 0 ? `${c}/${t} (${Math.round((c / t) * 100)}%)` : "0/0 (—)");
+
+        const lines = [
+          "Hugo's French Studio — Le Futur Simple (Parent Summary)",
+          `Overall Accuracy: ${totCorrect}/${totChecked} (${overallPct}%)`,
+          `60-Q Drill Rounds Reviewed: ${roundsDone}/3`,
+          `- 60-Q Drill: ${fmt(st.drillCorrect || 0, st.drillChecked || 0)}`,
+          `- Accent Test: ${fmt(st.accentCorrect || 0, st.accentChecked || 0)}`,
+          `- Spelling Trainer: ${fmt(st.spellCorrect || 0, st.spellChecked || 0)}`,
+          `- Word Rearrange: ${fmt(st.rearrangeCorrect || 0, st.rearrangeChecked || 0)}`,
+          `Missed Items: ${missedArr.length}`
+        ];
+
+        if (missedArr.length > 0) {
+          lines.push("Weak / Missed Items:");
+          missedArr.slice(0, 8).forEach((m, i) => {
+            lines.push(`  ${i + 1}. [${m.source}] ${m.prompt} -> ${m.correctAnswer}`);
+          });
+        }
+
+        return lines.join("\n");
+      }
+
+      function renderParentSummary() {
+        const st = state.stats;
+        const totChecked = (st.drillChecked || 0) + (st.accentChecked || 0) + (st.spellChecked || 0) + (st.rearrangeChecked || 0);
+        const totCorrect = (st.drillCorrect || 0) + (st.accentCorrect || 0) + (st.spellCorrect || 0) + (st.rearrangeCorrect || 0);
+        const overallPct = totChecked > 0 ? Math.round((totCorrect / totChecked) * 100) : 0;
+        const roundsDone = state.drillReviewedRounds.filter(Boolean).length;
+        const missedArr = Object.values(state.missed);
+
+        const rows = [
+          { title: "🎯 60-Q Drill (20×3)", c: st.drillCorrect || 0, t: st.drillChecked || 0, sub: `${roundsDone}/3 rounds reviewed` },
+          { title: "✨ Accent Test", c: st.accentCorrect || 0, t: st.accentChecked || 0, sub: "Spoiler-free accent checks" },
+          { title: "⌨️ Spelling Trainer", c: st.spellCorrect || 0, t: st.spellChecked || 0, sub: "French sentences & accents" },
+          { title: "🧱 Word Rearrange", c: st.rearrangeCorrect || 0, t: st.rearrangeChecked || 0, sub: "Sentence order + distractors" }
+        ];
+
+        return `
+          <section style="display:flex;flex-direction:column;gap:18px;">
+            <div class="card-elevated" style="display:flex;flex-direction:column;gap:18px;">
+              <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--border);padding-bottom:14px;">
+                <div>
+                  <span class="pill" style="background:var(--primary-soft);color:var(--primary);border-color:#c7d2fe;margin-bottom:6px;">Parent Summary</span>
+                  <h2 style="margin:0;font-size:20px;font-weight:800;">Hugo's Practice Lab Progress</h2>
+                  <p style="margin:3px 0 0;font-size:13px;color:var(--ink-muted);">60-Q Drill &amp; Practice Lab accuracy, round coverage, and missed items.</p>
+                </div>
+                <div style="background:var(--primary-soft);border:1px solid #c7d2fe;border-radius:16px;padding:12px 16px;text-align:right;">
+                  <div style="font-size:11px;font-weight:800;color:var(--primary);text-transform:uppercase;">Accuracy</div>
+                  <div style="font-size:26px;font-weight:800;">${totChecked > 0 ? `${overallPct}%` : "—"}</div>
+                  <div style="font-size:12px;color:var(--ink-muted);">${totCorrect} / ${totChecked} checked</div>
+                </div>
+              </div>
+
+              <div style="background:var(--surface-subtle);border:1px solid var(--border);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px;">
+                <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
+                  <button type="button" id="sum-share-btn" class="btn btn-primary">📤 Share Summary</button>
+                  <button type="button" id="sum-reset-btn" class="btn btn-secondary" style="font-size:12px;">↺ Reset Practice Stats</button>
+                </div>
+                <div id="sum-share-msg" style="font-size:12px;color:var(--ink-muted);">
+                  Opens the system Share Sheet on iPad/iPhone/Safari, or copies the summary to your clipboard on desktop.
+                </div>
+              </div>
+
+              <div class="grid-2">
+                ${rows.map(r => {
+                  const pct = r.t > 0 ? Math.round((r.c / r.t) * 100) : 0;
+                  return `
+                    <div class="card" style="padding:16px;">
+                      <div style="display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:14px;">
+                        <span>${esc(r.title)}</span>
+                        <span style="color:var(--primary);">${r.t > 0 ? `${r.c}/${r.t} (${pct}%)` : "0/0"}</span>
+                      </div>
+                      <div class="progress-track" style="margin:8px 0 6px;">
+                        <div class="progress-fill" style="width:${pct}%;"></div>
+                      </div>
+                      <div style="font-size:12px;color:var(--ink-muted);">${esc(r.sub)}</div>
+                    </div>
+                  `;
+                }).join("")}
+              </div>
+
+              <div class="card" style="background:var(--surface-subtle);">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                  <strong style="font-size:14px;">Missed / Weak Items (${missedArr.length})</strong>
+                  <button type="button" id="sum-go-missed" class="btn btn-secondary" style="padding:5px 10px;font-size:12px;">Open Missed Review →</button>
+                </div>
+                ${missedArr.length === 0
+                  ? `<div style="font-size:13px;color:var(--ink-muted);">No missed items recorded yet.</div>`
+                  : `<ul style="margin:0;padding-left:18px;font-size:13px;color:var(--ink);display:flex;flex-direction:column;gap:4px;">
+                      ${missedArr.slice(0, 6).map(m => `<li><strong>${esc(m.source)}:</strong> ${esc(m.prompt)} -> <strong>${esc(m.correctAnswer)}</strong></li>`).join("")}
+                    </ul>`}
+              </div>
+            </div>
+          </section>
+        `;
+      }
+
+      /* =====================================================================
+         EVENT BINDING
+         ===================================================================== */
+
+      function bindViewEvents() {
+        // Generic French audio buttons
+        document.querySelectorAll("[data-speak-txt]").forEach(btn => {
+          btn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            const txt = btn.getAttribute("data-speak-txt") || "";
+            const rt = parseFloat(btn.getAttribute("data-speak-rate") || "0.9");
+            speakFr(txt, rt);
+          });
+        });
+
+        // Flashcards
+        const cards = getFilteredFlashcards();
+        const curCard = cards[state.flashIndex] || VOCAB_DATA[0];
+
+        document.querySelectorAll("[data-fc-filter]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            state.flashFilter = btn.getAttribute("data-fc-filter") || "all";
+            state.flashIndex = 0;
+            state.flashFlipped = false;
+            persistState();
+            render();
+          });
+        });
+
+        const fcListBtn = document.getElementById("fc-toggle-list");
+        if (fcListBtn) {
+          fcListBtn.addEventListener("click", () => {
+            state.flashListMode = !state.flashListMode;
+            persistState();
+            render();
+          });
+        }
+
+        const fc3d = document.getElementById("flash-3d-card");
+        if (fc3d) {
+          fc3d.addEventListener("click", (e) => {
+            if (e.target.closest("[data-no-flip='1']")) return;
+            state.flashFlipped = !state.flashFlipped;
+            persistState();
+            render();
+          });
+        }
+
+        const fcFlip = document.getElementById("fc-flip-btn");
+        if (fcFlip) fcFlip.addEventListener("click", () => { state.flashFlipped = !state.flashFlipped; persistState(); render(); });
+
+        const fcUnflip = document.getElementById("fc-unflip-btn");
+        if (fcUnflip) fcUnflip.addEventListener("click", () => { state.flashFlipped = false; persistState(); render(); });
+
+        const fcNorm = document.getElementById("fc-speak-norm");
+        if (fcNorm) fcNorm.addEventListener("click", () => speakFr(curCard.french, 0.9));
+
+        const fcSlow = document.getElementById("fc-speak-slow");
+        if (fcSlow) fcSlow.addEventListener("click", () => speakFr(curCard.french, 0.5));
+
+        const fcEx = document.getElementById("fc-speak-ex");
+        if (fcEx) fcEx.addEventListener("click", () => speakFr(curCard.exampleFr, 0.9));
+
+        const fcPrev = document.getElementById("fc-prev");
+        if (fcPrev) {
+          fcPrev.addEventListener("click", () => {
+            state.flashIndex = (state.flashIndex - 1 + cards.length) % cards.length;
+            state.flashFlipped = false;
+            persistState();
+            render();
+          });
+        }
+
+        const fcNext = document.getElementById("fc-next");
+        if (fcNext) {
+          fcNext.addEventListener("click", () => {
+            state.flashIndex = (state.flashIndex + 1) % cards.length;
+            state.flashFlipped = false;
+            persistState();
+            render();
+          });
+        }
+
+        document.querySelectorAll("[data-fc-jump]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            state.flashIndex = parseInt(btn.getAttribute("data-fc-jump") || "0", 10) || 0;
+            state.flashListMode = false;
+            state.flashFlipped = false;
+            persistState();
+            render();
+          });
+        });
+
+        // Chunks
+        const phrase = CHUNK_PHRASES[state.chunkIndex] || CHUNK_PHRASES[0];
+        document.querySelectorAll("[data-cp-select]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            state.chunkIndex = parseInt(btn.getAttribute("data-cp-select") || "0", 10) || 0;
+            state.activeChunkTile = null;
+            persistState();
+            render();
+          });
+        });
+
+        const cpSpeed = document.getElementById("chunk-speed-btn");
+        if (cpSpeed) {
+          cpSpeed.addEventListener("click", () => {
+            state.chunkSlow = !state.chunkSlow;
+            persistState();
+            render();
+          });
+        }
+
+        const cpFull = document.getElementById("cp-read-full");
+        if (cpFull) cpFull.addEventListener("click", () => speakFr(phrase.french, 0.9));
+
+        const cpSlow = document.getElementById("cp-read-slow");
+        if (cpSlow) cpSlow.addEventListener("click", () => speakFr(phrase.french, 0.5));
+
+        document.querySelectorAll("[data-cp-chunk]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const idx = parseInt(btn.getAttribute("data-cp-chunk") || "0", 10);
+            const ch = phrase.chunks[idx];
+            if (ch) {
+              state.activeChunkTile = idx;
+              persistState();
+              speakFr(ch.fr, state.chunkSlow ? 0.5 : 0.9);
+              render();
+            }
+          });
+        });
+
+        const cpPrev = document.getElementById("cp-prev");
+        if (cpPrev) {
+          cpPrev.addEventListener("click", () => {
+            state.chunkIndex = (state.chunkIndex - 1 + CHUNK_PHRASES.length) % CHUNK_PHRASES.length;
+            state.activeChunkTile = null;
+            persistState();
+            render();
+          });
+        }
+
+        const cpNext = document.getElementById("cp-next");
+        if (cpNext) {
+          cpNext.addEventListener("click", () => {
+            state.chunkIndex = (state.chunkIndex + 1) % CHUNK_PHRASES.length;
+            state.activeChunkTile = null;
+            persistState();
+            render();
+          });
+        }
+
+        // Practice Lab sub-modes
+        document.querySelectorAll("[data-lab-mode]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            state.labMode = btn.getAttribute("data-lab-mode") || "drill60";
+            persistState();
+            render();
+          });
+        });
+
+        const labToSum = document.getElementById("lab-to-summary");
+        if (labToSum) {
+          labToSum.addEventListener("click", () => {
+            state.activeTab = "summary";
+            persistState();
+            render();
+          });
+        }
+
+        // 60-Q Drill events
+        const rIdx = state.drillRound;
+        const roundIndices = state.drillRounds[rIdx] || [];
+        const qIdx = roundIndices[state.drillPos] ?? 0;
+        const q = DRILL_60_QUESTIONS[qIdx] || DRILL_60_QUESTIONS[0];
+
+        document.querySelectorAll("[data-drill-round]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            state.drillRound = parseInt(btn.getAttribute("data-drill-round") || "0", 10) || 0;
+            state.drillPos = 0;
+            persistState();
+            render();
+          });
+        });
+
+        const reshuffleBtn = document.getElementById("drill-reshuffle-btn");
+        if (reshuffleBtn) {
+          reshuffleBtn.addEventListener("click", () => {
+            const shuffled = shuffleCopy(Array.from({ length: DRILL_60_QUESTIONS.length }, (_, i) => i));
+            state.drillRounds = [shuffled.slice(0, 20), shuffled.slice(20, 40), shuffled.slice(40, 60)];
+            state.drillReviewedRounds = [false, false, false];
+            state.drillAnswers = {};
+            state.drillRound = 0;
+            state.drillPos = 0;
+            persistState();
+            render();
+          });
+        }
+
+        document.querySelectorAll("[data-drill-opt]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const chosen = parseInt(btn.getAttribute("data-drill-opt") || "0", 10);
+            const firstCheck = !Object.prototype.hasOwnProperty.call(state.drillAnswers, q.id);
+            const ok = chosen === q.correct;
+
+            state.drillAnswers[q.id] = chosen;
+            if (firstCheck) {
+              recordStat("drill", ok);
+            }
+
+            if ((state.drillRounds[state.drillRound] || []).every(i => {
+              const itemQ = DRILL_60_QUESTIONS[i];
+              return itemQ && Object.prototype.hasOwnProperty.call(state.drillAnswers, itemQ.id);
+            })) {
+              state.drillReviewedRounds[state.drillRound] = true;
+            }
+
+            if (ok) {
+              removeMissed(`d60-${q.id}`);
+            } else {
+              addMissed({
+                key: `d60-${q.id}`,
+                source: `60-Q Drill (${q.category})`,
+                prompt: q.question,
+                userAnswer: q.options[chosen] || "",
+                correctAnswer: q.options[q.correct] || "",
+                frSentence: q.frSentence,
+                enSentence: q.enSentence,
+                explanation: q.explanation
+              });
+            }
+
+            persistState();
+            if (state.autoAudio) speakFr(q.frSentence, 0.9);
+            render();
+          });
+        });
+
+        const drillNext = document.getElementById("drill-next-btn");
+        if (drillNext) {
+          drillNext.addEventListener("click", () => {
+            if (!Object.prototype.hasOwnProperty.call(state.drillAnswers, q.id)) return;
+            if (state.drillPos < 19) {
+              state.drillPos += 1;
+              persistState();
+              render();
+            } else {
+              state.drillReviewedRounds[state.drillRound] = true;
+              if (state.drillReviewedRounds.every(Boolean)) {
+                const shuffled = shuffleCopy(Array.from({ length: DRILL_60_QUESTIONS.length }, (_, i) => i));
+                state.drillRounds = [shuffled.slice(0, 20), shuffled.slice(20, 40), shuffled.slice(40, 60)];
+                state.drillReviewedRounds = [false, false, false];
+                state.drillAnswers = {};
+                state.drillRound = 0;
+                state.drillPos = 0;
+              }
+              state.activeTab = "summary";
+              persistState();
+              render();
+            }
+          });
+        }
+
+        // Accent Test events
+        const accItem = ACCENT_DRILLS[state.accentPos] || ACCENT_DRILLS[0];
+        document.querySelectorAll("[data-acc-opt]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            if (state.accentChecked) return;
+            state.accentChoice = parseInt(btn.getAttribute("data-acc-opt") || "0", 10);
+            persistState();
+            render();
+          });
+        });
+
+        const accCheck = document.getElementById("acc-check-btn");
+        if (accCheck) {
+          accCheck.addEventListener("click", () => {
+            if (state.accentChoice === null || state.accentChecked) return;
+            const ok = state.accentChoice === accItem.correct;
+            state.accentChecked = true;
+            recordStat("accent", ok);
+
+            if (ok) {
+              removeMissed(`acc-${accItem.id}`);
+            } else {
+              addMissed({
+                key: `acc-${accItem.id}`,
+                source: "Practice Lab — Accent Test",
+                prompt: `${accItem.prompt} (${accItem.meaningCue})`,
+                userAnswer: accItem.options[state.accentChoice] || "",
+                correctAnswer: accItem.options[accItem.correct] || "",
+                frSentence: accItem.frSentence,
+                enSentence: accItem.enSentence,
+                explanation: accItem.explanation
+              });
+            }
+            persistState();
+            if (state.autoAudio) speakFr(accItem.frSentence, 0.9);
+            render();
+          });
+        }
+
+        const accNext = document.getElementById("acc-next-btn");
+        if (accNext) {
+          accNext.addEventListener("click", () => {
+            if (!state.accentChecked) return;
+            if (state.accentPos < ACCENT_DRILLS.length - 1) {
+              state.accentPos += 1;
+              state.accentChoice = null;
+              state.accentChecked = false;
+              persistState();
+              render();
+            } else {
+              state.accentPos = 0;
+              state.accentChoice = null;
+              state.accentChecked = false;
+              state.activeTab = "summary";
+              persistState();
+              render();
+            }
+          });
+        }
+
+        // Hint-Free Spelling Trainer events
+        const spItem = SPELLING_DRILLS[state.spellPos] || SPELLING_DRILLS[0];
+        const spInput = document.getElementById("spell-input");
+        if (spInput) {
+          spInput.addEventListener("input", (e) => {
+            state.spellText = e.target.value;
+          });
+          spInput.addEventListener("keydown", (e) => {
+            if (e.key === "Enter") {
+              e.preventDefault();
+              runSpellCheck();
+            }
+          });
+        }
+
+        document.querySelectorAll("[data-acc-key]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const ch = btn.getAttribute("data-acc-key") || "";
+            const inp = document.getElementById("spell-input");
+            if (inp) {
+              const start = inp.selectionStart ?? state.spellText.length;
+              const end = inp.selectionEnd ?? state.spellText.length;
+              state.spellText = state.spellText.slice(0, start) + ch + state.spellText.slice(end);
+              render();
+              const nextInp = document.getElementById("spell-input");
+              if (nextInp) {
+                nextInp.focus();
+                nextInp.setSelectionRange(start + ch.length, start + ch.length);
+              }
+            } else {
+              state.spellText += ch;
+              render();
+            }
+          });
+        });
+
+        const spListen = document.getElementById("spell-listen-btn");
+        if (spListen) spListen.addEventListener("click", () => speakFr(spItem.french, 0.9));
+
+        const spSlow = document.getElementById("spell-slow-btn");
+        if (spSlow) spSlow.addEventListener("click", () => speakFr(spItem.french, 0.5));
+
+        function runSpellCheck() {
+          const already = state.spellChecked;
+          const typed = state.spellText.trim();
+          const ok = typed.toLowerCase() === spItem.french.trim().toLowerCase();
+          state.spellChecked = true;
+          if (!already) recordStat("spell", ok);
+
+          if (ok) {
+            removeMissed(`sp-${spItem.id}`);
+          } else {
+            addMissed({
+              key: `sp-${spItem.id}`,
+              source: "Practice Lab — Spelling Trainer",
+              prompt: `Type in French: "${spItem.english}" (future tense)`,
+              userAnswer: typed || "(blank)",
+              correctAnswer: spItem.french,
+              frSentence: spItem.french,
+              enSentence: spItem.english,
+              explanation: `Correct spelling & accents: **${spItem.french}**.`
+            });
+          }
+          persistState();
+          if (state.autoAudio) speakFr(spItem.french, 0.9);
+          render();
+        }
+
+        const spCheck = document.getElementById("spell-check-btn");
+        if (spCheck) spCheck.addEventListener("click", runSpellCheck);
+
+        const spNext = document.getElementById("spell-next-btn");
+        if (spNext) {
+          spNext.addEventListener("click", () => {
+            if (!state.spellChecked) return;
+            if (state.spellPos < SPELLING_DRILLS.length - 1) {
+              state.spellPos += 1;
+              state.spellText = "";
+              state.spellChecked = false;
+              persistState();
+              render();
+            } else {
+              state.spellPos = 0;
+              state.spellText = "";
+              state.spellChecked = false;
+              state.activeTab = "summary";
+              persistState();
+              render();
+            }
+          });
+        }
+
+        // Word Rearrange events
+        const rrItem = REARRANGE_DRILLS[state.rearrangePos] || REARRANGE_DRILLS[0];
+        document.querySelectorAll("[data-rr-add]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            if (state.rearrangeChecked !== null) return;
+            const idx = parseInt(btn.getAttribute("data-rr-add") || "0", 10);
+            const tile = state.rearrangePool[idx];
+            if (!tile) return;
+            state.rearrangePool.splice(idx, 1);
+            state.rearrangePicked.push(tile);
+            persistState();
+            render();
+          });
+        });
+
+        document.querySelectorAll("[data-rr-remove]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            if (state.rearrangeChecked !== null) return;
+            const idx = parseInt(btn.getAttribute("data-rr-remove") || "0", 10);
+            const tile = state.rearrangePicked[idx];
+            if (!tile) return;
+            state.rearrangePicked.splice(idx, 1);
+            state.rearrangePool.push(tile);
+            persistState();
+            render();
+          });
+        });
+
+        const rrCheck = document.getElementById("rr-check-btn");
+        if (rrCheck) {
+          rrCheck.addEventListener("click", () => {
+            const already = state.rearrangeChecked !== null;
+            const built = state.rearrangePicked.map(t => t.word).join(" ");
+            const expected = rrItem.target.join(" ");
+            const ok = built === expected;
+            state.rearrangeChecked = ok;
+            if (!already) recordStat("rearrange", ok);
+
+            if (ok) {
+              removeMissed(`rr-${rrItem.id}`);
+            } else {
+              addMissed({
+                key: `rr-${rrItem.id}`,
+                source: "Practice Lab — Word Rearrange",
+                prompt: `Arrange in French: "${rrItem.english}" (future tense)`,
+                userAnswer: built || "(empty)",
+                correctAnswer: expected,
+                frSentence: expected,
+                enSentence: rrItem.english,
+                explanation: `Target order: **${expected}**.`
+              });
+            }
+            persistState();
+            if (state.autoAudio) speakFr(expected, 0.9);
+            render();
+          });
+        }
+
+        const rrReset = document.getElementById("rr-reset-btn");
+        if (rrReset) {
+          rrReset.addEventListener("click", () => {
+            setupRearrangeTiles(state, state.rearrangePos);
+            persistState();
+            render();
+          });
+        }
+
+        const rrNext = document.getElementById("rr-next-btn");
+        if (rrNext) {
+          rrNext.addEventListener("click", () => {
+            if (state.rearrangeChecked === null) return;
+            if (state.rearrangePos < REARRANGE_DRILLS.length - 1) {
+              setupRearrangeTiles(state, state.rearrangePos + 1);
+              persistState();
+              render();
+            } else {
+              setupRearrangeTiles(state, 0);
+              state.activeTab = "summary";
+              persistState();
+              render();
+            }
+          });
+        }
+
+        // Missed Review events
+        document.querySelectorAll("[data-missed-done]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            removeMissed(btn.getAttribute("data-missed-done") || "");
+            persistState();
+            render();
+          });
+        });
+
+        const clearMissedBtn = document.getElementById("missed-clear-btn");
+        if (clearMissedBtn) {
+          clearMissedBtn.addEventListener("click", () => {
+            state.missed = {};
+            persistState();
+            render();
+          });
+        }
+
+        // Parent Summary events (single Share Summary button using native Share Sheet + clipboard fallback)
+        const sumShare = document.getElementById("sum-share-btn");
+        const sumMsg = document.getElementById("sum-share-msg");
+        const reportText = buildSummaryReportText();
+
+        function copySummary() {
+          try {
+            const ta = document.createElement("textarea");
+            ta.value = reportText;
+            ta.setAttribute("readonly", "");
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand("copy");
+            document.body.removeChild(ta);
+            return true;
+          } catch (e) {
+            return false;
+          }
+        }
+
+        if (sumShare) {
+          sumShare.addEventListener("click", async () => {
+            try {
+              if (navigator && typeof navigator.share === "function") {
+                await navigator.share({
+                  title: "Hugo's French Studio — Le Futur Simple Summary",
+                  text: reportText
+                });
+                if (sumMsg) sumMsg.textContent = "✓ Shared via system share sheet.";
+                return;
+              }
+            } catch (err) {
+              if (err && err.name === "AbortError") {
+                if (sumMsg) sumMsg.textContent = "Share cancelled.";
+                return;
+              }
+            }
+            copySummary();
+            if (sumMsg) {
+              sumMsg.textContent = "✓ Summary copied to clipboard (Share Sheet not available in this desktop browser).";
+            }
+          });
+        }
+
+        const sumReset = document.getElementById("sum-reset-btn");
+        if (sumReset) {
+          sumReset.addEventListener("click", () => {
+            state.stats = {
+              drillChecked: 0,
+              drillCorrect: 0,
+              accentChecked: 0,
+              accentCorrect: 0,
+              spellChecked: 0,
+              spellCorrect: 0,
+              rearrangeChecked: 0,
+              rearrangeCorrect: 0
+            };
+            state.drillAnswers = {};
+            state.drillReviewedRounds = [false, false, false];
+            state.drillPos = 0;
+            persistState();
+            render();
+          });
+        }
+
+        const sumGoMissed = document.getElementById("sum-go-missed");
+        if (sumGoMissed) {
+          sumGoMissed.addEventListener("click", () => {
+            state.activeTab = "missed";
+            persistState();
+            render();
+          });
+        }
+      }
+
+      function render() {
+        refreshBadges();
+        const root = document.getElementById("app-root");
+        if (!root) return;
+
+        try {
+          if (state.activeTab === "flashcards") {
+            root.innerHTML = renderFlashcards();
+          } else if (state.activeTab === "chunks") {
+            root.innerHTML = renderChunks();
+          } else if (state.activeTab === "conjugation") {
+            root.innerHTML = renderConjugation();
+          } else if (state.activeTab === "lab") {
+            root.innerHTML = renderPracticeLab();
+          } else if (state.activeTab === "missed") {
+            root.innerHTML = renderMissedReview();
+          } else if (state.activeTab === "summary") {
+            root.innerHTML = renderParentSummary();
+          } else {
+            state.activeTab = "flashcards";
+            root.innerHTML = renderFlashcards();
+          }
+          bindViewEvents();
+        } catch (err) {
+          console.error("Render error:", err);
+          root.innerHTML = `
+            <div class="error-banner">
+              <strong>Render Error:</strong> ${esc(err && err.message ? err.message : String(err))}
+            </div>
+          `;
+        }
+      }
+
+      document.addEventListener("DOMContentLoaded", () => {
+        try {
+          document.querySelectorAll(".nav-tab").forEach(btn => {
+            btn.addEventListener("click", () => {
+              const target = btn.getAttribute("data-tab");
+              if (target && target !== state.activeTab) {
+                try {
+                  if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+                } catch (e) {}
+                state.activeTab = target;
+                persistState();
+                render();
+              }
+            });
+          });
+
+          const autoBtn = document.getElementById("header-auto-audio-btn");
+          if (autoBtn) {
+            autoBtn.addEventListener("click", () => {
+              state.autoAudio = !state.autoAudio;
+              persistState();
+              render();
+            });
+          }
+
+          render();
+        } catch (err) {
+          const root = document.getElementById("app-root");
+          if (root) {
+            root.innerHTML = `<div class="error-banner">Startup Error: ${esc(err && err.message ? err.message : String(err))}</div>`;
+          }
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
