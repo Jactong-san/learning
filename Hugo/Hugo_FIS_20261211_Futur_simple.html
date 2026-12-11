@@ -249,6 +249,51 @@
       color: var(--ink-muted);
     }
 
+    .voice-picker-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2px 6px;
+      flex-shrink: 0;
+    }
+
+    .voice-select {
+      border: none;
+      background: transparent;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 2px;
+      max-width: 122px;
+      cursor: pointer;
+      outline: none;
+    }
+
+    @media (min-width: 640px) {
+      .voice-select {
+        max-width: 165px;
+      }
+    }
+
+    .voice-test-btn {
+      border: none;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-radius: 6px;
+      padding: 2px 6px;
+      font-size: 10.5px;
+      font-weight: 800;
+      line-height: 1.3;
+    }
+
+    .voice-test-btn:hover {
+      background: #dfe5ff;
+    }
+
     /* Main & Cards */
     .main-container {
       max-width: 1120px;
@@ -738,6 +783,12 @@
         >
           🏠 Directory
         </a>
+        <div class="voice-picker-wrap" title="Choose French Voice">
+          <select id="header-voice-select" class="voice-select" aria-label="Choose French voice">
+            <option value="">🎙️ FR Voice</option>
+          </select>
+          <button type="button" id="header-voice-test-btn" class="voice-test-btn" title="Test selected voice">▶</button>
+        </div>
         <button type="button" id="header-auto-audio-btn" class="auto-audio-pill is-on" title="Toggle French Auto-Audio">
           🔊 Auto ON
         </button>
@@ -773,6 +824,33 @@
   <script>
     (function () {
       "use strict";
+
+      /* =====================================================================
+         SAFE STORAGE HELPER (PREVENTS SANDBOXED IFRAME SECURITY ERRORS)
+         ===================================================================== */
+      const memoryStorage = {};
+
+      function safeGetItem(key) {
+        try {
+          if (typeof window !== "undefined" && window.localStorage) {
+            return window.localStorage.getItem(key);
+          }
+        } catch (e) {
+          // Sandboxed iframe fallback
+        }
+        return Object.prototype.hasOwnProperty.call(memoryStorage, key) ? memoryStorage[key] : null;
+      }
+
+      function safeSetItem(key, val) {
+        memoryStorage[key] = val;
+        try {
+          if (typeof window !== "undefined" && window.localStorage) {
+            window.localStorage.setItem(key, val);
+          }
+        } catch (e) {
+          // Sandboxed iframe fallback
+        }
+      }
 
       /* =====================================================================
          WORKSHEET DATA ARRAYS — LE FUTUR SIMPLE (HUGO)
@@ -1176,90 +1254,7 @@
         }
       ];
 
-      const CONJUGATION_CARDS = [
-        {
-          title: "Futur Simple Endings (All Verbs)",
-          subtitle: "Add directly to the futur stem (-ai, -as, -a, -ons, -ez, -ont)",
-          note: "Notice the endings come from 'avoir' in the present tense: j'ai, tu as, il a, nous avons, vous avez, ils ont.",
-          rows: [
-            { who: "je / j'", fr: "je mangerai", en: "-ai (I will eat)" },
-            { who: "tu", fr: "tu finiras", en: "-as (you will finish)" },
-            { who: "il / elle / on", fr: "il jouera / elle choisira", en: "-a (he/she will play/choose)" },
-            { who: "nous", fr: "nous regarderons", en: "-ons (we will watch)" },
-            { who: "vous", fr: "vous écouterez", en: "-ez (you pl. will listen)" },
-            { who: "ils / elles", fr: "ils vendront", en: "-ont (they will sell)" }
-          ]
-        },
-        {
-          title: "-ER Verbs: Manger, Jouer, Regarder, Écouter",
-          subtitle: "Stem = Full Infinitive (keep the '-er')",
-          note: "Never drop the '-er' in le futur simple! Write 'je mangerai', 'il jouera', 'nous regarderons', 'vous écouterez'.",
-          rows: [
-            { who: "manger (je)", fr: "je mangerai", en: "I will eat" },
-            { who: "jouer (il)", fr: "il jouera", en: "he will play" },
-            { who: "regarder (nous)", fr: "nous regarderons", en: "we will watch" },
-            { who: "écouter (vous)", fr: "vous écouterez", en: "you (pl.) will listen" },
-            { who: "jouer (ils)", fr: "ils joueront", en: "they will play" },
-            { who: "manger (tu)", fr: "tu mangeras", en: "you will eat" }
-          ]
-        },
-        {
-          title: "-IR Verbs: Finir & Choisir",
-          subtitle: "Stem = Full Infinitive (keep the '-ir')",
-          note: "Regular -IR verbs keep the whole infinitive: 'tu finiras' (not finira), 'elle choisira'.",
-          rows: [
-            { who: "finir (je)", fr: "je finirai", en: "I will finish" },
-            { who: "finir (tu)", fr: "tu finiras", en: "you will finish" },
-            { who: "finir (nous)", fr: "nous finirons", en: "we will finish" },
-            { who: "choisir (elle)", fr: "elle choisira", en: "she will choose" },
-            { who: "choisir (vous)", fr: "vous choisirez", en: "you (pl.) will choose" },
-            { who: "choisir (ils)", fr: "ils choisiront", en: "they will choose" }
-          ]
-        },
-        {
-          title: "-RE Verbs: Prendre & Vendre (Trap!)",
-          subtitle: "Drop the final '-e' before adding futur endings",
-          note: "'Prendre' → 'prendr-' (nous prendrons); 'Vendre' → 'vendr-' (ils vendront). Never keep the silent '-e'!",
-          rows: [
-            { who: "prendre (je)", fr: "je prendrai", en: "I will take" },
-            { who: "prendre (nous)", fr: "nous prendrons", en: "we will take" },
-            { who: "prendre (vous)", fr: "vous prendrez", en: "you (pl.) will take" },
-            { who: "vendre (il)", fr: "il vendra", en: "he will sell" },
-            { who: "vendre (nous)", fr: "nous vendrons", en: "we will sell" },
-            { who: "vendre (ils)", fr: "ils vendront", en: "they will sell" }
-          ]
-        },
-        {
-          title: "Prepositions & Places on the Worksheet",
-          subtitle: "à la + feminine | à l' + vowel | au (à + le) + masculine",
-          note: "Memorize: 'à la récréation', 'à la bibliothèque', 'à l'école', and 'au marché'.",
-          rows: [
-            { who: "at break time", fr: "à la récréation", en: "à la + f. noun" },
-            { who: "at the library", fr: "à la bibliothèque", en: "à la + f. noun" },
-            { who: "to / at school", fr: "à l'école", en: "à l' + vowel" },
-            { who: "at the market", fr: "au marché", en: "à + le = au" },
-            { who: "play football", fr: "jouer au football", en: "jouer au + sport" },
-            { who: "in your bedroom", fr: "dans votre chambre", en: "dans + room" }
-          ]
-        },
-        {
-          title: "Possessives & Agreement Traps",
-          subtitle: "ses amis, leurs vieux jouets, de la musique",
-          note: "'Leurs' agrees in number with 'vieux jouets' (plural). 'Vieux' stays 'vieux' in masc. sg. and masc. pl.",
-          rows: [
-            { who: "your homework", fr: "tes devoirs", en: "plural possessive 'tes'" },
-            { who: "his friends", fr: "ses amis", en: "plural possessive 'ses'" },
-            { who: "their old toys", fr: "leurs vieux jouets", en: "plural 'leurs' + 'vieux'" },
-            { who: "listen to music", fr: "écouter de la musique", en: "partitive 'de la'" },
-            { who: "before dinner", fr: "avant le dîner", en: "preposition 'avant'" },
-            { who: "to go to school", fr: "pour aller à l'école", en: "'pour' + infinitive" }
-          ]
-        }
-      ];
-
-      /* 60 Unique Questions for Hugo's 60-Q Drill (20 x 3 Rounds)
-         - Zero meta-questions referencing worksheet numbers
-         - Small grey (future tense) tag on English translation prompts */
+      /* 60 Unique Questions for Hugo's 60-Q Drill (20 x 3 Rounds) */
       const DRILL_60_QUESTIONS = [
         {
           id: 1,
@@ -2007,7 +2002,7 @@
         }
       ];
 
-      /* Spoiler-Free Accent Test (uses blank _____ + English meaning cue, never leaks accented target word) */
+      /* Spoiler-Free Accent Test (uses blank _____ + English meaning cue) */
       const ACCENT_DRILLS = [
         {
           id: "ad-1",
@@ -2151,44 +2146,39 @@
          STATE & PERSISTENCE
          ===================================================================== */
 
-      const STORAGE_KEY = "hugos_french_futur_simple_v1";
+      const STORAGE_KEY = "hugos_french_futur_simple_v2";
 
       function makeDefaultState() {
         const allIdx = Array.from({ length: DRILL_60_QUESTIONS.length }, (_, i) => i);
         const s = {
           activeTab: "flashcards",
           autoAudio: true,
-          // Flashcards
+          voiceMode: "recommended",
+          selectedVoiceURI: "",
+          rate: 0.94,
           flashIndex: 0,
           flashFlipped: false,
           flashListMode: false,
           flashFilter: "all",
-          // Chunks
           chunkIndex: 0,
           chunkSlow: false,
           activeChunkTile: null,
-          // Practice Lab sub-mode: 'drill60' | 'accent' | 'spelling' | 'rearrange'
           labMode: "drill60",
-          // 60-Q Drill (20 x 3 rounds)
           drillRound: 0,
           drillPos: 0,
           drillRounds: [allIdx.slice(0, 20), allIdx.slice(20, 40), allIdx.slice(40, 60)],
           drillReviewedRounds: [false, false, false],
-          drillAnswers: {}, // { [qId]: chosenIndex }
-          // Accent Test
+          drillAnswers: {},
           accentPos: 0,
           accentChoice: null,
           accentChecked: false,
-          // Spelling Trainer
           spellPos: 0,
           spellText: "",
           spellChecked: false,
-          // Word Rearrange
           rearrangePos: 0,
           rearrangePool: [],
           rearrangePicked: [],
           rearrangeChecked: null,
-          // Stats for Parent Summary
           stats: {
             drillChecked: 0,
             drillCorrect: 0,
@@ -2199,7 +2189,6 @@
             rearrangeChecked: 0,
             rearrangeCorrect: 0
           },
-          // Missed items map
           missed: {}
         };
         setupRearrangeTiles(s, 0);
@@ -2229,7 +2218,7 @@
 
       function loadSavedState() {
         try {
-          const raw = localStorage.getItem(STORAGE_KEY);
+          const raw = safeGetItem(STORAGE_KEY);
           if (!raw) return makeDefaultState();
           const parsed = JSON.parse(raw);
           const base = makeDefaultState();
@@ -2251,7 +2240,6 @@
           }
           return merged;
         } catch (err) {
-          console.warn("State load fallback:", err);
           return makeDefaultState();
         }
       }
@@ -2260,65 +2248,210 @@
 
       function persistState() {
         try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-        } catch (err) {
-          console.warn("State save warning:", err);
-        }
+          safeSetItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (err) {}
         refreshBadges();
       }
 
       /* =====================================================================
-         FRENCH SPEECH SYNTHESIS (fr-FR)
+         FRENCH TTS ENGINE (Warm, natural voice priority + selectable voice)
          ===================================================================== */
 
       let voicesCache = [];
+      let autoPlayTimer = null;
+
+      function getFrenchVoices() {
+        try {
+          if (typeof window === "undefined" || !("speechSynthesis" in window) || !window.speechSynthesis || !window.speechSynthesis.getVoices) {
+            return [];
+          }
+          const all = window.speechSynthesis.getVoices() || [];
+          return all.filter((v) => v && v.lang && v.lang.toLowerCase().startsWith("fr"));
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function pickBestFrenchVoice(voices) {
+        const list = Array.isArray(voices) ? voices : getFrenchVoices();
+        if (!list.length) return null;
+
+        if (state.selectedVoiceURI) {
+          const manual = list.find((v) => v.voiceURI === state.selectedVoiceURI);
+          if (manual) return manual;
+        }
+
+        const isRoboticCompact = (v) =>
+          /(compact|espeak|festival|eloquence|reed|shelley|sandy|grandma|grandpa|albert|bad news|bahh|bells|boing|bubbles|cellos|deranged|good news|hysterical|junior|kathy|organ|superstar|trinoids|whisper|wobble|zarvox)/i.test(v.name || "");
+
+        const preferredNames = [
+          "thomas", "audrey", "amelie", "amélie", "aurélie", "aurelie",
+          "google français", "google francais", "google fr",
+          "microsoft denise", "microsoft henri", "microsoft eloise", "microsoft remy"
+        ];
+
+        const frFrance = list.filter((v) => {
+          const l = (v.lang || "").toLowerCase();
+          return l === "fr-fr" || l.replace("_", "-") === "fr-fr";
+        });
+        const otherFr = list.filter((v) => !frFrance.includes(v));
+        const pool = [...frFrance, ...otherFr];
+
+        if (state.voiceMode === "google") {
+          const gMatch =
+            pool.find((v) => /google/i.test(v.name || "") && !isRoboticCompact(v)) ||
+            pool.find((v) => /google/i.test(v.name || ""));
+          if (gMatch) return gMatch;
+        } else if (state.voiceMode === "system") {
+          const sMatch =
+            pool.find((v) => !/google/i.test(v.name || "") && !isRoboticCompact(v)) ||
+            pool.find((v) => !/google/i.test(v.name || ""));
+          if (sMatch) return sMatch;
+        }
+
+        for (const name of preferredNames) {
+          const match = pool.find((v) => (v.name || "").toLowerCase().includes(name) && !isRoboticCompact(v));
+          if (match) return match;
+        }
+
+        const naturalMatch = pool.find((v) => !isRoboticCompact(v) && /(enhanced|premium|natural|neural)/i.test(v.name || ""));
+        if (naturalMatch) return naturalMatch;
+
+        const nonCompact = pool.find((v) => !isRoboticCompact(v));
+        return nonCompact || pool[0] || null;
+      }
+
+      function populateVoiceSelector() {
+        const sel = document.getElementById("header-voice-select");
+        if (!sel) return;
+        const frVoices = getFrenchVoices();
+        if (!frVoices.length) {
+          sel.innerHTML = `<option value="">🎙️ FR Voice</option>`;
+          return;
+        }
+
+        const best = pickBestFrenchVoice(frVoices);
+        if (!state.selectedVoiceURI && best) {
+          state.selectedVoiceURI = best.voiceURI;
+        }
+
+        sel.innerHTML = frVoices
+          .map((v) => {
+            const cleanName = (v.name || "French Voice")
+              .replace(/Microsoft |Google |Apple /gi, "")
+              .replace(/\s*\(France\)|\s*\(Canada\)/gi, "")
+              .trim()
+              .slice(0, 18);
+            const isSel = best && v.voiceURI === best.voiceURI ? "selected" : "";
+            return `<option value="${esc(v.voiceURI)}" ${isSel}>🎙️ ${esc(cleanName)}</option>`;
+          })
+          .join("");
+      }
 
       function loadFrenchVoices() {
         try {
-          if ("speechSynthesis" in window) {
+          if (typeof window !== "undefined" && "speechSynthesis" in window && window.speechSynthesis && window.speechSynthesis.getVoices) {
             voicesCache = window.speechSynthesis.getVoices() || [];
           }
         } catch (e) {
           voicesCache = [];
         }
+        populateVoiceSelector();
       }
 
-      if ("speechSynthesis" in window) {
-        loadFrenchVoices();
-        window.speechSynthesis.onvoiceschanged = loadFrenchVoices;
+      try {
+        if (typeof window !== "undefined" && "speechSynthesis" in window && window.speechSynthesis) {
+          loadFrenchVoices();
+          window.speechSynthesis.onvoiceschanged = loadFrenchVoices;
+        }
+      } catch (e) {}
+
+      function sanitizeFrenchSpeech(rawText) {
+        if (!rawText) return "";
+        return String(rawText)
+          .replace(/\/[^/]+\//g, " ")
+          .replace(/[（(][A-Za-zÀ-ÿ0-9·\s\-'’.,:/]+?[）)]/g, "")
+          .replace(/→/g, ", ")
+          .replace(/\s{2,}/g, " ")
+          .trim();
       }
 
-      function pickFrVoice() {
-        if (!voicesCache.length) loadFrenchVoices();
-        if (!voicesCache.length) return null;
-        return (
-          voicesCache.find(v => v.lang && v.lang.toLowerCase() === "fr-fr") ||
-          voicesCache.find(v => v.lang && v.lang.toLowerCase().startsWith("fr-fr")) ||
-          voicesCache.find(v => v.lang && v.lang.toLowerCase().startsWith("fr")) ||
-          null
-        );
+      function speakFrench(rawText, rateOrOpts, onEndCallback) {
+        const opts = typeof rateOrOpts === "object" && rateOrOpts !== null
+          ? rateOrOpts
+          : { rate: typeof rateOrOpts === "number" ? rateOrOpts : 0.9 };
+        const cb = typeof rateOrOpts === "function" ? rateOrOpts : onEndCallback;
+
+        const text = sanitizeFrenchSpeech(rawText);
+        if (!text) {
+          if (typeof cb === "function") cb();
+          return;
+        }
+
+        if (autoPlayTimer) {
+          clearTimeout(autoPlayTimer);
+          autoPlayTimer = null;
+        }
+
+        if (typeof window === "undefined" || !("speechSynthesis" in window) || !window.speechSynthesis) {
+          setTtsStatus("Speech not supported in browser");
+          if (typeof cb === "function") cb();
+          return;
+        }
+
+        let finished = false;
+        const finishOnce = () => {
+          if (finished) return;
+          finished = true;
+          if (typeof cb === "function") cb();
+        };
+
+        const timeoutMs = Math.max(5000, Math.min(18000, text.length * 260 + 2500));
+        const safetyTimer = setTimeout(finishOnce, timeoutMs);
+
+        try {
+          if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
+            window.speechSynthesis.cancel();
+          }
+
+          const utter = new SpeechSynthesisUtterance(text);
+          const voices = getFrenchVoices();
+          const voice = pickBestFrenchVoice(voices.length ? voices : voicesCache);
+          if (voice) {
+            utter.voice = voice;
+            utter.lang = voice.lang || "fr-FR";
+          } else {
+            utter.lang = "fr-FR";
+          }
+
+          const baseRate = typeof opts.rate === "number"
+            ? opts.rate
+            : (typeof state.rate === "number" ? state.rate : 0.94) * (opts.rateScale || 0.96);
+          utter.rate = Math.max(0.45, Math.min(1.5, baseRate));
+          utter.pitch = typeof opts.pitch === "number" ? opts.pitch : 1.02;
+          utter.volume = 1.0;
+
+          utter.onend = () => {
+            clearTimeout(safetyTimer);
+            finishOnce();
+          };
+          utter.onerror = () => {
+            clearTimeout(safetyTimer);
+            finishOnce();
+          };
+
+          window.speechSynthesis.speak(utter);
+          const vLabel = voice ? voice.name : "fr-FR default";
+          setTtsStatus(`🎙️ ${vLabel} (${utter.rate.toFixed(2)}x)`);
+        } catch (err) {
+          clearTimeout(safetyTimer);
+          setTtsStatus("fr-FR Audio Ready");
+          finishOnce();
+        }
       }
 
       function speakFr(text, rate) {
-        if (!text || !text.trim()) return;
-        try {
-          if (!("speechSynthesis" in window)) {
-            setTtsStatus("Speech not supported in browser");
-            return;
-          }
-          window.speechSynthesis.cancel();
-          const cleanText = text.replace(/→/g, ",");
-          const utter = new SpeechSynthesisUtterance(cleanText.trim());
-          utter.lang = "fr-FR";
-          utter.rate = typeof rate === "number" ? rate : 0.9;
-          utter.pitch = 1.0;
-          const voice = pickFrVoice();
-          if (voice) utter.voice = voice;
-          window.speechSynthesis.speak(utter);
-          setTtsStatus(`Speaking fr-FR (${utter.rate}x)`);
-        } catch (err) {
-          console.warn("TTS error:", err);
-        }
+        speakFrench(text, { rate: typeof rate === "number" ? rate : 0.9 });
       }
 
       function setTtsStatus(msg) {
@@ -2384,6 +2517,7 @@
           autoBtn.className = `auto-audio-pill ${state.autoAudio ? "is-on" : "is-off"}`;
           autoBtn.textContent = state.autoAudio ? "🔊 Auto ON" : "🔇 Auto OFF";
         }
+        populateVoiceSelector();
         document.querySelectorAll(".nav-tab").forEach(btn => {
           const isAct = btn.getAttribute("data-tab") === state.activeTab;
           btn.classList.toggle("is-active", isAct);
@@ -2598,7 +2732,6 @@
 
         return `
           <section class="conj-stack">
-            <!-- Card 1: Futur Simple Endings & Key Rules -->
             <article class="card" style="display:flex;flex-direction:column;gap:14px;">
               <div>
                 <h2 style="margin:0;font-size:18px;font-weight:800;">Futur Simple Endings &amp; Key Rules</h2>
@@ -2622,7 +2755,6 @@
               </div>
             </article>
 
-            <!-- Cards 2, 3, 4: Spacious Single-Column Vertical Conjugation Matrices -->
             ${CONJUGATION_MATRICES.map(group => `
               <article class="card" style="display:flex;flex-direction:column;gap:14px;">
                 <div style="display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:8px;">
@@ -2681,7 +2813,6 @@
               </article>
             `).join("")}
 
-            <!-- Card 5: Worksheet Prepositions & Time Expressions -->
             <article class="card" style="display:flex;flex-direction:column;gap:12px;">
               <div>
                 <h3 style="margin:0;font-size:17px;font-weight:800;">Worksheet Prepositions &amp; Time Expressions</h3>
@@ -3204,7 +3335,6 @@
          ===================================================================== */
 
       function bindViewEvents() {
-        // Generic French audio buttons
         document.querySelectorAll("[data-speak-txt]").forEach(btn => {
           btn.addEventListener("click", (e) => {
             e.stopPropagation();
@@ -3214,7 +3344,6 @@
           });
         });
 
-        // Flashcards
         const cards = getFilteredFlashcards();
         const curCard = cards[state.flashIndex] || VOCAB_DATA[0];
 
@@ -3292,7 +3421,6 @@
           });
         });
 
-        // Chunks
         const phrase = CHUNK_PHRASES[state.chunkIndex] || CHUNK_PHRASES[0];
         document.querySelectorAll("[data-cp-select]").forEach(btn => {
           btn.addEventListener("click", () => {
@@ -3351,7 +3479,6 @@
           });
         }
 
-        // Practice Lab sub-modes
         document.querySelectorAll("[data-lab-mode]").forEach(btn => {
           btn.addEventListener("click", () => {
             state.labMode = btn.getAttribute("data-lab-mode") || "drill60";
@@ -3369,7 +3496,6 @@
           });
         }
 
-        // 60-Q Drill events
         const rIdx = state.drillRound;
         const roundIndices = state.drillRounds[rIdx] || [];
         const qIdx = roundIndices[state.drillPos] ?? 0;
@@ -3462,7 +3588,6 @@
           });
         }
 
-        // Accent Test events
         const accItem = ACCENT_DRILLS[state.accentPos] || ACCENT_DRILLS[0];
         document.querySelectorAll("[data-acc-opt]").forEach(btn => {
           btn.addEventListener("click", () => {
@@ -3522,7 +3647,6 @@
           });
         }
 
-        // Hint-Free Spelling Trainer events
         const spItem = SPELLING_DRILLS[state.spellPos] || SPELLING_DRILLS[0];
         const spInput = document.getElementById("spell-input");
         if (spInput) {
@@ -3614,7 +3738,6 @@
           });
         }
 
-        // Word Rearrange events
         const rrItem = REARRANGE_DRILLS[state.rearrangePos] || REARRANGE_DRILLS[0];
         document.querySelectorAll("[data-rr-add]").forEach(btn => {
           btn.addEventListener("click", () => {
@@ -3698,7 +3821,6 @@
           });
         }
 
-        // Missed Review events
         document.querySelectorAll("[data-missed-done]").forEach(btn => {
           btn.addEventListener("click", () => {
             removeMissed(btn.getAttribute("data-missed-done") || "");
@@ -3716,7 +3838,6 @@
           });
         }
 
-        // Parent Summary events (single Share Summary button using native Share Sheet + clipboard fallback)
         const sumShare = document.getElementById("sum-share-btn");
         const sumMsg = document.getElementById("sum-share-msg");
         const reportText = buildSummaryReportText();
@@ -3817,7 +3938,6 @@
           }
           bindViewEvents();
         } catch (err) {
-          console.error("Render error:", err);
           root.innerHTML = `
             <div class="error-banner">
               <strong>Render Error:</strong> ${esc(err && err.message ? err.message : String(err))}
@@ -3826,14 +3946,16 @@
         }
       }
 
-      document.addEventListener("DOMContentLoaded", () => {
+      function initApp() {
         try {
           document.querySelectorAll(".nav-tab").forEach(btn => {
             btn.addEventListener("click", () => {
               const target = btn.getAttribute("data-tab");
               if (target && target !== state.activeTab) {
                 try {
-                  if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+                  if (typeof window !== "undefined" && "speechSynthesis" in window && window.speechSynthesis) {
+                    window.speechSynthesis.cancel();
+                  }
                 } catch (e) {}
                 state.activeTab = target;
                 persistState();
@@ -3851,6 +3973,23 @@
             });
           }
 
+          const voiceSel = document.getElementById("header-voice-select");
+          if (voiceSel) {
+            populateVoiceSelector();
+            voiceSel.addEventListener("change", (e) => {
+              state.selectedVoiceURI = e.target.value || "";
+              persistState();
+              speakFrench("Bonjour Hugo ! Je mangerai une pomme à la récréation.", { rate: 0.92 });
+            });
+          }
+
+          const voiceTestBtn = document.getElementById("header-voice-test-btn");
+          if (voiceTestBtn) {
+            voiceTestBtn.addEventListener("click", () => {
+              speakFrench("Bonjour Hugo ! Nous prendrons le bus pour aller à l'école demain.", { rate: 0.92 });
+            });
+          }
+
           render();
         } catch (err) {
           const root = document.getElementById("app-root");
@@ -3858,7 +3997,13 @@
             root.innerHTML = `<div class="error-banner">Startup Error: ${esc(err && err.message ? err.message : String(err))}</div>`;
           }
         }
-      });
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initApp);
+      } else {
+        initApp();
+      }
     })();
   </script>
 </body>
