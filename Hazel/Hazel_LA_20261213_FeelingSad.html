@@ -294,8 +294,8 @@
     .quiz-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: 20px; }
     .quiz-meta { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; font-size: 13px; color: var(--ink-muted); margin-bottom: 12px; }
     .quiz-q { font-size: 21px; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
-    .quiz-q-pinyin { font-size: 14.5px; color: #b45309; font-weight: 600; margin-bottom: 12px; display: none; }
-    .quiz-q-pinyin.visible { display: block; }
+    .quiz-q-en { font-size: 15px; color: #0369a1; background: #f0f9ff; padding: 8px 12px; border-radius: 10px; border-left: 4px solid var(--accent); font-weight: 600; margin-bottom: 12px; display: none; }
+    .quiz-q-en.visible { display: block; }
 
     .quiz-options { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
     .quiz-options.big-chars .quiz-opt {
@@ -303,8 +303,7 @@
       text-align: center; padding: 20px 12px; min-height: 98px; gap: 4px;
     }
     .quiz-options.big-chars .opt-text { font-size: 32px; font-weight: 800; line-height: 1.2; }
-    .quiz-options.big-chars .opt-pinyin { margin-left: 0; display: none; }
-    .quiz-options.big-chars .opt-pinyin.visible { display: block; }
+    .quiz-options.big-chars .opt-pinyin { margin-left: 0; }
     .quiz-opt {
       text-align: left; padding: 12px 15px; border-radius: 12px;
       border: 1.5px solid var(--border); background: #fff;
@@ -315,8 +314,12 @@
     .quiz-opt.correct { border-color: var(--success); background: var(--success-soft); color: #14532d; }
     .quiz-opt.wrong { border-color: var(--danger); background: var(--danger-soft); color: #7f1d1d; }
     .quiz-opt:disabled { cursor: default; }
-    .opt-pinyin { font-size: 13.5px; color: #92400e; font-weight: 600; margin-left: 8px; display: none; }
-    .opt-pinyin.visible { display: inline; }
+    .opt-emoji { display: none; margin-right: 6px; }
+    .opt-emoji.visible { display: inline; }
+    .opt-pinyin { font-size: 13.5px; color: #0284c7; font-weight: 700; display: none; margin-top: 4px; }
+    .opt-pinyin.visible { display: block; }
+    .opt-en { font-size: 13.5px; color: #4b5563; font-weight: 500; display: none; margin-top: 2px; }
+    .opt-en.visible { display: block; }
 
     /* Missed */
     .missed-item {
@@ -511,8 +514,11 @@
           <button class="btn btn-sm round-btn" data-round="1">第 2 輪 Round 2 (11–20)</button>
           <button class="btn btn-sm round-btn" data-round="2">第 3 輪 Round 3 (21–30)</button>
         </div>
-        <div style="font-size:13.5px; font-weight:700; color:var(--primary-dark);">
-          總進度: <span id="quizProgressCount">0</span> / 30 題 · 得分: <span id="quizScoreCount">0</span>
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <span style="font-size:13.5px; font-weight:700; color:var(--primary-dark);">
+            總進度: <span id="quizProgressCount">0</span> / 30 題 · 得分: <span id="quizScoreCount">0</span>
+          </span>
+          <button class="btn btn-soft btn-sm" id="shuffleQuizBtn" disabled title="完成全部題目後可隨機洗牌重測">🔀 洗牌重測 Shuffle</button>
         </div>
       </div>
 
@@ -523,7 +529,7 @@
         </div>
 
         <div class="quiz-q" id="quizQuestionText"></div>
-        <div class="quiz-q-pinyin" id="quizQuestionPinyin"></div>
+        <div class="quiz-q-en" id="quizQuestionEn"></div>
 
         <div style="margin-bottom:14px;" id="quizAudioWrap">
           <button class="btn btn-soft btn-sm" id="quizPlayAudioBtn">🔊 朗讀題目與選項</button>
@@ -545,7 +551,11 @@
         <div style="font-size:15px; font-weight:700; color:var(--ink);">
           📌 錯題複習本（自動儲存於本機）
         </div>
-        <button class="btn btn-sm" id="clearAllMissedBtn">🗑 全部清空</button>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-accent btn-sm" id="sendIMessageBtn">📤 Share with Mommy</button>
+          <button class="btn btn-soft btn-sm" id="copyMissedBtn">📋 Copy as Text</button>
+          <button class="btn btn-sm" id="clearAllMissedBtn">🗑 全部清空</button>
+        </div>
       </div>
       <div id="missedListContainer"></div>
     </section>
@@ -575,7 +585,7 @@
     const VOCAB_DATA = [{"word": "有時候", "pinyin": "yǒu shí hou", "emoji": "⏰", "defZh": "不是一直，偶爾的時候。", "defEn": "sometimes", "example": "有時候我會很難過。"}, {"word": "難過", "pinyin": "nán guò", "emoji": "😢", "defZh": "心裡不開心、傷心。", "defEn": "sad; upset", "example": "爺爺、奶奶回中國了，我好難過。"}, {"word": "開心", "pinyin": "kāi xīn", "emoji": "😄", "defZh": "快樂、高興。", "defEn": "happy", "example": "難過會不見的，我會開心起來。"}, {"word": "電話", "pinyin": "diàn huà", "emoji": "📞", "defZh": "用來遠距離講話的工具。", "defEn": "telephone", "example": "我每天都給爺爺、奶奶打電話。"}, {"word": "慢慢", "pinyin": "màn màn", "emoji": "🐢", "defZh": "不著急，一點一點地。", "defEn": "slowly; gradually", "example": "慢慢地，我不難過了。"}, {"word": "慢吞吞", "pinyin": "màn tūn tūn", "emoji": "🦥", "defZh": "形容動作非常慢。", "defEn": "very slow; sluggish", "example": "小樹懶爬樹慢吞吞的。"}, {"word": "學校", "pinyin": "xué xiào", "emoji": "🏫", "defZh": "學生上課學習的地方。", "defEn": "school", "example": "今天中午在學校，沒有人和我一起玩兒。"}, {"word": "玩具", "pinyin": "wán jù", "emoji": "🧸", "defZh": "小朋友用來玩耍的東西。", "defEn": "toy", "example": "我的玩具壞了，我難過地哭了。"}, {"word": "家具", "pinyin": "jiā jù", "emoji": "🛋️", "defZh": "家裡用的桌子、椅子、沙發等。", "defEn": "furniture", "example": "客廳裡擺著漂亮的家具。"}, {"word": "老師", "pinyin": "lǎo shī", "emoji": "👩‍🏫", "defZh": "教導學生知識的人。", "defEn": "teacher", "example": "老師說：「不要哭，我來幫你看看……」"}, {"word": "老人", "pinyin": "lǎo rén", "emoji": "👴", "defZh": "年紀很大的人，如爺爺奶奶。", "defEn": "elderly person", "example": "我們要尊敬愛護老人。"}, {"word": "老虎", "pinyin": "lǎo hǔ", "emoji": "🐯", "defZh": "身上有條紋的大型動物。", "defEn": "tiger", "example": "動物園裡有一隻大老虎。"}, {"word": "中國", "pinyin": "zhōng guó", "emoji": "🇨🇳", "defZh": "一個歷史悠久的國家。", "defEn": "China", "example": "爺爺、奶奶回中國了。"}, {"word": "國家", "pinyin": "guó jiā", "emoji": "🌍", "defZh": "有人民、土地與政府的國度。", "defEn": "country; nation", "example": "世界上有許多不同的國家。"}, {"word": "國旗", "pinyin": "guó qí", "emoji": "🚩", "defZh": "代表一個國家的旗幟。", "defEn": "national flag", "example": "操場上飄揚著美麗的國旗。"}, {"word": "全包圍結構", "pinyin": "quán bāo wéi jié gòu", "emoji": "🏰", "defZh": "外面「囗」把裡面的部分四面包住的字，如國、回、因。", "defEn": "full-enclosure character structure", "example": "國、回、因都是全包圍結構的字。"}, {"word": "國", "pinyin": "guó", "emoji": "🧱", "defZh": "全包圍字：外面「囗」包住裡面的「或」。", "defEn": "country (enclosure: 囗 + 或)", "example": "爺爺、奶奶回中國了。"}, {"word": "回", "pinyin": "huí", "emoji": "🔄", "defZh": "全包圍字：大「囗」包住小「口」。", "defEn": "return (enclosure: 囗 + 口)", "example": "爺爺、奶奶回中國了。"}, {"word": "因", "pinyin": "yīn", "emoji": "💡", "defZh": "全包圍字：外面「囗」包住「大」。", "defEn": "because (enclosure: 囗 + 大)", "example": "因為有老師幫忙，我不難過了。"}, {"word": "圖", "pinyin": "tú", "emoji": "🖼️", "defZh": "全包圍字：外面「囗」包住「啚」，指圖畫。", "defEn": "picture; map (enclosure)", "example": "這張圖畫真漂亮！"}, {"word": "團", "pinyin": "tuán", "emoji": "⭕", "defZh": "全包圍字：外面「囗」包住「專」，指圓形或聚集。", "defEn": "group; round (enclosure)", "example": "過年時全家團圓真開心。"}, {"word": "不要哭", "pinyin": "bú yào kū", "emoji": "🤗", "defZh": "安慰別人停止流淚。", "defEn": "don't cry", "example": "老師說：「不要哭，我來幫你看看……」"}, {"word": "不見", "pinyin": "bú jiàn", "emoji": "✨", "defZh": "消失了、看不到了。", "defEn": "disappear; gone", "example": "難過會不見的，我會開心起來。"}, {"word": "男孩兒", "pinyin": "nán háir", "emoji": "👦", "defZh": "男生小朋友。", "defEn": "boy", "example": "一個男孩兒說：「我們一起玩兒吧！」"}];
     const ENCLOSURE_CHARS = [{"char": "國", "pinyin": "guó", "outer": "囗", "inner": "或", "word": "國家・中國", "tip": "四面牆壁「囗」把「或」牢牢包在裡面！"}, {"char": "回", "pinyin": "huí", "outer": "囗", "inner": "口", "word": "回家・回去", "tip": "大房子「囗」裡面住著一個小「口」寶寶！"}, {"char": "因", "pinyin": "yīn", "outer": "囗", "inner": "大", "word": "因為・原因", "tip": "「大」字張開雙手住在「囗」房子裡！"}, {"char": "圖", "pinyin": "tú", "outer": "囗", "inner": "啚", "word": "圖畫・地圖", "tip": "注意看！裡面是「啚」，不是「或」，別和「國」搞混喔！"}, {"char": "團", "pinyin": "tuán", "outer": "囗", "inner": "專", "word": "團圓・團隊", "tip": "「專」住在「囗」裡面，大家團圓在一起！"}];
     const REORDER_SENTENCES = [{"chunks": ["有時候", "我會", "很難過。"], "en": "Sometimes I feel very sad."}, {"chunks": ["爺爺、奶奶", "回中國了，", "我好難過。"], "en": "Grandpa and Grandma went back to China, and I felt so sad."}, {"chunks": ["我每天都給", "爺爺、奶奶", "打電話。"], "en": "I call Grandpa and Grandma every day."}, {"chunks": ["慢慢地，", "我", "不難過了。"], "en": "Slowly, I stopped feeling sad."}, {"chunks": ["今天中午", "在學校，", "沒有人和我", "一起玩兒。"], "en": "At noon today at school, nobody played with me."}, {"chunks": ["一個男孩兒說：", "「我們一起", "玩兒吧！」"], "en": "A boy said, 'Let's play together!'"}, {"chunks": ["我的玩具", "壞了，", "我難過地", "哭了。"], "en": "My toy broke, and I cried sadly."}, {"chunks": ["老師說：", "「不要哭，", "我來幫你看看……」"], "en": "The teacher said, 'Don't cry, let me help you look...'"}, {"chunks": ["難過會", "不見的，", "我會", "開心起來。"], "en": "Sadness will disappear, and I will become happy."}, {"chunks": ["國、回、因", "都是", "全包圍結構", "的字。"], "en": "國, 回, and 因 are all full-enclosure characters."}, {"chunks": ["老師、老人、", "老虎，", "要看清楚", "喔！"], "en": "Teacher, elderly person, and tiger—look carefully!"}, {"chunks": ["爸爸買了", "新玩具", "和新家具。"], "en": "Dad bought new toys and new furniture."}];
-    const QUIZ_QUESTIONS = [{"type": "comprehension", "q": "爺爺、奶奶去哪裡了？", "qPinyin": "Yé ye, nǎi nai qù nǎ lǐ le?", "options": ["回中國了", "去學校了", "去買玩具了", "去公園了"], "optionsPinyin": ["huí Zhōng guó le", "qù xué xiào le", "qù mǎi wán jù le", "qù gōng yuán le"], "ans": 0, "exp": "課文說：「爺爺、奶奶回中國了，我好難過。」"}, {"type": "comprehension", "q": "每天做什麼後，我就不難過了？", "qPinyin": "Měi tiān zuò shén me hòu, wǒ jiù bù nán guò le?", "options": ["打電話", "看電視", "吃糖果", "睡覺"], "optionsPinyin": ["dǎ diàn huà", "kàn diàn shì", "chī táng guǒ", "shuì jiào"], "ans": 0, "exp": "「我每天都給爺爺、奶奶打電話，慢慢地，我不難過了。」"}, {"type": "comprehension", "q": "中午在學校，為什麼難過？", "qPinyin": "Zhōng wǔ zài xué xiào, wèi shén me nán guò?", "options": ["沒人一起玩", "功課太多", "忘記帶飯", "下雨了"], "optionsPinyin": ["méi rén yì qǐ wán", "gōng kè tài duō", "wàng jì dài fàn", "xià yǔ le"], "ans": 0, "exp": "「沒有人和我一起玩兒，我好難過。」"}, {"type": "comprehension", "q": "誰約我「一起玩兒吧」？", "qPinyin": "Shuí yuē wǒ \"yì qǐ wánr ba\"?", "options": ["一個男孩兒", "爺爺", "奶奶", "大老虎"], "optionsPinyin": ["yí gè nán háir", "yé ye", "nǎi nai", "dà lǎo hǔ"], "ans": 0, "exp": "「一個男孩兒說：『我們一起玩兒吧！』」"}, {"type": "comprehension", "q": "什麼壞了，讓我哭了？", "qPinyin": "Shén me huài le, ràng wǒ kū le?", "options": ["玩具", "家具", "電話", "國旗"], "optionsPinyin": ["wán jù", "jiā jù", "diàn huà", "guó qí"], "ans": 0, "exp": "「我的玩具壞了，我難過地哭了。」"}, {"type": "comprehension", "q": "誰說：「不要哭，我來幫你看看」？", "qPinyin": "Shuí shuō: \"Bú yào kū, wǒ lái bāng nǐ kàn kan\"?", "options": ["老師", "老人", "老虎", "奶奶"], "optionsPinyin": ["lǎo shī", "lǎo rén", "lǎo hǔ", "nǎi nai"], "ans": 0, "exp": "是「老師」（lǎo shī）來幫忙看壞掉的玩具喔！"}, {"type": "comprehension", "q": "故事最後，我會怎麼樣？", "qPinyin": "Gù shi zuì hòu, wǒ huì zěn me yàng?", "options": ["開心起來", "繼續哭", "生氣了", "回家睡覺"], "optionsPinyin": ["kāi xīn qǐ lái", "jì xù kū", "shēng qì le", "huí jiā shuì jiào"], "ans": 0, "exp": "「難過會不見的，我會開心起來。」"}, {"type": "vocab", "q": "「難過」的反義詞是哪一個？", "qPinyin": "\"Nán guò\" de fǎn yì cí shì nǎ yí gè?", "options": ["開心", "傷心", "哭泣", "難受"], "optionsPinyin": ["kāi xīn", "shāng xīn", "kū qì", "nán shòu"], "ans": 0, "exp": "「難過」（nán guò）相反的意思就是「開心」（kāi xīn）！"}, {"type": "vocab", "q": "「慢慢」的意思是什麼？", "qPinyin": "\"Màn màn\" de yì si shì shén me?", "options": ["不快、一點一點地", "很快", "大聲地", "生氣地"], "optionsPinyin": ["bú kuài, yì diǎn yì diǎn de", "hěn kuài", "dà shēng de", "shēng qì de"], "ans": 0, "exp": "「慢慢」（màn màn）表示不著急、一點一點地。"}, {"type": "vocab", "q": "小樹懶爬樹的樣子是：", "qPinyin": "Xiǎo shù lǎn pá shù de yàng zi shì:", "options": ["慢吞吞", "急急忙忙", "飛快", "跳來跳去"], "optionsPinyin": ["màn tūn tūn", "jí jí máng máng", "fēi kuài", "tiào lái tiào qù"], "ans": 0, "exp": "「慢吞吞」（màn tūn tūn）形容動作非常慢。"}, {"type": "vocab", "q": "👀 考考你：哪一個字是「國」？（注意看裡面！）", "qPinyin": "Kǎo kao nǐ: nǎ yí gè zì shì \"guó\"?", "options": ["國", "圖", "團", "回"], "optionsPinyin": ["guó", "tú", "tuán", "huí"], "ans": 0, "exp": "「國」（guó）裡面是「或」，「圖」（tú）裡面是「啚」，「團」（tuán）裡面是「專」！"}, {"type": "vocab", "q": "👀 考考你：哪一個是「圖畫」的「圖」？", "qPinyin": "Kǎo kao nǐ: nǎ yí gè shì \"tú huà\" de \"tú\"?", "options": ["圖", "國", "團", "因"], "optionsPinyin": ["tú", "guó", "tuán", "yīn"], "ans": 0, "exp": "「圖」（tú）是「圖畫」的圖，不要看成「國」或「團」喔！"}, {"type": "vocab", "q": "👀 考考你：哪一個是「團圓」的「團」？", "qPinyin": "Kǎo kao nǐ: nǎ yí gè shì \"tuán yuán\" de \"tuán\"?", "options": ["團", "圖", "國", "因"], "optionsPinyin": ["tuán", "tú", "guó", "yīn"], "ans": 0, "exp": "「團」（tuán）裡面是「專」，「團圓」就是大家聚在一起！"}, {"type": "vocab", "q": "👀 考考你：在學校教我們讀書的是誰？", "qPinyin": "Zài xué xiào jiāo wǒ men dú shū de shì shuí?", "options": ["老師", "老人", "老虎", "老鷹"], "optionsPinyin": ["lǎo shī", "lǎo rén", "lǎo hǔ", "lǎo yīng"], "ans": 0, "exp": "「老師」（lǎo shī）教我們讀書；「老人」是年紀大的人；「老虎」是動物！"}, {"type": "vocab", "q": "👀 考考你：森林裡有條紋的動物是？", "qPinyin": "Sēn lín lǐ yǒu tiáo wén de dòng wù shì?", "options": ["老虎", "老師", "老人", "老爺爺"], "optionsPinyin": ["lǎo hǔ", "lǎo shī", "lǎo rén", "lǎo yé ye"], "ans": 0, "exp": "「老虎」（lǎo hǔ）才是動物喔！不要選成「老師」或「老人」！"}, {"type": "vocab", "q": "👀 考考你：年紀很大的爺爺奶奶是？", "qPinyin": "Nián jì hěn dà de yé ye nǎi nai shì?", "options": ["老人", "老師", "老虎", "小孩"], "optionsPinyin": ["lǎo rén", "lǎo shī", "lǎo hǔ", "xiǎo hái"], "ans": 0, "exp": "年紀很大的人叫做「老人」（lǎo rén）。"}, {"type": "vocab", "q": "👀 考考你：客廳裡的沙發、桌子叫做？", "qPinyin": "Kè tīng lǐ de shā fā, zhuō zi jiào zuò?", "options": ["家具", "玩具", "工具", "文具"], "optionsPinyin": ["jiā jù", "wán jù", "gōng jù", "wén jù"], "ans": 0, "exp": "家裡的桌子、沙發是「家具」（jiā jù）；小熊和積木才是「玩具」（wán jù）！"}, {"type": "vocab", "q": "👀 考考你：積木、小熊、機器人叫做？", "qPinyin": "Jī mù, xiǎo xióng, jī qì rén jiào zuò?", "options": ["玩具", "家具", "國家", "國旗"], "optionsPinyin": ["wán jù", "jiā jù", "guó jiā", "guó qí"], "ans": 0, "exp": "小朋友用來玩的是「玩具」（wán jù）！"}, {"type": "vocab", "q": "👀 考考你：代表一個國家的旗子叫做？", "qPinyin": "Dài biǎo yí gè guó jiā de qí zi jiào zuò?", "options": ["國旗", "國家", "中國", "圖畫"], "optionsPinyin": ["guó qí", "guó jiā", "Zhōng guó", "tú huà"], "ans": 0, "exp": "旗子是「國旗」（guó qí），不要和「國家」（guó jiā）搞混囉！"}, {"type": "vocab", "q": "👀 考考你：「回」字裡面藏著哪個字？", "qPinyin": "\"Huí\" zì lǐ miàn cáng zhe nǎ ge zì?", "options": ["口", "大", "或", "專"], "optionsPinyin": ["kǒu", "dà", "huò", "zhuān"], "ans": 0, "exp": "大「囗」包著小「口」，就是「回」（huí）！裡面是「大」的話是「因」喔！"}, {"type": "vocab", "q": "🏰 「國、回、因」是什麼結構的字？", "qPinyin": "\"Guó, huí, yīn\" shì shén me jié gòu de zì?", "options": ["全包圍結構", "左右結構", "上下結構", "獨體字"], "optionsPinyin": ["quán bāo wéi jié gòu", "zuǒ yòu jié gòu", "shàng xià jié gòu", "dú tǐ zì"], "ans": 0, "exp": "外面「囗」四面都包起來，叫做「全包圍結構」（quán bāo wéi jié gòu）！"}, {"type": "vocab", "q": "🏰 下列哪一個「不是」全包圍字？", "qPinyin": "Xià liè nǎ yí gè \"bú shì\" quán bāo wéi zì?", "options": ["慢", "國", "回", "因"], "optionsPinyin": ["màn", "guó", "huí", "yīn"], "ans": 0, "exp": "「慢」（màn）是左右結構，「國、回、因」才是全包圍結構！"}, {"type": "vocab", "q": "👀 考考你：「因」字裡面住著哪個字？", "qPinyin": "\"Yīn\" zì lǐ miàn zhù zhe nǎ ge zì?", "options": ["大", "口", "小", "或"], "optionsPinyin": ["dà", "kǒu", "xiǎo", "huò"], "ans": 0, "exp": "「囗」裡面住著「大」，就是「因」（yīn）！"}, {"type": "vocab", "q": "👀 考考你：哪一組字全部都是全包圍字？", "qPinyin": "Nǎ yì zǔ zì quán bù dōu shì quán bāo wéi zì?", "options": ["國、圖、團", "老、師、具", "慢、玩、哭", "爺、奶、家"], "optionsPinyin": ["guó, tú, tuán", "lǎo, shī, jù", "màn, wán, kū", "yé, nǎi, jiā"], "ans": 0, "exp": "「國、圖、團」都有大口框「囗」四面包圍，全部都是全包圍字！"}, {"type": "vocab", "q": "👀 考考你：選出正確的句子！", "qPinyin": "Xuǎn chū zhèng què de jù zi!", "options": ["我的玩具壞了。", "我的家具哭了。", "我的國旗哭了。", "我的老師壞了。"], "optionsPinyin": ["Wǒ de wán jù huài le.", "Wǒ de jiā jù kū le.", "Wǒ de guó qí kū le.", "Wǒ de lǎo shī huài le."], "ans": 0, "exp": "玩具會壞掉，「家具」和「國旗」不會哭喔！"}, {"type": "vocab", "q": "👀 考考你：哪一個詞語和「玩」有關？", "qPinyin": "Nǎ yí gè cí yǔ hé \"wán\" yǒu guān?", "options": ["玩具", "家具", "國旗", "電話"], "optionsPinyin": ["wán jù", "jiā jù", "guó qí", "diàn huà"], "ans": 0, "exp": "「玩具」（wán jù）第一個字就是「玩」！"}, {"type": "vocab", "q": "「電話」的「電」拼音是？", "qPinyin": "\"Diàn huà\" de \"diàn\" pīn yīn shì?", "options": ["diàn", "dàn", "tiān", "nán"], "optionsPinyin": ["diàn", "dàn", "tiān", "nán"], "ans": 0, "exp": "「電話」讀作 diàn huà！"}, {"type": "vocab", "q": "「難過」的「難」拼音是？", "qPinyin": "\"Nán guò\" de \"nán\" pīn yīn shì?", "options": ["nán", "lán", "màn", "nǎi"], "optionsPinyin": ["nán", "lán", "màn", "nǎi"], "ans": 0, "exp": "「難過」讀作 nán guò（二聲 nán），不要和「慢」màn 搞混！"}, {"type": "comprehension", "q": "課文裡「難過」一共出現了幾種原因？", "qPinyin": "Kè wén lǐ \"nán guò\" yí gòng chū xiàn le jǐ zhǒng yuán yīn?", "options": ["3種", "1種", "5種", "10種"], "optionsPinyin": ["sān zhǒng", "yì zhǒng", "wǔ zhǒng", "shí zhǒng"], "ans": 0, "exp": "一共有3種：爺爺奶奶回中國、沒人一起玩、玩具壞了！"}, {"type": "comprehension", "q": "這篇課文想告訴我們什麼？", "qPinyin": "Zhè piān kè wén xiǎng gào su wǒ men shén me?", "options": ["難過會不見，要開心起來", "每天都要哭", "不要和同學玩", "不要打電話"], "optionsPinyin": ["nán guò huì bú jiàn, yào kāi xīn qǐ lái", "měi tiān dōu yào kū", "bú yào hé tóng xué wán", "bú yào dǎ diàn huà"], "ans": 0, "exp": "「難過會不見的，我會開心起來。」遇見難過的事，慢慢就會變好！"}];
+    const QUIZ_QUESTIONS = [{"type": "comprehension", "q": "爺爺、奶奶去哪裡了？", "qPinyin": "Yé ye, nǎi nai qù nǎ lǐ le?", "options": ["回中國了", "去學校了", "去買玩具了", "去公園了"], "optionsPinyin": ["huí Zhōng guó le", "qù xué xiào le", "qù mǎi wán jù le", "qù gōng yuán le"], "ans": 0, "exp": "課文說：「爺爺、奶奶回中國了，我好難過。」", "qEn": "Where did Grandpa and Grandma go?", "optionsEmoji": ["🇨🇳", "🏫", "🧸", "🌳"], "optionsEn": ["Back to China", "To school", "Buy toys", "To the park"]}, {"type": "comprehension", "q": "每天做什麼後，我就不難過了？", "qPinyin": "Měi tiān zuò shén me hòu, wǒ jiù bù nán guò le?", "options": ["打電話", "看電視", "吃糖果", "睡覺"], "optionsPinyin": ["dǎ diàn huà", "kàn diàn shì", "chī táng guǒ", "shuì jiào"], "ans": 0, "exp": "「我每天都給爺爺、奶奶打電話，慢慢地，我不難過了。」", "qEn": "After doing what every day did I stop feeling sad?", "optionsEmoji": ["📞", "📺", "🍬", "😴"], "optionsEn": ["Phone call", "Watch TV", "Eat candy", "Sleep"]}, {"type": "comprehension", "q": "中午在學校，為什麼難過？", "qPinyin": "Zhōng wǔ zài xué xiào, wèi shén me nán guò?", "options": ["沒人一起玩", "功課太多", "忘記帶飯", "下雨了"], "optionsPinyin": ["méi rén yì qǐ wán", "gōng kè tài duō", "wàng jì dài fàn", "xià yǔ le"], "ans": 0, "exp": "「沒有人和我一起玩兒，我好難過。」", "qEn": "Why did I feel sad at school at noon?", "optionsEmoji": ["😔", "📚", "🍱", "🌧️"], "optionsEn": ["No one to play with", "Too much homework", "Forgot lunch", "It rained"]}, {"type": "comprehension", "q": "誰約我「一起玩兒吧」？", "qPinyin": "Shuí yuē wǒ \"yì qǐ wánr ba\"?", "options": ["一個男孩兒", "爺爺", "奶奶", "大老虎"], "optionsPinyin": ["yí gè nán háir", "yé ye", "nǎi nai", "dà lǎo hǔ"], "ans": 0, "exp": "「一個男孩兒說：『我們一起玩兒吧！』」", "qEn": "Who asked me, 'Let's play together!'?", "optionsEmoji": ["👦", "👴", "👵", "🐯"], "optionsEn": ["A boy", "Grandpa", "Grandma", "Big tiger"]}, {"type": "comprehension", "q": "什麼壞了，讓我哭了？", "qPinyin": "Shén me huài le, ràng wǒ kū le?", "options": ["玩具", "家具", "電話", "國旗"], "optionsPinyin": ["wán jù", "jiā jù", "diàn huà", "guó qí"], "ans": 0, "exp": "「我的玩具壞了，我難過地哭了。」", "qEn": "What broke and made me cry?", "optionsEmoji": ["🧸", "🛋️", "📞", "🚩"], "optionsEn": ["Toy", "Furniture", "Telephone", "National flag"]}, {"type": "comprehension", "q": "誰說：「不要哭，我來幫你看看」？", "qPinyin": "Shuí shuō: \"Bú yào kū, wǒ lái bāng nǐ kàn kan\"?", "options": ["老師", "老人", "老虎", "奶奶"], "optionsPinyin": ["lǎo shī", "lǎo rén", "lǎo hǔ", "nǎi nai"], "ans": 0, "exp": "是「老師」（lǎo shī）來幫忙看壞掉的玩具喔！", "qEn": "Who said, 'Don't cry, let me take a look'?", "optionsEmoji": ["👩‍🏫", "👴", "🐯", "👵"], "optionsEn": ["Teacher", "Elderly person", "Tiger", "Grandma"]}, {"type": "comprehension", "q": "故事最後，我會怎麼樣？", "qPinyin": "Gù shi zuì hòu, wǒ huì zěn me yàng?", "options": ["開心起來", "繼續哭", "生氣了", "回家睡覺"], "optionsPinyin": ["kāi xīn qǐ lái", "jì xù kū", "shēng qì le", "huí jiā shuì jiào"], "ans": 0, "exp": "「難過會不見的，我會開心起來。」", "qEn": "How will I feel at the end of the story?", "optionsEmoji": ["😄", "😭", "😡", "🛌"], "optionsEn": ["Happy", "Keep crying", "Angry", "Go to sleep"]}, {"type": "vocab", "q": "「難過」的反義詞是哪一個？", "qPinyin": "\"Nán guò\" de fǎn yì cí shì nǎ yí gè?", "options": ["開心", "傷心", "哭泣", "難受"], "optionsPinyin": ["kāi xīn", "shāng xīn", "kū qì", "nán shòu"], "ans": 0, "exp": "「難過」（nán guò）相反的意思就是「開心」（kāi xīn）！", "qEn": "Which word is the opposite of '難過' (sad)?", "optionsEmoji": ["😄", "😢", "😭", "😣"], "optionsEn": ["Happy", "Sad", "Crying", "Upset"]}, {"type": "vocab", "q": "「慢慢」的意思是什麼？", "qPinyin": "\"Màn màn\" de yì si shì shén me?", "options": ["不快、一點一點地", "很快", "大聲地", "生氣地"], "optionsPinyin": ["bú kuài, yì diǎn yì diǎn de", "hěn kuài", "dà shēng de", "shēng qì de"], "ans": 0, "exp": "「慢慢」（màn màn）表示不著急、一點一點地。", "qEn": "What does '慢慢' (slowly) mean?", "optionsEmoji": ["🐢", "⚡", "📢", "😡"], "optionsEn": ["Slowly, bit by bit", "Very fast", "Loudly", "Angrily"]}, {"type": "vocab", "q": "小樹懶爬樹的樣子是：", "qPinyin": "Xiǎo shù lǎn pá shù de yàng zi shì:", "options": ["慢吞吞", "急急忙忙", "飛快", "跳來跳去"], "optionsPinyin": ["màn tūn tūn", "jí jí máng máng", "fēi kuài", "tiào lái tiào qù"], "ans": 0, "exp": "「慢吞吞」（màn tūn tūn）形容動作非常慢。", "qEn": "How does the little sloth climb the tree?", "optionsEmoji": ["🦥", "🏃", "🚀", "🐇"], "optionsEn": ["Sluggishly / slowly", "In a hurry", "Flying fast", "Hopping around"]}, {"type": "vocab", "q": "👀 考考你：哪一個字是「國」？（注意看裡面！）", "qPinyin": "Kǎo kao nǐ: nǎ yí gè zì shì \"guó\"?", "options": ["國", "圖", "團", "回"], "optionsPinyin": ["guó", "tú", "tuán", "huí"], "ans": 0, "exp": "「國」（guó）裡面是「或」，「圖」（tú）裡面是「啚」，「團」（tuán）裡面是「專」！", "qEn": "Trick check: Which character is '國' (country)?", "optionsEmoji": ["🇨🇳", "🖼️", "⭕", "🔄"], "optionsEn": ["Country (guó)", "Picture (tú)", "Group (tuán)", "Return (huí)"]}, {"type": "vocab", "q": "👀 考考你：哪一個是「圖畫」的「圖」？", "qPinyin": "Kǎo kao nǐ: nǎ yí gè shì \"tú huà\" de \"tú\"?", "options": ["圖", "國", "團", "因"], "optionsPinyin": ["tú", "guó", "tuán", "yīn"], "ans": 0, "exp": "「圖」（tú）是「圖畫」的圖，不要看成「國」或「團」喔！", "qEn": "Trick check: Which is '圖' as in '圖畫' (picture)?", "optionsEmoji": ["🖼️", "🇨🇳", "⭕", "💡"], "optionsEn": ["Picture (tú)", "Country (guó)", "Group (tuán)", "Because (yīn)"]}, {"type": "vocab", "q": "👀 考考你：哪一個是「團圓」的「團」？", "qPinyin": "Kǎo kao nǐ: nǎ yí gè shì \"tuán yuán\" de \"tuán\"?", "options": ["團", "圖", "國", "因"], "optionsPinyin": ["tuán", "tú", "guó", "yīn"], "ans": 0, "exp": "「團」（tuán）裡面是「專」，「團圓」就是大家聚在一起！", "qEn": "Trick check: Which is '團' as in '團圓' (reunion)?", "optionsEmoji": ["⭕", "🖼️", "🇨🇳", "💡"], "optionsEn": ["Group / round (tuán)", "Picture (tú)", "Country (guó)", "Because (yīn)"]}, {"type": "vocab", "q": "👀 考考你：在學校教我們讀書的是誰？", "qPinyin": "Zài xué xiào jiāo wǒ men dú shū de shì shuí?", "options": ["老師", "老人", "老虎", "老鷹"], "optionsPinyin": ["lǎo shī", "lǎo rén", "lǎo hǔ", "lǎo yīng"], "ans": 0, "exp": "「老師」（lǎo shī）教我們讀書；「老人」是年紀大的人；「老虎」是動物！", "qEn": "Trick check: Who teaches us at school?", "optionsEmoji": ["👩‍🏫", "👴", "🐯", "🦅"], "optionsEn": ["Teacher", "Elderly person", "Tiger", "Eagle"]}, {"type": "vocab", "q": "👀 考考你：森林裡有條紋的動物是？", "qPinyin": "Sēn lín lǐ yǒu tiáo wén de dòng wù shì?", "options": ["老虎", "老師", "老人", "老爺爺"], "optionsPinyin": ["lǎo hǔ", "lǎo shī", "lǎo rén", "lǎo yé ye"], "ans": 0, "exp": "「老虎」（lǎo hǔ）才是動物喔！不要選成「老師」或「老人」！", "qEn": "Trick check: Which animal in the forest has stripes?", "optionsEmoji": ["🐯", "👩‍🏫", "👴", "🧓"], "optionsEn": ["Tiger", "Teacher", "Elderly person", "Old grandpa"]}, {"type": "vocab", "q": "👀 考考你：年紀很大的爺爺奶奶是？", "qPinyin": "Nián jì hěn dà de yé ye nǎi nai shì?", "options": ["老人", "老師", "老虎", "小孩"], "optionsPinyin": ["lǎo rén", "lǎo shī", "lǎo hǔ", "xiǎo hái"], "ans": 0, "exp": "年紀很大的人叫做「老人」（lǎo rén）。", "qEn": "Trick check: What do we call very old people like Grandpa & Grandma?", "optionsEmoji": ["👴", "👩‍🏫", "🐯", "🧒"], "optionsEn": ["Elderly person", "Teacher", "Tiger", "Child"]}, {"type": "vocab", "q": "👀 考考你：客廳裡的沙發、桌子叫做？", "qPinyin": "Kè tīng lǐ de shā fā, zhuō zi jiào zuò?", "options": ["家具", "玩具", "工具", "文具"], "optionsPinyin": ["jiā jù", "wán jù", "gōng jù", "wén jù"], "ans": 0, "exp": "家裡的桌子、沙發是「家具」（jiā jù）；小熊和積木才是「玩具」（wán jù）！", "qEn": "Trick check: What are the sofa and table in the living room called?", "optionsEmoji": ["🛋️", "🧸", "🔧", "✏️"], "optionsEn": ["Furniture", "Toys", "Tools", "Stationery"]}, {"type": "vocab", "q": "👀 考考你：積木、小熊、機器人叫做？", "qPinyin": "Jī mù, xiǎo xióng, jī qì rén jiào zuò?", "options": ["玩具", "家具", "國家", "國旗"], "optionsPinyin": ["wán jù", "jiā jù", "guó jiā", "guó qí"], "ans": 0, "exp": "小朋友用來玩的是「玩具」（wán jù）！", "qEn": "Trick check: What are blocks, teddy bears, and robots called?", "optionsEmoji": ["🧸", "🛋️", "🌍", "🚩"], "optionsEn": ["Toys", "Furniture", "Country", "National flag"]}, {"type": "vocab", "q": "👀 考考你：代表一個國家的旗子叫做？", "qPinyin": "Dài biǎo yí gè guó jiā de qí zi jiào zuò?", "options": ["國旗", "國家", "中國", "圖畫"], "optionsPinyin": ["guó qí", "guó jiā", "Zhōng guó", "tú huà"], "ans": 0, "exp": "旗子是「國旗」（guó qí），不要和「國家」（guó jiā）搞混囉！", "qEn": "Trick check: What is the flag that represents a country called?", "optionsEmoji": ["🚩", "🌍", "🇨🇳", "🖼️"], "optionsEn": ["National flag", "Country", "China", "Picture"]}, {"type": "vocab", "q": "👀 考考你：「回」字裡面藏著哪個字？", "qPinyin": "\"Huí\" zì lǐ miàn cáng zhe nǎ ge zì?", "options": ["口", "大", "或", "專"], "optionsPinyin": ["kǒu", "dà", "huò", "zhuān"], "ans": 0, "exp": "大「囗」包著小「口」，就是「回」（huí）！裡面是「大」的話是「因」喔！", "qEn": "Trick check: Which character hides inside '回'?", "optionsEmoji": ["👄", "🙆", "🧱", "✨"], "optionsEn": ["Mouth (kǒu)", "Big (dà)", "Or (huò)", "Special (zhuān)"]}, {"type": "vocab", "q": "🏰 「國、回、因」是什麼結構的字？", "qPinyin": "\"Guó, huí, yīn\" shì shén me jié gòu de zì?", "options": ["全包圍結構", "左右結構", "上下結構", "獨體字"], "optionsPinyin": ["quán bāo wéi jié gòu", "zuǒ yòu jié gòu", "shàng xià jié gòu", "dú tǐ zì"], "ans": 0, "exp": "外面「囗」四面都包起來，叫做「全包圍結構」（quán bāo wéi jié gòu）！", "qEn": "What structure are '國, 回, 因'?", "optionsEmoji": ["🏰", "↔️", "↕️", "🧍"], "optionsEn": ["Full-enclosure", "Left-right", "Top-bottom", "Single-body"]}, {"type": "vocab", "q": "🏰 下列哪一個「不是」全包圍字？", "qPinyin": "Xià liè nǎ yí gè \"bú shì\" quán bāo wéi zì?", "options": ["慢", "國", "回", "因"], "optionsPinyin": ["màn", "guó", "huí", "yīn"], "ans": 0, "exp": "「慢」（màn）是左右結構，「國、回、因」才是全包圍結構！", "qEn": "Which character is NOT a full-enclosure character?", "optionsEmoji": ["🐢", "🇨🇳", "🔄", "💡"], "optionsEn": ["Slow (màn)", "Country (guó)", "Return (huí)", "Because (yīn)"]}, {"type": "vocab", "q": "👀 考考你：「因」字裡面住著哪個字？", "qPinyin": "\"Yīn\" zì lǐ miàn zhù zhe nǎ ge zì?", "options": ["大", "口", "小", "或"], "optionsPinyin": ["dà", "kǒu", "xiǎo", "huò"], "ans": 0, "exp": "「囗」裡面住著「大」，就是「因」（yīn）！", "qEn": "Trick check: Which character lives inside '因'?", "optionsEmoji": ["🙆", "👄", "🤏", "🧱"], "optionsEn": ["Big (dà)", "Mouth (kǒu)", "Small (xiǎo)", "Or (huò)"]}, {"type": "vocab", "q": "👀 考考你：哪一組字全部都是全包圍字？", "qPinyin": "Nǎ yì zǔ zì quán bù dōu shì quán bāo wéi zì?", "options": ["國、圖、團", "老、師、具", "慢、玩、哭", "爺、奶、家"], "optionsPinyin": ["guó, tú, tuán", "lǎo, shī, jù", "màn, wán, kū", "yé, nǎi, jiā"], "ans": 0, "exp": "「國、圖、團」都有大口框「囗」四面包圍，全部都是全包圍字！", "qEn": "Trick check: Which group has ONLY full-enclosure characters?", "optionsEmoji": ["🏰", "👩‍🏫", "🐢", "👪"], "optionsEn": ["國, 圖, 團", "老, 師, 具", "慢, 玩, 哭", "爺, 奶, 家"]}, {"type": "vocab", "q": "👀 考考你：選出正確的句子！", "qPinyin": "Xuǎn chū zhèng què de jù zi!", "options": ["我的玩具壞了。", "我的家具哭了。", "我的國旗哭了。", "我的老師壞了。"], "optionsPinyin": ["Wǒ de wán jù huài le.", "Wǒ de jiā jù kū le.", "Wǒ de guó qí kū le.", "Wǒ de lǎo shī huài le."], "ans": 0, "exp": "玩具會壞掉，「家具」和「國旗」不會哭喔！", "qEn": "Trick check: Choose the sentence that makes sense!", "optionsEmoji": ["🧸", "🛋️", "🚩", "👩‍🏫"], "optionsEn": ["My toy broke.", "My furniture cried.", "My flag cried.", "My teacher broke."]}, {"type": "vocab", "q": "👀 考考你：哪一個詞語和「玩」有關？", "qPinyin": "Nǎ yí gè cí yǔ hé \"wán\" yǒu guān?", "options": ["玩具", "家具", "國旗", "電話"], "optionsPinyin": ["wán jù", "jiā jù", "guó qí", "diàn huà"], "ans": 0, "exp": "「玩具」（wán jù）第一個字就是「玩」！", "qEn": "Trick check: Which word is related to '玩' (play)?", "optionsEmoji": ["🧸", "🛋️", "🚩", "📞"], "optionsEn": ["Toy (wánjù)", "Furniture (jiājù)", "Flag (guóqí)", "Phone (diànhuà)"]}, {"type": "vocab", "q": "「電話」的「電」拼音是？", "qPinyin": "\"Diàn huà\" de \"diàn\" pīn yīn shì?", "options": ["diàn", "dàn", "tiān", "nán"], "optionsPinyin": ["diàn", "dàn", "tiān", "nán"], "ans": 0, "exp": "「電話」讀作 diàn huà！", "qEn": "What is the Pinyin for '電' in '電話'?", "optionsEmoji": ["⚡", "🥚", "☀️", "😢"], "optionsEn": ["diàn", "dàn", "tiān", "nán"]}, {"type": "vocab", "q": "「難過」的「難」拼音是？", "qPinyin": "\"Nán guò\" de \"nán\" pīn yīn shì?", "options": ["nán", "lán", "màn", "nǎi"], "optionsPinyin": ["nán", "lán", "màn", "nǎi"], "ans": 0, "exp": "「難過」讀作 nán guò（二聲 nán），不要和「慢」màn 搞混！", "qEn": "What is the Pinyin for '難' in '難過'?", "optionsEmoji": ["😢", "🔵", "🐢", "👵"], "optionsEn": ["nán", "lán", "màn", "nǎi"]}, {"type": "comprehension", "q": "課文裡「難過」一共出現了幾種原因？", "qPinyin": "Kè wén lǐ \"nán guò\" yí gòng chū xiàn le jǐ zhǒng yuán yīn?", "options": ["3種", "1種", "5種", "10種"], "optionsPinyin": ["sān zhǒng", "yì zhǒng", "wǔ zhǒng", "shí zhǒng"], "ans": 0, "exp": "一共有3種：爺爺奶奶回中國、沒人一起玩、玩具壞了！", "qEn": "How many reasons for feeling sad appear in the story?", "optionsEmoji": ["3️⃣", "1️⃣", "5️⃣", "🔟"], "optionsEn": ["3 reasons", "1 reason", "5 reasons", "10 reasons"]}, {"type": "comprehension", "q": "這篇課文想告訴我們什麼？", "qPinyin": "Zhè piān kè wén xiǎng gào su wǒ men shén me?", "options": ["難過會不見，要開心起來", "每天都要哭", "不要和同學玩", "不要打電話"], "optionsPinyin": ["nán guò huì bú jiàn, yào kāi xīn qǐ lái", "měi tiān dōu yào kū", "bú yào hé tóng xué wán", "bú yào dǎ diàn huà"], "ans": 0, "exp": "「難過會不見的，我會開心起來。」遇見難過的事，慢慢就會變好！", "qEn": "What does this lesson want to tell us?", "optionsEmoji": ["🌈", "😭", "🚫", "📵"], "optionsEn": ["Sadness fades; be happy", "Cry every day", "Don't play", "Don't call"]}];
 
     // AUDIO ENGINE
     let currentAudioRate = 0.9;
@@ -650,6 +660,12 @@
         .replace(/[＿_]+/g, '……')
         .replace(/\s+/g, ' ')
         .trim();
+    }
+
+    function cleanExplanationForSpeech(text) {
+      return cleanSpeechText(
+        (text || '').replace(/[（(][A-Za-z0-9\s,.;:'"\/\-āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜü]+?[）)]/g, '')
+      );
     }
 
     function speakText(text, onEndCallback) {
@@ -1023,9 +1039,9 @@
       document.getElementById('quizCategoryBadge').textContent = qObj.type === 'vocab' ? '🎯 詞語辨析與結構' : '📖 課文理解';
       document.getElementById('quizQuestionText').textContent = `${globalIdx + 1}. ${qObj.q}`;
 
-      const qPinyinEl = document.getElementById('quizQuestionPinyin');
-      qPinyinEl.textContent = qObj.qPinyin;
-      qPinyinEl.classList.remove('visible');
+      const qEnEl = document.getElementById('quizQuestionEn');
+      qEnEl.textContent = '🇬🇧 ' + (qObj.qEn || '');
+      qEnEl.classList.remove('visible');
 
       document.getElementById('quizPlayAudioBtn').onclick = () => speakText(buildQuizSpeechText(qObj));
 
@@ -1042,8 +1058,9 @@
         <button class="quiz-opt" data-opt-idx="${idx}">
           <span style="font-weight:800; color:var(--primary-dark); font-size:15px;">${labels[idx]}.</span>
           <div>
-            <span class="opt-text">${opt}</span>
-            <span class="opt-pinyin" id="optPinyin-${idx}">(${qObj.optionsPinyin[idx]})</span>
+            <span class="opt-text"><span class="opt-emoji" id="optEmoji-${idx}">${(qObj.optionsEmoji && qObj.optionsEmoji[idx]) || ''}</span>${opt}</span>
+            <span class="opt-pinyin" id="optPinyin-${idx}">${qObj.optionsPinyin[idx]}</span>
+            <span class="opt-en" id="optEn-${idx}">${(qObj.optionsEn && qObj.optionsEn[idx]) || ''}</span>
           </div>
         </button>
       `).join('');
@@ -1069,14 +1086,18 @@
 
     function applyQuizResultUI(globalIdx, chosen, shouldSpeakAndLog) {
       const qObj = QUIZ_QUESTIONS[globalIdx];
-      document.getElementById('quizQuestionPinyin').classList.add('visible');
+      document.getElementById('quizQuestionEn').classList.add('visible');
 
       document.querySelectorAll('#quizOptionsContainer .quiz-opt').forEach((btn, idx) => {
         btn.disabled = true;
         if (idx === qObj.ans) btn.classList.add('correct');
         if (idx === chosen && chosen !== qObj.ans) btn.classList.add('wrong');
+        const emEl = document.getElementById(`optEmoji-${idx}`);
         const pyEl = document.getElementById(`optPinyin-${idx}`);
+        const enEl = document.getElementById(`optEn-${idx}`);
+        if (emEl && emEl.textContent) emEl.classList.add('visible');
         if (pyEl) pyEl.classList.add('visible');
+        if (enEl) enEl.classList.add('visible');
       });
 
       const fbEl = document.getElementById('quizFeedback');
@@ -1085,7 +1106,7 @@
       fbEl.innerHTML = `<strong>${isRight ? '✅ 答對了！' : '❌ 答錯了！'}</strong> ${qObj.exp}`;
 
       if (shouldSpeakAndLog) {
-        speakText((isRight ? '答對了！' : '答錯了。') + qObj.exp);
+        speakText((isRight ? '答對了！' : '答錯了。') + cleanExplanationForSpeech(qObj.exp));
         if (!isRight) {
           addMissedQuestion({
             id: 'quiz-' + globalIdx,
@@ -1112,7 +1133,26 @@
       quizAnswered.forEach((chosen, idx) => { if (chosen === QUIZ_QUESTIONS[idx].ans) score++; });
       document.getElementById('quizProgressCount').textContent = quizAnswered.size;
       document.getElementById('quizScoreCount').textContent = score;
+      const shuffleBtn = document.getElementById('shuffleQuizBtn');
+      if (shuffleBtn) {
+        const allDone = quizAnswered.size >= QUIZ_QUESTIONS.length;
+        shuffleBtn.disabled = !allDone;
+        shuffleBtn.classList.toggle('btn-primary', allDone);
+        shuffleBtn.classList.toggle('btn-soft', !allDone);
+      }
     }
+
+    document.getElementById('shuffleQuizBtn').addEventListener('click', () => {
+      if (quizAnswered.size < QUIZ_QUESTIONS.length) return;
+      for (let i = QUIZ_QUESTIONS.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [QUIZ_QUESTIONS[i], QUIZ_QUESTIONS[j]] = [QUIZ_QUESTIONS[j], QUIZ_QUESTIONS[i]];
+      }
+      quizAnswered.clear();
+      currentRound = 0;
+      roundQuestionIndex = 0;
+      renderQuizQuestion(true);
+    });
 
     document.querySelectorAll('.round-btn').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -1161,6 +1201,93 @@
       `).join('');
     }
 
+    
+        function buildMissedReportText() {
+      const list = getMissedList();
+      const title = document.title.split('·')[0].trim();
+      const done = document.getElementById('quizProgressCount') ? document.getElementById('quizProgressCount').textContent : '0';
+      const score = document.getElementById('quizScoreCount') ? document.getElementById('quizScoreCount').textContent : '0';
+      const header = `📚 ${title} — Hazel Summary\nQuiz Progress: ${done} / ${QUIZ_QUESTIONS.length} | Score: ${score}`;
+      if (!list.length) {
+        return `${header}\n✅ Missed Questions: 0 (All mastered!)`;
+      }
+      const lines = list.map((m, i) => `${i + 1}. [${m.source}] ${m.question}\n   My answer: ${m.userAns} | Correct: ${m.correctAns}`);
+      return `${header}\n❌ Missed Questions (${list.length}):\n` + lines.join('\n');
+    }
+
+    function fallbackCopyText(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '0';
+      ta.style.left = '0';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      let ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+
+    document.getElementById('copyMissedBtn').addEventListener('click', async () => {
+      const msg = buildMissedReportText();
+      const btn = document.getElementById('copyMissedBtn');
+      let copied = false;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        try {
+          await navigator.clipboard.writeText(msg);
+          copied = true;
+        } catch (e) {
+          copied = false;
+        }
+      }
+      if (!copied) {
+        copied = fallbackCopyText(msg);
+      }
+      if (copied) {
+        btn.textContent = '✓ Copied!';
+        setTimeout(() => { btn.textContent = '📋 Copy as Text'; }, 1800);
+      } else {
+        window.prompt('Copy the summary below:', msg);
+      }
+    });
+
+    document.getElementById('sendIMessageBtn').addEventListener('click', async () => {
+      const list = getMissedList();
+      const title = document.title.split('·')[0].trim();
+      let msg = '';
+      if (!list.length) {
+        msg = `${title} (Hazel): All missed questions reviewed! 0 missed questions left.`;
+      } else {
+        const lines = list.map((m, i) => `${i + 1}. [${m.source}] ${m.question}\n   My answer: ${m.userAns} | Correct: ${m.correctAns}`);
+        msg = `${title} (Hazel) - Missed Questions (${list.length}):\n` + lines.join('\n');
+      }
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: `${title} - Hazel`, text: msg });
+          return;
+        } catch (err) {
+          if (err && err.name === 'AbortError') return;
+        }
+      }
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(msg);
+        }
+      } catch (e) {}
+      const smsLink = document.createElement('a');
+      smsLink.href = 'sms:&body=' + encodeURIComponent(msg);
+      smsLink.style.display = 'none';
+      document.body.appendChild(smsLink);
+      smsLink.click();
+      document.body.removeChild(smsLink);
+      alert('Copied missed questions report! If Messages did not open automatically, paste it into iMessage.');
+    });
+    
     document.getElementById('clearAllMissedBtn').addEventListener('click', () => { saveMissedList([]); renderMissedList(); });
 
     // INIT
