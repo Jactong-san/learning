@@ -1,0 +1,1177 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>有時候 · Hazel 學習中心 Learning Portal</title>
+  <style>
+    :root {
+      --bg: #fdfbf7;
+      --surface: #ffffff;
+      --surface-soft: #f6f2ea;
+      --ink: #1f2937;
+      --ink-muted: #6b7280;
+      --primary: #d97706;
+      --primary-dark: #b45309;
+      --primary-soft: #fef3c7;
+      --accent: #0284c7;
+      --accent-soft: #e0f2fe;
+      --success: #16a34a;
+      --success-soft: #dcfce7;
+      --danger: #dc2626;
+      --danger-soft: #fee2e2;
+      --border: #e5e7eb;
+      --shadow: 0 4px 14px rgba(31, 41, 55, 0.08);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      padding-bottom: 48px;
+    }
+
+    /* Sticky Two-Row Header */
+    .sticky-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+
+    .header-row-1 {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 14px;
+      min-height: 44px;
+      border-bottom: 1px solid #f3f4f6;
+      max-width: 980px;
+      margin: 0 auto;
+      flex-wrap: wrap;
+    }
+
+    .brand-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+
+    .brand-badge {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 28px; height: 28px; border-radius: 8px;
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #fff; font-weight: 800; font-size: 15px; flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-weight: 700; font-size: 14px; color: var(--ink);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+
+    .dir-link {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 3px 9px; border-radius: 999px;
+      background: var(--surface-soft); color: var(--ink);
+      text-decoration: none; font-size: 12px; font-weight: 600;
+      border: 1px solid var(--border); white-space: nowrap; flex-shrink: 0;
+    }
+    .dir-link:hover { background: var(--primary-soft); border-color: #fcd34d; }
+
+    .header-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+
+    .learner-pill {
+      font-size: 12px; font-weight: 600; color: #0369a1;
+      background: var(--accent-soft); padding: 3px 9px;
+      border-radius: 999px; white-space: nowrap;
+    }
+
+    .audio-pill {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-size: 12px; color: var(--ink-muted);
+      background: var(--surface-soft); padding: 2px 7px;
+      border-radius: 999px; border: 1px solid var(--border);
+    }
+
+    .audio-pill select {
+      border: none; background: transparent; font-size: 12px;
+      font-weight: 700; color: var(--ink); cursor: pointer;
+      outline: none; max-width: 125px;
+    }
+
+    .header-row-2 {
+      display: flex; align-items: center; gap: 8px; padding: 8px 14px;
+      overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none;
+      max-width: 980px; margin: 0 auto;
+    }
+    .header-row-2::-webkit-scrollbar { display: none; }
+
+    .nav-pill {
+      flex-shrink: 0; white-space: nowrap;
+      border: 1px solid var(--border); background: var(--surface);
+      color: var(--ink-muted); font-size: 13.5px; font-weight: 600;
+      padding: 6px 13px; border-radius: 999px; cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .nav-pill:hover { border-color: #fbbf24; color: var(--ink); }
+    .nav-pill.active {
+      background: var(--primary); color: #fff; border-color: var(--primary);
+      box-shadow: 0 2px 6px rgba(217, 119, 6, 0.25);
+    }
+
+    .container { max-width: 900px; margin: 18px auto 0; padding: 0 14px; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; animation: fadeIn 0.2s ease; }
+
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    .lesson-banner {
+      background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+      border: 1px solid #bae6fd; border-radius: var(--radius);
+      padding: 16px 20px; margin-bottom: 16px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .lesson-banner h1 { margin: 0; font-size: 22px; color: #075985; display: flex; align-items: center; gap: 8px; }
+    .lesson-banner p { margin: 4px 0 0; font-size: 13.5px; color: #0369a1; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 9px 15px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--ink); font-size: 14px; font-weight: 600;
+      cursor: pointer; transition: all 0.15s ease;
+    }
+    .btn:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-dark); }
+    .btn-accent { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .btn-success { background: var(--success); color: #fff; border-color: var(--success); }
+    .btn-soft { background: var(--primary-soft); color: var(--primary-dark); border-color: #fcd34d; }
+    .btn-sm { padding: 6px 11px; font-size: 13px; border-radius: 8px; }
+
+    .story-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 14px; }
+    .toolbar-group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+    .page-indicator {
+      font-size: 13.5px; font-weight: 700; color: var(--ink-muted);
+      background: var(--surface); padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border);
+    }
+
+    .story-card {
+      background: var(--surface); border-radius: var(--radius);
+      border: 1px solid var(--border); box-shadow: var(--shadow); padding: 20px; margin-bottom: 16px;
+    }
+
+    .story-svg-wrap {
+      width: 100%; max-height: 210px; background: #fdf8ee;
+      border: 1px solid #f3e8d2; border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 18px; overflow: hidden; padding: 8px;
+    }
+    .story-svg-wrap svg { width: 100%; max-width: 420px; height: 170px; }
+
+    .story-text-zh {
+      font-size: 30px; line-height: 2.55; color: #111827;
+      font-weight: 500; letter-spacing: 0.06em; margin: 0 0 14px;
+    }
+    ruby { ruby-position: over; margin: 0 2px; }
+    rt { font-size: 13px; font-weight: 600; color: #b45309; letter-spacing: 0; line-height: 1.2; user-select: none; }
+
+    .story-en {
+      font-size: 15px; color: #374151; background: #f0f9ff;
+      padding: 10px 14px; border-radius: 10px; border-left: 4px solid var(--accent);
+      margin-bottom: 14px; display: none;
+    }
+    .story-en.visible { display: block; }
+
+    .vocab-hl {
+      border-bottom: 2.5px dashed #d97706; background: rgba(254, 243, 199, 0.55);
+      border-radius: 6px; padding: 2px 2px 0; cursor: pointer;
+      transition: background 0.15s; display: inline-block;
+    }
+    .vocab-hl:hover { background: #fde68a; }
+
+    .story-nav { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+
+    .full-text-box {
+      display: none; background: var(--surface); border-radius: var(--radius);
+      border: 1px solid var(--border); box-shadow: var(--shadow); padding: 20px; margin-bottom: 16px;
+    }
+    .full-text-box.visible { display: block; }
+    .full-text-para { padding: 12px 0; border-bottom: 1px dashed var(--border); }
+    .full-text-para:last-child { border-bottom: none; }
+
+    /* Interactive Full-Enclosure (全包圍字) Box */
+    .enclosure-box {
+      background: linear-gradient(135deg, #f0f9ff, #fffbeb);
+      border: 2px solid #7dd3fc; border-radius: var(--radius);
+      padding: 16px; margin-bottom: 16px;
+    }
+    .enc-pills { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+    .enc-pill {
+      padding: 6px 14px; border-radius: 10px; border: 2px solid #bae6fd;
+      background: #fff; font-size: 20px; font-weight: 800; cursor: pointer;
+    }
+    .enc-pill.active { background: #0284c7; color: #fff; border-color: #0284c7; }
+    .enc-stage {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 18px;
+      background: #fff; border-radius: 12px; padding: 14px; border: 1px solid #e5e7eb;
+    }
+
+    /* Vocab Popup */
+    .vocab-popup-backdrop {
+      display: none; position: fixed; inset: 0; background: rgba(17, 24, 39, 0.4);
+      z-index: 200; align-items: center; justify-content: center; padding: 16px;
+    }
+    .vocab-popup-backdrop.visible { display: flex; }
+    .vocab-popup-card {
+      background: #fff; border-radius: 16px; max-width: 420px; width: 100%;
+      padding: 20px; box-shadow: 0 20px 40px rgba(0,0,0,0.2); position: relative;
+    }
+    .popup-close {
+      position: absolute; top: 12px; right: 12px; border: none;
+      background: var(--surface-soft); width: 30px; height: 30px;
+      border-radius: 999px; font-size: 16px; cursor: pointer;
+    }
+
+    /* Flashcards */
+    .sub-mode-bar { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+    .flashcard-stage { perspective: 1000px; max-width: 480px; margin: 0 auto 16px; }
+    .flashcard {
+      width: 100%; min-height: 290px; position: relative;
+      transform-style: preserve-3d; transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1); cursor: pointer;
+    }
+    .flashcard.flipped { transform: rotateY(180deg); }
+    .flashcard-face {
+      position: absolute; inset: 0; backface-visibility: hidden;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
+      box-shadow: var(--shadow); padding: 24px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+    }
+    .flashcard-back { transform: rotateY(180deg); background: #fffdf7; align-items: flex-start; text-align: left; justify-content: space-between; }
+    .fc-emoji { font-size: 42px; margin-bottom: 8px; }
+    .fc-word { font-size: 36px; font-weight: 800; color: var(--ink); }
+    .fc-pinyin { font-size: 18px; color: var(--primary-dark); font-weight: 600; margin-top: 4px; }
+    .fc-hint { font-size: 12.5px; color: var(--ink-muted); margin-top: 16px; }
+
+    .vocab-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+    .vocab-grid-item {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      padding: 14px; box-shadow: 0 2px 6px rgba(0,0,0,0.03); cursor: pointer; transition: border-color 0.15s;
+    }
+    .vocab-grid-item:hover { border-color: var(--primary); }
+
+    /* Reorder */
+    .reorder-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: 20px; }
+    .answer-tray {
+      min-height: 74px; background: #f9fafb; border: 2px dashed #cbd5e1; border-radius: 12px;
+      padding: 12px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 14px 0;
+    }
+    .chunk-bank {
+      min-height: 68px; background: var(--surface-soft); border-radius: 12px;
+      padding: 12px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 16px;
+    }
+    .chunk-chip {
+      background: #fff; border: 1.5px solid #d1d5db; border-radius: 10px;
+      padding: 8px 13px; font-size: 17px; font-weight: 600; color: var(--ink);
+      cursor: pointer; box-shadow: 0 2px 4px rgba(0,0,0,0.04); transition: all 0.15s; user-select: none;
+    }
+    .chunk-chip:hover { border-color: var(--primary); background: #fffbeb; }
+    .chunk-chip.placed { background: var(--primary-soft); border-color: var(--primary); color: #92400e; }
+
+    .feedback-box { padding: 12px 15px; border-radius: 12px; margin-top: 12px; font-size: 14.5px; display: none; }
+    .feedback-box.visible { display: block; }
+    .feedback-box.ok { background: var(--success-soft); border: 1px solid #86efac; color: #14532d; }
+    .feedback-box.err { background: var(--danger-soft); border: 1px solid #fca5a5; color: #7f1d1d; }
+
+    /* Quiz */
+    .round-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; align-items: center; justify-content: space-between; }
+    .quiz-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: 20px; }
+    .quiz-meta { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; font-size: 13px; color: var(--ink-muted); margin-bottom: 12px; }
+    .quiz-q { font-size: 21px; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
+    .quiz-q-pinyin { font-size: 14.5px; color: #b45309; font-weight: 600; margin-bottom: 12px; display: none; }
+    .quiz-q-pinyin.visible { display: block; }
+
+    .quiz-options { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .quiz-options.big-chars .quiz-opt {
+      flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 20px 12px; min-height: 98px; gap: 4px;
+    }
+    .quiz-options.big-chars .opt-text { font-size: 32px; font-weight: 800; line-height: 1.2; }
+    .quiz-options.big-chars .opt-pinyin { margin-left: 0; display: none; }
+    .quiz-options.big-chars .opt-pinyin.visible { display: block; }
+    .quiz-opt {
+      text-align: left; padding: 12px 15px; border-radius: 12px;
+      border: 1.5px solid var(--border); background: #fff;
+      font-size: 17px; font-weight: 600; color: var(--ink);
+      cursor: pointer; transition: all 0.15s; display: flex; align-items: flex-start; gap: 10px;
+    }
+    .quiz-opt:hover:not(:disabled) { border-color: var(--accent); background: #f0f9ff; }
+    .quiz-opt.correct { border-color: var(--success); background: var(--success-soft); color: #14532d; }
+    .quiz-opt.wrong { border-color: var(--danger); background: var(--danger-soft); color: #7f1d1d; }
+    .quiz-opt:disabled { cursor: default; }
+    .opt-pinyin { font-size: 13.5px; color: #92400e; font-weight: 600; margin-left: 8px; display: none; }
+    .opt-pinyin.visible { display: inline; }
+
+    /* Missed */
+    .missed-item {
+      background: var(--surface); border: 1px solid var(--border); border-left: 5px solid var(--danger);
+      border-radius: 14px; padding: 16px; margin-bottom: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+    .empty-state {
+      background: var(--surface); border: 1px dashed var(--border); border-radius: var(--radius);
+      padding: 36px 20px; text-align: center; color: var(--ink-muted);
+    }
+
+    @media (max-width: 600px) {
+      .story-text-zh { font-size: 26px; line-height: 2.5; }
+      rt { font-size: 11.5px; }
+      .brand-title { font-size: 13px; }
+      .learner-pill { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="sticky-header">
+    <div class="header-row-1">
+      <div class="brand-left">
+        <span class="brand-badge">學</span>
+        <span class="brand-title">學習中心 Learning Portal</span>
+        <a class="dir-link" href="https://jactong-san.github.io/learning/" target="_blank" rel="noopener">🏠 Directory</a>
+      </div>
+      <div class="header-right">
+        <span class="learner-pill">Hazel · 有時候</span>
+        <label class="audio-pill" title="選擇朗讀語音">
+          🗣️
+          <select id="voiceSelect" aria-label="選擇語音"></select>
+        </label>
+        <label class="audio-pill" title="調整朗讀語速">
+          🔊
+          <select id="speedSelect" aria-label="語速">
+            <option value="0.7">0.7x</option>
+            <option value="0.9" selected>0.9x</option>
+            <option value="1.2">1.2x</option>
+          </select>
+        </label>
+      </div>
+    </div>
+
+    <nav class="header-row-2" aria-label="主要功能分頁">
+      <button class="nav-pill active" data-tab="story">📖 課文 Story</button>
+      <button class="nav-pill" data-tab="vocab">🧠 詞彙 Vocab (<span id="vocabCountBadge">24</span>)</button>
+      <button class="nav-pill" data-tab="reorder">🧩 重組句子 Reorder (<span id="reorderCountBadge">12</span>)</button>
+      <button class="nav-pill" data-tab="quiz">🎯 測驗 Quiz (30題)</button>
+      <button class="nav-pill" data-tab="missed">📌 錯題 Missed (<span id="missedCountBadge">0</span>)</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="lesson-banner">
+      <div>
+        <h1>🌈 有時候</h1>
+        <p>Hazel 課文學習 · 逐字標音 + 全包圍字圖解 + 相似詞辨析測驗</p>
+      </div>
+      <div>
+        <button class="btn btn-soft btn-sm" onclick="speakText('有時候。')">🔊 朗讀課名</button>
+      </div>
+    </section>
+
+    <!-- TAB 1: STORY READER -->
+    <section id="tab-story" class="tab-panel active">
+      <div class="story-toolbar">
+        <div class="toolbar-group">
+          <button class="btn btn-sm" id="toggleFullTextBtn">📜 全文總覽 Full Text</button>
+          <button class="btn btn-sm" id="toggleEnBtn">顯示英文 Show English</button>
+          <button class="btn btn-soft btn-sm" id="autoPlayBtn">▶ 連續朗讀 Auto-Play</button>
+        </div>
+        <span class="page-indicator" id="storyPageIndicator">第 1 / 13 頁</span>
+      </div>
+
+      <div id="fullTextBox" class="full-text-box"></div>
+
+      <div id="storyReaderCard" class="story-card">
+        <div class="story-svg-wrap" id="storySvgContainer"></div>
+        <div class="story-text-zh" id="storyZhText"></div>
+        <div class="story-en" id="storyEnText"></div>
+
+        <div class="story-nav">
+          <button class="btn" id="prevPageBtn">← 上一頁 Prev</button>
+          <button class="btn btn-primary" id="listenPageBtn">🔊 朗讀本頁 Listen</button>
+          <button class="btn" id="nextPageBtn">下一頁 Next →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: VOCABULARY + FULL-ENCLOSURE ILLUSTRATOR -->
+    <section id="tab-vocab" class="tab-panel">
+      <div class="enclosure-box">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <strong style="font-size:16px; color:#075985;">🏰 全包圍字小劇場（點擊每個字看看四面牆壁「囗」怎麼包住裡面！）</strong>
+        </div>
+        <div class="enc-pills" id="encPills"></div>
+        <div class="enc-stage" id="encStage"></div>
+      </div>
+
+      <div class="sub-mode-bar">
+        <div class="toolbar-group">
+          <button class="btn btn-primary btn-sm" id="modeFlashcardBtn">🃏 互動字卡</button>
+          <button class="btn btn-sm" id="modeGridBtn">📚 詞彙總覽</button>
+        </div>
+        <div class="toolbar-group" id="flashcardControls">
+          <button class="btn btn-sm" id="shuffleVocabBtn">🔀 隨機洗牌</button>
+          <span class="page-indicator" id="fcIndicator">1 / 24</span>
+        </div>
+      </div>
+
+      <div id="flashcardView">
+        <div class="flashcard-stage">
+          <div class="flashcard" id="flashcardEl">
+            <div class="flashcard-face flashcard-front">
+              <div class="fc-emoji" id="fcEmoji">🌈</div>
+              <div class="fc-word" id="fcWord"></div>
+              <div class="fc-pinyin" id="fcPinyin"></div>
+              <div class="fc-hint">點擊卡片翻面 · Tap to flip</div>
+            </div>
+            <div class="flashcard-face flashcard-back">
+              <div style="width:100%;">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                  <strong style="font-size:20px; color:#92400e;" id="fcBackWord"></strong>
+                  <button class="btn btn-soft btn-sm" id="fcSpeakAllBtn">🔊 完整朗讀</button>
+                </div>
+                <p style="margin:6px 0; font-size:15px;"><strong>中文釋義：</strong><span id="fcDefZh"></span></p>
+                <p style="margin:6px 0; font-size:14.5px; color:#0369a1;"><strong>English：</strong><span id="fcDefEn"></span></p>
+                <div style="margin-top:10px; padding:10px; background:#fef3c7; border-radius:10px; font-size:14.5px;">
+                  <strong>課文例句：</strong><span id="fcExample"></span>
+                </div>
+              </div>
+              <div class="fc-hint" style="margin-top:10px; width:100%; text-align:center;">再次點擊翻回正面</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="story-nav" style="max-width:480px; margin:0 auto;">
+          <button class="btn" id="fcPrevBtn">← 上一張</button>
+          <button class="btn btn-accent" id="fcSpeakWordBtn">🔊 朗讀詞語</button>
+          <button class="btn" id="fcNextBtn">下一張 →</button>
+        </div>
+      </div>
+
+      <div id="vocabGridView" style="display:none;">
+        <input type="text" id="vocabSearchInput" placeholder="🔍 搜尋詞彙、拼音或英文..." style="width:100%; padding:10px 14px; border-radius:10px; border:1px solid var(--border); font-size:15px; margin-bottom:14px;" />
+        <div class="vocab-grid" id="vocabGrid"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: SENTENCE REORDERING -->
+    <section id="tab-reorder" class="tab-panel">
+      <div class="reorder-card">
+        <div class="quiz-meta">
+          <span class="page-indicator" id="reorderIndicator">第 1 / 12 題</span>
+          <span id="reorderScoreText" style="font-weight:700; color:var(--primary-dark);">已完成: 0 / 12</span>
+        </div>
+
+        <p style="margin:0 0 8px; font-size:15px; color:var(--ink-muted);">
+          請點擊下方的詞語積木，依序組成正確的句子（點擊詞語可聽發音）：
+        </p>
+
+        <div class="toolbar-group" style="margin-bottom:8px;">
+          <button class="btn btn-soft btn-sm" id="reorderHintAudioBtn">🔊 聽句子提示</button>
+          <span style="font-size:13.5px; color:#0369a1;" id="reorderEnHint"></span>
+        </div>
+
+        <div class="answer-tray" id="answerTray" aria-label="組句區"></div>
+        <div class="chunk-bank" id="chunkBank" aria-label="詞語積木區"></div>
+
+        <div class="story-nav">
+          <div class="toolbar-group">
+            <button class="btn" id="reorderPrevBtn">← 上一題</button>
+            <button class="btn" id="reorderResetBtn">↺ 重排 Reset</button>
+          </div>
+          <div class="toolbar-group">
+            <button class="btn btn-primary" id="reorderCheckBtn">✓ 檢查答案 Check</button>
+            <button class="btn btn-success" id="reorderNextBtn" style="display:none;">下一題 →</button>
+          </div>
+        </div>
+
+        <div class="feedback-box" id="reorderFeedback"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: 3-ROUND QUIZ (30 QUESTIONS) -->
+    <section id="tab-quiz" class="tab-panel">
+      <div class="round-pills">
+        <div class="toolbar-group">
+          <button class="btn btn-primary btn-sm round-btn" data-round="0">第 1 輪 Round 1 (1–10)</button>
+          <button class="btn btn-sm round-btn" data-round="1">第 2 輪 Round 2 (11–20)</button>
+          <button class="btn btn-sm round-btn" data-round="2">第 3 輪 Round 3 (21–30)</button>
+        </div>
+        <div style="font-size:13.5px; font-weight:700; color:var(--primary-dark);">
+          總進度: <span id="quizProgressCount">0</span> / 30 題 · 得分: <span id="quizScoreCount">0</span>
+        </div>
+      </div>
+
+      <div class="quiz-card" id="quizCard">
+        <div class="quiz-meta">
+          <span class="page-indicator" id="quizQIndicator">第 1 / 10 題（本輪）</span>
+          <span id="quizCategoryBadge" style="font-weight:700; color:var(--accent);">📖 課文理解</span>
+        </div>
+
+        <div class="quiz-q" id="quizQuestionText"></div>
+        <div class="quiz-q-pinyin" id="quizQuestionPinyin"></div>
+
+        <div style="margin-bottom:14px;" id="quizAudioWrap">
+          <button class="btn btn-soft btn-sm" id="quizPlayAudioBtn">🔊 朗讀題目與選項</button>
+        </div>
+
+        <div class="quiz-options" id="quizOptionsContainer"></div>
+
+        <div class="feedback-box" id="quizFeedback"></div>
+
+        <div style="margin-top:16px; display:flex; justify-content:flex-end;">
+          <button class="btn btn-success" id="quizNextBtn" style="display:none;">下一題 Next →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: MISSED QUESTIONS -->
+    <section id="tab-missed" class="tab-panel">
+      <div class="story-toolbar">
+        <div style="font-size:15px; font-weight:700; color:var(--ink);">
+          📌 錯題複習本（自動儲存於本機）
+        </div>
+        <button class="btn btn-sm" id="clearAllMissedBtn">🗑 全部清空</button>
+      </div>
+      <div id="missedListContainer"></div>
+    </section>
+  </main>
+
+  <!-- Vocab Popup Modal -->
+  <div class="vocab-popup-backdrop" id="vocabPopup">
+    <div class="vocab-popup-card">
+      <button class="popup-close" id="popupCloseBtn" aria-label="關閉">✕</button>
+      <div style="display:flex; align-items:center; gap:10px; margin-bottom:8px;">
+        <span id="popEmoji" style="font-size:32px;"></span>
+        <div>
+          <div id="popWord" style="font-size:26px; font-weight:800;"></div>
+          <div id="popPinyin" style="font-size:15px; color:#b45309; font-weight:600;"></div>
+        </div>
+      </div>
+      <p style="margin:8px 0; font-size:15px;"><strong>中文解釋：</strong><span id="popDefZh"></span></p>
+      <p style="margin:8px 0; font-size:14.5px; color:#0369a1;"><strong>English：</strong><span id="popDefEn"></span></p>
+      <div style="margin-top:12px; display:flex; gap:8px;">
+        <button class="btn btn-primary btn-sm" id="popSpeakBtn">🔊 朗讀詞語與解釋</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORY_PAGES = [{"zh": "有時候我會很難過。", "tokens": [{"c": "有", "p": "yǒu"}, {"c": "時", "p": "shí"}, {"c": "候", "p": "hou"}, {"c": "我", "p": "wǒ"}, {"c": "會", "p": "huì"}, {"c": "很", "p": "hěn"}, {"c": "難", "p": "nán"}, {"c": "過", "p": "guò"}, {"c": "。", "p": ""}], "en": "Sometimes I feel very sad.", "svg": "<svg viewBox=\"0 0 400 180\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"180\" rx=\"12\" fill=\"#eff6ff\"/><circle cx=\"150\" cy=\"88\" r=\"32\" fill=\"#fde68a\" stroke=\"#1f2937\" stroke-width=\"2.5\"/><circle cx=\"139\" cy=\"82\" r=\"3\" fill=\"#1f2937\"/><circle cx=\"161\" cy=\"82\" r=\"3\" fill=\"#1f2937\"/><path d=\"M138 104 Q150 94 162 104\" stroke=\"#1f2937\" stroke-width=\"2.5\" fill=\"none\"/><text x=\"275\" y=\"92\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"bold\" fill=\"#1d4ed8\">😢 有時候很難過</text></svg>"}, {"zh": "爺爺、奶奶回中國了，我好難過。", "tokens": [{"c": "爺", "p": "yé"}, {"c": "爺", "p": "ye"}, {"c": "、", "p": ""}, {"c": "奶", "p": "nǎi"}, {"c": "奶", "p": "nai"}, {"c": "回", "p": "huí"}, {"c": "中", "p": "zhōng"}, {"c": "國", "p": "guó"}, {"c": "了", "p": "le"}, {"c": "，", "p": ""}, {"c": "我", "p": "wǒ"}, {"c": "好", "p": "hǎo"}, {"c": "難", "p": "nán"}, {"c": "過", "p": "guò"}, {"c": "。", "p": ""}], "en": "Grandpa and Grandma went back to China, and I felt so sad.", "svg": "<svg viewBox=\"0 0 400 180\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"180\" rx=\"12\" fill=\"#fef2f2\"/><path d=\"M80 65 L145 45 L130 68 L155 82 L105 75 Z\" fill=\"#60a5fa\" stroke=\"#1f2937\" stroke-width=\"2\"/><text x=\"265\" y=\"75\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"bold\" fill=\"#991b1b\">✈️ 爺爺、奶奶回中國了</text><text x=\"265\" y=\"105\" text-anchor=\"middle\" font-size=\"15\" fill=\"#dc2626\">我好難過…</text></svg>"}, {"zh": "我每天都給爺爺、奶奶打電話，", "tokens": [{"c": "我", "p": "wǒ"}, {"c": "每", "p": "měi"}, {"c": "天", "p": "tiān"}, {"c": "都", "p": "dōu"}, {"c": "給", "p": "gěi"}, {"c": "爺", "p": "yé"}, {"c": "爺", "p": "ye"}, {"c": "、", "p": ""}, {"c": "奶", "p": "nǎi"}, {"c": "奶", "p": "nai"}, {"c": "打", "p": "dǎ"}, {"c": "電", "p": "diàn"}, {"c": "話", "p": "huà"}, {"c": "，", "p": ""}], "en": "I call Grandpa and Grandma on the phone every day,", "svg": "<svg viewBox=\"0 0 400 180\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"180\" rx=\"12\" fill=\"#ecfdf5\"/><rect x=\"85\" y=\"45\" width=\"54\" height=\"90\" rx=\"10\" fill=\"#fff\" stroke=\"#16a34a\" stroke-width=\"3\"/><circle cx=\"112\" cy=\"120\" r=\"5\" fill=\"#16a34a\"/><text x=\"265\" y=\"85\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"bold\" fill=\"#15803d\">📞 每天打電話</text><text x=\"265\" y=\"112\" text-anchor=\"middle\" font-size=\"14\" fill=\"#166534\">「爺爺奶奶好！」</text></svg>"}, {"zh": "慢慢地，我不難過了。", "tokens": [{"c": "慢", "p": "màn"}, {"c": "慢", "p": "màn"}, {"c": "地", "p": "de"}, {"c": "，", "p": ""}, {"c": "我", "p": "wǒ"}, {"c": "不", "p": "bù"}, {"c": "難", "p": "nán"}, {"c": "過", "p": "guò"}, {"c": "了", "p": "le"}, {"c": "。", "p": ""}], "en": "and slowly, I stopped feeling sad.", "svg": "<svg viewBox=\"0 0 400 180\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"180\" rx=\"12\" fill=\"#fffbeb\"/><circle cx=\"135\" cy=\"90\" r=\"30\" fill=\"#fde68a\" stroke=\"#1f2937\" stroke-width=\"2.5\"/><path d=\"M123 95 Q135 107 147 95\" stroke=\"#1f2937\" stroke-width=\"2.5\" fill=\"none\"/><text x=\"270\" y=\"92\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"bold\" fill=\"#b45309\">😊 慢慢地，不難過了</text></svg>"}, {"zh": "今天中午在學校，沒有人和我一起玩兒，我好難過。", "tokens": [{"c": "今", "p": "jīn"}, {"c": "天", "p": "tiān"}, {"c": "中", "p": "zhōng"}, {"c": "午", "p": "wǔ"}, {"c": "在", "p": "zài"}, {"c": "學", "p": "xué"}, {"c": "校", "p": "xiào"}, {"c": "，", "p": ""}, {"c": "沒", "p": "méi"}, {"c": "有", "p": "yǒu"}, {"c": "人", "p": "rén"}, {"c": "和", "p": "hé"}, {"c": "我", "p": "wǒ"}, {"c": "一", "p": "yì"}, {"c": "起", "p": "qǐ"}, {"c": "玩", "p": "wán"}, {"c": "兒", "p": "r"}, {"c": "，", "p": ""}, {"c": "我", "p": "wǒ"}, {"c": "好", "p": "hǎo"}, {"c": "難", "p": "nán"}, {"c": "過", "p": "guò"}, {"c": "。", "p": ""}], "en": "Today at noon at school, nobody played with me, and I felt so sad.", "svg": "<svg viewBox=\"0 0 400 180\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"180\" rx=\"12\" fill=\"#f3f4f6\"/><rect x=\"55\" y=\"45\" width=\"90\" height=\"90\" fill=\"#e5e7eb\" stroke=\"#4b5563\" stroke-width=\"2\"/><text x=\"100\" y=\"96\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"#374151\">🏫 學校</text><text x=\"275\" y=\"85\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"bold\" fill=\"#4b5563\">沒有人一起玩兒…</text><text x=\"275\" y=\"112\" text-anchor=\"middle\" font-size=\"15\" fill=\"#dc2626\">我好難過</text></svg>"}, {"zh": "一個男孩兒說：「我們一起玩兒吧！」", "tokens": [{"c": "一", "p": "yí"}, {"c": "個", "p": "gè"}, {"c": "男", "p": "nán"}, {"c": "孩", "p": "hái"}, {"c": "兒", "p": "r"}, {"c": "說", "p": "shuō"}, {"c": "：", "p": ""}, {"c": "「", "p": ""}, {"c": "我", "p": "wǒ"}, {"c": "們", "p": "men"}, {"c": "一", "p": "yì"}, {"c": "起", "p": "qǐ"}, {"c": "玩", "p": "wán"}, {"c": "兒", "p": "r"}, {"c": "吧", "p": "ba"}, {"c": "！", "p": ""}, {"c": "」", "p": ""}], "en": "A boy said, 'Let's play together!'", "svg": "<svg viewBox=\"0 0 400 180\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"180\" rx=\"12\" fill=\"#ecfeff\"/><circle cx=\"110\" cy=\"85\" r=\"26\" fill=\"#fed7aa\" stroke=\"#1f2937\" stroke-width=\"2.5\"/><path d=\"M100 90 Q110 100 120 90\" stroke=\"#1f2937\" stroke-width=\"2.5\" fill=\"none\"/><rect x=\"165\" y=\"55\" width=\"185\" height=\"60\" rx=\"16\" fill=\"#fff\" stroke=\"#0284c7\" stroke-width=\"2.5\"/><text x=\"257\" y=\"90\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"bold\" fill=\"#0369a1\">我們一起玩兒吧！</text></svg>"}, {"zh": "慢慢地，我不難過了。", "tokens": [{"c": "慢", "p": "màn"}, {"c": "慢", "p": "màn"}, {"c": "地", "p": "de"}, {"c": "，", "p": ""}, {"c": "我", "p": "wǒ"}, {"c": "不", "p": "bù"}, {"c": "難", "p": "nán"}, {"c": "過", "p": "guò"}, {"c": "了", "p": "le"}, {"c": "。", "p": ""}], "en": "Slowly, I stopped feeling sad.", "svg": "<svg viewBox=\"0 0 400 180\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"180\" rx=\"12\" fill=\"#f0fdf4\"/><circle cx=\"120\" cy=\"88\" r=\"24\" fill=\"#fde68a\" stroke=\"#1f2937\" stroke-width=\"2\"/><circle cx=\"185\" cy=\"88\" r=\"24\" fill=\"#fed7aa\" stroke=\"#1f2937\" stroke-width=\"2\"/><text x=\"295\" y=\"94\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"bold\" fill=\"#15803d\">🤝 一起玩真開心</text></svg>"}, {"zh": "我的玩具壞了，我難過地哭了。", "tokens": [{"c": "我", "p": "wǒ"}, {"c": "的", "p": "de"}, {"c": "玩", "p": "wán"}, {"c": "具", "p": "jù"}, {"c": "壞", "p": "huài"}, {"c": "了", "p": "le"}, {"c": "，", "p": ""}, {"c": "我", "p": "wǒ"}, {"c": "難", "p": "nán"}, {"c": "過", "p": "guò"}, {"c": "地", "p": "de"}, {"c": "哭", "p": "kū"}, {"c": "了", "p": "le"}, {"c": "。", "p": ""}], "en": "My toy broke, and I cried sadly.", "svg": "<svg viewBox=\"0 0 400 180\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"180\" rx=\"12\" fill=\"#fff1f2\"/><rect x=\"85\" y=\"65\" width=\"60\" height=\"50\" rx=\"8\" fill=\"#fca5a5\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><line x1=\"95\" y1=\"75\" x2=\"135\" y2=\"105\" stroke=\"#991b1b\" stroke-width=\"3\"/><text x=\"265\" y=\"85\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"bold\" fill=\"#be123c\">🧸 玩具壞了</text><text x=\"265\" y=\"112\" text-anchor=\"middle\" font-size=\"15\" fill=\"#dc2626\">😭 難過地哭了</text></svg>"}, {"zh": "老師說：「不要哭，我來幫你看看……」", "tokens": [{"c": "老", "p": "lǎo"}, {"c": "師", "p": "shī"}, {"c": "說", "p": "shuō"}, {"c": "：", "p": ""}, {"c": "「", "p": ""}, {"c": "不", "p": "bú"}, {"c": "要", "p": "yào"}, {"c": "哭", "p": "kū"}, {"c": "，", "p": ""}, {"c": "我", "p": "wǒ"}, {"c": "來", "p": "lái"}, {"c": "幫", "p": "bāng"}, {"c": "你", "p": "nǐ"}, {"c": "看", "p": "kàn"}, {"c": "看", "p": "kan"}, {"c": "…", "p": ""}, {"c": "…", "p": ""}, {"c": "」", "p": ""}], "en": "The teacher said, 'Don't cry, let me help you take a look...'", "svg": "<svg viewBox=\"0 0 400 180\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"180\" rx=\"12\" fill=\"#fefce8\"/><circle cx=\"110\" cy=\"85\" r=\"28\" fill=\"#fed7aa\" stroke=\"#1f2937\" stroke-width=\"2.5\"/><rect x=\"160\" y=\"52\" width=\"200\" height=\"65\" rx=\"16\" fill=\"#fff\" stroke=\"#d97706\" stroke-width=\"2.5\"/><text x=\"260\" y=\"80\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"#92400e\">👩‍🏫 不要哭，</text><text x=\"260\" y=\"102\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"#92400e\">我來幫你看看……</text></svg>"}, {"zh": "慢慢地，我不難過了。", "tokens": [{"c": "慢", "p": "màn"}, {"c": "慢", "p": "màn"}, {"c": "地", "p": "de"}, {"c": "，", "p": ""}, {"c": "我", "p": "wǒ"}, {"c": "不", "p": "bù"}, {"c": "難", "p": "nán"}, {"c": "過", "p": "guò"}, {"c": "了", "p": "le"}, {"c": "。", "p": ""}], "en": "Slowly, I stopped feeling sad.", "svg": "<svg viewBox=\"0 0 400 180\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"180\" rx=\"12\" fill=\"#fffbeb\"/><text x=\"200\" y=\"95\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"bold\" fill=\"#b45309\">🔧 玩具修好啦！不難過了！</text></svg>"}, {"zh": "難過會不見的，我會開心起來。", "tokens": [{"c": "難", "p": "nán"}, {"c": "過", "p": "guò"}, {"c": "會", "p": "huì"}, {"c": "不", "p": "bú"}, {"c": "見", "p": "jiàn"}, {"c": "的", "p": "de"}, {"c": "，", "p": ""}, {"c": "我", "p": "wǒ"}, {"c": "會", "p": "huì"}, {"c": "開", "p": "kāi"}, {"c": "心", "p": "xīn"}, {"c": "起", "p": "qǐ"}, {"c": "來", "p": "lái"}, {"c": "。", "p": ""}], "en": "Sadness will disappear, and I will become happy!", "svg": "<svg viewBox=\"0 0 400 180\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"180\" rx=\"12\" fill=\"#fef9c3\"/><circle cx=\"115\" cy=\"90\" r=\"32\" fill=\"#fde047\" stroke=\"#ca8a04\" stroke-width=\"3\"/><path d=\"M102 95 Q115 112 128 95\" stroke=\"#1f2937\" stroke-width=\"3\" fill=\"none\"/><text x=\"270\" y=\"85\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"bold\" fill=\"#a16207\">🌈 難過會不見的</text><text x=\"270\" y=\"112\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"bold\" fill=\"#15803d\">我會開心起來！</text></svg>"}, {"zh": "國、回、因、圖、團都是全包圍結構的字。", "tokens": [{"c": "國", "p": "guó"}, {"c": "、", "p": ""}, {"c": "回", "p": "huí"}, {"c": "、", "p": ""}, {"c": "因", "p": "yīn"}, {"c": "、", "p": ""}, {"c": "圖", "p": "tú"}, {"c": "、", "p": ""}, {"c": "團", "p": "tuán"}, {"c": "都", "p": "dōu"}, {"c": "是", "p": "shì"}, {"c": "全", "p": "quán"}, {"c": "包", "p": "bāo"}, {"c": "圍", "p": "wéi"}, {"c": "結", "p": "jié"}, {"c": "構", "p": "gòu"}, {"c": "的", "p": "de"}, {"c": "字", "p": "zì"}, {"c": "。", "p": ""}], "en": "國 (country), 回 (return), 因 (because), 圖 (picture), and 團 (group) are all full-enclosure characters!", "svg": "<svg viewBox=\"0 0 400 180\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"180\" rx=\"12\" fill=\"#f0f9ff\"/><text x=\"200\" y=\"26\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#0369a1\">🏰 全包圍字：四面牆壁「囗」把裡面的字包起來！</text><g transform=\"translate(38,44)\"><rect width=\"92\" height=\"92\" rx=\"10\" fill=\"#fff\" stroke=\"#0284c7\" stroke-width=\"5\" stroke-dasharray=\"10 3\"/><text x=\"46\" y=\"64\" text-anchor=\"middle\" font-size=\"48\" font-weight=\"bold\" fill=\"#1f2937\">國</text><text x=\"46\" y=\"114\" text-anchor=\"middle\" font-size=\"12\" fill=\"#0369a1\">囗 ＋ 或</text></g><g transform=\"translate(154,44)\"><rect width=\"92\" height=\"92\" rx=\"10\" fill=\"#fff\" stroke=\"#d97706\" stroke-width=\"5\" stroke-dasharray=\"10 3\"/><text x=\"46\" y=\"64\" text-anchor=\"middle\" font-size=\"48\" font-weight=\"bold\" fill=\"#1f2937\">回</text><text x=\"46\" y=\"114\" text-anchor=\"middle\" font-size=\"12\" fill=\"#b45309\">囗 ＋ 口</text></g><g transform=\"translate(270,44)\"><rect width=\"92\" height=\"92\" rx=\"10\" fill=\"#fff\" stroke=\"#16a34a\" stroke-width=\"5\" stroke-dasharray=\"10 3\"/><text x=\"46\" y=\"64\" text-anchor=\"middle\" font-size=\"48\" font-weight=\"bold\" fill=\"#1f2937\">因</text><text x=\"46\" y=\"114\" text-anchor=\"middle\" font-size=\"12\" fill=\"#15803d\">囗 ＋ 大</text></g></svg>"}, {"zh": "老師、老人、老虎長得很像，要看清楚喔！", "tokens": [{"c": "老", "p": "lǎo"}, {"c": "師", "p": "shī"}, {"c": "、", "p": ""}, {"c": "老", "p": "lǎo"}, {"c": "人", "p": "rén"}, {"c": "、", "p": ""}, {"c": "老", "p": "lǎo"}, {"c": "虎", "p": "hǔ"}, {"c": "長", "p": "zhǎng"}, {"c": "得", "p": "de"}, {"c": "很", "p": "hěn"}, {"c": "像", "p": "xiàng"}, {"c": "，", "p": ""}, {"c": "要", "p": "yào"}, {"c": "看", "p": "kàn"}, {"c": "清", "p": "qīng"}, {"c": "楚", "p": "chu"}, {"c": "喔", "p": "o"}, {"c": "！", "p": ""}], "en": "老師 (teacher), 老人 (elderly person), and 老虎 (tiger) look similar—look carefully!", "svg": "<svg viewBox=\"0 0 400 180\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"180\" rx=\"12\" fill=\"#fff7ed\"/><rect x=\"28\" y=\"42\" width=\"102\" height=\"95\" rx=\"12\" fill=\"#fff\" stroke=\"#0284c7\" stroke-width=\"2.5\"/><text x=\"79\" y=\"82\" text-anchor=\"middle\" font-size=\"32\">👩‍🏫</text><text x=\"79\" y=\"118\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"bold\" fill=\"#0369a1\">老師</text><rect x=\"149\" y=\"42\" width=\"102\" height=\"95\" rx=\"12\" fill=\"#fff\" stroke=\"#16a34a\" stroke-width=\"2.5\"/><text x=\"200\" y=\"82\" text-anchor=\"middle\" font-size=\"32\">👴</text><text x=\"200\" y=\"118\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"bold\" fill=\"#15803d\">老人</text><rect x=\"270\" y=\"42\" width=\"102\" height=\"95\" rx=\"12\" fill=\"#fff\" stroke=\"#d97706\" stroke-width=\"2.5\"/><text x=\"321\" y=\"82\" text-anchor=\"middle\" font-size=\"32\">🐯</text><text x=\"321\" y=\"118\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"bold\" fill=\"#b45309\">老虎</text></svg>"}];
+    const VOCAB_DATA = [{"word": "有時候", "pinyin": "yǒu shí hou", "emoji": "⏰", "defZh": "不是一直，偶爾的時候。", "defEn": "sometimes", "example": "有時候我會很難過。"}, {"word": "難過", "pinyin": "nán guò", "emoji": "😢", "defZh": "心裡不開心、傷心。", "defEn": "sad; upset", "example": "爺爺、奶奶回中國了，我好難過。"}, {"word": "開心", "pinyin": "kāi xīn", "emoji": "😄", "defZh": "快樂、高興。", "defEn": "happy", "example": "難過會不見的，我會開心起來。"}, {"word": "電話", "pinyin": "diàn huà", "emoji": "📞", "defZh": "用來遠距離講話的工具。", "defEn": "telephone", "example": "我每天都給爺爺、奶奶打電話。"}, {"word": "慢慢", "pinyin": "màn màn", "emoji": "🐢", "defZh": "不著急，一點一點地。", "defEn": "slowly; gradually", "example": "慢慢地，我不難過了。"}, {"word": "慢吞吞", "pinyin": "màn tūn tūn", "emoji": "🦥", "defZh": "形容動作非常慢。", "defEn": "very slow; sluggish", "example": "小樹懶爬樹慢吞吞的。"}, {"word": "學校", "pinyin": "xué xiào", "emoji": "🏫", "defZh": "學生上課學習的地方。", "defEn": "school", "example": "今天中午在學校，沒有人和我一起玩兒。"}, {"word": "玩具", "pinyin": "wán jù", "emoji": "🧸", "defZh": "小朋友用來玩耍的東西。", "defEn": "toy", "example": "我的玩具壞了，我難過地哭了。"}, {"word": "家具", "pinyin": "jiā jù", "emoji": "🛋️", "defZh": "家裡用的桌子、椅子、沙發等。", "defEn": "furniture", "example": "客廳裡擺著漂亮的家具。"}, {"word": "老師", "pinyin": "lǎo shī", "emoji": "👩‍🏫", "defZh": "教導學生知識的人。", "defEn": "teacher", "example": "老師說：「不要哭，我來幫你看看……」"}, {"word": "老人", "pinyin": "lǎo rén", "emoji": "👴", "defZh": "年紀很大的人，如爺爺奶奶。", "defEn": "elderly person", "example": "我們要尊敬愛護老人。"}, {"word": "老虎", "pinyin": "lǎo hǔ", "emoji": "🐯", "defZh": "身上有條紋的大型動物。", "defEn": "tiger", "example": "動物園裡有一隻大老虎。"}, {"word": "中國", "pinyin": "zhōng guó", "emoji": "🇨🇳", "defZh": "一個歷史悠久的國家。", "defEn": "China", "example": "爺爺、奶奶回中國了。"}, {"word": "國家", "pinyin": "guó jiā", "emoji": "🌍", "defZh": "有人民、土地與政府的國度。", "defEn": "country; nation", "example": "世界上有許多不同的國家。"}, {"word": "國旗", "pinyin": "guó qí", "emoji": "🚩", "defZh": "代表一個國家的旗幟。", "defEn": "national flag", "example": "操場上飄揚著美麗的國旗。"}, {"word": "全包圍結構", "pinyin": "quán bāo wéi jié gòu", "emoji": "🏰", "defZh": "外面「囗」把裡面的部分四面包住的字，如國、回、因。", "defEn": "full-enclosure character structure", "example": "國、回、因都是全包圍結構的字。"}, {"word": "國", "pinyin": "guó", "emoji": "🧱", "defZh": "全包圍字：外面「囗」包住裡面的「或」。", "defEn": "country (enclosure: 囗 + 或)", "example": "爺爺、奶奶回中國了。"}, {"word": "回", "pinyin": "huí", "emoji": "🔄", "defZh": "全包圍字：大「囗」包住小「口」。", "defEn": "return (enclosure: 囗 + 口)", "example": "爺爺、奶奶回中國了。"}, {"word": "因", "pinyin": "yīn", "emoji": "💡", "defZh": "全包圍字：外面「囗」包住「大」。", "defEn": "because (enclosure: 囗 + 大)", "example": "因為有老師幫忙，我不難過了。"}, {"word": "圖", "pinyin": "tú", "emoji": "🖼️", "defZh": "全包圍字：外面「囗」包住「啚」，指圖畫。", "defEn": "picture; map (enclosure)", "example": "這張圖畫真漂亮！"}, {"word": "團", "pinyin": "tuán", "emoji": "⭕", "defZh": "全包圍字：外面「囗」包住「專」，指圓形或聚集。", "defEn": "group; round (enclosure)", "example": "過年時全家團圓真開心。"}, {"word": "不要哭", "pinyin": "bú yào kū", "emoji": "🤗", "defZh": "安慰別人停止流淚。", "defEn": "don't cry", "example": "老師說：「不要哭，我來幫你看看……」"}, {"word": "不見", "pinyin": "bú jiàn", "emoji": "✨", "defZh": "消失了、看不到了。", "defEn": "disappear; gone", "example": "難過會不見的，我會開心起來。"}, {"word": "男孩兒", "pinyin": "nán háir", "emoji": "👦", "defZh": "男生小朋友。", "defEn": "boy", "example": "一個男孩兒說：「我們一起玩兒吧！」"}];
+    const ENCLOSURE_CHARS = [{"char": "國", "pinyin": "guó", "outer": "囗", "inner": "或", "word": "國家・中國", "tip": "四面牆壁「囗」把「或」牢牢包在裡面！"}, {"char": "回", "pinyin": "huí", "outer": "囗", "inner": "口", "word": "回家・回去", "tip": "大房子「囗」裡面住著一個小「口」寶寶！"}, {"char": "因", "pinyin": "yīn", "outer": "囗", "inner": "大", "word": "因為・原因", "tip": "「大」字張開雙手住在「囗」房子裡！"}, {"char": "圖", "pinyin": "tú", "outer": "囗", "inner": "啚", "word": "圖畫・地圖", "tip": "注意看！裡面是「啚」，不是「或」，別和「國」搞混喔！"}, {"char": "團", "pinyin": "tuán", "outer": "囗", "inner": "專", "word": "團圓・團隊", "tip": "「專」住在「囗」裡面，大家團圓在一起！"}];
+    const REORDER_SENTENCES = [{"chunks": ["有時候", "我會", "很難過。"], "en": "Sometimes I feel very sad."}, {"chunks": ["爺爺、奶奶", "回中國了，", "我好難過。"], "en": "Grandpa and Grandma went back to China, and I felt so sad."}, {"chunks": ["我每天都給", "爺爺、奶奶", "打電話。"], "en": "I call Grandpa and Grandma every day."}, {"chunks": ["慢慢地，", "我", "不難過了。"], "en": "Slowly, I stopped feeling sad."}, {"chunks": ["今天中午", "在學校，", "沒有人和我", "一起玩兒。"], "en": "At noon today at school, nobody played with me."}, {"chunks": ["一個男孩兒說：", "「我們一起", "玩兒吧！」"], "en": "A boy said, 'Let's play together!'"}, {"chunks": ["我的玩具", "壞了，", "我難過地", "哭了。"], "en": "My toy broke, and I cried sadly."}, {"chunks": ["老師說：", "「不要哭，", "我來幫你看看……」"], "en": "The teacher said, 'Don't cry, let me help you look...'"}, {"chunks": ["難過會", "不見的，", "我會", "開心起來。"], "en": "Sadness will disappear, and I will become happy."}, {"chunks": ["國、回、因", "都是", "全包圍結構", "的字。"], "en": "國, 回, and 因 are all full-enclosure characters."}, {"chunks": ["老師、老人、", "老虎，", "要看清楚", "喔！"], "en": "Teacher, elderly person, and tiger—look carefully!"}, {"chunks": ["爸爸買了", "新玩具", "和新家具。"], "en": "Dad bought new toys and new furniture."}];
+    const QUIZ_QUESTIONS = [{"type": "comprehension", "q": "爺爺、奶奶去哪裡了？", "qPinyin": "Yé ye, nǎi nai qù nǎ lǐ le?", "options": ["回中國了", "去學校了", "去買玩具了", "去公園了"], "optionsPinyin": ["huí Zhōng guó le", "qù xué xiào le", "qù mǎi wán jù le", "qù gōng yuán le"], "ans": 0, "exp": "課文說：「爺爺、奶奶回中國了，我好難過。」"}, {"type": "comprehension", "q": "每天做什麼後，我就不難過了？", "qPinyin": "Měi tiān zuò shén me hòu, wǒ jiù bù nán guò le?", "options": ["打電話", "看電視", "吃糖果", "睡覺"], "optionsPinyin": ["dǎ diàn huà", "kàn diàn shì", "chī táng guǒ", "shuì jiào"], "ans": 0, "exp": "「我每天都給爺爺、奶奶打電話，慢慢地，我不難過了。」"}, {"type": "comprehension", "q": "中午在學校，為什麼難過？", "qPinyin": "Zhōng wǔ zài xué xiào, wèi shén me nán guò?", "options": ["沒人一起玩", "功課太多", "忘記帶飯", "下雨了"], "optionsPinyin": ["méi rén yì qǐ wán", "gōng kè tài duō", "wàng jì dài fàn", "xià yǔ le"], "ans": 0, "exp": "「沒有人和我一起玩兒，我好難過。」"}, {"type": "comprehension", "q": "誰約我「一起玩兒吧」？", "qPinyin": "Shuí yuē wǒ \"yì qǐ wánr ba\"?", "options": ["一個男孩兒", "爺爺", "奶奶", "大老虎"], "optionsPinyin": ["yí gè nán háir", "yé ye", "nǎi nai", "dà lǎo hǔ"], "ans": 0, "exp": "「一個男孩兒說：『我們一起玩兒吧！』」"}, {"type": "comprehension", "q": "什麼壞了，讓我哭了？", "qPinyin": "Shén me huài le, ràng wǒ kū le?", "options": ["玩具", "家具", "電話", "國旗"], "optionsPinyin": ["wán jù", "jiā jù", "diàn huà", "guó qí"], "ans": 0, "exp": "「我的玩具壞了，我難過地哭了。」"}, {"type": "comprehension", "q": "誰說：「不要哭，我來幫你看看」？", "qPinyin": "Shuí shuō: \"Bú yào kū, wǒ lái bāng nǐ kàn kan\"?", "options": ["老師", "老人", "老虎", "奶奶"], "optionsPinyin": ["lǎo shī", "lǎo rén", "lǎo hǔ", "nǎi nai"], "ans": 0, "exp": "是「老師」（lǎo shī）來幫忙看壞掉的玩具喔！"}, {"type": "comprehension", "q": "故事最後，我會怎麼樣？", "qPinyin": "Gù shi zuì hòu, wǒ huì zěn me yàng?", "options": ["開心起來", "繼續哭", "生氣了", "回家睡覺"], "optionsPinyin": ["kāi xīn qǐ lái", "jì xù kū", "shēng qì le", "huí jiā shuì jiào"], "ans": 0, "exp": "「難過會不見的，我會開心起來。」"}, {"type": "vocab", "q": "「難過」的反義詞是哪一個？", "qPinyin": "\"Nán guò\" de fǎn yì cí shì nǎ yí gè?", "options": ["開心", "傷心", "哭泣", "難受"], "optionsPinyin": ["kāi xīn", "shāng xīn", "kū qì", "nán shòu"], "ans": 0, "exp": "「難過」（nán guò）相反的意思就是「開心」（kāi xīn）！"}, {"type": "vocab", "q": "「慢慢」的意思是什麼？", "qPinyin": "\"Màn màn\" de yì si shì shén me?", "options": ["不快、一點一點地", "很快", "大聲地", "生氣地"], "optionsPinyin": ["bú kuài, yì diǎn yì diǎn de", "hěn kuài", "dà shēng de", "shēng qì de"], "ans": 0, "exp": "「慢慢」（màn màn）表示不著急、一點一點地。"}, {"type": "vocab", "q": "小樹懶爬樹的樣子是：", "qPinyin": "Xiǎo shù lǎn pá shù de yàng zi shì:", "options": ["慢吞吞", "急急忙忙", "飛快", "跳來跳去"], "optionsPinyin": ["màn tūn tūn", "jí jí máng máng", "fēi kuài", "tiào lái tiào qù"], "ans": 0, "exp": "「慢吞吞」（màn tūn tūn）形容動作非常慢。"}, {"type": "vocab", "q": "👀 考考你：哪一個字是「國」？（注意看裡面！）", "qPinyin": "Kǎo kao nǐ: nǎ yí gè zì shì \"guó\"?", "options": ["國", "圖", "團", "回"], "optionsPinyin": ["guó", "tú", "tuán", "huí"], "ans": 0, "exp": "「國」（guó）裡面是「或」，「圖」（tú）裡面是「啚」，「團」（tuán）裡面是「專」！"}, {"type": "vocab", "q": "👀 考考你：哪一個是「圖畫」的「圖」？", "qPinyin": "Kǎo kao nǐ: nǎ yí gè shì \"tú huà\" de \"tú\"?", "options": ["圖", "國", "團", "因"], "optionsPinyin": ["tú", "guó", "tuán", "yīn"], "ans": 0, "exp": "「圖」（tú）是「圖畫」的圖，不要看成「國」或「團」喔！"}, {"type": "vocab", "q": "👀 考考你：哪一個是「團圓」的「團」？", "qPinyin": "Kǎo kao nǐ: nǎ yí gè shì \"tuán yuán\" de \"tuán\"?", "options": ["團", "圖", "國", "因"], "optionsPinyin": ["tuán", "tú", "guó", "yīn"], "ans": 0, "exp": "「團」（tuán）裡面是「專」，「團圓」就是大家聚在一起！"}, {"type": "vocab", "q": "👀 考考你：在學校教我們讀書的是誰？", "qPinyin": "Zài xué xiào jiāo wǒ men dú shū de shì shuí?", "options": ["老師", "老人", "老虎", "老鷹"], "optionsPinyin": ["lǎo shī", "lǎo rén", "lǎo hǔ", "lǎo yīng"], "ans": 0, "exp": "「老師」（lǎo shī）教我們讀書；「老人」是年紀大的人；「老虎」是動物！"}, {"type": "vocab", "q": "👀 考考你：森林裡有條紋的動物是？", "qPinyin": "Sēn lín lǐ yǒu tiáo wén de dòng wù shì?", "options": ["老虎", "老師", "老人", "老爺爺"], "optionsPinyin": ["lǎo hǔ", "lǎo shī", "lǎo rén", "lǎo yé ye"], "ans": 0, "exp": "「老虎」（lǎo hǔ）才是動物喔！不要選成「老師」或「老人」！"}, {"type": "vocab", "q": "👀 考考你：年紀很大的爺爺奶奶是？", "qPinyin": "Nián jì hěn dà de yé ye nǎi nai shì?", "options": ["老人", "老師", "老虎", "小孩"], "optionsPinyin": ["lǎo rén", "lǎo shī", "lǎo hǔ", "xiǎo hái"], "ans": 0, "exp": "年紀很大的人叫做「老人」（lǎo rén）。"}, {"type": "vocab", "q": "👀 考考你：客廳裡的沙發、桌子叫做？", "qPinyin": "Kè tīng lǐ de shā fā, zhuō zi jiào zuò?", "options": ["家具", "玩具", "工具", "文具"], "optionsPinyin": ["jiā jù", "wán jù", "gōng jù", "wén jù"], "ans": 0, "exp": "家裡的桌子、沙發是「家具」（jiā jù）；小熊和積木才是「玩具」（wán jù）！"}, {"type": "vocab", "q": "👀 考考你：積木、小熊、機器人叫做？", "qPinyin": "Jī mù, xiǎo xióng, jī qì rén jiào zuò?", "options": ["玩具", "家具", "國家", "國旗"], "optionsPinyin": ["wán jù", "jiā jù", "guó jiā", "guó qí"], "ans": 0, "exp": "小朋友用來玩的是「玩具」（wán jù）！"}, {"type": "vocab", "q": "👀 考考你：代表一個國家的旗子叫做？", "qPinyin": "Dài biǎo yí gè guó jiā de qí zi jiào zuò?", "options": ["國旗", "國家", "中國", "圖畫"], "optionsPinyin": ["guó qí", "guó jiā", "Zhōng guó", "tú huà"], "ans": 0, "exp": "旗子是「國旗」（guó qí），不要和「國家」（guó jiā）搞混囉！"}, {"type": "vocab", "q": "👀 考考你：「回」字裡面藏著哪個字？", "qPinyin": "\"Huí\" zì lǐ miàn cáng zhe nǎ ge zì?", "options": ["口", "大", "或", "專"], "optionsPinyin": ["kǒu", "dà", "huò", "zhuān"], "ans": 0, "exp": "大「囗」包著小「口」，就是「回」（huí）！裡面是「大」的話是「因」喔！"}, {"type": "vocab", "q": "🏰 「國、回、因」是什麼結構的字？", "qPinyin": "\"Guó, huí, yīn\" shì shén me jié gòu de zì?", "options": ["全包圍結構", "左右結構", "上下結構", "獨體字"], "optionsPinyin": ["quán bāo wéi jié gòu", "zuǒ yòu jié gòu", "shàng xià jié gòu", "dú tǐ zì"], "ans": 0, "exp": "外面「囗」四面都包起來，叫做「全包圍結構」（quán bāo wéi jié gòu）！"}, {"type": "vocab", "q": "🏰 下列哪一個「不是」全包圍字？", "qPinyin": "Xià liè nǎ yí gè \"bú shì\" quán bāo wéi zì?", "options": ["慢", "國", "回", "因"], "optionsPinyin": ["màn", "guó", "huí", "yīn"], "ans": 0, "exp": "「慢」（màn）是左右結構，「國、回、因」才是全包圍結構！"}, {"type": "vocab", "q": "👀 考考你：「因」字裡面住著哪個字？", "qPinyin": "\"Yīn\" zì lǐ miàn zhù zhe nǎ ge zì?", "options": ["大", "口", "小", "或"], "optionsPinyin": ["dà", "kǒu", "xiǎo", "huò"], "ans": 0, "exp": "「囗」裡面住著「大」，就是「因」（yīn）！"}, {"type": "vocab", "q": "👀 考考你：哪一組字全部都是全包圍字？", "qPinyin": "Nǎ yì zǔ zì quán bù dōu shì quán bāo wéi zì?", "options": ["國、圖、團", "老、師、具", "慢、玩、哭", "爺、奶、家"], "optionsPinyin": ["guó, tú, tuán", "lǎo, shī, jù", "màn, wán, kū", "yé, nǎi, jiā"], "ans": 0, "exp": "「國、圖、團」都有大口框「囗」四面包圍，全部都是全包圍字！"}, {"type": "vocab", "q": "👀 考考你：選出正確的句子！", "qPinyin": "Xuǎn chū zhèng què de jù zi!", "options": ["我的玩具壞了。", "我的家具哭了。", "我的國旗哭了。", "我的老師壞了。"], "optionsPinyin": ["Wǒ de wán jù huài le.", "Wǒ de jiā jù kū le.", "Wǒ de guó qí kū le.", "Wǒ de lǎo shī huài le."], "ans": 0, "exp": "玩具會壞掉，「家具」和「國旗」不會哭喔！"}, {"type": "vocab", "q": "👀 考考你：哪一個詞語和「玩」有關？", "qPinyin": "Nǎ yí gè cí yǔ hé \"wán\" yǒu guān?", "options": ["玩具", "家具", "國旗", "電話"], "optionsPinyin": ["wán jù", "jiā jù", "guó qí", "diàn huà"], "ans": 0, "exp": "「玩具」（wán jù）第一個字就是「玩」！"}, {"type": "vocab", "q": "「電話」的「電」拼音是？", "qPinyin": "\"Diàn huà\" de \"diàn\" pīn yīn shì?", "options": ["diàn", "dàn", "tiān", "nán"], "optionsPinyin": ["diàn", "dàn", "tiān", "nán"], "ans": 0, "exp": "「電話」讀作 diàn huà！"}, {"type": "vocab", "q": "「難過」的「難」拼音是？", "qPinyin": "\"Nán guò\" de \"nán\" pīn yīn shì?", "options": ["nán", "lán", "màn", "nǎi"], "optionsPinyin": ["nán", "lán", "màn", "nǎi"], "ans": 0, "exp": "「難過」讀作 nán guò（二聲 nán），不要和「慢」màn 搞混！"}, {"type": "comprehension", "q": "課文裡「難過」一共出現了幾種原因？", "qPinyin": "Kè wén lǐ \"nán guò\" yí gòng chū xiàn le jǐ zhǒng yuán yīn?", "options": ["3種", "1種", "5種", "10種"], "optionsPinyin": ["sān zhǒng", "yì zhǒng", "wǔ zhǒng", "shí zhǒng"], "ans": 0, "exp": "一共有3種：爺爺奶奶回中國、沒人一起玩、玩具壞了！"}, {"type": "comprehension", "q": "這篇課文想告訴我們什麼？", "qPinyin": "Zhè piān kè wén xiǎng gào su wǒ men shén me?", "options": ["難過會不見，要開心起來", "每天都要哭", "不要和同學玩", "不要打電話"], "optionsPinyin": ["nán guò huì bú jiàn, yào kāi xīn qǐ lái", "měi tiān dōu yào kū", "bú yào hé tóng xué wán", "bú yào dǎ diàn huà"], "ans": 0, "exp": "「難過會不見的，我會開心起來。」遇見難過的事，慢慢就會變好！"}];
+
+    // AUDIO ENGINE
+    let currentAudioRate = 0.9;
+    let availableChineseVoices = [];
+    let selectedVoiceURI = localStorage.getItem('Hazel_LA_preferred_voice') || '';
+
+    function scoreVoice(v) {
+      const name = (v.name || '').toLowerCase();
+      const lang = (v.lang || '').toLowerCase();
+      if (name.includes('tingting') || name.includes('ting-ting')) return 100;
+      if (name.includes('google') && (lang.includes('tw') || name.includes('taiwan') || name.includes('國語'))) return 95;
+      if (name.includes('meijia') || name.includes('mei-jia')) return 90;
+      if (name.includes('google') && lang.startsWith('zh')) return 85;
+      if (lang === 'zh-tw') return 80;
+      if (lang === 'zh-cn') return 70;
+      if (lang.startsWith('zh')) return 60;
+      return 0;
+    }
+
+    function populateVoices() {
+      if (!('speechSynthesis' in window)) return;
+      const allVoices = window.speechSynthesis.getVoices();
+      const zhVoices = allVoices
+        .filter(v => (v.lang || '').toLowerCase().startsWith('zh'))
+        .sort((a, b) => scoreVoice(b) - scoreVoice(a));
+
+      availableChineseVoices = zhVoices.slice(0, 6);
+      const selectEl = document.getElementById('voiceSelect');
+      selectEl.innerHTML = '';
+
+      if (availableChineseVoices.length === 0) {
+        const opt = document.createElement('option');
+        opt.value = '';
+        opt.textContent = '預設普通話 (zh-TW)';
+        selectEl.appendChild(opt);
+        return;
+      }
+
+      availableChineseVoices.forEach(v => {
+        const opt = document.createElement('option');
+        opt.value = v.voiceURI;
+        opt.textContent = `${v.name.replace('Microsoft ', '')} (${v.lang})`;
+        selectEl.appendChild(opt);
+      });
+
+      if (selectedVoiceURI && availableChineseVoices.some(v => v.voiceURI === selectedVoiceURI)) {
+        selectEl.value = selectedVoiceURI;
+      } else {
+        selectedVoiceURI = availableChineseVoices[0].voiceURI;
+        selectEl.value = selectedVoiceURI;
+      }
+    }
+
+    if ('speechSynthesis' in window) {
+      populateVoices();
+      window.speechSynthesis.onvoiceschanged = populateVoices;
+    }
+
+    document.getElementById('voiceSelect').addEventListener('change', (e) => {
+      selectedVoiceURI = e.target.value;
+      localStorage.setItem('Hazel_LA_preferred_voice', selectedVoiceURI);
+      speakText('語音已切換');
+    });
+
+    document.getElementById('speedSelect').addEventListener('change', (e) => {
+      currentAudioRate = parseFloat(e.target.value);
+    });
+
+    function cleanSpeechText(text) {
+      return (text || '')
+        .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE00}-\u{FE0F}\u{200D}]/gu, '')
+        .replace(/[＿_]+/g, '……')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function speakText(text, onEndCallback) {
+      const cleaned = cleanSpeechText(text);
+      if (!('speechSynthesis' in window) || !cleaned) {
+        if (onEndCallback) onEndCallback();
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(cleaned);
+      const chosenVoice = availableChineseVoices.find(v => v.voiceURI === selectedVoiceURI) || availableChineseVoices[0] || null;
+      utter.lang = chosenVoice ? chosenVoice.lang : 'zh-TW';
+      if (chosenVoice) utter.voice = chosenVoice;
+      utter.rate = currentAudioRate;
+      if (onEndCallback) {
+        utter.onend = onEndCallback;
+        utter.onerror = onEndCallback;
+      }
+      window.speechSynthesis.speak(utter);
+    }
+
+    // NAVIGATION
+    const navPills = document.querySelectorAll('.nav-pill');
+    const tabPanels = document.querySelectorAll('.tab-panel');
+    navPills.forEach(pill => {
+      pill.addEventListener('click', () => {
+        stopAutoPlay();
+        navPills.forEach(p => p.classList.remove('active'));
+        tabPanels.forEach(t => t.classList.remove('active'));
+        pill.classList.add('active');
+        document.getElementById('tab-' + pill.dataset.tab).classList.add('active');
+        if (pill.dataset.tab === 'missed') renderMissedList();
+      });
+    });
+
+    // TAB 1: STORY READER
+    let storyIndex = 0;
+    let showEnglish = false;
+    let showFullText = false;
+    let isAutoPlaying = false;
+    const vocabWordsSorted = [...VOCAB_DATA].sort((a, b) => b.word.length - a.word.length);
+
+    function renderRubyTokens(tokens) {
+      const zh = tokens.map(t => t.c).join('');
+      const vocabMatchAt = new Array(tokens.length).fill(null);
+      let idx = 0;
+      while (idx < tokens.length) {
+        let matched = null;
+        for (const v of vocabWordsSorted) {
+          if (zh.startsWith(v.word, idx)) { matched = v.word; break; }
+        }
+        if (matched) { vocabMatchAt[idx] = matched; idx += matched.length; }
+        else { idx += 1; }
+      }
+      let html = '';
+      let i = 0;
+      while (i < tokens.length) {
+        const matchedWord = vocabMatchAt[i];
+        if (matchedWord) {
+          let inner = '';
+          for (let k = 0; k < matchedWord.length; k++) {
+            const tok = tokens[i + k];
+            inner += tok.p ? `<ruby>${tok.c}<rt>${tok.p}</rt></ruby>` : tok.c;
+          }
+          html += `<span class="vocab-hl" data-word="${matchedWord}">${inner}</span>`;
+          i += matchedWord.length;
+        } else {
+          const tok = tokens[i];
+          html += tok.p ? `<ruby>${tok.c}<rt>${tok.p}</rt></ruby>` : tok.c;
+          i += 1;
+        }
+      }
+      return html;
+    }
+
+    function renderStoryPage(shouldAutoSpeak = false) {
+      const page = STORY_PAGES[storyIndex];
+      document.getElementById('storyPageIndicator').textContent = `第 ${storyIndex + 1} / ${STORY_PAGES.length} 頁`;
+      document.getElementById('storySvgContainer').innerHTML = page.svg;
+      document.getElementById('storyZhText').innerHTML = renderRubyTokens(page.tokens);
+      document.getElementById('storyEnText').textContent = page.en;
+      document.getElementById('storyEnText').classList.toggle('visible', showEnglish);
+      document.getElementById('prevPageBtn').disabled = storyIndex === 0;
+      document.getElementById('nextPageBtn').disabled = storyIndex === STORY_PAGES.length - 1;
+      document.querySelectorAll('#storyZhText .vocab-hl').forEach(el => {
+        el.addEventListener('click', () => openVocabPopup(el.dataset.word));
+      });
+      if (shouldAutoSpeak) {
+        speakText(page.zh);
+      }
+    }
+
+    function renderFullText() {
+      const box = document.getElementById('fullTextBox');
+      box.innerHTML = STORY_PAGES.map((p, idx) => `
+        <div class="full-text-para">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+            <strong style="color:#b45309; font-size:13px;">第 ${idx + 1} 頁</strong>
+            <button class="btn btn-soft btn-sm" onclick="speakText(${JSON.stringify(p.zh)})">🔊 朗讀</button>
+          </div>
+          <div style="font-size:23px; line-height:2.4;">${renderRubyTokens(p.tokens)}</div>
+        </div>
+      `).join('');
+      box.querySelectorAll('.vocab-hl').forEach(el => {
+        el.addEventListener('click', () => openVocabPopup(el.dataset.word));
+      });
+    }
+
+    document.getElementById('prevPageBtn').addEventListener('click', () => { stopAutoPlay(); if (storyIndex > 0) { storyIndex--; renderStoryPage(true); } });
+    document.getElementById('nextPageBtn').addEventListener('click', () => { stopAutoPlay(); if (storyIndex < STORY_PAGES.length - 1) { storyIndex++; renderStoryPage(true); } });
+    document.getElementById('listenPageBtn').addEventListener('click', () => { stopAutoPlay(); speakText(STORY_PAGES[storyIndex].zh); });
+    document.getElementById('toggleEnBtn').addEventListener('click', (e) => {
+      showEnglish = !showEnglish;
+      e.target.textContent = showEnglish ? '隱藏英文 Hide English' : '顯示英文 Show English';
+      renderStoryPage();
+    });
+    document.getElementById('toggleFullTextBtn').addEventListener('click', (e) => {
+      showFullText = !showFullText;
+      document.getElementById('fullTextBox').classList.toggle('visible', showFullText);
+      document.getElementById('storyReaderCard').style.display = showFullText ? 'none' : 'block';
+      e.target.textContent = showFullText ? '📖 返回分頁閱讀' : '📜 全文總覽 Full Text';
+    });
+
+    function stopAutoPlay() {
+      isAutoPlaying = false;
+      document.getElementById('autoPlayBtn').textContent = '▶ 連續朗讀 Auto-Play';
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    }
+
+    function runAutoPlayStep() {
+      if (!isAutoPlaying) return;
+      renderStoryPage();
+      speakText(STORY_PAGES[storyIndex].zh, () => {
+        if (!isAutoPlaying) return;
+        if (storyIndex < STORY_PAGES.length - 1) { storyIndex++; setTimeout(runAutoPlayStep, 500); }
+        else { stopAutoPlay(); }
+      });
+    }
+
+    document.getElementById('autoPlayBtn').addEventListener('click', () => {
+      if (isAutoPlaying) { stopAutoPlay(); }
+      else {
+        if (showFullText) document.getElementById('toggleFullTextBtn').click();
+        isAutoPlaying = true;
+        document.getElementById('autoPlayBtn').textContent = '⏹ 停止連續朗讀';
+        runAutoPlayStep();
+      }
+    });
+
+    function openVocabPopup(word) {
+      const item = VOCAB_DATA.find(v => v.word === word);
+      if (!item) return;
+      speakText(item.word);
+      document.getElementById('popEmoji').textContent = item.emoji;
+      document.getElementById('popWord').textContent = item.word;
+      document.getElementById('popPinyin').textContent = item.pinyin;
+      document.getElementById('popDefZh').textContent = item.defZh;
+      document.getElementById('popDefEn').textContent = item.defEn;
+      document.getElementById('popSpeakBtn').onclick = () => speakText(`${item.word}。${item.defZh}`);
+      document.getElementById('vocabPopup').classList.add('visible');
+    }
+    document.getElementById('popupCloseBtn').addEventListener('click', () => document.getElementById('vocabPopup').classList.remove('visible'));
+    document.getElementById('vocabPopup').addEventListener('click', (e) => { if (e.target.id === 'vocabPopup') document.getElementById('vocabPopup').classList.remove('visible'); });
+
+    // INTERACTIVE FULL-ENCLOSURE ILLUSTRATOR (全包圍字)
+    let activeEncIdx = 0;
+    function renderEnclosureExplorer() {
+      const pillsEl = document.getElementById('encPills');
+      pillsEl.innerHTML = ENCLOSURE_CHARS.map((e, i) => `
+        <button class="enc-pill ${i === activeEncIdx ? 'active' : ''}" data-enc-idx="${i}">${e.char} (${e.pinyin})</button>
+      `).join('');
+      pillsEl.querySelectorAll('.enc-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeEncIdx = parseInt(btn.dataset.encIdx, 10);
+          speakText(ENCLOSURE_CHARS[activeEncIdx].char + '。' + ENCLOSURE_CHARS[activeEncIdx].tip);
+          renderEnclosureExplorer();
+        });
+      });
+
+      const item = ENCLOSURE_CHARS[activeEncIdx];
+      document.getElementById('encStage').innerHTML = `
+        <svg width="116" height="116" viewBox="0 0 116 116" xmlns="http://www.w3.org/2000/svg">
+          <rect x="8" y="8" width="100" height="100" rx="14" fill="#fef3c7" stroke="#0284c7" stroke-width="6"/>
+          <text x="58" y="76" text-anchor="middle" font-size="56" font-weight="bold" fill="#1f2937">${item.char}</text>
+        </svg>
+        <div style="flex:1; min-width:200px;">
+          <div style="font-size:18px; font-weight:800; color:#075985;">
+            外框「<span style="color:#0284c7;">${item.outer}</span>」 ＋ 裡面「<span style="color:#d97706;">${item.inner}</span>」 ＝ ${item.char}
+          </div>
+          <div style="font-size:14.5px; color:#374151; margin:4px 0;">詞語：<strong>${item.word}</strong></div>
+          <div style="font-size:14px; color:#92400e;">💡 ${item.tip}</div>
+        </div>
+      `;
+    }
+
+    // TAB 2: VOCABULARY
+    let vocabList = [...VOCAB_DATA];
+    let fcIndex = 0;
+
+    function renderFlashcard() {
+      const item = vocabList[fcIndex];
+      document.getElementById('flashcardEl').classList.remove('flipped');
+      document.getElementById('fcIndicator').textContent = `${fcIndex + 1} / ${vocabList.length}`;
+      document.getElementById('fcEmoji').textContent = item.emoji;
+      document.getElementById('fcWord').textContent = item.word;
+      document.getElementById('fcPinyin').textContent = item.pinyin;
+      document.getElementById('fcBackWord').textContent = `${item.emoji} ${item.word} (${item.pinyin})`;
+      document.getElementById('fcDefZh').textContent = item.defZh;
+      document.getElementById('fcDefEn').textContent = item.defEn;
+      document.getElementById('fcExample').textContent = item.example;
+    }
+
+    document.getElementById('flashcardEl').addEventListener('click', (e) => {
+      if (e.target.closest('button')) return;
+      document.getElementById('flashcardEl').classList.toggle('flipped');
+    });
+    document.getElementById('fcSpeakWordBtn').addEventListener('click', () => speakText(vocabList[fcIndex].word));
+    document.getElementById('fcSpeakAllBtn').addEventListener('click', () => {
+      const v = vocabList[fcIndex];
+      speakText(`${v.word}。${v.defZh}。例句：${v.example}`);
+    });
+    document.getElementById('fcPrevBtn').addEventListener('click', () => { fcIndex = (fcIndex - 1 + vocabList.length) % vocabList.length; renderFlashcard(); });
+    document.getElementById('fcNextBtn').addEventListener('click', () => { fcIndex = (fcIndex + 1) % vocabList.length; renderFlashcard(); });
+    document.getElementById('shuffleVocabBtn').addEventListener('click', () => {
+      vocabList = [...VOCAB_DATA].sort(() => Math.random() - 0.5);
+      fcIndex = 0;
+      renderFlashcard();
+    });
+
+    function renderVocabGrid(filter = '') {
+      const q = filter.trim().toLowerCase();
+      const filtered = VOCAB_DATA.filter(v =>
+        v.word.includes(q) || v.pinyin.toLowerCase().includes(q) || v.defEn.toLowerCase().includes(q) || v.defZh.includes(q)
+      );
+      document.getElementById('vocabGrid').innerHTML = filtered.map(v => `
+        <div class="vocab-grid-item" onclick="speakText('${v.word}')">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <strong style="font-size:20px;">${v.emoji} ${v.word}</strong>
+            <span style="font-size:13px; color:#b45309; font-weight:600;">${v.pinyin}</span>
+          </div>
+          <div style="font-size:14px; margin:6px 0; color:#374151;">${v.defZh}</div>
+          <div style="font-size:13px; color:#0369a1;">${v.defEn}</div>
+        </div>
+      `).join('');
+    }
+
+    document.getElementById('vocabSearchInput').addEventListener('input', (e) => renderVocabGrid(e.target.value));
+    document.getElementById('modeFlashcardBtn').addEventListener('click', () => {
+      document.getElementById('flashcardView').style.display = 'block';
+      document.getElementById('flashcardControls').style.display = 'flex';
+      document.getElementById('vocabGridView').style.display = 'none';
+      document.getElementById('modeFlashcardBtn').classList.add('btn-primary');
+      document.getElementById('modeGridBtn').classList.remove('btn-primary');
+    });
+    document.getElementById('modeGridBtn').addEventListener('click', () => {
+      document.getElementById('flashcardView').style.display = 'none';
+      document.getElementById('flashcardControls').style.display = 'none';
+      document.getElementById('vocabGridView').style.display = 'block';
+      document.getElementById('modeGridBtn').classList.add('btn-primary');
+      document.getElementById('modeFlashcardBtn').classList.remove('btn-primary');
+    });
+
+    // TAB 3: REORDER
+    let reorderIdx = 0;
+    let reorderCompleted = new Set();
+    let currentBank = [];
+    let currentTray = [];
+
+    function initReorderQuestion() {
+      const item = REORDER_SENTENCES[reorderIdx];
+      document.getElementById('reorderIndicator').textContent = `第 ${reorderIdx + 1} / ${REORDER_SENTENCES.length} 題`;
+      document.getElementById('reorderEnHint').textContent = item.en;
+      document.getElementById('reorderScoreText').textContent = `已完成: ${reorderCompleted.size} / ${REORDER_SENTENCES.length}`;
+      document.getElementById('reorderPrevBtn').disabled = reorderIdx === 0;
+      document.getElementById('reorderNextBtn').style.display = 'none';
+      document.getElementById('reorderFeedback').className = 'feedback-box';
+      document.getElementById('reorderFeedback').innerHTML = '';
+      currentTray = [];
+      currentBank = item.chunks.map((text, i) => ({ id: i, text })).sort(() => Math.random() - 0.5);
+      renderReorderBoxes();
+    }
+
+    function renderReorderBoxes() {
+      const trayEl = document.getElementById('answerTray');
+      const bankEl = document.getElementById('chunkBank');
+      trayEl.innerHTML = currentTray.length
+        ? currentTray.map((c, idx) => `<button class="chunk-chip placed" data-tray-idx="${idx}">${c.text}</button>`).join('')
+        : '<span style="color:#9ca3af; font-size:14px;">點擊下方積木組合成完整句子...</span>';
+      bankEl.innerHTML = currentBank.map((c, idx) => `<button class="chunk-chip" data-bank-idx="${idx}">${c.text}</button>`).join('');
+
+      trayEl.querySelectorAll('.chunk-chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const [moved] = currentTray.splice(parseInt(btn.dataset.trayIdx, 10), 1);
+          currentBank.push(moved);
+          speakText(moved.text);
+          renderReorderBoxes();
+        });
+      });
+      bankEl.querySelectorAll('.chunk-chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const [moved] = currentBank.splice(parseInt(btn.dataset.bankIdx, 10), 1);
+          currentTray.push(moved);
+          speakText(moved.text);
+          renderReorderBoxes();
+        });
+      });
+    }
+
+    document.getElementById('reorderHintAudioBtn').addEventListener('click', () => speakText(REORDER_SENTENCES[reorderIdx].chunks.join('')));
+    document.getElementById('reorderResetBtn').addEventListener('click', initReorderQuestion);
+    document.getElementById('reorderPrevBtn').addEventListener('click', () => { if (reorderIdx > 0) { reorderIdx--; initReorderQuestion(); } });
+    document.getElementById('reorderNextBtn').addEventListener('click', () => {
+      reorderIdx = reorderIdx < REORDER_SENTENCES.length - 1 ? reorderIdx + 1 : 0;
+      initReorderQuestion();
+    });
+
+    document.getElementById('reorderCheckBtn').addEventListener('click', () => {
+      const item = REORDER_SENTENCES[reorderIdx];
+      const userSentence = currentTray.map(c => c.text).join('');
+      const targetSentence = item.chunks.join('');
+      const fb = document.getElementById('reorderFeedback');
+      if (currentTray.length === 0) {
+        fb.className = 'feedback-box visible err';
+        fb.textContent = '請先選擇詞語積木組成句子！';
+        return;
+      }
+      if (userSentence === targetSentence) {
+        reorderCompleted.add(reorderIdx);
+        fb.className = 'feedback-box visible ok';
+        fb.innerHTML = `<strong>✅ 太棒了！完全正確！</strong><br>${targetSentence}`;
+        speakText('太棒了！' + targetSentence);
+      } else {
+        fb.className = 'feedback-box visible err';
+        fb.innerHTML = `<strong>❌ 順序再調整一下喔！</strong><br>你的答案：${userSentence}<br>正確句子：<strong>${targetSentence}</strong>`;
+        speakText('正確句子是：' + targetSentence);
+        addMissedQuestion({
+          id: 'reorder-' + reorderIdx,
+          source: '重組句子',
+          question: `請重組句子（${item.en}）`,
+          userAns: userSentence,
+          correctAns: targetSentence,
+          explanation: `正確語序為：「${targetSentence}」`,
+          audio: targetSentence
+        });
+      }
+      document.getElementById('reorderScoreText').textContent = `已完成: ${reorderCompleted.size} / ${REORDER_SENTENCES.length}`;
+      document.getElementById('reorderNextBtn').style.display = 'inline-flex';
+      document.getElementById('reorderNextBtn').textContent = reorderIdx < REORDER_SENTENCES.length - 1 ? '下一題 →' : '重新開始 ↺';
+    });
+
+    // TAB 4: QUIZ (SHORT + TRICK QUESTIONS + AUTO-PLAY + POST-CLICK PINYIN)
+    let currentRound = 0;
+    let roundQuestionIndex = 0;
+    const quizAnswered = new Map();
+
+    function buildQuizSpeechText(qObj) {
+      const optLabels = ['A', 'B', 'C', 'D'];
+      const optsText = qObj.options.map((o, idx) => `${optLabels[idx]}，${o}`).join('。');
+      return `${qObj.q}。選項：${optsText}。`;
+    }
+
+    function renderQuizQuestion(shouldAutoSpeak = false) {
+      const globalIdx = currentRound * 10 + roundQuestionIndex;
+      const qObj = QUIZ_QUESTIONS[globalIdx];
+
+      document.querySelectorAll('.round-btn').forEach(btn => {
+        btn.classList.toggle('btn-primary', parseInt(btn.dataset.round, 10) === currentRound);
+      });
+
+      document.getElementById('quizQIndicator').textContent = `第 ${roundQuestionIndex + 1} / 10 題（第 ${currentRound + 1} 輪）`;
+      document.getElementById('quizCategoryBadge').textContent = qObj.type === 'vocab' ? '🎯 詞語辨析與結構' : '📖 課文理解';
+      document.getElementById('quizQuestionText').textContent = `${globalIdx + 1}. ${qObj.q}`;
+
+      const qPinyinEl = document.getElementById('quizQuestionPinyin');
+      qPinyinEl.textContent = qObj.qPinyin;
+      qPinyinEl.classList.remove('visible');
+
+      document.getElementById('quizPlayAudioBtn').onclick = () => speakText(buildQuizSpeechText(qObj));
+
+      const optsEl = document.getElementById('quizOptionsContainer');
+      const fbEl = document.getElementById('quizFeedback');
+      const nextBtn = document.getElementById('quizNextBtn');
+      const alreadyPicked = quizAnswered.get(globalIdx);
+      const labels = ['A', 'B', 'C', 'D'];
+
+      const isShortOpts = qObj.options.every(o => o.length <= 4);
+      optsEl.classList.toggle('big-chars', isShortOpts);
+
+      optsEl.innerHTML = qObj.options.map((opt, idx) => `
+        <button class="quiz-opt" data-opt-idx="${idx}">
+          <span style="font-weight:800; color:var(--primary-dark); font-size:15px;">${labels[idx]}.</span>
+          <div>
+            <span class="opt-text">${opt}</span>
+            <span class="opt-pinyin" id="optPinyin-${idx}">(${qObj.optionsPinyin[idx]})</span>
+          </div>
+        </button>
+      `).join('');
+
+      if (alreadyPicked !== undefined) {
+        applyQuizResultUI(globalIdx, alreadyPicked, false);
+      } else {
+        fbEl.className = 'feedback-box';
+        fbEl.innerHTML = '';
+        nextBtn.style.display = 'none';
+        optsEl.querySelectorAll('.quiz-opt').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const chosen = parseInt(btn.dataset.optIdx, 10);
+            quizAnswered.set(globalIdx, chosen);
+            applyQuizResultUI(globalIdx, chosen, true);
+          });
+        });
+      }
+
+      updateQuizStats();
+      if (shouldAutoSpeak) speakText(buildQuizSpeechText(qObj));
+    }
+
+    function applyQuizResultUI(globalIdx, chosen, shouldSpeakAndLog) {
+      const qObj = QUIZ_QUESTIONS[globalIdx];
+      document.getElementById('quizQuestionPinyin').classList.add('visible');
+
+      document.querySelectorAll('#quizOptionsContainer .quiz-opt').forEach((btn, idx) => {
+        btn.disabled = true;
+        if (idx === qObj.ans) btn.classList.add('correct');
+        if (idx === chosen && chosen !== qObj.ans) btn.classList.add('wrong');
+        const pyEl = document.getElementById(`optPinyin-${idx}`);
+        if (pyEl) pyEl.classList.add('visible');
+      });
+
+      const fbEl = document.getElementById('quizFeedback');
+      const isRight = chosen === qObj.ans;
+      fbEl.className = `feedback-box visible ${isRight ? 'ok' : 'err'}`;
+      fbEl.innerHTML = `<strong>${isRight ? '✅ 答對了！' : '❌ 答錯了！'}</strong> ${qObj.exp}`;
+
+      if (shouldSpeakAndLog) {
+        speakText((isRight ? '答對了！' : '答錯了。') + qObj.exp);
+        if (!isRight) {
+          addMissedQuestion({
+            id: 'quiz-' + globalIdx,
+            source: `測驗第 ${globalIdx + 1} 題`,
+            question: qObj.q,
+            userAns: qObj.options[chosen],
+            correctAns: qObj.options[qObj.ans],
+            explanation: qObj.exp,
+            audio: buildQuizSpeechText(qObj)
+          });
+        }
+      }
+
+      const nextBtn = document.getElementById('quizNextBtn');
+      nextBtn.style.display = 'inline-flex';
+      if (roundQuestionIndex < 9) nextBtn.textContent = '下一題 Next →';
+      else if (currentRound < 2) nextBtn.textContent = `進入第 ${currentRound + 2} 輪 →`;
+      else nextBtn.textContent = '完成全部 30 題！回到第 1 輪 ↺';
+      updateQuizStats();
+    }
+
+    function updateQuizStats() {
+      let score = 0;
+      quizAnswered.forEach((chosen, idx) => { if (chosen === QUIZ_QUESTIONS[idx].ans) score++; });
+      document.getElementById('quizProgressCount').textContent = quizAnswered.size;
+      document.getElementById('quizScoreCount').textContent = score;
+    }
+
+    document.querySelectorAll('.round-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentRound = parseInt(btn.dataset.round, 10);
+        roundQuestionIndex = 0;
+        renderQuizQuestion(true);
+      });
+    });
+
+    document.getElementById('quizNextBtn').addEventListener('click', () => {
+      if (roundQuestionIndex < 9) { roundQuestionIndex++; }
+      else if (currentRound < 2) { currentRound++; roundQuestionIndex = 0; }
+      else { currentRound = 0; roundQuestionIndex = 0; }
+      renderQuizQuestion(true);
+    });
+
+    // TAB 5: MISSED QUESTIONS
+    const STORAGE_KEY = 'Hazel_LA_20261213_missed';
+    function getMissedList() { try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; } catch { return []; } }
+    function saveMissedList(list) { localStorage.setItem(STORAGE_KEY, JSON.stringify(list)); document.getElementById('missedCountBadge').textContent = list.length; }
+    function addMissedQuestion(item) { const list = getMissedList(); if (!list.some(m => m.id === item.id)) { list.push(item); saveMissedList(list); } }
+    function removeMissedQuestion(id) { saveMissedList(getMissedList().filter(m => m.id !== id)); renderMissedList(); }
+
+    function renderMissedList() {
+      const list = getMissedList();
+      document.getElementById('missedCountBadge').textContent = list.length;
+      const container = document.getElementById('missedListContainer');
+      if (!list.length) {
+        container.innerHTML = `<div class="empty-state">🎉 太棒了！目前沒有錯題記錄，繼續保持！</div>`;
+        return;
+      }
+      container.innerHTML = list.map(m => `
+        <div class="missed-item">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <span style="font-size:12.5px; font-weight:700; color:#dc2626;">${m.source}</span>
+            <div style="display:flex; gap:6px;">
+              <button class="btn btn-soft btn-sm" onclick="speakText(${JSON.stringify(m.audio + '。' + m.explanation)})">🔊 重聽</button>
+              <button class="btn btn-success btn-sm" onclick="removeMissedQuestion('${m.id}')">✓ 已掌握 Mark Mastered</button>
+            </div>
+          </div>
+          <div style="font-size:16px; font-weight:700; margin-bottom:6px;">${m.question}</div>
+          <div style="font-size:14px; color:#b91c1c;">你的答案：${m.userAns}</div>
+          <div style="font-size:14px; color:#15803d; font-weight:600;">正確答案：${m.correctAns}</div>
+          <div style="font-size:13.5px; color:#4b5563; margin-top:6px;">💡 ${m.explanation}</div>
+        </div>
+      `).join('');
+    }
+
+    document.getElementById('clearAllMissedBtn').addEventListener('click', () => { saveMissedList([]); renderMissedList(); });
+
+    // INIT
+    renderStoryPage(true);
+    renderFullText();
+    renderEnclosureExplorer();
+    renderFlashcard();
+    renderVocabGrid();
+    initReorderQuestion();
+    renderQuizQuestion(false);
+    renderMissedList();
+  </script>
+</body>
+</html>
