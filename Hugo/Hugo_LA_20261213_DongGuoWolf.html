@@ -1,0 +1,1185 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>東郭先生與狼（完整版） · Hugo 學習中心 Learning Portal</title>
+  <style>
+    :root {
+      --bg: #fdfbf7;
+      --surface: #ffffff;
+      --surface-soft: #f6f2ea;
+      --ink: #1f2937;
+      --ink-muted: #6b7280;
+      --primary: #d97706;
+      --primary-dark: #b45309;
+      --primary-soft: #fef3c7;
+      --accent: #0284c7;
+      --accent-soft: #e0f2fe;
+      --success: #16a34a;
+      --success-soft: #dcfce7;
+      --danger: #dc2626;
+      --danger-soft: #fee2e2;
+      --border: #e5e7eb;
+      --shadow: 0 4px 14px rgba(31, 41, 55, 0.08);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      padding-bottom: 48px;
+    }
+
+    .sticky-header {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+
+    .header-row-1 {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; padding: 6px 14px; min-height: 44px;
+      border-bottom: 1px solid #f3f4f6; max-width: 980px; margin: 0 auto; flex-wrap: wrap;
+    }
+
+    .brand-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .brand-badge {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 28px; height: 28px; border-radius: 8px;
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #fff; font-weight: 800; font-size: 15px; flex-shrink: 0;
+    }
+    .brand-title { font-weight: 700; font-size: 14px; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .dir-link {
+      display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px;
+      border-radius: 999px; background: var(--surface-soft); color: var(--ink);
+      text-decoration: none; font-size: 12px; font-weight: 600;
+      border: 1px solid var(--border); white-space: nowrap; flex-shrink: 0;
+    }
+    .dir-link:hover { background: var(--primary-soft); border-color: #fcd34d; }
+
+    .header-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .learner-pill {
+      font-size: 12px; font-weight: 600; color: var(--primary-dark);
+      background: var(--primary-soft); padding: 3px 9px; border-radius: 999px; white-space: nowrap;
+    }
+    .audio-pill {
+      display: inline-flex; align-items: center; gap: 4px; font-size: 12px;
+      color: var(--ink-muted); background: var(--surface-soft); padding: 2px 7px;
+      border-radius: 999px; border: 1px solid var(--border);
+    }
+    .audio-pill select {
+      border: none; background: transparent; font-size: 12px; font-weight: 700;
+      color: var(--ink); cursor: pointer; outline: none; max-width: 125px;
+    }
+
+    .header-row-2 {
+      display: flex; align-items: center; gap: 8px; padding: 8px 14px;
+      overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none;
+      max-width: 980px; margin: 0 auto;
+    }
+    .header-row-2::-webkit-scrollbar { display: none; }
+
+    .nav-pill {
+      flex-shrink: 0; white-space: nowrap; border: 1px solid var(--border);
+      background: var(--surface); color: var(--ink-muted); font-size: 13.5px;
+      font-weight: 600; padding: 6px 13px; border-radius: 999px; cursor: pointer; transition: all 0.18s ease;
+    }
+    .nav-pill:hover { border-color: #fbbf24; color: var(--ink); }
+    .nav-pill.active { background: var(--primary); color: #fff; border-color: var(--primary); box-shadow: 0 2px 6px rgba(217, 119, 6, 0.25); }
+
+    .container { max-width: 900px; margin: 18px auto 0; padding: 0 14px; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; animation: fadeIn 0.2s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    .lesson-banner {
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      border: 1px solid #fde68a; border-radius: var(--radius);
+      padding: 16px 20px; margin-bottom: 16px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .lesson-banner h1 { margin: 0; font-size: 22px; color: #92400e; display: flex; align-items: center; gap: 8px; }
+    .lesson-banner p { margin: 4px 0 0; font-size: 13.5px; color: #78350f; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 9px 15px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--ink); font-size: 14px; font-weight: 600;
+      cursor: pointer; transition: all 0.15s ease;
+    }
+    .btn:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-dark); }
+    .btn-accent { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .btn-success { background: var(--success); color: #fff; border-color: var(--success); }
+    .btn-soft { background: var(--primary-soft); color: var(--primary-dark); border-color: #fcd34d; }
+    .btn-sm { padding: 6px 11px; font-size: 13px; border-radius: 8px; }
+
+    .story-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 14px; }
+    .toolbar-group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .page-indicator {
+      font-size: 13.5px; font-weight: 700; color: var(--ink-muted);
+      background: var(--surface); padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border);
+    }
+
+    .story-card {
+      background: var(--surface); border-radius: var(--radius);
+      border: 1px solid var(--border); box-shadow: var(--shadow); padding: 20px; margin-bottom: 16px;
+    }
+    .story-svg-wrap {
+      width: 100%; max-height: 210px; background: #fdf8ee;
+      border: 1px solid #f3e8d2; border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 18px; overflow: hidden; padding: 8px;
+    }
+    .story-svg-wrap svg { width: 100%; max-width: 420px; height: 170px; }
+
+    .story-text-zh { font-size: 30px; line-height: 2.55; color: #111827; font-weight: 500; letter-spacing: 0.06em; margin: 0 0 14px; }
+    ruby { ruby-position: over; margin: 0 2px; }
+    rt { font-size: 13px; font-weight: 600; color: #b45309; letter-spacing: 0; line-height: 1.2; user-select: none; }
+
+    .story-en {
+      font-size: 15px; color: #374151; background: #f0f9ff;
+      padding: 10px 14px; border-radius: 10px; border-left: 4px solid var(--accent);
+      margin-bottom: 14px; display: none;
+    }
+    .story-en.visible { display: block; }
+
+    .vocab-hl {
+      border-bottom: 2.5px dashed #d97706; background: rgba(254, 243, 199, 0.55);
+      border-radius: 6px; padding: 2px 2px 0; cursor: pointer; transition: background 0.15s; display: inline-block;
+    }
+    .vocab-hl:hover { background: #fde68a; }
+    .story-nav { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+
+    .full-text-box {
+      display: none; background: var(--surface); border-radius: var(--radius);
+      border: 1px solid var(--border); box-shadow: var(--shadow); padding: 20px; margin-bottom: 16px;
+    }
+    .full-text-box.visible { display: block; }
+    .full-text-para { padding: 12px 0; border-bottom: 1px dashed var(--border); }
+    .full-text-para:last-child { border-bottom: none; }
+
+    .vocab-popup-backdrop {
+      display: none; position: fixed; inset: 0; background: rgba(17, 24, 39, 0.4);
+      z-index: 200; align-items: center; justify-content: center; padding: 16px;
+    }
+    .vocab-popup-backdrop.visible { display: flex; }
+    .vocab-popup-card {
+      background: #fff; border-radius: 16px; max-width: 420px; width: 100%;
+      padding: 20px; box-shadow: 0 20px 40px rgba(0,0,0,0.2); position: relative;
+    }
+    .popup-close {
+      position: absolute; top: 12px; right: 12px; border: none;
+      background: var(--surface-soft); width: 30px; height: 30px; border-radius: 999px; font-size: 16px; cursor: pointer;
+    }
+
+    .sub-mode-bar { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+    .flashcard-stage { perspective: 1000px; max-width: 480px; margin: 0 auto 16px; }
+    .flashcard {
+      width: 100%; min-height: 290px; position: relative;
+      transform-style: preserve-3d; transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1); cursor: pointer;
+    }
+    .flashcard.flipped { transform: rotateY(180deg); }
+    .flashcard-face {
+      position: absolute; inset: 0; backface-visibility: hidden;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
+      box-shadow: var(--shadow); padding: 24px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+    }
+    .flashcard-back { transform: rotateY(180deg); background: #fffdf7; align-items: flex-start; text-align: left; justify-content: space-between; }
+    .fc-emoji { font-size: 42px; margin-bottom: 8px; }
+    .fc-word { font-size: 36px; font-weight: 800; color: var(--ink); }
+    .fc-pinyin { font-size: 18px; color: var(--primary-dark); font-weight: 600; margin-top: 4px; }
+    .fc-hint { font-size: 12.5px; color: var(--ink-muted); margin-top: 16px; }
+
+    .vocab-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; }
+    .vocab-grid-item {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      padding: 14px; box-shadow: 0 2px 6px rgba(0,0,0,0.03); cursor: pointer; transition: border-color 0.15s;
+    }
+    .vocab-grid-item:hover { border-color: var(--primary); }
+
+    .reorder-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: 20px; }
+    .answer-tray {
+      min-height: 74px; background: #f9fafb; border: 2px dashed #cbd5e1; border-radius: 12px;
+      padding: 12px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 14px 0;
+    }
+    .chunk-bank {
+      min-height: 68px; background: var(--surface-soft); border-radius: 12px;
+      padding: 12px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 16px;
+    }
+    .chunk-chip {
+      background: #fff; border: 1.5px solid #d1d5db; border-radius: 10px;
+      padding: 8px 13px; font-size: 17px; font-weight: 600; color: var(--ink);
+      cursor: pointer; box-shadow: 0 2px 4px rgba(0,0,0,0.04); transition: all 0.15s; user-select: none;
+    }
+    .chunk-chip:hover { border-color: var(--primary); background: #fffbeb; }
+    .chunk-chip.placed { background: var(--primary-soft); border-color: var(--primary); color: #92400e; }
+
+    .feedback-box { padding: 12px 15px; border-radius: 12px; margin-top: 12px; font-size: 14.5px; display: none; }
+    .feedback-box.visible { display: block; }
+    .feedback-box.ok { background: var(--success-soft); border: 1px solid #86efac; color: #14532d; }
+    .feedback-box.err { background: var(--danger-soft); border: 1px solid #fca5a5; color: #7f1d1d; }
+
+    .round-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; align-items: center; justify-content: space-between; }
+    .quiz-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: 20px; }
+    .quiz-meta { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; font-size: 13px; color: var(--ink-muted); margin-bottom: 12px; }
+    .quiz-q { font-size: 20px; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
+    .quiz-q-en {
+      font-size: 15px; color: #0369a1; background: #f0f9ff; padding: 8px 12px;
+      border-radius: 10px; border-left: 4px solid var(--accent); font-weight: 600;
+      margin-bottom: 12px; display: none;
+    }
+    .quiz-q-en.visible { display: block; }
+
+    .quiz-options { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .quiz-options.big-chars .quiz-opt {
+      flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 20px 12px; min-height: 96px; gap: 4px;
+    }
+    .quiz-options.big-chars .opt-text { font-size: 28px; font-weight: 800; line-height: 1.2; }
+    .quiz-options.big-chars .opt-pinyin { margin-left: 0; }
+
+    .quiz-opt {
+      text-align: left; padding: 12px 15px; border-radius: 12px;
+      border: 1.5px solid var(--border); background: #fff;
+      font-size: 16.5px; font-weight: 600; color: var(--ink);
+      cursor: pointer; transition: all 0.15s; display: flex; align-items: flex-start; gap: 10px;
+    }
+    .quiz-opt:hover:not(:disabled) { border-color: var(--accent); background: #f0f9ff; }
+    .quiz-opt.correct { border-color: var(--success); background: var(--success-soft); color: #14532d; }
+    .quiz-opt.wrong { border-color: var(--danger); background: var(--danger-soft); color: #7f1d1d; }
+    .quiz-opt:disabled { cursor: default; }
+
+    .opt-pinyin { font-size: 13.5px; color: #0284c7; font-weight: 700; display: none; margin-top: 4px; }
+    .opt-pinyin.visible { display: block; }
+    .opt-en { font-size: 13.5px; color: #4b5563; font-weight: 500; display: none; margin-top: 2px; }
+    .opt-en.visible { display: block; }
+
+    .missed-item {
+      background: var(--surface); border: 1px solid var(--border); border-left: 5px solid var(--danger);
+      border-radius: 14px; padding: 16px; margin-bottom: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+    .empty-state {
+      background: var(--surface); border: 1px dashed var(--border); border-radius: var(--radius);
+      padding: 36px 20px; text-align: center; color: var(--ink-muted);
+    }
+
+    @media (max-width: 600px) {
+      .story-text-zh { font-size: 26px; line-height: 2.5; }
+      rt { font-size: 11.5px; }
+      .brand-title { font-size: 13px; }
+      .learner-pill { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="sticky-header">
+    <div class="header-row-1">
+      <div class="brand-left">
+        <span class="brand-badge">學</span>
+        <span class="brand-title">學習中心 Learning Portal</span>
+        <a class="dir-link" href="https://jactong-san.github.io/learning/" target="_blank" rel="noopener">🏠 Directory</a>
+      </div>
+      <div class="header-right">
+        <span class="learner-pill">Hugo · 東郭先生與狼</span>
+        <label class="audio-pill" title="選擇朗讀語音">
+          🗣️
+          <select id="voiceSelect" aria-label="選擇語音"></select>
+        </label>
+        <label class="audio-pill" title="調整朗讀語速">
+          🔊
+          <select id="speedSelect" aria-label="語速">
+            <option value="0.7">0.7x</option>
+            <option value="0.9" selected>0.9x</option>
+            <option value="1.2">1.2x</option>
+          </select>
+        </label>
+      </div>
+    </div>
+
+    <nav class="header-row-2" aria-label="主要功能分頁">
+      <button class="nav-pill active" data-tab="story">📖 課文 Story</button>
+      <button class="nav-pill" data-tab="vocab">🧠 詞彙 Vocab (<span id="vocabCountBadge">40</span>)</button>
+      <button class="nav-pill" data-tab="reorder">🧩 重組句子 Reorder (<span id="reorderCountBadge">20</span>)</button>
+      <button class="nav-pill" data-tab="quiz">🎯 測驗 Quiz (30題)</button>
+      <button class="nav-pill" data-tab="missed">📌 錯題 Missed (<span id="missedCountBadge">0</span>)</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="lesson-banner">
+      <div>
+        <h1>🐺 東郭先生與狼（完整故事）</h1>
+        <p>經典寓言故事全篇 · 逐字標音 + 普通話朗讀 + 詞彙重組測驗</p>
+      </div>
+      <div>
+        <button class="btn btn-soft btn-sm" onclick="speakText('東郭先生與狼。')">🔊 朗讀標題</button>
+      </div>
+    </section>
+
+    <!-- TAB 1: STORY READER -->
+    <section id="tab-story" class="tab-panel active">
+      <div class="story-toolbar">
+        <div class="toolbar-group">
+          <button class="btn btn-sm" id="toggleFullTextBtn">📜 全文總覽 Full Text</button>
+          <button class="btn btn-sm" id="toggleEnBtn">顯示英文 Show English</button>
+          <button class="btn btn-soft btn-sm" id="autoPlayBtn">▶ 連續朗讀 Auto-Play</button>
+        </div>
+        <span class="page-indicator" id="storyPageIndicator">第 1 / 22 頁</span>
+      </div>
+
+      <div id="fullTextBox" class="full-text-box"></div>
+
+      <div id="storyReaderCard" class="story-card">
+        <div class="story-svg-wrap" id="storySvgContainer"></div>
+        <div class="story-text-zh" id="storyZhText"></div>
+        <div class="story-en" id="storyEnText"></div>
+
+        <div class="story-nav">
+          <button class="btn" id="prevPageBtn">← 上一頁 Prev</button>
+          <button class="btn btn-primary" id="listenPageBtn">🔊 朗讀本頁 Listen</button>
+          <button class="btn" id="nextPageBtn">下一頁 Next →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: VOCABULARY -->
+    <section id="tab-vocab" class="tab-panel">
+      <div class="sub-mode-bar">
+        <div class="toolbar-group">
+          <button class="btn btn-primary btn-sm" id="modeFlashcardBtn">🃏 互動字卡</button>
+          <button class="btn btn-sm" id="modeGridBtn">📚 詞彙總覽</button>
+        </div>
+        <div class="toolbar-group" id="flashcardControls">
+          <button class="btn btn-sm" id="shuffleVocabBtn">🔀 隨機洗牌</button>
+          <span class="page-indicator" id="fcIndicator">1 / 40</span>
+        </div>
+      </div>
+
+      <div id="flashcardView">
+        <div class="flashcard-stage">
+          <div class="flashcard" id="flashcardEl">
+            <div class="flashcard-face flashcard-front">
+              <div class="fc-emoji" id="fcEmoji">📖</div>
+              <div class="fc-word" id="fcWord"></div>
+              <div class="fc-pinyin" id="fcPinyin"></div>
+              <div class="fc-hint">點擊卡片翻面 · Tap to flip</div>
+            </div>
+            <div class="flashcard-face flashcard-back">
+              <div style="width:100%;">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                  <strong style="font-size:20px; color:#92400e;" id="fcBackWord"></strong>
+                  <button class="btn btn-soft btn-sm" id="fcSpeakAllBtn">🔊 完整朗讀</button>
+                </div>
+                <p style="margin:6px 0; font-size:15px;"><strong>中文釋義：</strong><span id="fcDefZh"></span></p>
+                <p style="margin:6px 0; font-size:14.5px; color:#0369a1;"><strong>English：</strong><span id="fcDefEn"></span></p>
+                <div style="margin-top:10px; padding:10px; background:#fef3c7; border-radius:10px; font-size:14.5px;">
+                  <strong>課文例句：</strong><span id="fcExample"></span>
+                </div>
+              </div>
+              <div class="fc-hint" style="margin-top:10px; width:100%; text-align:center;">再次點擊翻回正面</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="story-nav" style="max-width:480px; margin:0 auto;">
+          <button class="btn" id="fcPrevBtn">← 上一張</button>
+          <button class="btn btn-accent" id="fcSpeakWordBtn">🔊 朗讀詞語</button>
+          <button class="btn" id="fcNextBtn">下一張 →</button>
+        </div>
+      </div>
+
+      <div id="vocabGridView" style="display:none;">
+        <input type="text" id="vocabSearchInput" placeholder="🔍 搜尋詞彙、拼音或英文..." style="width:100%; padding:10px 14px; border-radius:10px; border:1px solid var(--border); font-size:15px; margin-bottom:14px;" />
+        <div class="vocab-grid" id="vocabGrid"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: SENTENCE REORDERING -->
+    <section id="tab-reorder" class="tab-panel">
+      <div class="reorder-card">
+        <div class="quiz-meta">
+          <span class="page-indicator" id="reorderIndicator">第 1 / 20 題</span>
+          <span id="reorderScoreText" style="font-weight:700; color:var(--primary-dark);">已完成: 0 / 20</span>
+        </div>
+
+        <p style="margin:0 0 8px; font-size:15px; color:var(--ink-muted);">
+          請點擊下方的詞語積木，依序組成正確的句子（點擊詞語可聽發音）：
+        </p>
+
+        <div class="toolbar-group" style="margin-bottom:8px;">
+          <button class="btn btn-soft btn-sm" id="reorderHintAudioBtn">🔊 聽句子提示</button>
+          <span style="font-size:13.5px; color:#0369a1;" id="reorderEnHint"></span>
+        </div>
+
+        <div class="answer-tray" id="answerTray" aria-label="組句區"></div>
+        <div class="chunk-bank" id="chunkBank" aria-label="詞語積木區"></div>
+
+        <div class="story-nav">
+          <div class="toolbar-group">
+            <button class="btn" id="reorderPrevBtn">← 上一題</button>
+            <button class="btn" id="reorderResetBtn">↺ 重排 Reset</button>
+          </div>
+          <div class="toolbar-group">
+            <button class="btn btn-primary" id="reorderCheckBtn">✓ 檢查答案 Check</button>
+            <button class="btn btn-success" id="reorderNextBtn" style="display:none;">下一題 →</button>
+          </div>
+        </div>
+
+        <div class="feedback-box" id="reorderFeedback"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: 3-ROUND QUIZ (30 QUESTIONS) -->
+    <section id="tab-quiz" class="tab-panel">
+      <div class="round-pills">
+        <div class="toolbar-group">
+          <button class="btn btn-primary btn-sm round-btn" data-round="0">第 1 輪 Round 1 (1–10)</button>
+          <button class="btn btn-sm round-btn" data-round="1">第 2 輪 Round 2 (11–20)</button>
+          <button class="btn btn-sm round-btn" data-round="2">第 3 輪 Round 3 (21–30)</button>
+        </div>
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <span style="font-size:13.5px; font-weight:700; color:var(--primary-dark);">
+            總進度: <span id="quizProgressCount">0</span> / 30 題 · 得分: <span id="quizScoreCount">0</span>
+          </span>
+          <button class="btn btn-soft btn-sm" id="shuffleQuizBtn" disabled title="完成全部題目後可隨機洗牌重測">🔀 洗牌重測 Shuffle</button>
+        </div>
+      </div>
+
+      <div class="quiz-card" id="quizCard">
+        <div class="quiz-meta">
+          <span class="page-indicator" id="quizQIndicator">第 1 / 10 題（本輪）</span>
+          <span id="quizCategoryBadge" style="font-weight:700; color:var(--accent);">📖 課文理解</span>
+        </div>
+
+        <div class="quiz-q" id="quizQuestionText"></div>
+        <div class="quiz-q-en" id="quizQuestionEn"></div>
+
+        <div style="margin-bottom:14px;" id="quizAudioWrap">
+          <button class="btn btn-soft btn-sm" id="quizPlayAudioBtn">🔊 朗讀題目與選項</button>
+        </div>
+
+        <div class="quiz-options" id="quizOptionsContainer"></div>
+
+        <div class="feedback-box" id="quizFeedback"></div>
+
+        <div style="margin-top:16px; display:flex; justify-content:flex-end;">
+          <button class="btn btn-success" id="quizNextBtn" style="display:none;">下一題 Next →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: MISSED QUESTIONS -->
+    <section id="tab-missed" class="tab-panel">
+      <div class="story-toolbar">
+        <div style="font-size:15px; font-weight:700; color:var(--ink);">
+          📌 錯題複習本（自動儲存於本機）
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-accent btn-sm" id="sendIMessageBtn">📤 Share with Mommy</button>
+          <button class="btn btn-soft btn-sm" id="copyMissedBtn">📋 Copy as Text</button>
+          <button class="btn btn-sm" id="clearAllMissedBtn">🗑 全部清空</button>
+        </div>
+      </div>
+      <div id="missedListContainer"></div>
+    </section>
+  </main>
+
+  <!-- Vocab Popup Modal -->
+  <div class="vocab-popup-backdrop" id="vocabPopup">
+    <div class="vocab-popup-card">
+      <button class="popup-close" id="popupCloseBtn" aria-label="關閉">✕</button>
+      <div style="display:flex; align-items:center; gap:10px; margin-bottom:8px;">
+        <span id="popEmoji" style="font-size:32px;"></span>
+        <div>
+          <div id="popWord" style="font-size:26px; font-weight:800;"></div>
+          <div id="popPinyin" style="font-size:15px; color:#b45309; font-weight:600;"></div>
+        </div>
+      </div>
+      <p style="margin:8px 0; font-size:15px;"><strong>中文解釋：</strong><span id="popDefZh"></span></p>
+      <p style="margin:8px 0; font-size:14.5px; color:#0369a1;"><strong>English：</strong><span id="popDefEn"></span></p>
+      <div style="margin-top:12px; display:flex; gap:8px;">
+        <button class="btn btn-primary btn-sm" id="popSpeakBtn">🔊 朗讀詞語與解釋</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORY_PAGES = [{"zh": "從前，有一位東郭先生，是個讀書人。", "tokens": [{"c": "從", "p": "cóng"}, {"c": "前", "p": "qián"}, {"c": "，", "p": ""}, {"c": "有", "p": "yǒu"}, {"c": "一", "p": "yí"}, {"c": "位", "p": "wèi"}, {"c": "東", "p": "dōng"}, {"c": "郭", "p": "guō"}, {"c": "先", "p": "xiān"}, {"c": "生", "p": "sheng"}, {"c": "，", "p": ""}, {"c": "是", "p": "shì"}, {"c": "個", "p": "gè"}, {"c": "讀", "p": "dú"}, {"c": "書", "p": "shū"}, {"c": "人", "p": "rén"}, {"c": "。", "p": ""}], "en": "Once upon a time, there was a Mr. Dongguo who was a scholar.", "svg": "<svg viewBox=\"0 0 400 180\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"180\" rx=\"12\" fill=\"#fffbeb\"/><circle cx=\"130\" cy=\"72\" r=\"26\" fill=\"#fed7aa\" stroke=\"#1f2937\" stroke-width=\"2.5\"/><path d=\"M104 60 Q130 35 156 60 Z\" fill=\"#0d9488\" stroke=\"#1f2937\" stroke-width=\"2\"/><path d=\"M100 100 L160 100 L168 162 L92 162 Z\" fill=\"#0f766e\" stroke=\"#1f2937\" stroke-width=\"2.5\"/><rect x=\"210\" y=\"58\" width=\"120\" height=\"70\" rx=\"10\" fill=\"#fff\" stroke=\"#d97706\" stroke-width=\"2\"/><text x=\"270\" y=\"90\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"bold\" fill=\"#92400e\">📖 東郭先生</text><text x=\"270\" y=\"114\" text-anchor=\"middle\" font-size=\"14\" fill=\"#78350f\">是個讀書人</text></svg>"}, {"zh": "一天，他騎著毛驢，帶著一口袋書，到中山國去。", "tokens": [{"c": "一", "p": "yì"}, {"c": "天", "p": "tiān"}, {"c": "，", "p": ""}, {"c": "他", "p": "tā"}, {"c": "騎", "p": "qí"}, {"c": "著", "p": "zhe"}, {"c": "毛", "p": "máo"}, {"c": "驢", "p": "lǘ"}, {"c": "，", "p": ""}, {"c": "帶", "p": "dài"}, {"c": "著", "p": "zhe"}, {"c": "一", "p": "yì"}, {"c": "口", "p": "kǒu"}, {"c": "袋", "p": "dài"}, {"c": "書", "p": "shū"}, {"c": "，", "p": ""}, {"c": "到", "p": "dào"}, {"c": "中", "p": "zhōng"}, {"c": "山", "p": "shān"}, {"c": "國", "p": "guó"}, {"c": "去", "p": "qù"}, {"c": "。", "p": ""}], "en": "One day, he rode a donkey and carried a sack of books to the State of Zhongshan.", "svg": "<svg viewBox=\"0 0 400 180\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"180\" rx=\"12\" fill=\"#f0fdf4\"/><ellipse cx=\"145\" cy=\"115\" rx=\"46\" ry=\"24\" fill=\"#a8a29e\" stroke=\"#1f2937\" stroke-width=\"2.5\"/><circle cx=\"190\" cy=\"95\" r=\"16\" fill=\"#a8a29e\" stroke=\"#1f2937\" stroke-width=\"2.5\"/><line x1=\"115\" y1=\"135\" x2=\"115\" y2=\"162\" stroke=\"#1f2937\" stroke-width=\"4\"/><line x1=\"175\" y1=\"135\" x2=\"175\" y2=\"162\" stroke=\"#1f2937\" stroke-width=\"4\"/><ellipse cx=\"110\" cy=\"95\" rx=\"22\" ry=\"18\" fill=\"#ca8a04\" stroke=\"#1f2937\" stroke-width=\"2\"/><text x=\"295\" y=\"85\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"bold\" fill=\"#15803d\">🐴 騎著毛驢</text><text x=\"295\" y=\"110\" text-anchor=\"middle\" font-size=\"14\" fill=\"#166534\">帶一口袋書去中山國</text></svg>"}, {"zh": "路上，他看見一隻受傷的狼跑來。", "tokens": [{"c": "路", "p": "lù"}, {"c": "上", "p": "shang"}, {"c": "，", "p": ""}, {"c": "他", "p": "tā"}, {"c": "看", "p": "kàn"}, {"c": "見", "p": "jiàn"}, {"c": "一", "p": "yì"}, {"c": "隻", "p": "zhī"}, {"c": "受", "p": "shòu"}, {"c": "傷", "p": "shāng"}, {"c": "的", "p": "de"}, {"c": "狼", "p": "láng"}, {"c": "跑", "p": "pǎo"}, {"c": "來", "p": "lái"}, {"c": "。", "p": ""}], "en": "On the way, he saw an injured wolf running toward him.", "svg": "<svg viewBox=\"0 0 400 180\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"180\" rx=\"12\" fill=\"#fef2f2\"/><ellipse cx=\"160\" cy=\"112\" rx=\"40\" ry=\"22\" fill=\"#6b7280\" stroke=\"#1f2937\" stroke-width=\"2.5\"/><circle cx=\"122\" cy=\"95\" r=\"16\" fill=\"#6b7280\" stroke=\"#1f2937\" stroke-width=\"2.5\"/><polygon points=\"112,82 118,66 126,82\" fill=\"#6b7280\" stroke=\"#1f2937\" stroke-width=\"2\"/><text x=\"290\" y=\"85\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"bold\" fill=\"#b91c1c\">🐺 受傷的狼</text><text x=\"290\" y=\"112\" text-anchor=\"middle\" font-size=\"14\" fill=\"#dc2626\">從路上跑來</text></svg>"}, {"zh": "狼說：「先生，獵人用箭射中了我，現在又在追我，", "tokens": [{"c": "狼", "p": "láng"}, {"c": "說", "p": "shuō"}, {"c": "：", "p": ""}, {"c": "「", "p": ""}, {"c": "先", "p": "xiān"}, {"c": "生", "p": "sheng"}, {"c": "，", "p": ""}, {"c": "獵", "p": "liè"}, {"c": "人", "p": "rén"}, {"c": "用", "p": "yòng"}, {"c": "箭", "p": "jiàn"}, {"c": "射", "p": "shè"}, {"c": "中", "p": "zhòng"}, {"c": "了", "p": "le"}, {"c": "我", "p": "wǒ"}, {"c": "，", "p": ""}, {"c": "現", "p": "xiàn"}, {"c": "在", "p": "zài"}, {"c": "又", "p": "yòu"}, {"c": "在", "p": "zài"}, {"c": "追", "p": "zhuī"}, {"c": "我", "p": "wǒ"}, {"c": "，", "p": ""}], "en": "The wolf said, 'Sir, a hunter hit me with an arrow and is chasing me right now,'", "svg": "<svg viewBox=\"0 0 400 180\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"180\" rx=\"12\" fill=\"#fff7ed\"/><line x1=\"70\" y1=\"90\" x2=\"175\" y2=\"90\" stroke=\"#92400e\" stroke-width=\"4\"/><polygon points=\"175,82 195,90 175,98\" fill=\"#ef4444\"/><text x=\"285\" y=\"85\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"bold\" fill=\"#c2410c\">🏹 獵人用箭射中我</text><text x=\"285\" y=\"112\" text-anchor=\"middle\" font-size=\"14\" fill=\"#9a3412\">現在又在追我！</text></svg>"}, {"zh": "求求您把我藏在您的口袋裡，將來我會好好兒謝謝您的。」", "tokens": [{"c": "求", "p": "qiú"}, {"c": "求", "p": "qiu"}, {"c": "您", "p": "nín"}, {"c": "把", "p": "bǎ"}, {"c": "我", "p": "wǒ"}, {"c": "藏", "p": "cáng"}, {"c": "在", "p": "zài"}, {"c": "您", "p": "nín"}, {"c": "的", "p": "de"}, {"c": "口", "p": "kǒu"}, {"c": "袋", "p": "dài"}, {"c": "裡", "p": "lǐ"}, {"c": "，", "p": ""}, {"c": "將", "p": "jiāng"}, {"c": "來", "p": "lái"}, {"c": "我", "p": "wǒ"}, {"c": "會", "p": "huì"}, {"c": "好", "p": "hǎo"}, {"c": "好", "p": "hǎo"}, {"c": "兒", "p": "r"}, {"c": "謝", "p": "xiè"}, {"c": "謝", "p": "xie"}, {"c": "您", "p": "nín"}, {"c": "的", "p": "de"}, {"c": "。", "p": ""}, {"c": "」", "p": ""}], "en": "'Please hide me inside your sack—in the future I will thank you properly!'", "svg": "<svg viewBox=\"0 0 400 180\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"180\" rx=\"12\" fill=\"#fefce8\"/><ellipse cx=\"130\" cy=\"105\" rx=\"48\" ry=\"40\" fill=\"#ca8a04\" stroke=\"#78350f\" stroke-width=\"3\"/><text x=\"130\" y=\"112\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"bold\" fill=\"#fff\">口袋</text><text x=\"290\" y=\"85\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"#a16207\">🙏 求求您把我藏起來</text><text x=\"290\" y=\"112\" text-anchor=\"middle\" font-size=\"14\" fill=\"#854d0e\">將來好好兒謝謝您</text></svg>"}, {"zh": "東郭先生知道狼是害人的，", "tokens": [{"c": "東", "p": "dōng"}, {"c": "郭", "p": "guō"}, {"c": "先", "p": "xiān"}, {"c": "生", "p": "sheng"}, {"c": "知", "p": "zhī"}, {"c": "道", "p": "dào"}, {"c": "狼", "p": "láng"}, {"c": "是", "p": "shì"}, {"c": "害", "p": "hài"}, {"c": "人", "p": "rén"}, {"c": "的", "p": "de"}, {"c": "，", "p": ""}], "en": "Mr. Dongguo knew that wolves harm people,", "svg": "<svg viewBox=\"0 0 400 180\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"180\" rx=\"12\" fill=\"#eff6ff\"/><circle cx=\"130\" cy=\"85\" r=\"28\" fill=\"#fed7aa\" stroke=\"#1f2937\" stroke-width=\"2.5\"/><text x=\"275\" y=\"85\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"bold\" fill=\"#1d4ed8\">💭 知道狼是害人的</text><text x=\"275\" y=\"112\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1e40af\">心裡有點猶豫…</text></svg>"}, {"zh": "可是看到受傷的狼很可憐，就把它裝進口袋裡了。", "tokens": [{"c": "可", "p": "kě"}, {"c": "是", "p": "shì"}, {"c": "看", "p": "kàn"}, {"c": "到", "p": "dào"}, {"c": "受", "p": "shòu"}, {"c": "傷", "p": "shāng"}, {"c": "的", "p": "de"}, {"c": "狼", "p": "láng"}, {"c": "很", "p": "hěn"}, {"c": "可", "p": "kě"}, {"c": "憐", "p": "lián"}, {"c": "，", "p": ""}, {"c": "就", "p": "jiù"}, {"c": "把", "p": "bǎ"}, {"c": "它", "p": "tā"}, {"c": "裝", "p": "zhuāng"}, {"c": "進", "p": "jìn"}, {"c": "口", "p": "kǒu"}, {"c": "袋", "p": "dài"}, {"c": "裡", "p": "lǐ"}, {"c": "了", "p": "le"}, {"c": "。", "p": ""}], "en": "but seeing the injured wolf looking so pitiful, he put it inside his sack.", "svg": "<svg viewBox=\"0 0 400 180\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"180\" rx=\"12\" fill=\"#fffbeb\"/><ellipse cx=\"145\" cy=\"108\" rx=\"52\" ry=\"42\" fill=\"#ca8a04\" stroke=\"#78350f\" stroke-width=\"3\"/><circle cx=\"145\" cy=\"88\" r=\"15\" fill=\"#6b7280\" stroke=\"#1f2937\" stroke-width=\"2\"/><text x=\"295\" y=\"85\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"bold\" fill=\"#b45309\">🥺 狼很可憐</text><text x=\"295\" y=\"112\" text-anchor=\"middle\" font-size=\"14\" fill=\"#92400e\">把它裝進口袋裡了</text></svg>"}, {"zh": "不一會兒，獵人追上來了，問東郭先生：「你見到一隻狼嗎？」", "tokens": [{"c": "不", "p": "bù"}, {"c": "一", "p": "yí"}, {"c": "會", "p": "huì"}, {"c": "兒", "p": "r"}, {"c": "，", "p": ""}, {"c": "獵", "p": "liè"}, {"c": "人", "p": "rén"}, {"c": "追", "p": "zhuī"}, {"c": "上", "p": "shàng"}, {"c": "來", "p": "lái"}, {"c": "了", "p": "le"}, {"c": "，", "p": ""}, {"c": "問", "p": "wèn"}, {"c": "東", "p": "dōng"}, {"c": "郭", "p": "guō"}, {"c": "先", "p": "xiān"}, {"c": "生", "p": "sheng"}, {"c": "：", "p": ""}, {"c": "「", "p": ""}, {"c": "你", "p": "nǐ"}, {"c": "見", "p": "jiàn"}, {"c": "到", "p": "dào"}, {"c": "一", "p": "yì"}, {"c": "隻", "p": "zhī"}, {"c": "狼", "p": "láng"}, {"c": "嗎", "p": "ma"}, {"c": "？", "p": ""}, {"c": "」", "p": ""}], "en": "Soon, the hunter caught up and asked Mr. Dongguo, 'Have you seen a wolf?'", "svg": "<svg viewBox=\"0 0 400 180\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"180\" rx=\"12\" fill=\"#f0fdf4\"/><circle cx=\"130\" cy=\"75\" r=\"26\" fill=\"#fed7aa\" stroke=\"#1f2937\" stroke-width=\"2.5\"/><rect x=\"105\" y=\"102\" width=\"50\" height=\"56\" rx=\"10\" fill=\"#eab308\" stroke=\"#1f2937\" stroke-width=\"2.5\"/><text x=\"285\" y=\"80\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"bold\" fill=\"#15803d\">🏹 獵人追上來了</text><text x=\"285\" y=\"108\" text-anchor=\"middle\" font-size=\"14\" fill=\"#166534\">「你見到一隻狼嗎？」</text></svg>"}, {"zh": "東郭先生說：「我沒看見狼。」", "tokens": [{"c": "東", "p": "dōng"}, {"c": "郭", "p": "guō"}, {"c": "先", "p": "xiān"}, {"c": "生", "p": "sheng"}, {"c": "說", "p": "shuō"}, {"c": "：", "p": ""}, {"c": "「", "p": ""}, {"c": "我", "p": "wǒ"}, {"c": "沒", "p": "méi"}, {"c": "看", "p": "kàn"}, {"c": "見", "p": "jiàn"}, {"c": "狼", "p": "láng"}, {"c": "。", "p": ""}, {"c": "」", "p": ""}], "en": "Mr. Dongguo said, 'I haven't seen any wolf.'", "svg": "<svg viewBox=\"0 0 400 180\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"180\" rx=\"12\" fill=\"#ecfeff\"/><circle cx=\"120\" cy=\"85\" r=\"26\" fill=\"#fed7aa\" stroke=\"#1f2937\" stroke-width=\"2.5\"/><rect x=\"175\" y=\"55\" width=\"180\" height=\"60\" rx=\"14\" fill=\"#fff\" stroke=\"#0284c7\" stroke-width=\"2.5\"/><text x=\"265\" y=\"92\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"bold\" fill=\"#0369a1\">「我沒看見狼。」</text></svg>"}, {"zh": "獵人相信了東郭先生的話，就走了。", "tokens": [{"c": "獵", "p": "liè"}, {"c": "人", "p": "rén"}, {"c": "相", "p": "xiāng"}, {"c": "信", "p": "xìn"}, {"c": "了", "p": "le"}, {"c": "東", "p": "dōng"}, {"c": "郭", "p": "guō"}, {"c": "先", "p": "xiān"}, {"c": "生", "p": "sheng"}, {"c": "的", "p": "de"}, {"c": "話", "p": "huà"}, {"c": "，", "p": ""}, {"c": "就", "p": "jiù"}, {"c": "走", "p": "zǒu"}, {"c": "了", "p": "le"}, {"c": "。", "p": ""}], "en": "The hunter believed Mr. Dongguo's words and left.", "svg": "<svg viewBox=\"0 0 400 180\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"180\" rx=\"12\" fill=\"#f5f3ff\"/><text x=\"200\" y=\"82\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"bold\" fill=\"#6d28d9\">🚶 獵人相信了</text><text x=\"200\" y=\"112\" text-anchor=\"middle\" font-size=\"16\" fill=\"#5b21b6\">轉身就走了</text></svg>"}, {"zh": "狼在口袋裡聽見獵人走遠了，", "tokens": [{"c": "狼", "p": "láng"}, {"c": "在", "p": "zài"}, {"c": "口", "p": "kǒu"}, {"c": "袋", "p": "dài"}, {"c": "裡", "p": "lǐ"}, {"c": "聽", "p": "tīng"}, {"c": "見", "p": "jiàn"}, {"c": "獵", "p": "liè"}, {"c": "人", "p": "rén"}, {"c": "走", "p": "zǒu"}, {"c": "遠", "p": "yuǎn"}, {"c": "了", "p": "le"}, {"c": "，", "p": ""}], "en": "Inside the sack, the wolf heard the hunter walk far away,", "svg": "<svg viewBox=\"0 0 400 180\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"180\" rx=\"12\" fill=\"#fffbeb\"/><ellipse cx=\"140\" cy=\"100\" rx=\"48\" ry=\"38\" fill=\"#ca8a04\" stroke=\"#78350f\" stroke-width=\"3\"/><text x=\"285\" y=\"85\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"bold\" fill=\"#b45309\">👂 在口袋裡聽見</text><text x=\"285\" y=\"112\" text-anchor=\"middle\" font-size=\"14\" fill=\"#92400e\">獵人走遠了…</text></svg>"}, {"zh": "就說：「求求先生，把我放出去吧。」", "tokens": [{"c": "就", "p": "jiù"}, {"c": "說", "p": "shuō"}, {"c": "：", "p": ""}, {"c": "「", "p": ""}, {"c": "求", "p": "qiú"}, {"c": "求", "p": "qiu"}, {"c": "先", "p": "xiān"}, {"c": "生", "p": "sheng"}, {"c": "，", "p": ""}, {"c": "把", "p": "bǎ"}, {"c": "我", "p": "wǒ"}, {"c": "放", "p": "fàng"}, {"c": "出", "p": "chū"}, {"c": "去", "p": "qù"}, {"c": "吧", "p": "ba"}, {"c": "。", "p": ""}, {"c": "」", "p": ""}], "en": "and said, 'Please, Sir, let me out!'", "svg": "<svg viewBox=\"0 0 400 180\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"180\" rx=\"12\" fill=\"#fef2f2\"/><rect x=\"70\" y=\"45\" width=\"260\" height=\"88\" rx=\"16\" fill=\"#fff\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><text x=\"200\" y=\"84\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"bold\" fill=\"#b91c1c\">🐺 「求求先生，</text><text x=\"200\" y=\"112\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"bold\" fill=\"#b91c1c\">把我放出去吧。」</text></svg>"}, {"zh": "好心的東郭先生把狼放了出來。", "tokens": [{"c": "好", "p": "hǎo"}, {"c": "心", "p": "xīn"}, {"c": "的", "p": "de"}, {"c": "東", "p": "dōng"}, {"c": "郭", "p": "guō"}, {"c": "先", "p": "xiān"}, {"c": "生", "p": "sheng"}, {"c": "把", "p": "bǎ"}, {"c": "狼", "p": "láng"}, {"c": "放", "p": "fàng"}, {"c": "了", "p": "le"}, {"c": "出", "p": "chū"}, {"c": "來", "p": "lái"}, {"c": "。", "p": ""}], "en": "Kind-hearted Mr. Dongguo let the wolf out.", "svg": "<svg viewBox=\"0 0 400 180\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"180\" rx=\"12\" fill=\"#f0fdf4\"/><ellipse cx=\"135\" cy=\"110\" rx=\"45\" ry=\"34\" fill=\"#ca8a04\" stroke=\"#78350f\" stroke-width=\"3\"/><text x=\"285\" y=\"85\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"bold\" fill=\"#15803d\">🚪 好心的東郭先生</text><text x=\"285\" y=\"112\" text-anchor=\"middle\" font-size=\"14\" fill=\"#166534\">把狼放了出來</text></svg>"}, {"zh": "誰知道狼一出來，就對東郭先生大叫：「現在我餓了，你就再做一次好事，讓我吃了你吧。」", "tokens": [{"c": "誰", "p": "shuí"}, {"c": "知", "p": "zhī"}, {"c": "道", "p": "dào"}, {"c": "狼", "p": "láng"}, {"c": "一", "p": "yì"}, {"c": "出", "p": "chū"}, {"c": "來", "p": "lái"}, {"c": "，", "p": ""}, {"c": "就", "p": "jiù"}, {"c": "對", "p": "duì"}, {"c": "東", "p": "dōng"}, {"c": "郭", "p": "guō"}, {"c": "先", "p": "xiān"}, {"c": "生", "p": "sheng"}, {"c": "大", "p": "dà"}, {"c": "叫", "p": "jiào"}, {"c": "：", "p": ""}, {"c": "「", "p": ""}, {"c": "現", "p": "xiàn"}, {"c": "在", "p": "zài"}, {"c": "我", "p": "wǒ"}, {"c": "餓", "p": "è"}, {"c": "了", "p": "le"}, {"c": "，", "p": ""}, {"c": "你", "p": "nǐ"}, {"c": "就", "p": "jiù"}, {"c": "再", "p": "zài"}, {"c": "做", "p": "zuò"}, {"c": "一", "p": "yí"}, {"c": "次", "p": "cì"}, {"c": "好", "p": "hǎo"}, {"c": "事", "p": "shì"}, {"c": "，", "p": ""}, {"c": "讓", "p": "ràng"}, {"c": "我", "p": "wǒ"}, {"c": "吃", "p": "chī"}, {"c": "了", "p": "le"}, {"c": "你", "p": "nǐ"}, {"c": "吧", "p": "ba"}, {"c": "。", "p": ""}, {"c": "」", "p": ""}], "en": "Little did he know, as soon as the wolf came out, it shouted at Mr. Dongguo: 'Now I'm hungry—do one more good deed and let me eat you!'", "svg": "<svg viewBox=\"0 0 400 180\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"180\" rx=\"12\" fill=\"#fef2f2\"/><circle cx=\"120\" cy=\"88\" r=\"26\" fill=\"#6b7280\" stroke=\"#1f2937\" stroke-width=\"2.5\"/><path d=\"M110 96 L132 96\" stroke=\"#ef4444\" stroke-width=\"3\"/><text x=\"275\" y=\"82\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"bold\" fill=\"#dc2626\">😈 現在我餓了！</text><text x=\"275\" y=\"110\" text-anchor=\"middle\" font-size=\"15\" fill=\"#991b1b\">讓我吃了你吧！</text></svg>"}, {"zh": "「什麼？我救了你，你倒要吃我！哪有這樣的道理？」東郭先生說。", "tokens": [{"c": "「", "p": ""}, {"c": "什", "p": "shén"}, {"c": "麼", "p": "me"}, {"c": "？", "p": ""}, {"c": "我", "p": "wǒ"}, {"c": "救", "p": "jiù"}, {"c": "了", "p": "le"}, {"c": "你", "p": "nǐ"}, {"c": "，", "p": ""}, {"c": "你", "p": "nǐ"}, {"c": "倒", "p": "dào"}, {"c": "要", "p": "yào"}, {"c": "吃", "p": "chī"}, {"c": "我", "p": "wǒ"}, {"c": "！", "p": ""}, {"c": "哪", "p": "nǎ"}, {"c": "有", "p": "yǒu"}, {"c": "這", "p": "zhè"}, {"c": "樣", "p": "yàng"}, {"c": "的", "p": "de"}, {"c": "道", "p": "dào"}, {"c": "理", "p": "lǐ"}, {"c": "？", "p": ""}, {"c": "」", "p": ""}, {"c": "東", "p": "dōng"}, {"c": "郭", "p": "guō"}, {"c": "先", "p": "xiān"}, {"c": "生", "p": "sheng"}, {"c": "說", "p": "shuō"}, {"c": "。", "p": ""}], "en": "'What? I saved you, yet you want to eat me! How can that be fair?' said Mr. Dongguo.", "svg": "<svg viewBox=\"0 0 400 180\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"180\" rx=\"12\" fill=\"#fff7ed\"/><circle cx=\"120\" cy=\"85\" r=\"28\" fill=\"#fed7aa\" stroke=\"#1f2937\" stroke-width=\"2.5\"/><text x=\"155\" y=\"65\" font-size=\"24\" font-weight=\"bold\" fill=\"#dc2626\">?!</text><text x=\"275\" y=\"84\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"bold\" fill=\"#c2410c\">😱 我救了你，</text><text x=\"275\" y=\"112\" text-anchor=\"middle\" font-size=\"15\" fill=\"#9a3412\">哪有這樣的道理？</text></svg>"}, {"zh": "這時一個農民路過，東郭先生拉住農民請他評理。", "tokens": [{"c": "這", "p": "zhè"}, {"c": "時", "p": "shí"}, {"c": "一", "p": "yí"}, {"c": "個", "p": "gè"}, {"c": "農", "p": "nóng"}, {"c": "民", "p": "mín"}, {"c": "路", "p": "lù"}, {"c": "過", "p": "guò"}, {"c": "，", "p": ""}, {"c": "東", "p": "dōng"}, {"c": "郭", "p": "guō"}, {"c": "先", "p": "xiān"}, {"c": "生", "p": "sheng"}, {"c": "拉", "p": "lā"}, {"c": "住", "p": "zhù"}, {"c": "農", "p": "nóng"}, {"c": "民", "p": "mín"}, {"c": "請", "p": "qǐng"}, {"c": "他", "p": "tā"}, {"c": "評", "p": "píng"}, {"c": "理", "p": "lǐ"}, {"c": "。", "p": ""}], "en": "Just then a farmer passed by, and Mr. Dongguo stopped him and asked him to judge who was right.", "svg": "<svg viewBox=\"0 0 400 180\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"180\" rx=\"12\" fill=\"#f0f9ff\"/><circle cx=\"130\" cy=\"80\" r=\"26\" fill=\"#fed7aa\" stroke=\"#1f2937\" stroke-width=\"2.5\"/><rect x=\"105\" y=\"106\" width=\"50\" height=\"54\" rx=\"10\" fill=\"#78350f\" stroke=\"#1f2937\" stroke-width=\"2.5\"/><text x=\"280\" y=\"85\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"bold\" fill=\"#0369a1\">👨‍🌾 農民路過</text><text x=\"280\" y=\"112\" text-anchor=\"middle\" font-size=\"14\" fill=\"#075985\">拉住農民請他評理</text></svg>"}, {"zh": "他說自己救了狼，狼倒要吃他。可是狼卻說東郭先生沒有救它。", "tokens": [{"c": "他", "p": "tā"}, {"c": "說", "p": "shuō"}, {"c": "自", "p": "zì"}, {"c": "己", "p": "jǐ"}, {"c": "救", "p": "jiù"}, {"c": "了", "p": "le"}, {"c": "狼", "p": "láng"}, {"c": "，", "p": ""}, {"c": "狼", "p": "láng"}, {"c": "倒", "p": "dào"}, {"c": "要", "p": "yào"}, {"c": "吃", "p": "chī"}, {"c": "他", "p": "tā"}, {"c": "。", "p": ""}, {"c": "可", "p": "kě"}, {"c": "是", "p": "shì"}, {"c": "狼", "p": "láng"}, {"c": "卻", "p": "què"}, {"c": "說", "p": "shuō"}, {"c": "東", "p": "dōng"}, {"c": "郭", "p": "guō"}, {"c": "先", "p": "xiān"}, {"c": "生", "p": "sheng"}, {"c": "沒", "p": "méi"}, {"c": "有", "p": "yǒu"}, {"c": "救", "p": "jiù"}, {"c": "它", "p": "tā"}, {"c": "。", "p": ""}], "en": "He said he saved the wolf, yet the wolf wanted to eat him. But the wolf claimed Mr. Dongguo hadn't saved it.", "svg": "<svg viewBox=\"0 0 400 180\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"180\" rx=\"12\" fill=\"#fffbeb\"/><text x=\"200\" y=\"75\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"bold\" fill=\"#0f766e\">東郭：我救了狼！</text><text x=\"200\" y=\"112\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"bold\" fill=\"#dc2626\">狼：他沒有救我！</text></svg>"}, {"zh": "農民說：「你們的話我都不信。這口袋這麼小，怎麼能裝下一隻大狼呢？", "tokens": [{"c": "農", "p": "nóng"}, {"c": "民", "p": "mín"}, {"c": "說", "p": "shuō"}, {"c": "：", "p": ""}, {"c": "「", "p": ""}, {"c": "你", "p": "nǐ"}, {"c": "們", "p": "men"}, {"c": "的", "p": "de"}, {"c": "話", "p": "huà"}, {"c": "我", "p": "wǒ"}, {"c": "都", "p": "dōu"}, {"c": "不", "p": "bú"}, {"c": "信", "p": "xìn"}, {"c": "。", "p": ""}, {"c": "這", "p": "zhè"}, {"c": "口", "p": "kǒu"}, {"c": "袋", "p": "dài"}, {"c": "這", "p": "zhè"}, {"c": "麼", "p": "me"}, {"c": "小", "p": "xiǎo"}, {"c": "，", "p": ""}, {"c": "怎", "p": "zěn"}, {"c": "麼", "p": "me"}, {"c": "能", "p": "néng"}, {"c": "裝", "p": "zhuāng"}, {"c": "下", "p": "xià"}, {"c": "一", "p": "yì"}, {"c": "隻", "p": "zhī"}, {"c": "大", "p": "dà"}, {"c": "狼", "p": "láng"}, {"c": "呢", "p": "ne"}, {"c": "？", "p": ""}], "en": "The farmer said, 'I don't believe either of you. This sack is so small—how could it fit a big wolf?'", "svg": "<svg viewBox=\"0 0 400 180\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"180\" rx=\"12\" fill=\"#ecfeff\"/><ellipse cx=\"125\" cy=\"115\" rx=\"34\" ry=\"26\" fill=\"#ca8a04\" stroke=\"#78350f\" stroke-width=\"2.5\"/><text x=\"275\" y=\"80\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"bold\" fill=\"#0369a1\">🤔 口袋這麼小，</text><text x=\"275\" y=\"108\" text-anchor=\"middle\" font-size=\"14\" fill=\"#075985\">怎麼能裝下大狼呢？</text></svg>"}, {"zh": "請再裝一下，讓我親眼看一看。」", "tokens": [{"c": "請", "p": "qǐng"}, {"c": "再", "p": "zài"}, {"c": "裝", "p": "zhuāng"}, {"c": "一", "p": "yí"}, {"c": "下", "p": "xià"}, {"c": "，", "p": ""}, {"c": "讓", "p": "ràng"}, {"c": "我", "p": "wǒ"}, {"c": "親", "p": "qīn"}, {"c": "眼", "p": "yǎn"}, {"c": "看", "p": "kàn"}, {"c": "一", "p": "yí"}, {"c": "看", "p": "kàn"}, {"c": "。", "p": ""}, {"c": "」", "p": ""}], "en": "'Please pack in again, and let me see it with my own eyes!'", "svg": "<svg viewBox=\"0 0 400 180\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"180\" rx=\"12\" fill=\"#fefce8\"/><text x=\"200\" y=\"82\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"bold\" fill=\"#b45309\">👀 請再裝一下，</text><text x=\"200\" y=\"112\" text-anchor=\"middle\" font-size=\"16\" fill=\"#92400e\">讓我親眼看一看！</text></svg>"}, {"zh": "狼同意了，又進了口袋裡。", "tokens": [{"c": "狼", "p": "láng"}, {"c": "同", "p": "tóng"}, {"c": "意", "p": "yì"}, {"c": "了", "p": "le"}, {"c": "，", "p": ""}, {"c": "又", "p": "yòu"}, {"c": "進", "p": "jìn"}, {"c": "了", "p": "le"}, {"c": "口", "p": "kǒu"}, {"c": "袋", "p": "dài"}, {"c": "裡", "p": "lǐ"}, {"c": "。", "p": ""}], "en": "The wolf agreed and climbed back inside the sack.", "svg": "<svg viewBox=\"0 0 400 180\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"180\" rx=\"12\" fill=\"#f5f3ff\"/><ellipse cx=\"145\" cy=\"110\" rx=\"48\" ry=\"38\" fill=\"#ca8a04\" stroke=\"#78350f\" stroke-width=\"3\"/><text x=\"290\" y=\"85\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"bold\" fill=\"#6d28d9\">🐺 狼同意了，</text><text x=\"290\" y=\"112\" text-anchor=\"middle\" font-size=\"15\" fill=\"#5b21b6\">又進了口袋裡</text></svg>"}, {"zh": "農民馬上把口袋紮上了，對東郭先生說：「狼是改不了害人的，你太糊塗了。」", "tokens": [{"c": "農", "p": "nóng"}, {"c": "民", "p": "mín"}, {"c": "馬", "p": "mǎ"}, {"c": "上", "p": "shàng"}, {"c": "把", "p": "bǎ"}, {"c": "口", "p": "kǒu"}, {"c": "袋", "p": "dài"}, {"c": "紮", "p": "zā"}, {"c": "上", "p": "shàng"}, {"c": "了", "p": "le"}, {"c": "，", "p": ""}, {"c": "對", "p": "duì"}, {"c": "東", "p": "dōng"}, {"c": "郭", "p": "guō"}, {"c": "先", "p": "xiān"}, {"c": "生", "p": "sheng"}, {"c": "說", "p": "shuō"}, {"c": "：", "p": ""}, {"c": "「", "p": ""}, {"c": "狼", "p": "láng"}, {"c": "是", "p": "shì"}, {"c": "改", "p": "gǎi"}, {"c": "不", "p": "bù"}, {"c": "了", "p": "liǎo"}, {"c": "害", "p": "hài"}, {"c": "人", "p": "rén"}, {"c": "的", "p": "de"}, {"c": "，", "p": ""}, {"c": "你", "p": "nǐ"}, {"c": "太", "p": "tài"}, {"c": "糊", "p": "hú"}, {"c": "塗", "p": "tu"}, {"c": "了", "p": "le"}, {"c": "。", "p": ""}, {"c": "」", "p": ""}], "en": "The farmer immediately tied up the sack and said to Mr. Dongguo: 'A wolf can never stop harming people—you were far too foolish!'", "svg": "<svg viewBox=\"0 0 400 180\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"180\" rx=\"12\" fill=\"#fff1f2\"/><ellipse cx=\"135\" cy=\"112\" rx=\"44\" ry=\"34\" fill=\"#ca8a04\" stroke=\"#78350f\" stroke-width=\"3\"/><line x1=\"115\" y1=\"82\" x2=\"155\" y2=\"82\" stroke=\"#dc2626\" stroke-width=\"5\"/><text x=\"285\" y=\"82\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"bold\" fill=\"#be123c\">🪢 馬上把口袋紮上</text><text x=\"285\" y=\"110\" text-anchor=\"middle\" font-size=\"14\" fill=\"#881337\">「你太糊塗了！」</text></svg>"}, {"zh": "說完，拿起石頭，把狼打死了。", "tokens": [{"c": "說", "p": "shuō"}, {"c": "完", "p": "wán"}, {"c": "，", "p": ""}, {"c": "拿", "p": "ná"}, {"c": "起", "p": "qǐ"}, {"c": "石", "p": "shí"}, {"c": "頭", "p": "tou"}, {"c": "，", "p": ""}, {"c": "把", "p": "bǎ"}, {"c": "狼", "p": "láng"}, {"c": "打", "p": "dǎ"}, {"c": "死", "p": "sǐ"}, {"c": "了", "p": "le"}, {"c": "。", "p": ""}], "en": "With that, he picked up a stone and beat the wolf to death.", "svg": "<svg viewBox=\"0 0 400 180\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"180\" rx=\"12\" fill=\"#ecfdf5\"/><circle cx=\"130\" cy=\"88\" r=\"24\" fill=\"#4b5563\" stroke=\"#1f2937\" stroke-width=\"2.5\"/><text x=\"275\" y=\"84\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"bold\" fill=\"#15803d\">🪨 拿起石頭，</text><text x=\"275\" y=\"112\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"bold\" fill=\"#166534\">把狼打死了！</text></svg>"}];
+    const VOCAB_DATA = [{"word": "從前", "pinyin": "cóng qián", "emoji": "⏳", "defZh": "很久以前的時候。", "defEn": "once upon a time; long ago", "example": "從前，有一位東郭先生，是個讀書人。"}, {"word": "東郭", "pinyin": "dōng guō", "emoji": "👨‍🏫", "defZh": "故事中善良讀書人的姓氏。", "defEn": "Dongguo (surname)", "example": "從前，有一位東郭先生，是個讀書人。"}, {"word": "讀書人", "pinyin": "dú shū rén", "emoji": "📖", "defZh": "有學問、愛看書的人。", "defEn": "scholar; educated person", "example": "有一位東郭先生，是個讀書人。"}, {"word": "騎", "pinyin": "qí", "emoji": "🏇", "defZh": "兩腿跨坐在馬、驢或腳踏車上。", "defEn": "to ride", "example": "一天，他騎著毛驢，帶著一口袋書。"}, {"word": "毛驢", "pinyin": "máo lǘ", "emoji": "🐴", "defZh": "一種像馬但耳朵較長的動物。", "defEn": "donkey", "example": "他騎著毛驢，到中山國去。"}, {"word": "帶著", "pinyin": "dài zhe", "emoji": "🎒", "defZh": "隨身拿著或背著。", "defEn": "carrying", "example": "他騎著毛驢，帶著一口袋書。"}, {"word": "口袋", "pinyin": "kǒu dài", "emoji": "🛍️", "defZh": "用布或紙做成的裝東西的袋子。", "defEn": "sack; bag", "example": "帶著一口袋書，到中山國去。"}, {"word": "中山國", "pinyin": "zhōng shān guó", "emoji": "🏰", "defZh": "古代一個國家的名稱。", "defEn": "State of Zhongshan", "example": "他帶著一口袋書，到中山國去。"}, {"word": "受傷", "pinyin": "shòu shāng", "emoji": "🩹", "defZh": "身體被弄傷了。", "defEn": "injured; hurt", "example": "路上，他看見一隻受傷的狼跑來。"}, {"word": "獵人", "pinyin": "liè rén", "emoji": "🏹", "defZh": "專門打獵捕捉野獸的人。", "defEn": "hunter", "example": "獵人用箭射中了我，現在又在追我。"}, {"word": "箭", "pinyin": "jiàn", "emoji": "🎯", "defZh": "用弓射出去的細長武器。", "defEn": "arrow", "example": "獵人用箭射中了我。"}, {"word": "射中", "pinyin": "shè zhòng", "emoji": "💥", "defZh": "把箭或子彈打中目標。", "defEn": "to hit the target", "example": "獵人用箭射中了我。"}, {"word": "追", "pinyin": "zhuī", "emoji": "🏃", "defZh": "在後面緊跟著跑，想趕上。", "defEn": "to chase; pursue", "example": "現在又在追我，求求您把我藏起來。"}, {"word": "求求", "pinyin": "qiú qiu", "emoji": "🙏", "defZh": "非常誠懇地請求別人幫忙。", "defEn": "to beg; please", "example": "求求您把我藏在您的口袋裡。"}, {"word": "藏", "pinyin": "cáng", "emoji": "🙈", "defZh": "躲起來，不讓別人看見。", "defEn": "to hide", "example": "求求您把我藏在您的口袋裡。"}, {"word": "將來", "pinyin": "jiāng lái", "emoji": "🔮", "defZh": "以後、未來的時候。", "defEn": "in the future", "example": "將來我會好好兒謝謝您的。"}, {"word": "謝謝", "pinyin": "xiè xie", "emoji": "💐", "defZh": "感謝別人的幫忙。", "defEn": "to thank", "example": "將來我會好好兒謝謝您的。"}, {"word": "害人", "pinyin": "hài rén", "emoji": "⚠️", "defZh": "傷害別人、對人不利。", "defEn": "to harm people", "example": "東郭先生知道狼是害人的。"}, {"word": "可憐", "pinyin": "kě lián", "emoji": "🥺", "defZh": "讓人同情、心疼的樣子。", "defEn": "pitiful; poor", "example": "可是看到受傷的狼很可憐，就把它裝進口袋裡了。"}, {"word": "裝進", "pinyin": "zhuāng jìn", "emoji": "📦", "defZh": "放進袋子或盒子裡面。", "defEn": "to put into", "example": "就把它裝進口袋裡了。"}, {"word": "不一會兒", "pinyin": "bù yí huìr", "emoji": "⏱️", "defZh": "過了很短的時間。", "defEn": "in a short while", "example": "不一會兒，獵人追上來了。"}, {"word": "相信", "pinyin": "xiāng xìn", "emoji": "🤝", "defZh": "認為別人說的是真的。", "defEn": "to believe", "example": "獵人相信了東郭先生的話，就走了。"}, {"word": "聽見", "pinyin": "tīng jiàn", "emoji": "👂", "defZh": "耳朵聽到聲音。", "defEn": "to hear", "example": "狼在口袋裡聽見獵人走遠了。"}, {"word": "走遠", "pinyin": "zǒu yuǎn", "emoji": "🚶", "defZh": "離開到很遠的地方。", "defEn": "to walk far away", "example": "狼在口袋裡聽見獵人走遠了。"}, {"word": "放出去", "pinyin": "fàng chū qù", "emoji": "🚪", "defZh": "打開袋子或門讓裡面的出來。", "defEn": "to let out", "example": "求求先生，把我放出去吧。"}, {"word": "好心", "pinyin": "hǎo xīn", "emoji": "💛", "defZh": "心地善良、想幫助別人。", "defEn": "kind-hearted", "example": "好心的東郭先生把狼放了出來。"}, {"word": "餓", "pinyin": "è", "emoji": "🍽️", "defZh": "肚子空空的、想吃東西。", "defEn": "hungry", "example": "現在我餓了，讓我吃了你吧。"}, {"word": "救", "pinyin": "jiù", "emoji": "🛟", "defZh": "幫助別人脫離危險。", "defEn": "to save; rescue", "example": "我救了你，你倒要吃我！"}, {"word": "倒", "pinyin": "dào", "emoji": "🔄", "defZh": "反而、竟然。", "defEn": "instead; unexpectedly", "example": "我救了你，你倒要吃我！"}, {"word": "道理", "pinyin": "dào lǐ", "emoji": "⚖️", "defZh": "合乎情理的規矩或說法。", "defEn": "reason; sense; justice", "example": "哪有這樣的道理？"}, {"word": "農民", "pinyin": "nóng mín", "emoji": "👨‍🌾", "defZh": "在農村種田耕作的人。", "defEn": "farmer", "example": "這時一個農民路過。"}, {"word": "路過", "pinyin": "lù guò", "emoji": "🛣️", "defZh": "從某個地方經過。", "defEn": "to pass by", "example": "這時一個農民路過，東郭先生拉住農民請他評理。"}, {"word": "評理", "pinyin": "píng lǐ", "emoji": "🧑‍⚖️", "defZh": "評斷誰對誰錯、講道理。", "defEn": "to judge who is right", "example": "東郭先生拉住農民請他評理。"}, {"word": "親眼", "pinyin": "qīn yǎn", "emoji": "👀", "defZh": "用自己的眼睛親自看到。", "defEn": "with one's own eyes", "example": "請再裝一下，讓我親眼看一看。"}, {"word": "同意", "pinyin": "tóng yì", "emoji": "👍", "defZh": "答應、贊成對方的意見。", "defEn": "to agree", "example": "狼同意了，又進了口袋裡。"}, {"word": "紮上", "pinyin": "zā shàng", "emoji": "🪢", "defZh": "用繩子把袋口緊緊綁住。", "defEn": "to tie up", "example": "農民馬上把口袋紮上了。"}, {"word": "改", "pinyin": "gǎi", "emoji": "🔧", "defZh": "改變原本的習慣或樣子。", "defEn": "to change; alter", "example": "狼是改不了害人的。"}, {"word": "糊塗", "pinyin": "hú tu", "emoji": "😵", "defZh": "頭腦不清楚、不明事理。", "defEn": "confused; foolish", "example": "狼是改不了害人的，你太糊塗了。"}, {"word": "石頭", "pinyin": "shí tou", "emoji": "🪨", "defZh": "堅硬的石塊。", "defEn": "stone; rock", "example": "說完，拿起石頭，把狼打死了。"}, {"word": "打死", "pinyin": "dǎ sǐ", "emoji": "💥", "defZh": "擊打使之死亡。", "defEn": "to beat to death", "example": "拿起石頭，把狼打死了。"}];
+    const REORDER_SENTENCES = [{"chunks": ["從前，", "有一位東郭先生，", "是個", "讀書人。"], "en": "Once upon a time, there was a Mr. Dongguo who was a scholar."}, {"chunks": ["一天，", "他騎著毛驢，", "帶著一口袋書，", "到中山國去。"], "en": "One day, he rode a donkey carrying a sack of books to Zhongshan."}, {"chunks": ["路上，", "他看見一隻", "受傷的狼", "跑來。"], "en": "On the way, he saw an injured wolf running over."}, {"chunks": ["獵人用箭", "射中了我，", "現在又在", "追我。"], "en": "The hunter hit me with an arrow and is chasing me now."}, {"chunks": ["求求您", "把我藏在", "您的", "口袋裡。"], "en": "Please hide me inside your sack."}, {"chunks": ["可是看到", "受傷的狼很可憐，", "就把它裝進", "口袋裡了。"], "en": "But seeing the injured wolf looking pitiful, he put it in his sack."}, {"chunks": ["獵人相信了", "東郭先生的話，", "就走了。"], "en": "The hunter believed Mr. Dongguo's words and left."}, {"chunks": ["狼在口袋裡", "聽見獵人", "走遠了。"], "en": "Inside the sack, the wolf heard the hunter walk far away."}, {"chunks": ["好心的", "東郭先生", "把狼", "放了出來。"], "en": "Kind-hearted Mr. Dongguo let the wolf out."}, {"chunks": ["現在我餓了，", "你就再做一次好事，", "讓我", "吃了你吧。"], "en": "Now I'm hungry—do one more good deed and let me eat you!"}, {"chunks": ["我救了你，", "你倒要吃我！", "哪有這樣的", "道理？"], "en": "I saved you, yet you want to eat me! How can that be fair?"}, {"chunks": ["這時一個", "農民路過，", "東郭先生拉住農民", "請他評理。"], "en": "Just then a farmer passed by, and Mr. Dongguo asked him to judge."}, {"chunks": ["可是狼卻說", "東郭先生", "沒有", "救它。"], "en": "But the wolf claimed Mr. Dongguo hadn't saved it."}, {"chunks": ["這口袋這麼小，", "怎麼能裝下", "一隻大狼呢？"], "en": "This sack is so small—how could it fit a big wolf?"}, {"chunks": ["請再裝一下，", "讓我", "親眼", "看一看。"], "en": "Please pack in again, and let me see with my own eyes."}, {"chunks": ["狼同意了，", "又進了", "口袋裡。"], "en": "The wolf agreed and climbed back inside the sack."}, {"chunks": ["農民馬上", "把口袋", "紮上了。"], "en": "The farmer immediately tied up the sack."}, {"chunks": ["狼是改不了", "害人的，", "你太", "糊塗了。"], "en": "A wolf can never stop harming people—you were far too foolish!"}, {"chunks": ["說完，", "拿起石頭，", "把狼", "打死了。"], "en": "With that, he picked up a stone and beat the wolf to death."}, {"chunks": ["「求求先生，", "把我", "放出去吧。」"], "en": "'Please, Sir, let me out!'"}];
+    const QUIZ_QUESTIONS = [{"type": "comprehension", "q": "東郭先生是什麼身分？", "qEn": "Who was Mr. Dongguo?", "options": ["讀書人", "農民", "獵人", "國王"], "optionsPinyin": ["dú shū rén", "nóng mín", "liè rén", "guó wáng"], "optionsEn": ["Scholar", "Farmer", "Hunter", "King"], "ans": 0, "exp": "課文開頭說：「從前，有一位東郭先生，是個讀書人。」"}, {"type": "comprehension", "q": "東郭先生騎著什麼去中山國？", "qEn": "What did Mr. Dongguo ride to the State of Zhongshan?", "options": ["毛驢", "駿馬", "大象", "駱駝"], "optionsPinyin": ["máo lǘ", "jùn mǎ", "dà xiàng", "luò tuo"], "optionsEn": ["Donkey", "Horse", "Elephant", "Camel"], "ans": 0, "exp": "「一天，他騎著毛驢，帶著一口袋書，到中山國去。」"}, {"type": "comprehension", "q": "是誰用箭射中了狼？", "qEn": "Who hit the wolf with an arrow?", "options": ["獵人", "農民", "東郭先生", "國王"], "optionsPinyin": ["liè rén", "nóng mín", "Dōng guō xiān sheng", "guó wáng"], "optionsEn": ["Hunter", "Farmer", "Mr. Dongguo", "King"], "ans": 0, "exp": "狼說：「獵人用箭射中了我，現在又在追我。」"}, {"type": "comprehension", "q": "東郭先生為什麼把狼裝進口袋？", "qEn": "Why did Mr. Dongguo put the wolf in his sack?", "options": ["覺得狼很可憐", "想把狼賣掉", "獵人叫他裝的", "怕狼咬毛驢"], "optionsPinyin": ["jué de láng hěn kě lián", "xiǎng bǎ láng mài diào", "liè rén jiào tā zhuāng de", "pà láng yǎo máo lǘ"], "optionsEn": ["Felt the wolf was pitiful", "Wanted to sell it", "Hunter told him to", "Feared for his donkey"], "ans": 0, "exp": "「可是看到受傷的狼很可憐，就把它裝進口袋裡了。」"}, {"type": "comprehension", "q": "東郭先生對獵人怎麼回答？", "qEn": "How did Mr. Dongguo answer the hunter?", "options": ["我沒看見狼", "狼在口袋裡", "狼跑遠了", "我不知道"], "optionsPinyin": ["wǒ méi kàn jiàn láng", "láng zài kǒu dài lǐ", "láng pǎo yuǎn le", "wǒ bù zhī dào"], "optionsEn": ["I haven't seen a wolf", "It's in my sack", "It ran far away", "I don't know"], "ans": 0, "exp": "東郭先生為了救狼，說：「我沒看見狼。」"}, {"type": "comprehension", "q": "獵人聽完東郭先生的話後怎麼做了？", "qEn": "What did the hunter do after hearing Mr. Dongguo?", "options": ["相信了就走了", "打開口袋檢查", "拉住農民評理", "拿起石頭打狼"], "optionsPinyin": ["xiāng xìn le jiù zǒu le", "dǎ kāi kǒu dài jiǎn chá", "lā zhù nóng mín píng lǐ", "ná qǐ shí tou dǎ láng"], "optionsEn": ["Believed him & left", "Checked the sack", "Asked farmer to judge", "Picked up a stone"], "ans": 0, "exp": "「獵人相信了東郭先生的話，就走了。」"}, {"type": "vocab", "q": "「騎著毛驢」的「騎」怎麼讀？", "qEn": "How is '騎' (to ride) pronounced?", "options": ["qí", "jì", "lǘ", "guō"], "optionsPinyin": ["qí", "jì", "lǘ", "guō"], "optionsEn": ["qí (ride)", "jì", "lǘ (donkey)", "guō"], "ans": 0, "exp": "「騎」讀作 qí。"}, {"type": "vocab", "q": "「可憐」的「憐」拼音是？", "qEn": "What is the Pinyin for '憐' in '可憐'?", "options": ["lián", "lín", "nián", "liè"], "optionsPinyin": ["lián", "lín", "nián", "liè"], "optionsEn": ["lián (pitiful)", "lín", "nián", "liè"], "ans": 0, "exp": "「可憐」讀作 kě lián。"}, {"type": "vocab", "q": "「藏在口袋裡」的「藏」怎麼讀？", "qEn": "How is '藏' (to hide) pronounced?", "options": ["cáng", "zàng", "cháng", "cǎng"], "optionsPinyin": ["cáng", "zàng", "cháng", "cǎng"], "optionsEn": ["cáng (hide)", "zàng", "cháng", "cǎng"], "ans": 0, "exp": "「藏」在這裏讀作 cáng。"}, {"type": "vocab", "q": "「求求」的意思是什麼？", "qEn": "What does '求求' mean?", "options": ["懇切請求幫忙", "大聲生氣", "開心笑", "快速跑"], "optionsPinyin": ["kěn qiè qǐng qiú bāng máng", "dà shēng shēng qì", "kāi xīn xiào", "kuài sù pǎo"], "optionsEn": ["Beg sincerely", "Get angry loudly", "Laugh happily", "Run fast"], "ans": 0, "exp": "「求求」表示非常誠懇地請求幫忙。"}, {"type": "comprehension", "q": "狼一從口袋出來，對東郭先生說什麼？", "qEn": "What did the wolf say right after coming out of the sack?", "options": ["我餓了，讓我吃你", "謝謝您的救命之恩", "我要回中山國了", "獵人又回來了"], "optionsPinyin": ["wǒ è le, ràng wǒ chī nǐ", "xiè xie nín de jiù mìng zhī ēn", "wǒ yào huí Zhōng shān guó le", "liè rén yòu huí lái le"], "optionsEn": ["I'm hungry, let me eat you", "Thank you for saving me", "Going back to Zhongshan", "Hunter is back"], "ans": 0, "exp": "狼忘恩負義，大叫：「現在我餓了，你就再做一次好事，讓我吃了你吧。」"}, {"type": "comprehension", "q": "這時候誰路過，東郭先生拉住他評理？", "qEn": "Who passed by and was asked to judge?", "options": ["農民", "獵人", "讀書人", "國王"], "optionsPinyin": ["nóng mín", "liè rén", "dú shū rén", "guó wáng"], "optionsEn": ["Farmer", "Hunter", "Scholar", "King"], "ans": 0, "exp": "「這時一個農民路過，東郭先生拉住農民請他評理。」"}, {"type": "comprehension", "q": "面對農民，狼怎麼說東郭先生？", "qEn": "What did the wolf tell the farmer about Mr. Dongguo?", "options": ["東郭先生沒有救它", "東郭先生救了它", "東郭先生送它書", "東郭先生打傷它"], "optionsPinyin": ["Dōng guō xiān sheng méi yǒu jiù tā", "Dōng guō xiān sheng jiù le tā", "Dōng guō xiān sheng sòng tā shū", "Dōng guō xiān sheng dǎ shāng tā"], "optionsEn": ["Didn't save the wolf", "Saved the wolf", "Gave it books", "Hurt the wolf"], "ans": 0, "exp": "「可是狼卻說東郭先生沒有救它。」"}, {"type": "comprehension", "q": "農民說什麼話，讓狼同意再進口袋？", "qEn": "What did the farmer say to trick the wolf back into the sack?", "options": ["口袋小，想親眼看看", "口袋裡有好吃的肉", "獵人馬上就要來了", "東郭先生要送你書"], "optionsPinyin": ["kǒu dài xiǎo, xiǎng qīn yǎn kàn kan", "kǒu dài lǐ yǒu hǎo chī de ròu", "liè rén mǎ shàng jiù yào lái le", "Dōng guō xiān sheng yào sòng nǐ shū"], "optionsEn": ["Sack is small; want to see", "Delicious meat inside", "Hunter is coming", "Dongguo has books"], "ans": 0, "exp": "農民假裝不信：「這口袋這麼小，怎麼能裝下一隻大狼呢？請再裝一下，讓我親眼看一看。」"}, {"type": "comprehension", "q": "狼一進口袋後，農民馬上做什麼？", "qEn": "What did the farmer do as soon as the wolf entered the sack?", "options": ["把口袋紮上了", "把書裝進口袋", "把口袋打開", "騎毛驢走了"], "optionsPinyin": ["bǎ kǒu dài zā shàng le", "bǎ shū zhuāng jìn kǒu dài", "bǎ kǒu dài dǎ kāi", "qí máo lǘ zǒu le"], "optionsEn": ["Tied up the sack", "Put books in sack", "Opened the sack", "Rode donkey away"], "ans": 0, "exp": "「農民馬上把口袋紮上了。」"}, {"type": "comprehension", "q": "農民說東郭先生太怎麼樣了？", "qEn": "What did the farmer call Mr. Dongguo?", "options": ["太糊塗了", "太聰明了", "太勇敢了", "太小氣了"], "optionsPinyin": ["tài hú tu le", "tài cōng míng le", "tài yǒng gǎn le", "tài xiǎo qì le"], "optionsEn": ["Too foolish", "Too smart", "Too brave", "Too stingy"], "ans": 0, "exp": "農民對東郭先生說：「狼是改不了害人的，你太糊塗了。」"}, {"type": "comprehension", "q": "最後農民用什麼把狼打死了？", "qEn": "What did the farmer use to kill the wolf in the end?", "options": ["石頭", "木棒", "弓箭", "書本"], "optionsPinyin": ["shí tou", "mù bàng", "gōng jiàn", "shū běn"], "optionsEn": ["Stone", "Wooden stick", "Bow & arrow", "Book"], "ans": 0, "exp": "「說完，拿起石頭，把狼打死了。」"}, {"type": "vocab", "q": "「評理」的正確拼音是？", "qEn": "What is the Pinyin for '評理'?", "options": ["píng lǐ", "pín lǐ", "píng lì", "bǐng lǐ"], "optionsPinyin": ["píng lǐ", "pín lǐ", "píng lì", "bǐng lǐ"], "optionsEn": ["píng lǐ (judge)", "pín lǐ", "píng lì", "bǐng lǐ"], "ans": 0, "exp": "「評理」讀作 píng lǐ。"}, {"type": "vocab", "q": "「把口袋紮上了」的「紮」怎麼讀？", "qEn": "How is '紮' in '紮上' pronounced?", "options": ["zā", "zhā", "zhá", "cā"], "optionsPinyin": ["zā", "zhā", "zhá", "cā"], "optionsEn": ["zā (tie up)", "zhā", "zhá", "cā"], "ans": 0, "exp": "「紮上」讀作 zā shàng，意思是綁緊。"}, {"type": "vocab", "q": "「糊塗」的意思是什麼？", "qEn": "What does '糊塗' mean?", "options": ["不明事理、傻氣", "非常機靈", "十分生氣", "很餓的樣子"], "optionsPinyin": ["bù míng shì lǐ, shǎ qì", "fēi cháng jī líng", "shí fēn shēng qì", "hěn è de yàng zi"], "optionsEn": ["Confused; foolish", "Very clever", "Very angry", "Very hungry"], "ans": 0, "exp": "「糊塗」形容頭腦不清楚、不明事理。"}, {"type": "vocab", "q": "「我救了你，你倒要吃我！」的「倒」讀作？", "qEn": "How is '倒' pronounced in '你倒要吃我'?", "options": ["dào", "dǎo", "diào", "dào le"], "optionsPinyin": ["dào", "dǎo", "diào", "dào le"], "optionsEn": ["dào (instead)", "dǎo (fall)", "diào", "dào le"], "ans": 0, "exp": "這裏表示「反而、竟然」，讀作四聲 dào。"}, {"type": "vocab", "q": "「改不了害人的」的「改」拼音是？", "qEn": "What is the Pinyin for '改' (to change)?", "options": ["gǎi", "gāi", "kāi", "hài"], "optionsPinyin": ["gǎi", "gāi", "kāi", "hài"], "optionsEn": ["gǎi (change)", "gāi", "kāi", "hài"], "ans": 0, "exp": "「改」讀作 gǎi。"}, {"type": "vocab", "q": "「農民」的「農」拼音是？", "qEn": "What is the Pinyin for '農' in '農民'?", "options": ["nóng", "lóng", "nòng", "mín"], "optionsPinyin": ["nóng", "lóng", "nòng", "mín"], "optionsEn": ["nóng (farm)", "lóng", "nòng", "mín"], "ans": 0, "exp": "「農民」讀作 nóng mín。"}, {"type": "vocab", "q": "「同意」的反義詞是哪一個？", "qEn": "Which word is the opposite of '同意' (to agree)?", "options": ["反對", "贊成", "點頭", "相信"], "optionsPinyin": ["fǎn duì", "zàn chéng", "diǎn tóu", "xiāng xìn"], "optionsEn": ["Disagree / oppose", "Approve", "Nod", "Believe"], "ans": 0, "exp": "「同意」表示答應、贊成，相反的就是「反對」。"}, {"type": "vocab", "q": "「餓了」和哪個詞語意思相反？", "qEn": "Which word is the opposite of '餓了' (hungry)?", "options": ["飽了", "累了", "渴了", "困了"], "optionsPinyin": ["bǎo le", "lèi le", "kě le", "kùn le"], "optionsEn": ["Full", "Tired", "Thirsty", "Sleepy"], "ans": 0, "exp": "肚子「餓了」相反的是吃「飽了」。"}, {"type": "vocab", "q": "「讓我親眼看一看」的「親眼」意思是？", "qEn": "What does '親眼' mean?", "options": ["自己親自看見", "閉上眼睛想", "聽別人說", "用放大鏡看"], "optionsPinyin": ["zì jǐ qīn zì kàn jiàn", "bì shàng yǎn jing xiǎng", "tīng bié rén shuō", "yòng fàng dà jìng kàn"], "optionsEn": ["See with own eyes", "Imagine eyes closed", "Hear from others", "Use magnifying glass"], "ans": 0, "exp": "「親眼」是指用自己的眼睛親自看到。"}, {"type": "comprehension", "q": "農民用什麼方法制服了大灰狼？", "qEn": "How did the farmer outsmart the wolf?", "options": ["用計騙狼回口袋", "請獵人回來射箭", "和狼打了一架", "用書本丟向狼"], "optionsPinyin": ["yòng jì piàn láng huí kǒu dài", "qǐng liè rén huí lái shè jiàn", "hé láng dǎ le yí jià", "yòng shū běn diū xiàng láng"], "optionsEn": ["Tricked wolf into sack", "Called hunter back", "Fought the wolf", "Threw books at it"], "ans": 0, "exp": "農民假裝不信口袋能裝下大狼，用計讓狼自己鑽回口袋裡！"}, {"type": "comprehension", "q": "故事中誰最機智聰明？", "qEn": "Who is the smartest character in the story?", "options": ["農民", "東郭先生", "大灰狼", "毛驢"], "optionsPinyin": ["nóng mín", "Dōng guō xiān sheng", "dà huī láng", "máo lǘ"], "optionsEn": ["Farmer", "Mr. Dongguo", "Wolf", "Donkey"], "ans": 0, "exp": "農民一眼看穿狼的詭計，冷靜地用計救了東郭先生。"}, {"type": "comprehension", "q": "完整故事的正確順序是？", "qEn": "What is the correct order of the full story?", "options": ["藏狼 → 放狼 → 狼要吃人 → 農民殺狼", "放狼 → 藏狼 → 農民殺狼 → 狼要吃人", "農民殺狼 → 藏狼 → 放狼 → 狼要吃人", "狼要吃人 → 藏狼 → 放狼 → 農民路過"], "optionsPinyin": ["cáng láng → fàng láng → láng yào chī rén → nóng mín shā láng", "fàng láng → cáng láng → nóng mín shā láng → láng yào chī rén", "nóng mín shā láng → cáng láng → fàng láng → láng yào chī rén", "láng yào chī rén → cáng láng → fàng láng → nóng mín lù guò"], "optionsEn": ["Hide → Release → Eat → Kill", "Release → Hide → Kill → Eat", "Kill → Hide → Release → Eat", "Eat → Hide → Release → Pass"], "ans": 0, "exp": "東郭先生先藏狼、放狼，狼恩將仇報要吃他，最後農民用計把狼裝回口袋打死。"}, {"type": "comprehension", "q": "《東郭先生與狼》告訴我們什麼道理？", "qEn": "What moral does 'Mr. Dongguo and the Wolf' teach us?", "options": ["不可輕易同情壞人", "遇到狼都要放進袋", "不要跟農民說話", "不能帶書去旅行"], "optionsPinyin": ["bù kě qīng yì tóng qíng huài rén", "yù dào láng dōu yào fàng jìn dài", "bú yào gēn nóng mín shuō huà", "bù néng dài shū qù lǚ xíng"], "optionsEn": ["Don't blindly pity evil", "Put wolves in sacks", "Don't talk to farmers", "Don't travel with books"], "ans": 0, "exp": "對本性兇殘、不會改變的壞人不能糊塗心軟，否則會害了自己！"}];
+
+    // AUDIO ENGINE
+    let currentAudioRate = 0.9;
+    let availableChineseVoices = [];
+    let selectedVoiceURI = localStorage.getItem('Hugo_LA_preferred_voice') || '';
+
+    function scoreVoice(v) {
+      const name = (v.name || '').toLowerCase();
+      const lang = (v.lang || '').toLowerCase();
+      if (name.includes('tingting') || name.includes('ting-ting')) return 100;
+      if (name.includes('google') && (lang.includes('tw') || name.includes('taiwan') || name.includes('國語'))) return 95;
+      if (name.includes('meijia') || name.includes('mei-jia')) return 90;
+      if (name.includes('google') && lang.startsWith('zh')) return 85;
+      if (lang === 'zh-tw') return 80;
+      if (lang === 'zh-cn') return 70;
+      if (lang.startsWith('zh')) return 60;
+      return 0;
+    }
+
+    function populateVoices() {
+      if (!('speechSynthesis' in window)) return;
+      const allVoices = window.speechSynthesis.getVoices();
+      const zhVoices = allVoices
+        .filter(v => (v.lang || '').toLowerCase().startsWith('zh'))
+        .sort((a, b) => scoreVoice(b) - scoreVoice(a));
+
+      availableChineseVoices = zhVoices.slice(0, 6);
+      const selectEl = document.getElementById('voiceSelect');
+      selectEl.innerHTML = '';
+
+      if (availableChineseVoices.length === 0) {
+        const opt = document.createElement('option');
+        opt.value = '';
+        opt.textContent = '預設普通話 (zh-TW)';
+        selectEl.appendChild(opt);
+        return;
+      }
+
+      availableChineseVoices.forEach(v => {
+        const opt = document.createElement('option');
+        opt.value = v.voiceURI;
+        opt.textContent = `${v.name.replace('Microsoft ', '')} (${v.lang})`;
+        selectEl.appendChild(opt);
+      });
+
+      if (selectedVoiceURI && availableChineseVoices.some(v => v.voiceURI === selectedVoiceURI)) {
+        selectEl.value = selectedVoiceURI;
+      } else {
+        selectedVoiceURI = availableChineseVoices[0].voiceURI;
+        selectEl.value = selectedVoiceURI;
+      }
+    }
+
+    if ('speechSynthesis' in window) {
+      populateVoices();
+      window.speechSynthesis.onvoiceschanged = populateVoices;
+    }
+
+    document.getElementById('voiceSelect').addEventListener('change', (e) => {
+      selectedVoiceURI = e.target.value;
+      localStorage.setItem('Hugo_LA_preferred_voice', selectedVoiceURI);
+      speakText('語音已切換');
+    });
+
+    document.getElementById('speedSelect').addEventListener('change', (e) => {
+      currentAudioRate = parseFloat(e.target.value);
+    });
+
+    function cleanSpeechText(text) {
+      return (text || '')
+        .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE00}-\u{FE0F}\u{200D}]/gu, '')
+        .replace(/[＿_]+/g, '……')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function cleanExplanationForSpeech(text) {
+      return cleanSpeechText(
+        (text || '').replace(/[（(][A-Za-z0-9\s,.;:'"\/\-āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜü]+?[）)]/g, '')
+      );
+    }
+
+    function speakText(text, onEndCallback) {
+      const cleaned = cleanSpeechText(text);
+      if (!('speechSynthesis' in window) || !cleaned) {
+        if (onEndCallback) onEndCallback();
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(cleaned);
+      const chosenVoice = availableChineseVoices.find(v => v.voiceURI === selectedVoiceURI) || availableChineseVoices[0] || null;
+      utter.lang = chosenVoice ? chosenVoice.lang : 'zh-TW';
+      if (chosenVoice) utter.voice = chosenVoice;
+      utter.rate = currentAudioRate;
+      if (onEndCallback) {
+        utter.onend = onEndCallback;
+        utter.onerror = onEndCallback;
+      }
+      window.speechSynthesis.speak(utter);
+    }
+
+    // NAVIGATION
+    const navPills = document.querySelectorAll('.nav-pill');
+    const tabPanels = document.querySelectorAll('.tab-panel');
+    navPills.forEach(pill => {
+      pill.addEventListener('click', () => {
+        stopAutoPlay();
+        navPills.forEach(p => p.classList.remove('active'));
+        tabPanels.forEach(t => t.classList.remove('active'));
+        pill.classList.add('active');
+        document.getElementById('tab-' + pill.dataset.tab).classList.add('active');
+        if (pill.dataset.tab === 'missed') renderMissedList();
+      });
+    });
+
+    // TAB 1: STORY READER
+    let storyIndex = 0;
+    let showEnglish = false;
+    let showFullText = false;
+    let isAutoPlaying = false;
+    const vocabWordsSorted = [...VOCAB_DATA].sort((a, b) => b.word.length - a.word.length);
+
+    function renderRubyTokens(tokens) {
+      const zh = tokens.map(t => t.c).join('');
+      const vocabMatchAt = new Array(tokens.length).fill(null);
+      let idx = 0;
+      while (idx < tokens.length) {
+        let matched = null;
+        for (const v of vocabWordsSorted) {
+          if (zh.startsWith(v.word, idx)) { matched = v.word; break; }
+        }
+        if (matched) { vocabMatchAt[idx] = matched; idx += matched.length; }
+        else { idx += 1; }
+      }
+      let html = '';
+      let i = 0;
+      while (i < tokens.length) {
+        const matchedWord = vocabMatchAt[i];
+        if (matchedWord) {
+          let inner = '';
+          for (let k = 0; k < matchedWord.length; k++) {
+            const tok = tokens[i + k];
+            inner += tok.p ? `<ruby>${tok.c}<rt>${tok.p}</rt></ruby>` : tok.c;
+          }
+          html += `<span class="vocab-hl" data-word="${matchedWord}">${inner}</span>`;
+          i += matchedWord.length;
+        } else {
+          const tok = tokens[i];
+          html += tok.p ? `<ruby>${tok.c}<rt>${tok.p}</rt></ruby>` : tok.c;
+          i += 1;
+        }
+      }
+      return html;
+    }
+
+    function renderStoryPage(shouldAutoSpeak = false) {
+      const page = STORY_PAGES[storyIndex];
+      document.getElementById('storyPageIndicator').textContent = `第 ${storyIndex + 1} / ${STORY_PAGES.length} 頁`;
+      document.getElementById('storySvgContainer').innerHTML = page.svg;
+      document.getElementById('storyZhText').innerHTML = renderRubyTokens(page.tokens);
+      document.getElementById('storyEnText').textContent = page.en;
+      document.getElementById('storyEnText').classList.toggle('visible', showEnglish);
+      document.getElementById('prevPageBtn').disabled = storyIndex === 0;
+      document.getElementById('nextPageBtn').disabled = storyIndex === STORY_PAGES.length - 1;
+      document.querySelectorAll('#storyZhText .vocab-hl').forEach(el => {
+        el.addEventListener('click', () => openVocabPopup(el.dataset.word));
+      });
+      if (shouldAutoSpeak) speakText(page.zh);
+    }
+
+    function renderFullText() {
+      const box = document.getElementById('fullTextBox');
+      box.innerHTML = STORY_PAGES.map((p, idx) => `
+        <div class="full-text-para">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+            <strong style="color:#b45309; font-size:13px;">第 ${idx + 1} 頁</strong>
+            <button class="btn btn-soft btn-sm" onclick="speakText(${JSON.stringify(p.zh)})">🔊 朗讀</button>
+          </div>
+          <div style="font-size:23px; line-height:2.4;">${renderRubyTokens(p.tokens)}</div>
+        </div>
+      `).join('');
+      box.querySelectorAll('.vocab-hl').forEach(el => {
+        el.addEventListener('click', () => openVocabPopup(el.dataset.word));
+      });
+    }
+
+    document.getElementById('prevPageBtn').addEventListener('click', () => { stopAutoPlay(); if (storyIndex > 0) { storyIndex--; renderStoryPage(true); } });
+    document.getElementById('nextPageBtn').addEventListener('click', () => { stopAutoPlay(); if (storyIndex < STORY_PAGES.length - 1) { storyIndex++; renderStoryPage(true); } });
+    document.getElementById('listenPageBtn').addEventListener('click', () => { stopAutoPlay(); speakText(STORY_PAGES[storyIndex].zh); });
+    document.getElementById('toggleEnBtn').addEventListener('click', (e) => {
+      showEnglish = !showEnglish;
+      e.target.textContent = showEnglish ? '隱藏英文 Hide English' : '顯示英文 Show English';
+      renderStoryPage(false);
+    });
+    document.getElementById('toggleFullTextBtn').addEventListener('click', (e) => {
+      showFullText = !showFullText;
+      document.getElementById('fullTextBox').classList.toggle('visible', showFullText);
+      document.getElementById('storyReaderCard').style.display = showFullText ? 'none' : 'block';
+      e.target.textContent = showFullText ? '📖 返回分頁閱讀' : '📜 全文總覽 Full Text';
+    });
+
+    function stopAutoPlay() {
+      isAutoPlaying = false;
+      document.getElementById('autoPlayBtn').textContent = '▶ 連續朗讀 Auto-Play';
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    }
+
+    function runAutoPlayStep() {
+      if (!isAutoPlaying) return;
+      renderStoryPage(false);
+      speakText(STORY_PAGES[storyIndex].zh, () => {
+        if (!isAutoPlaying) return;
+        if (storyIndex < STORY_PAGES.length - 1) { storyIndex++; setTimeout(runAutoPlayStep, 500); }
+        else { stopAutoPlay(); }
+      });
+    }
+
+    document.getElementById('autoPlayBtn').addEventListener('click', () => {
+      if (isAutoPlaying) { stopAutoPlay(); }
+      else {
+        if (showFullText) document.getElementById('toggleFullTextBtn').click();
+        isAutoPlaying = true;
+        document.getElementById('autoPlayBtn').textContent = '⏹ 停止連續朗讀';
+        runAutoPlayStep();
+      }
+    });
+
+    function openVocabPopup(word) {
+      const item = VOCAB_DATA.find(v => v.word === word);
+      if (!item) return;
+      speakText(item.word);
+      document.getElementById('popEmoji').textContent = item.emoji;
+      document.getElementById('popWord').textContent = item.word;
+      document.getElementById('popPinyin').textContent = item.pinyin;
+      document.getElementById('popDefZh').textContent = item.defZh;
+      document.getElementById('popDefEn').textContent = item.defEn;
+      document.getElementById('popSpeakBtn').onclick = () => speakText(`${item.word}。${item.defZh}`);
+      document.getElementById('vocabPopup').classList.add('visible');
+    }
+    document.getElementById('popupCloseBtn').addEventListener('click', () => document.getElementById('vocabPopup').classList.remove('visible'));
+    document.getElementById('vocabPopup').addEventListener('click', (e) => { if (e.target.id === 'vocabPopup') document.getElementById('vocabPopup').classList.remove('visible'); });
+
+    // TAB 2: VOCABULARY
+    let vocabList = [...VOCAB_DATA];
+    let fcIndex = 0;
+
+    function renderFlashcard() {
+      const item = vocabList[fcIndex];
+      document.getElementById('flashcardEl').classList.remove('flipped');
+      document.getElementById('fcIndicator').textContent = `${fcIndex + 1} / ${vocabList.length}`;
+      document.getElementById('fcEmoji').textContent = item.emoji;
+      document.getElementById('fcWord').textContent = item.word;
+      document.getElementById('fcPinyin').textContent = item.pinyin;
+      document.getElementById('fcBackWord').textContent = `${item.emoji} ${item.word} (${item.pinyin})`;
+      document.getElementById('fcDefZh').textContent = item.defZh;
+      document.getElementById('fcDefEn').textContent = item.defEn;
+      document.getElementById('fcExample').textContent = item.example;
+    }
+
+    document.getElementById('flashcardEl').addEventListener('click', (e) => {
+      if (e.target.closest('button')) return;
+      document.getElementById('flashcardEl').classList.toggle('flipped');
+    });
+    document.getElementById('fcSpeakWordBtn').addEventListener('click', () => speakText(vocabList[fcIndex].word));
+    document.getElementById('fcSpeakAllBtn').addEventListener('click', () => {
+      const v = vocabList[fcIndex];
+      speakText(`${v.word}。${v.defZh}。例句：${v.example}`);
+    });
+    document.getElementById('fcPrevBtn').addEventListener('click', () => { fcIndex = (fcIndex - 1 + vocabList.length) % vocabList.length; renderFlashcard(); });
+    document.getElementById('fcNextBtn').addEventListener('click', () => { fcIndex = (fcIndex + 1) % vocabList.length; renderFlashcard(); });
+    document.getElementById('shuffleVocabBtn').addEventListener('click', () => {
+      vocabList = [...VOCAB_DATA].sort(() => Math.random() - 0.5);
+      fcIndex = 0;
+      renderFlashcard();
+    });
+
+    function renderVocabGrid(filter = '') {
+      const q = filter.trim().toLowerCase();
+      const filtered = VOCAB_DATA.filter(v =>
+        v.word.includes(q) || v.pinyin.toLowerCase().includes(q) || v.defEn.toLowerCase().includes(q) || v.defZh.includes(q)
+      );
+      document.getElementById('vocabGrid').innerHTML = filtered.map(v => `
+        <div class="vocab-grid-item" onclick="speakText('${v.word}')">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <strong style="font-size:20px;">${v.emoji} ${v.word}</strong>
+            <span style="font-size:13px; color:#b45309; font-weight:600;">${v.pinyin}</span>
+          </div>
+          <div style="font-size:14px; margin:6px 0; color:#374151;">${v.defZh}</div>
+          <div style="font-size:13px; color:#0369a1;">${v.defEn}</div>
+        </div>
+      `).join('');
+    }
+
+    document.getElementById('vocabSearchInput').addEventListener('input', (e) => renderVocabGrid(e.target.value));
+    document.getElementById('modeFlashcardBtn').addEventListener('click', () => {
+      document.getElementById('flashcardView').style.display = 'block';
+      document.getElementById('flashcardControls').style.display = 'flex';
+      document.getElementById('vocabGridView').style.display = 'none';
+      document.getElementById('modeFlashcardBtn').classList.add('btn-primary');
+      document.getElementById('modeGridBtn').classList.remove('btn-primary');
+    });
+    document.getElementById('modeGridBtn').addEventListener('click', () => {
+      document.getElementById('flashcardView').style.display = 'none';
+      document.getElementById('flashcardControls').style.display = 'none';
+      document.getElementById('vocabGridView').style.display = 'block';
+      document.getElementById('modeGridBtn').classList.add('btn-primary');
+      document.getElementById('modeFlashcardBtn').classList.remove('btn-primary');
+    });
+
+    // TAB 3: REORDER
+    let reorderIdx = 0;
+    let reorderCompleted = new Set();
+    let currentBank = [];
+    let currentTray = [];
+
+    function initReorderQuestion() {
+      const item = REORDER_SENTENCES[reorderIdx];
+      document.getElementById('reorderIndicator').textContent = `第 ${reorderIdx + 1} / ${REORDER_SENTENCES.length} 題`;
+      document.getElementById('reorderEnHint').textContent = item.en;
+      document.getElementById('reorderScoreText').textContent = `已完成: ${reorderCompleted.size} / ${REORDER_SENTENCES.length}`;
+      document.getElementById('reorderPrevBtn').disabled = reorderIdx === 0;
+      document.getElementById('reorderNextBtn').style.display = 'none';
+      document.getElementById('reorderFeedback').className = 'feedback-box';
+      document.getElementById('reorderFeedback').innerHTML = '';
+      currentTray = [];
+      currentBank = item.chunks.map((text, i) => ({ id: i, text })).sort(() => Math.random() - 0.5);
+      renderReorderBoxes();
+    }
+
+    function renderReorderBoxes() {
+      const trayEl = document.getElementById('answerTray');
+      const bankEl = document.getElementById('chunkBank');
+      trayEl.innerHTML = currentTray.length
+        ? currentTray.map((c, idx) => `<button class="chunk-chip placed" data-tray-idx="${idx}">${c.text}</button>`).join('')
+        : '<span style="color:#9ca3af; font-size:14px;">點擊下方積木組合成完整句子...</span>';
+      bankEl.innerHTML = currentBank.map((c, idx) => `<button class="chunk-chip" data-bank-idx="${idx}">${c.text}</button>`).join('');
+
+      trayEl.querySelectorAll('.chunk-chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const [moved] = currentTray.splice(parseInt(btn.dataset.trayIdx, 10), 1);
+          currentBank.push(moved);
+          speakText(moved.text);
+          renderReorderBoxes();
+        });
+      });
+      bankEl.querySelectorAll('.chunk-chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const [moved] = currentBank.splice(parseInt(btn.dataset.bankIdx, 10), 1);
+          currentTray.push(moved);
+          speakText(moved.text);
+          renderReorderBoxes();
+        });
+      });
+    }
+
+    document.getElementById('reorderHintAudioBtn').addEventListener('click', () => speakText(REORDER_SENTENCES[reorderIdx].chunks.join('')));
+    document.getElementById('reorderResetBtn').addEventListener('click', initReorderQuestion);
+    document.getElementById('reorderPrevBtn').addEventListener('click', () => { if (reorderIdx > 0) { reorderIdx--; initReorderQuestion(); } });
+    document.getElementById('reorderNextBtn').addEventListener('click', () => {
+      reorderIdx = reorderIdx < REORDER_SENTENCES.length - 1 ? reorderIdx + 1 : 0;
+      initReorderQuestion();
+    });
+
+    document.getElementById('reorderCheckBtn').addEventListener('click', () => {
+      const item = REORDER_SENTENCES[reorderIdx];
+      const userSentence = currentTray.map(c => c.text).join('');
+      const targetSentence = item.chunks.join('');
+      const fb = document.getElementById('reorderFeedback');
+      if (currentTray.length === 0) {
+        fb.className = 'feedback-box visible err';
+        fb.textContent = '請先選擇詞語積木組成句子！';
+        return;
+      }
+      if (userSentence === targetSentence) {
+        reorderCompleted.add(reorderIdx);
+        fb.className = 'feedback-box visible ok';
+        fb.innerHTML = `<strong>✅ 太棒了！完全正確！</strong><br>${targetSentence}`;
+        speakText('太棒了！' + targetSentence);
+      } else {
+        fb.className = 'feedback-box visible err';
+        fb.innerHTML = `<strong>❌ 順序再調整一下喔！</strong><br>你的答案：${userSentence}<br>正確句子：<strong>${targetSentence}</strong>`;
+        speakText('正確句子是：' + targetSentence);
+        addMissedQuestion({
+          id: 'reorder-' + reorderIdx,
+          source: '重組句子',
+          question: `請重組句子（${item.en}）`,
+          userAns: userSentence,
+          correctAns: targetSentence,
+          explanation: `正確語序為：「${targetSentence}」`,
+          audio: targetSentence
+        });
+      }
+      document.getElementById('reorderScoreText').textContent = `已完成: ${reorderCompleted.size} / ${REORDER_SENTENCES.length}`;
+      document.getElementById('reorderNextBtn').style.display = 'inline-flex';
+      document.getElementById('reorderNextBtn').textContent = reorderIdx < REORDER_SENTENCES.length - 1 ? '下一題 →' : '重新開始 ↺';
+    });
+
+    // TAB 4: QUIZ
+    let currentRound = 0;
+    let roundQuestionIndex = 0;
+    const quizAnswered = new Map();
+
+    function buildQuizSpeechText(qObj) {
+      const optLabels = ['A', 'B', 'C', 'D'];
+      const optsText = qObj.options.map((o, idx) => `${optLabels[idx]}，${o}`).join('。');
+      return `${qObj.q}。選項：${optsText}。`;
+    }
+
+    function renderQuizQuestion(shouldAutoSpeak = false) {
+      const globalIdx = currentRound * 10 + roundQuestionIndex;
+      const qObj = QUIZ_QUESTIONS[globalIdx];
+
+      document.querySelectorAll('.round-btn').forEach(btn => {
+        btn.classList.toggle('btn-primary', parseInt(btn.dataset.round, 10) === currentRound);
+      });
+
+      document.getElementById('quizQIndicator').textContent = `第 ${roundQuestionIndex + 1} / 10 題（第 ${currentRound + 1} 輪）`;
+      document.getElementById('quizCategoryBadge').textContent = qObj.type === 'vocab' ? '🎯 詞彙與拼音' : '📖 課文理解';
+      document.getElementById('quizQuestionText').textContent = `${globalIdx + 1}. ${qObj.q}`;
+
+      const qEnEl = document.getElementById('quizQuestionEn');
+      qEnEl.textContent = '🇬🇧 ' + (qObj.qEn || '');
+      qEnEl.classList.remove('visible');
+
+      document.getElementById('quizPlayAudioBtn').onclick = () => speakText(buildQuizSpeechText(qObj));
+
+      const optsEl = document.getElementById('quizOptionsContainer');
+      const fbEl = document.getElementById('quizFeedback');
+      const nextBtn = document.getElementById('quizNextBtn');
+      const alreadyPicked = quizAnswered.get(globalIdx);
+      const labels = ['A', 'B', 'C', 'D'];
+
+      const isShortOpts = qObj.options.every(o => o.length <= 4);
+      optsEl.classList.toggle('big-chars', isShortOpts);
+
+      optsEl.innerHTML = qObj.options.map((opt, idx) => `
+        <button class="quiz-opt" data-opt-idx="${idx}">
+          <span style="font-weight:800; color:var(--primary-dark); font-size:15px;">${labels[idx]}.</span>
+          <div>
+            <span class="opt-text">${opt}</span>
+            <span class="opt-pinyin" id="optPinyin-${idx}">${qObj.optionsPinyin[idx]}</span>
+            <span class="opt-en" id="optEn-${idx}">${(qObj.optionsEn && qObj.optionsEn[idx]) || ''}</span>
+          </div>
+        </button>
+      `).join('');
+
+      if (alreadyPicked !== undefined) {
+        applyQuizResultUI(globalIdx, alreadyPicked, false);
+      } else {
+        fbEl.className = 'feedback-box';
+        fbEl.innerHTML = '';
+        nextBtn.style.display = 'none';
+        optsEl.querySelectorAll('.quiz-opt').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const chosen = parseInt(btn.dataset.optIdx, 10);
+            quizAnswered.set(globalIdx, chosen);
+            applyQuizResultUI(globalIdx, chosen, true);
+          });
+        });
+      }
+
+      updateQuizStats();
+      if (shouldAutoSpeak) speakText(buildQuizSpeechText(qObj));
+    }
+
+    function applyQuizResultUI(globalIdx, chosen, shouldSpeakAndLog) {
+      const qObj = QUIZ_QUESTIONS[globalIdx];
+      document.getElementById('quizQuestionEn').classList.add('visible');
+
+      document.querySelectorAll('#quizOptionsContainer .quiz-opt').forEach((btn, idx) => {
+        btn.disabled = true;
+        if (idx === qObj.ans) btn.classList.add('correct');
+        if (idx === chosen && chosen !== qObj.ans) btn.classList.add('wrong');
+        const pyEl = document.getElementById(`optPinyin-${idx}`);
+        const enEl = document.getElementById(`optEn-${idx}`);
+        if (pyEl) pyEl.classList.add('visible');
+        if (enEl) enEl.classList.add('visible');
+      });
+
+      const fbEl = document.getElementById('quizFeedback');
+      const isRight = chosen === qObj.ans;
+      fbEl.className = `feedback-box visible ${isRight ? 'ok' : 'err'}`;
+      fbEl.innerHTML = `<strong>${isRight ? '✅ 答對了！' : '❌ 答錯了！'}</strong> ${qObj.exp}`;
+
+      if (shouldSpeakAndLog) {
+        speakText((isRight ? '答對了！' : '答錯了。') + cleanExplanationForSpeech(qObj.exp));
+        if (!isRight) {
+          addMissedQuestion({
+            id: 'quiz-' + globalIdx,
+            source: `測驗第 ${globalIdx + 1} 題`,
+            question: qObj.q,
+            userAns: qObj.options[chosen],
+            correctAns: qObj.options[qObj.ans],
+            explanation: qObj.exp,
+            audio: buildQuizSpeechText(qObj)
+          });
+        }
+      }
+
+      const nextBtn = document.getElementById('quizNextBtn');
+      nextBtn.style.display = 'inline-flex';
+      if (roundQuestionIndex < 9) nextBtn.textContent = '下一題 Next →';
+      else if (currentRound < 2) nextBtn.textContent = `進入第 ${currentRound + 2} 輪 →`;
+      else nextBtn.textContent = '完成全部 30 題！回到第 1 輪 ↺';
+      updateQuizStats();
+    }
+
+    function updateQuizStats() {
+      let score = 0;
+      quizAnswered.forEach((chosen, idx) => { if (chosen === QUIZ_QUESTIONS[idx].ans) score++; });
+      document.getElementById('quizProgressCount').textContent = quizAnswered.size;
+      document.getElementById('quizScoreCount').textContent = score;
+      const shuffleBtn = document.getElementById('shuffleQuizBtn');
+      if (shuffleBtn) {
+        const allDone = quizAnswered.size >= QUIZ_QUESTIONS.length;
+        shuffleBtn.disabled = !allDone;
+        shuffleBtn.classList.toggle('btn-primary', allDone);
+        shuffleBtn.classList.toggle('btn-soft', !allDone);
+      }
+    }
+
+    document.getElementById('shuffleQuizBtn').addEventListener('click', () => {
+      if (quizAnswered.size < QUIZ_QUESTIONS.length) return;
+      for (let i = QUIZ_QUESTIONS.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [QUIZ_QUESTIONS[i], QUIZ_QUESTIONS[j]] = [QUIZ_QUESTIONS[j], QUIZ_QUESTIONS[i]];
+      }
+      quizAnswered.clear();
+      currentRound = 0;
+      roundQuestionIndex = 0;
+      renderQuizQuestion(true);
+    });
+
+    document.querySelectorAll('.round-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentRound = parseInt(btn.dataset.round, 10);
+        roundQuestionIndex = 0;
+        renderQuizQuestion(true);
+      });
+    });
+
+    document.getElementById('quizNextBtn').addEventListener('click', () => {
+      if (roundQuestionIndex < 9) { roundQuestionIndex++; }
+      else if (currentRound < 2) { currentRound++; roundQuestionIndex = 0; }
+      else { currentRound = 0; roundQuestionIndex = 0; }
+      renderQuizQuestion(true);
+    });
+
+    // TAB 5: MISSED QUESTIONS
+    const STORAGE_KEY = 'Hugo_LA_20261215_missed';
+    function getMissedList() { try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; } catch { return []; } }
+    function saveMissedList(list) { localStorage.setItem(STORAGE_KEY, JSON.stringify(list)); document.getElementById('missedCountBadge').textContent = list.length; }
+    function addMissedQuestion(item) { const list = getMissedList(); if (!list.some(m => m.id === item.id)) { list.push(item); saveMissedList(list); } }
+    function removeMissedQuestion(id) { saveMissedList(getMissedList().filter(m => m.id !== id)); renderMissedList(); }
+
+    function renderMissedList() {
+      const list = getMissedList();
+      document.getElementById('missedCountBadge').textContent = list.length;
+      const container = document.getElementById('missedListContainer');
+      if (!list.length) {
+        container.innerHTML = `<div class="empty-state">🎉 太棒了！目前沒有錯題記錄，繼續保持！</div>`;
+        return;
+      }
+      container.innerHTML = list.map(m => `
+        <div class="missed-item">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <span style="font-size:12.5px; font-weight:700; color:#dc2626;">${m.source}</span>
+            <div style="display:flex; gap:6px;">
+              <button class="btn btn-soft btn-sm" onclick="speakText(${JSON.stringify(m.audio + '。' + cleanExplanationForSpeech(m.explanation))})">🔊 重聽</button>
+              <button class="btn btn-success btn-sm" onclick="removeMissedQuestion('${m.id}')">✓ 已掌握 Mark Mastered</button>
+            </div>
+          </div>
+          <div style="font-size:16px; font-weight:700; margin-bottom:6px;">${m.question}</div>
+          <div style="font-size:14px; color:#b91c1c;">你的答案：${m.userAns}</div>
+          <div style="font-size:14px; color:#15803d; font-weight:600;">正確答案：${m.correctAns}</div>
+          <div style="font-size:13.5px; color:#4b5563; margin-top:6px;">💡 ${m.explanation}</div>
+        </div>
+      `).join('');
+    }
+
+    function buildMissedReportText() {
+      const list = getMissedList();
+      const title = document.title.split('·')[0].trim();
+      const done = document.getElementById('quizProgressCount') ? document.getElementById('quizProgressCount').textContent : '0';
+      const score = document.getElementById('quizScoreCount') ? document.getElementById('quizScoreCount').textContent : '0';
+      const header = `📚 ${title} — Hugo Summary\nQuiz Progress: ${done} / ${QUIZ_QUESTIONS.length} | Score: ${score}`;
+      if (!list.length) {
+        return `${header}\n✅ Missed Questions: 0 (All mastered!)`;
+      }
+      const lines = list.map((m, i) => `${i + 1}. [${m.source}] ${m.question}\n   My answer: ${m.userAns} | Correct: ${m.correctAns}`);
+      return `${header}\n❌ Missed Questions (${list.length}):\n` + lines.join('\n');
+    }
+
+    function fallbackCopyText(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '0';
+      ta.style.left = '0';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      let ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+
+    document.getElementById('copyMissedBtn').addEventListener('click', async () => {
+      const msg = buildMissedReportText();
+      const btn = document.getElementById('copyMissedBtn');
+      let copied = false;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        try { await navigator.clipboard.writeText(msg); copied = true; } catch (e) { copied = false; }
+      }
+      if (!copied) copied = fallbackCopyText(msg);
+      if (copied) {
+        btn.textContent = '✓ Copied!';
+        setTimeout(() => { btn.textContent = '📋 Copy as Text'; }, 1800);
+      } else {
+        window.prompt('Copy the summary below:', msg);
+      }
+    });
+
+    document.getElementById('sendIMessageBtn').addEventListener('click', async () => {
+      const msg = buildMissedReportText();
+      const title = document.title.split('·')[0].trim();
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: `${title} - Hugo`, text: msg });
+          return;
+        } catch (err) {
+          if (err && err.name === 'AbortError') return;
+        }
+      }
+      fallbackCopyText(msg);
+      const smsLink = document.createElement('a');
+      smsLink.href = 'sms:&body=' + encodeURIComponent(msg);
+      smsLink.style.display = 'none';
+      document.body.appendChild(smsLink);
+      smsLink.click();
+      document.body.removeChild(smsLink);
+      alert('Copied summary! If Messages did not open automatically, paste it into iMessage.');
+    });
+
+    document.getElementById('clearAllMissedBtn').addEventListener('click', () => { saveMissedList([]); renderMissedList(); });
+
+    // INIT
+    renderStoryPage(true);
+    renderFullText();
+    renderFlashcard();
+    renderVocabGrid();
+    initReorderQuestion();
+    renderQuizQuestion(false);
+    renderMissedList();
+  </script>
+</body>
+</html>
