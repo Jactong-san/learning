@@ -81,7 +81,7 @@
 
       <!-- Active Lesson Breadcrumb & Quick Return -->
       <div class="flex items-center space-x-2">
-        <button type="button" onclick="showMasterDirectory()" id="backToMasterBtn" class="bg-stone-800 hover:bg-stone-900 text-white px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center space-x-1 transition-colors shadow-sm">
+        <button onclick="showMasterDirectory()" id="backToMasterBtn" class="bg-stone-800 hover:bg-stone-900 text-white px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center space-x-1 transition-colors shadow-sm">
           <span>🏠</span>
           <span>返回目錄 Directory</span>
         </button>
@@ -100,12 +100,12 @@
   </header>
 
   <!-- =====================================================================
-       VIEW 1: 3-STEP DRILL-DOWN DIRECTORY
+       VIEW 1: 3-STEP DRILL-DOWN DIRECTORY (PAGE 1: LEARNER -> PAGE 2: SUBJECT -> PAGE 3: CONTENT)
        ===================================================================== -->
   <main id="masterDirectoryView" class="flex-1 max-w-5xl w-full mx-auto p-4 md:p-8 space-y-8">
     <!-- Breadcrumb Bar -->
     <div id="directoryBreadcrumb" class="flex items-center justify-center space-x-2 text-xs md:text-sm font-semibold text-stone-600 bg-white px-4 py-2.5 rounded-2xl border border-stone-200 shadow-sm w-fit mx-auto">
-      <button type="button" onclick="goToStep1Learner()" class="hover:text-amber-800 transition-colors">🏠 選擇學習者 Learner</button>
+      <button onclick="goToStep1Learner()" class="hover:text-amber-800 transition-colors">🏠 選擇學習者 Learner</button>
       <span id="bcSep1" class="hidden text-stone-300">/</span>
       <button id="bcLearnerBtn" onclick="goToStep2Subject(selectedLearner)" class="hidden hover:text-amber-800 transition-colors"></button>
       <span id="bcSep2" class="hidden text-stone-300">/</span>
@@ -115,13 +115,13 @@
     <!-- PAGE 1: CHOOSE HUGO, HAZEL, OR CHALLENGER -->
     <section id="dirPage1Learner" class="space-y-6">
       <div class="text-center space-y-2">
-        <span class="inline-block bg-amber-100 text-amber-900 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Step 1 · 選擇學習者或挑戰</span>
+        <span class="inline-block bg-amber-100 text-amber-900 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Step 1 · 選擇學習者</span>
         <h2 class="font-serif font-bold text-2xl md:text-3xl text-stone-900">請選擇學習者 Select Learner</h2>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto">
         <!-- Hugo Card -->
-        <button type="button" id="btnHugo" class="group bg-white hover:bg-amber-50/70 rounded-3xl p-8 shadow-md border-2 border-stone-200 hover:border-amber-500 transition-all text-center space-y-4 cursor-pointer">
+        <button type="button" onclick="goToStep2Subject('hugo')" class="group bg-white hover:bg-amber-50/70 rounded-3xl p-8 shadow-md border-2 border-stone-200 hover:border-amber-500 transition-all text-center space-y-4 cursor-pointer">
           <div class="w-20 h-20 rounded-3xl bg-amber-100 text-4xl flex items-center justify-center mx-auto group-hover:scale-105 transition-transform">👦</div>
           <div>
             <h3 class="font-serif font-bold text-3xl text-stone-900">Hugo</h3>
@@ -131,7 +131,7 @@
         </button>
 
         <!-- Hazel Card -->
-        <button type="button" id="btnHazel" class="group bg-white hover:bg-rose-50/70 rounded-3xl p-8 shadow-md border-2 border-stone-200 hover:border-rose-500 transition-all text-center space-y-4 cursor-pointer">
+        <button type="button" onclick="goToStep2Subject('hazel')" class="group bg-white hover:bg-rose-50/70 rounded-3xl p-8 shadow-md border-2 border-stone-200 hover:border-rose-500 transition-all text-center space-y-4 cursor-pointer">
           <div class="w-20 h-20 rounded-3xl bg-rose-100 text-4xl flex items-center justify-center mx-auto group-hover:scale-105 transition-transform">👧</div>
           <div>
             <h3 class="font-serif font-bold text-3xl text-stone-900">Hazel</h3>
@@ -141,7 +141,7 @@
         </button>
 
         <!-- Challenger Card -->
-        <button type="button" id="btnChallenger" class="group bg-white hover:bg-indigo-50/70 rounded-3xl p-8 shadow-md border-2 border-stone-200 hover:border-indigo-600 transition-all text-center space-y-4 cursor-pointer">
+        <button type="button" onclick="goToStep2Challenge()" class="group bg-white hover:bg-indigo-50/70 rounded-3xl p-8 shadow-md border-2 border-stone-200 hover:border-indigo-600 transition-all text-center space-y-4 cursor-pointer">
           <div class="w-20 h-20 rounded-3xl bg-indigo-100 text-4xl flex items-center justify-center mx-auto group-hover:scale-105 transition-transform">🏆</div>
           <div>
             <h3 class="font-serif font-bold text-3xl text-stone-900">Challenger</h3>
@@ -161,7 +161,7 @@
 
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-2xl mx-auto">
         <!-- French Subject Card -->
-        <button type="button" onclick="goToStep3Content('french')" class="group bg-white hover:bg-indigo-50/70 rounded-3xl p-8 shadow-md border-2 border-stone-200 hover:border-indigo-500 transition-all text-center space-y-4">
+        <button onclick="goToStep3Content('french')" class="group bg-white hover:bg-indigo-50/70 rounded-3xl p-8 shadow-md border-2 border-stone-200 hover:border-indigo-500 transition-all text-center space-y-4">
           <div class="w-20 h-20 rounded-3xl bg-indigo-100 text-4xl flex items-center justify-center mx-auto group-hover:scale-105 transition-transform">🇫🇷</div>
           <div>
             <h3 class="font-serif font-bold text-2xl text-stone-900">French</h3>
@@ -171,7 +171,7 @@
         </button>
 
         <!-- Mandarin Subject Card -->
-        <button type="button" onclick="goToStep3Content('mandarin')" class="group bg-white hover:bg-amber-50/70 rounded-3xl p-8 shadow-md border-2 border-stone-200 hover:border-amber-500 transition-all text-center space-y-4">
+        <button onclick="goToStep3Content('mandarin')" class="group bg-white hover:bg-amber-50/70 rounded-3xl p-8 shadow-md border-2 border-stone-200 hover:border-amber-500 transition-all text-center space-y-4">
           <div class="w-20 h-20 rounded-3xl bg-amber-100 text-4xl flex items-center justify-center mx-auto group-hover:scale-105 transition-transform">🏮</div>
           <div>
             <h3 class="font-serif font-bold text-2xl text-stone-900">普通話</h3>
@@ -182,7 +182,7 @@
       </div>
 
       <div class="text-center pt-2">
-        <button type="button" onclick="goToStep1Learner()" class="bg-white hover:bg-stone-50 text-stone-700 border border-stone-300 px-5 py-2.5 rounded-xl text-xs font-semibold shadow-sm">
+        <button onclick="goToStep1Learner()" class="bg-white hover:bg-stone-50 text-stone-700 border border-stone-300 px-5 py-2.5 rounded-xl text-xs font-semibold shadow-sm">
           ← 返回選擇學習者 Back to Learners
         </button>
       </div>
@@ -214,7 +214,7 @@
       <div id="page3UnitsContainer" class="max-w-2xl mx-auto space-y-4"></div>
 
       <div class="text-center pt-2">
-        <button type="button" onclick="goToStep2Subject(selectedLearner)" class="bg-white hover:bg-stone-50 text-stone-700 border border-stone-300 px-5 py-2.5 rounded-xl text-xs font-semibold shadow-sm">
+        <button onclick="goToStep2Subject(selectedLearner)" class="bg-white hover:bg-stone-50 text-stone-700 border border-stone-300 px-5 py-2.5 rounded-xl text-xs font-semibold shadow-sm">
           ← 返回選擇科目 Back to Subjects
         </button>
       </div>
@@ -223,7 +223,7 @@
 
   <!-- Footer -->
   <footer class="bg-white border-t border-stone-200 py-6 text-center text-xs text-stone-500 space-y-1">
-    <p>Hugo · Hazel 雙語學習總覽中心 (French & 普通話) · Challenger</p>
+    <p>Hugo · Hazel 雙語學習總覽中心 (French & 普通話)</p>
     <p class="text-stone-400">GitHub Pages 互動學習目錄</p>
   </footer>
 
@@ -242,12 +242,12 @@
     ];
 
     // Exact GitHub repository filenames matching user's repo screenshot
-    const CURRICULUM_TREE = {
+const CURRICULUM_TREE = {
       hugo: {
         name: 'Hugo',
         emoji: '👦',
         french: [
-          {
+           {
             date: '2026.12.11',
             title: '✨ Future Simple Tense',
             subtitle: 'Work on -ai, -as, -a, -ons, -ez, -ont',
@@ -283,47 +283,48 @@
             url: 'Hugo_FIS_2026.11.14.html'
           }
         ],
-        mandarin: [
-          {
+        mandarin: [          
+           
+ {
             date: '2026.12.20',
             title: '👶 米小圈 不想長大 (Don't want to grow up)',
             subtitle: 'Do you want to grow up?',
             badge: '✨ 最新 New',
             url: 'Hugo/Hugo_LA_20261220_MiXiaoQuanGrowUp.html'
-          },          
-          {
+          },
+{
             date: '2026.12.13',
             title: '👨‍🎨 東郭先生 與 狼 (Mr Dong Guo and Wolf)',
             subtitle: 'Will the Wolf eat 東郭先生?',
-            badge: '✅ 開啟 Open',
+            badge: '✨ 最新 New' ,
             url: 'Hugo/Hugo_LA_20261213_DongGuoWolf.html'
-          },
+          },   
           {
             date: '2026.12.13',
             title: '👨‍🎨 米小圈 (Artist Little Circle Mi)',
             subtitle: '米小圈:大畫家',
-            badge: '✨ 最新 New',
+            badge: '✨ 最新 New' ,
             url: 'Hugo/Hugo_LA_20261213_MiXiaoQuanArtist.html'
-          },
+          },           
           {
             date: '2026.12.06',
             title: '😂 米小圈 (Funny Name Little Circle Mi)',
             subtitle: '米小圈:名字的由來',
-            badge: '✅ 開啟 Open',
+            badge: '✅ 開啟 Open' ,
             url: 'Hugo/Hugo_LA_20261206_MiXiaoQuan.html'
-          },
+          },          
           {
             date: '2026.11.30',
             title: '🟢 完璧歸趙 (Perfect Jade)',
             subtitle: '藺相如與和氏璧',
-            badge: '✅ 開啟 Open',
+            badge: '✅ 開啟 Open' ,
             url: 'Hugo_LA_20261130_WanBiGuiZhao.html'
           },
           {
             date: '2026.11.21',
             title: '📜 詞語接龍與成語故事《不恥下問》',
             subtitle: '互動詞語接龍遊戲 · 7段成語故事 · 18個核心詞彙與聽力測驗',
-            badge: '✅ 開啟 Open',
+            badge:'✅ 開啟 Open',
             url: 'Hugo_LA_20261121.html'
           },
           {
@@ -389,19 +390,18 @@
             subtitle: 'Do you want a Happy Bottle at Parkview?',
             badge: '✨ 最新 New',
             url: 'Hazel/Hazel_LA_20261220_HappyBottle'
-          },
-          {
+          },          {
             date: '2026.12.13',
             title: '難過 (Feeling Sad)',
-            badge: '✅ 開啟 Open',
+            badge: '✨ 最新 New',
             url: 'Hazel/Hazel_LA_20261213_FeelingSad.html'
-          },
+          },  
           {
             date: '2026.12.06',
             title: '⛅心情和天氣 (Mood and Weather)',
             badge: '✅ 開啟 Open',
             url: 'Hazel/Hazel_LA_20261206_Mood.html'
-          },
+          },          
           {
             date: '2026.11.30',
             title: '🐶動物有情緒 (Animals Emotion)',
@@ -544,30 +544,7 @@
       } catch (e) {}
     }
 
-    function bindLearnerButtons() {
-      const hugoBtn = document.getElementById('btnHugo');
-      const hazelBtn = document.getElementById('btnHazel');
-      const challengerBtn = document.getElementById('btnChallenger');
-      if (hugoBtn) hugoBtn.addEventListener('click', () => goToStep2Subject('hugo'));
-      if (hazelBtn) hazelBtn.addEventListener('click', () => goToStep2Subject('hazel'));
-      if (challengerBtn) challengerBtn.addEventListener('click', () => goToStep2Challenge());
-    }
-
-    function initPortal() {
-      try {
-        const savedSpeed = localStorage.getItem('learningPortalAudioSpeed');
-        const sel = document.getElementById('audioSpeedSelect');
-        if (savedSpeed && sel) sel.value = savedSpeed;
-      } catch (e) {}
-      bindLearnerButtons();
-      goToStep1Learner();
-    }
-
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', initPortal);
-    } else {
-      initPortal();
-    }
+    goToStep1Learner();
   </script>
 </body>
 </html>
