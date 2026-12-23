@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>開心瓶 — Hazel 中文學習</title>
+<style>
+  :root {
+    --bg: #fdf2f8;
+    --card: #ffffff;
+    --ink: #0f172a;
+    --muted: #64748b;
+    --border: #f3e8ff;
+    --primary: #db2777;
+    --primary-dark: #be185d;
+    --accent: #f59e0b;
+    --accent-bg: #fef3c7;
+    --green: #16a34a;
+    --green-bg: #dcfce7;
+    --red: #dc2626;
+    --red-bg: #fee2e2;
+    --shadow: 0 10px 26px rgba(131, 24, 67, 0.08);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", "Segoe UI", sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.5;
+  }
+
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: linear-gradient(135deg, #9d174d 0%, #db2777 60%, #ec4899 100%);
+    color: #fff;
+    box-shadow: 0 4px 14px rgba(131, 24, 67, 0.18);
+  }
+  .h-row1 {
+    max-width: 960px; margin: 0 auto; min-height: 44px; padding: 6px 12px;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+  }
+  .h-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .badge-xue {
+    width: 28px; height: 28px; border-radius: 8px; background: #fde047; color: #831843;
+    font-weight: 900; font-size: 16px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .brand-title { font-weight: 800; font-size: 0.94rem; white-space: nowrap; }
+  .dir-link {
+    color: #fce7f3; text-decoration: none; font-size: 0.8rem; font-weight: 700;
+    background: rgba(255,255,255,0.16); padding: 4px 9px; border-radius: 999px; white-space: nowrap;
+  }
+  .h-right { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .learner-pill {
+    background: rgba(255,255,255,0.2); padding: 3px 10px; border-radius: 999px;
+    font-size: 0.78rem; font-weight: 800; white-space: nowrap;
+  }
+  .ctrl-select {
+    background: rgba(255,255,255,0.95); color: #0f172a; border: none; border-radius: 8px;
+    padding: 4px 7px; font-size: 0.78rem; font-weight: 700; max-width: 140px;
+  }
+  .h-row2 {
+    max-width: 960px; margin: 0 auto; padding: 6px 12px 9px;
+    display: flex; gap: 7px; overflow-x: auto; -webkit-overflow-scrolling: touch;
+  }
+  .h-row2::-webkit-scrollbar { display: none; }
+  .tab-pill {
+    appearance: none; border: 1px solid rgba(255,255,255,0.3); background: rgba(255,255,255,0.14);
+    color: #fff; padding: 6px 13px; border-radius: 999px; font-size: 0.84rem; font-weight: 700;
+    white-space: nowrap; flex-shrink: 0; cursor: pointer;
+  }
+  .tab-pill.active { background: #fff; color: #9d174d; border-color: #fff; }
+
+  main { max-width: 900px; margin: 0 auto; padding: 16px 12px 54px; }
+  .card {
+    background: var(--card); border: 1px solid #fbcfe8; border-radius: 18px; padding: 18px; box-shadow: var(--shadow);
+  }
+  .btn {
+    appearance: none; border: 1.5px solid #e2e8f0; background: #fff; color: var(--ink);
+    padding: 9px 15px; border-radius: 11px; font-size: 0.9rem; font-weight: 700; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px; transition: all 0.14s ease;
+  }
+  .btn:hover:not(:disabled) { background: #fdf2f8; }
+  .btn:disabled { opacity: 0.42; cursor: not-allowed; }
+  .btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+  .btn-primary:hover:not(:disabled) { background: var(--primary-dark); }
+  .btn-amber { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .btn-green { background: var(--green); border-color: var(--green); color: #fff; }
+  .hidden { display: none !important; }
+
+  .story-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px; }
+  .page-badge { background: #fce7f3; color: #9d174d; padding: 4px 11px; border-radius: 999px; font-size: 0.84rem; font-weight: 800; }
+  .svg-wrap { max-width: 420px; margin: 0 auto 14px; border-radius: 14px; overflow: hidden; border: 1px solid #fbcfe8; }
+  .svg-wrap svg { width: 100%; height: auto; display: block; }
+  .ruby-stage {
+    text-align: center; padding: 16px 10px; font-size: 32px; line-height: 2.5; font-weight: 700;
+    color: #0f172a; background: #fffafc; border: 1px solid #fbcfe8; border-radius: 14px; margin-bottom: 12px;
+  }
+  @media (max-width: 600px) { .ruby-stage { font-size: 26px; line-height: 2.4; } }
+  ruby { ruby-align: center; margin: 0 1px; }
+  rt { font-size: 0.42em; color: #db2777; font-weight: 700; }
+  .kw-hit {
+    border-bottom: 2.5px dashed #f59e0b; background: rgba(254, 243, 199, 0.55);
+    border-radius: 5px; padding: 0 2px; cursor: pointer;
+  }
+  .story-en {
+    background: #fdf2f8; border-left: 4px solid var(--primary); padding: 10px 14px;
+    border-radius: 10px; color: #831843; font-size: 0.96rem; font-weight: 600; margin-bottom: 12px;
+  }
+  .story-nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin-top: 10px; }
+  .kw-popup {
+    margin-top: 12px; padding: 12px 14px; border-radius: 12px; background: var(--accent-bg);
+    border: 1.5px solid #fcd34d; display: flex; justify-content: space-between; align-items: flex-start; gap: 10px;
+  }
+  .full-item { padding: 10px 12px; border-bottom: 1px solid #fce7f3; display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+
+  .vocab-controls { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 14px; }
+  .flashcard-wrap { perspective: 1000px; max-width: 440px; margin: 0 auto 16px; cursor: pointer; }
+  .flashcard { position: relative; width: 100%; min-height: 255px; transition: transform 0.5s; transform-style: preserve-3d; }
+  .flashcard.flipped { transform: rotateY(180deg); }
+  .fc-face {
+    position: absolute; inset: 0; backface-visibility: hidden; border-radius: 18px; padding: 22px;
+    border: 2px solid #f9a8d4; background: linear-gradient(180deg, #fdf2f8 0%, #ffffff 100%);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; box-shadow: var(--shadow);
+  }
+  .fc-back { transform: rotateY(180deg); background: linear-gradient(180deg, #fefce8 0%, #ffffff 100%); border-color: #fde68a; }
+  .vocab-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); gap: 10px; }
+  .vocab-tile { border: 1px solid #fbcfe8; border-radius: 12px; padding: 12px; background: #fffafc; cursor: pointer; }
+  .vocab-tile:hover { border-color: var(--primary); background: #fdf2f8; }
+
+  .tray, .bank {
+    min-height: 68px; border-radius: 14px; padding: 12px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px;
+  }
+  .tray { background: #fdf2f8; border: 2px dashed #f472b6; }
+  .bank { background: #f8fafc; border: 2px solid #e2e8f0; }
+  .chunk-btn {
+    appearance: none; border: 1.5px solid #cbd5e1; background: #fff; color: #0f172a;
+    padding: 10px 14px; border-radius: 12px; font-size: 1.08rem; font-weight: 800; cursor: pointer;
+    box-shadow: 0 2px 5px rgba(15,23,42,0.06);
+  }
+  .tray .chunk-btn { border-color: var(--primary); background: #fce7f3; color: #831843; }
+
+  .round-pills { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; align-items: center; }
+  .r-pill {
+    appearance: none; border: 1.5px solid #e2e8f0; background: #fff;
+    padding: 6px 12px; border-radius: 999px; font-size: 0.84rem; font-weight: 700; cursor: pointer;
+  }
+  .r-pill.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+  .q-text { font-size: 1.32rem; font-weight: 800; margin: 10px 0 6px; }
+  .q-en { font-size: 0.96rem; color: #475569; font-weight: 600; margin-bottom: 12px; }
+  .quiz-opts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 12px 0; }
+  @media (max-width: 560px) { .quiz-opts { grid-template-columns: 1fr; } }
+  .q-opt {
+    appearance: none; text-align: left; border: 2px solid #e2e8f0; background: #fff;
+    border-radius: 14px; padding: 14px; cursor: pointer; display: flex; flex-direction: column; gap: 3px; transition: all 0.14s ease;
+  }
+  .q-opt:hover:not(:disabled) { border-color: var(--primary); background: #fdf2f8; }
+  .q-opt.correct { border-color: var(--green) !important; background: var(--green-bg) !important; color: #14532d !important; }
+  .q-opt.wrong { border-color: var(--red) !important; background: var(--red-bg) !important; color: #7f1d1d !important; }
+  .q-opt-main { font-size: 1.15rem; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+  .q-opt.big-chars .q-opt-main { font-size: 30px; justify-content: center; }
+  .q-opt-py { font-size: 0.85rem; color: #0284c7; font-weight: 700; }
+  .q-opt-en { font-size: 0.84rem; color: #334155; font-weight: 600; }
+  .exp-box { border-radius: 12px; padding: 12px 14px; margin-top: 10px; font-size: 0.94rem; font-weight: 600; }
+  .exp-box.ok { background: var(--green-bg); border: 1.5px solid #86efac; color: #14532d; }
+  .exp-box.miss { background: var(--red-bg); border: 1.5px solid #fca5a5; color: #7f1d1d; }
+
+  .missed-item { border: 1px solid #fbcfe8; border-radius: 14px; padding: 12px 14px; background: #fffafc; margin-bottom: 10px; }
+  .toast {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(80px);
+    background: #0f172a; color: #fff; padding: 10px 18px; border-radius: 999px; font-size: 0.88rem; font-weight: 700;
+    opacity: 0; transition: all 0.2s ease; z-index: 999; pointer-events: none;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+  .search-input { padding: 7px 12px; border-radius: 10px; border: 1.5px solid #fbcfe8; font-size: 0.9rem; min-width: 180px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="h-row1">
+    <div class="h-left">
+      <span class="badge-xue">學</span>
+      <span class="brand-title">學習中心 Learning Portal</span>
+      <a class="dir-link" href="https://jactong-san.github.io/learning/" target="_blank" rel="noopener">🏠 Directory</a>
+    </div>
+    <div class="h-right">
+      <span class="learner-pill">Hazel · 開心瓶</span>
+      <select class="ctrl-select" id="voiceSelect" aria-label="語音 Voice" title="選擇中文語音">
+        <option value="">🗣️ 中文語音</option>
+      </select>
+      <select class="ctrl-select" id="rateSelect" aria-label="語速 Speed" title="選擇語速">
+        <option value="0.7">🔊 0.7x</option>
+        <option value="0.9" selected>🔊 0.9x</option>
+        <option value="1.2">🔊 1.2x</option>
+      </select>
+    </div>
+  </div>
+  <nav class="h-row2" aria-label="功能選單">
+    <button class="tab-pill active" id="tabStory" type="button">📖 課文 Story</button>
+    <button class="tab-pill" id="tabVocab" type="button">🧠 詞彙 Vocab (45)</button>
+    <button class="tab-pill" id="tabReorder" type="button">🧩 重組句子 Reorder (14)</button>
+    <button class="tab-pill" id="tabQuiz" type="button">🎯 測驗 Quiz (30題)</button>
+    <button class="tab-pill" id="tabMissed" type="button">📌 錯題 Missed (<span id="missedCount">0</span>)</button>
+  </nav>
+</header>
+
+<main>
+  <!-- TAB 1: STORY -->
+  <section id="viewStory" class="card">
+    <div class="story-top">
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <span class="page-badge" id="storyPageBadge">第 1 / 13 頁</span>
+        <span style="font-size:0.86rem;color:var(--muted);font-weight:700;">《LingoAce L2U1 · 開心瓶》</span>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;">
+        <button class="btn" id="btnToggleFullText" type="button">📜 全文總覽 Full Text</button>
+        <button class="btn" id="btnToggleEn" type="button">顯示英文 Show English</button>
+        <button class="btn btn-amber" id="btnAutoPlay" type="button">▶ 連續朗讀 Auto-Play</button>
+      </div>
+    </div>
+
+    <div id="storySingleView">
+      <div class="svg-wrap" id="storySvg"></div>
+      <div class="ruby-stage" id="storyRuby"></div>
+      <div class="story-en hidden" id="storyEn"></div>
+      <div class="story-nav">
+        <button class="btn" id="btnStoryPrev" type="button">← 上一頁 Prev</button>
+        <button class="btn btn-primary" id="btnStoryListen" type="button">🔊 朗讀本頁 Listen</button>
+        <button class="btn btn-primary" id="btnStoryNext" type="button">下一頁 Next →</button>
+      </div>
+      <div class="kw-popup hidden" id="kwPopup">
+        <div>
+          <div style="font-size:1.15rem;font-weight:900;" id="kwWord"></div>
+          <div style="font-size:0.86rem;color:#0284c7;font-weight:700;" id="kwPy"></div>
+          <div style="font-size:0.9rem;margin-top:3px;" id="kwZh"></div>
+          <div style="font-size:0.84rem;color:#64748b;" id="kwEn"></div>
+        </div>
+        <button class="btn" id="btnKwClose" type="button" style="padding:4px 9px;">✕</button>
+      </div>
+    </div>
+
+    <div id="storyFullView" class="hidden"></div>
+  </section>
+
+  <!-- TAB 2: VOCAB -->
+  <section id="viewVocab" class="card hidden">
+    <div class="vocab-controls">
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <button class="btn btn-primary" id="btnVocabCards" type="button">🃏 互動字卡</button>
+        <button class="btn" id="btnVocabList" type="button">📚 詞彙總覽</button>
+        <button class="btn" id="btnVocabQuiz" type="button">⚡ 快速測驗 (60題)</button>
+      </div>
+      <input class="search-input hidden" id="vocabSearch" type="search" placeholder="搜尋詞語 / Pinyin / English…">
+    </div>
+
+    <div id="vocabCardMode">
+      <div style="text-align:center;margin-bottom:8px;font-weight:800;color:var(--muted);" id="fcCounter">1 / 45</div>
+      <div class="flashcard-wrap" id="fcWrap">
+        <div class="flashcard" id="fcInner">
+          <div class="fc-face">
+            <div style="font-size:2.6rem;margin-bottom:6px;" id="fcEmoji"></div>
+            <div style="font-size:2.2rem;font-weight:900;" id="fcWord"></div>
+            <div style="font-size:1.05rem;color:#0284c7;font-weight:700;margin-top:4px;" id="fcPy"></div>
+            <div style="font-size:0.8rem;color:var(--muted);margin-top:12px;">點擊翻面 Tap to flip</div>
+          </div>
+          <div class="fc-face fc-back">
+            <div style="font-size:1.05rem;font-weight:800;margin-bottom:4px;" id="fcDefZh"></div>
+            <div style="font-size:0.95rem;color:#475569;font-weight:600;margin-bottom:10px;" id="fcDefEn"></div>
+            <div style="font-size:0.9rem;background:#fff;padding:8px 12px;border-radius:10px;border:1px solid #fde68a;" id="fcExample"></div>
+            <button class="btn btn-primary" id="btnFcListen" type="button" style="margin-top:12px;">🔊 完整朗讀</button>
+          </div>
+        </div>
+      </div>
+      <div class="story-nav" style="max-width:440px;margin:0 auto;">
+        <button class="btn" id="btnFcPrev" type="button">← 上一個</button>
+        <button class="btn" id="btnFcSpeakWord" type="button">🔊 讀詞語</button>
+        <button class="btn btn-primary" id="btnFcNext" type="button">下一個 →</button>
+      </div>
+    </div>
+
+    <div id="vocabListMode" class="vocab-grid hidden"></div>
+
+    <div id="vocabQuizMode" class="hidden">
+      <div class="round-pills">
+        <button class="r-pill vq-rpill active" data-vround="0" type="button">第 1 輪 (20題)</button>
+        <button class="r-pill vq-rpill" data-vround="1" type="button">第 2 輪 (20題)</button>
+        <button class="r-pill vq-rpill" data-vround="2" type="button">第 3 輪 (20題)</button>
+        <button class="btn" id="btnVqShuffle" type="button" style="margin-left:auto;padding:5px 12px;font-size:0.82rem;">🔀 洗牌新題 Shuffle</button>
+      </div>
+      <div class="story-top" style="margin-bottom:8px;">
+        <span class="page-badge" id="vqProgress">進度: 0 / 60 題</span>
+        <span style="font-size:0.88rem;font-weight:800;color:var(--green);" id="vqScore">答對: 0 題</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+        <span class="page-badge" style="background:#fef3c7;color:#92400e;" id="vqTypeBadge">聽音選詞</span>
+        <button class="btn" id="btnVqListen" type="button">🔊 再聽一次 Audio</button>
+      </div>
+      <div class="q-text" id="vqPrompt" style="text-align:center;font-size:1.7rem;padding:12px 10px;background:#fffafc;border:1px solid #fbcfe8;border-radius:14px;margin:10px 0 6px;"></div>
+      <div class="q-en hidden" id="vqPromptSub" style="text-align:center;"></div>
+      <div class="quiz-opts" id="vqOpts"></div>
+      <div class="exp-box hidden" id="vqExp"></div>
+      <div class="story-nav">
+        <button class="btn" id="btnVqPrev" type="button">← 上一題</button>
+        <button class="btn btn-primary hidden" id="btnVqNext" type="button">下一題 Next →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: REORDER -->
+  <section id="viewReorder" class="card hidden">
+    <div class="story-top">
+      <span class="page-badge" id="reCounter">第 1 / 14 題</span>
+      <button class="btn" id="btnReHint" type="button">🔊 聽句子提示</button>
+    </div>
+    <div style="font-size:0.96rem;color:#475569;font-weight:600;margin-bottom:10px;" id="reEn"></div>
+    <div style="font-size:0.8rem;font-weight:800;color:var(--muted);margin-bottom:4px;">點擊詞卡排成正確句子：</div>
+    <div class="tray" id="reTray"></div>
+    <div class="bank" id="reBank"></div>
+    <div id="reFeedback" class="exp-box hidden"></div>
+    <div class="story-nav">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn" id="btnRePrev" type="button">← 上一題</button>
+        <button class="btn" id="btnReReset" type="button">↺ 重排 Reset</button>
+        <button class="btn btn-primary" id="btnReCheck" type="button">✓ 檢查答案 Check</button>
+      </div>
+      <button class="btn btn-green hidden" id="btnReNext" type="button">下一題 Next →</button>
+    </div>
+  </section>
+
+  <!-- TAB 4: QUIZ -->
+  <section id="viewQuiz" class="card hidden">
+    <div class="round-pills">
+      <button class="r-pill active" data-round="0" type="button">第 1 輪 Round 1</button>
+      <button class="r-pill" data-round="1" type="button">第 2 輪 Round 2</button>
+      <button class="r-pill" data-round="2" type="button">第 3 輪 Round 3</button>
+      <button class="btn hidden" id="btnQuizShuffle" type="button" style="margin-left:auto;padding:5px 12px;font-size:0.82rem;">🔀 洗牌重測 Shuffle</button>
+    </div>
+    <div class="story-top" style="margin-bottom:8px;">
+      <span class="page-badge" id="qProgress">總進度: 0 / 30 題</span>
+      <span style="font-size:0.88rem;font-weight:800;color:var(--green);" id="qScore">答對: 0 題</span>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+      <span class="page-badge" style="background:#fef3c7;color:#92400e;" id="qTypeBadge">課文理解</span>
+      <button class="btn" id="btnQListen" type="button">🔊 朗讀題目與選項</button>
+    </div>
+    <div class="q-text" id="qText"></div>
+    <div class="q-en hidden" id="qEn"></div>
+    <div class="quiz-opts" id="qOpts"></div>
+    <div class="exp-box hidden" id="qExp"></div>
+    <div class="story-nav">
+      <button class="btn" id="btnQPrev" type="button">← 上一題</button>
+      <button class="btn btn-primary hidden" id="btnQNext" type="button">下一題 Next →</button>
+    </div>
+  </section>
+
+  <!-- TAB 5: MISSED / RESULTS -->
+  <section id="viewMissed" class="card hidden">
+    <div class="story-top">
+      <div>
+        <h2 style="margin:0;font-size:1.2rem;">📌 錯題與成績總結 Missed &amp; Results</h2>
+        <div style="font-size:0.88rem;color:var(--muted);font-weight:600;" id="missedSummaryLine">課文測驗：0/0 · 詞彙快測：0/0</div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;">
+        <button class="btn btn-primary" id="btnShareParent" type="button">📤 Share with Mommy</button>
+        <button class="btn" id="btnCopyParent" type="button">📋 Copy as Text</button>
+      </div>
+    </div>
+    <div id="missedList"></div>
+  </section>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const STORY_PAGES = [{"zh": "開心瓶", "tokens": [{"c": "開", "p": "kāi"}, {"c": "心", "p": "xīn"}, {"c": "瓶", "p": "píng"}], "en": "The Happy Jar (Title)", "svg": "<svg viewBox=\"0 0 400 175\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"175\" rx=\"14\" fill=\"#fdf2f8\"/><circle cx=\"78\" cy=\"88\" r=\"46\" fill=\"#ffffff\" stroke=\"#db2777\" stroke-width=\"3\" opacity=\"0.95\"/><text x=\"78\" y=\"102\" text-anchor=\"middle\" font-size=\"44\">🫙</text><text x=\"262\" y=\"78\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"800\" fill=\"#831843\">開心瓶</text><text x=\"262\" y=\"108\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#db2777\">LingoAce L2U1 · Lesson 5</text></svg>"}, {"zh": "今天，張老師帶來了一個瓶子。", "tokens": [{"c": "今", "p": "jīn"}, {"c": "天", "p": "tiān"}, {"c": "，", "p": ""}, {"c": "張", "p": "zhāng"}, {"c": "老", "p": "lǎo"}, {"c": "師", "p": "shī"}, {"c": "帶", "p": "dài"}, {"c": "來", "p": "lái"}, {"c": "了", "p": "le"}, {"c": "一", "p": "yī"}, {"c": "個", "p": "gè"}, {"c": "瓶", "p": "píng"}, {"c": "子", "p": "zi"}, {"c": "。", "p": ""}], "en": "Today, Teacher Zhang brought a jar.", "svg": "<svg viewBox=\"0 0 400 175\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"175\" rx=\"14\" fill=\"#eff6ff\"/><circle cx=\"78\" cy=\"88\" r=\"46\" fill=\"#ffffff\" stroke=\"#2563eb\" stroke-width=\"3\" opacity=\"0.95\"/><text x=\"78\" y=\"102\" text-anchor=\"middle\" font-size=\"44\">👩‍🏫</text><text x=\"262\" y=\"78\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"800\" fill=\"#1e3a8a\">張老師帶來瓶子</text><text x=\"262\" y=\"108\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#2563eb\">Today's surprise!</text></svg>"}, {"zh": "張老師：「同學們，它叫『開心瓶』。」", "tokens": [{"c": "張", "p": "zhāng"}, {"c": "老", "p": "lǎo"}, {"c": "師", "p": "shī"}, {"c": "：", "p": ""}, {"c": "「", "p": ""}, {"c": "同", "p": "tóng"}, {"c": "學", "p": "xué"}, {"c": "們", "p": "men"}, {"c": "，", "p": ""}, {"c": "它", "p": "tā"}, {"c": "叫", "p": "jiào"}, {"c": "『", "p": ""}, {"c": "開", "p": "kāi"}, {"c": "心", "p": "xīn"}, {"c": "瓶", "p": "píng"}, {"c": "』", "p": ""}, {"c": "。", "p": ""}, {"c": "」", "p": ""}], "en": "Teacher Zhang said: 'Classmates, it's called the Happy Jar.'", "svg": "<svg viewBox=\"0 0 400 175\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"175\" rx=\"14\" fill=\"#fef9c3\"/><circle cx=\"78\" cy=\"88\" r=\"46\" fill=\"#ffffff\" stroke=\"#ca8a04\" stroke-width=\"3\" opacity=\"0.95\"/><text x=\"78\" y=\"102\" text-anchor=\"middle\" font-size=\"44\">😊</text><text x=\"262\" y=\"78\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"800\" fill=\"#854d0e\">它叫「開心瓶」</text><text x=\"262\" y=\"108\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#ca8a04\">A jar full of smiles!</text></svg>"}, {"zh": "張老師：「有人做好事的時候，我們就可以放一張『笑臉』。」", "tokens": [{"c": "張", "p": "zhāng"}, {"c": "老", "p": "lǎo"}, {"c": "師", "p": "shī"}, {"c": "：", "p": ""}, {"c": "「", "p": ""}, {"c": "有", "p": "yǒu"}, {"c": "人", "p": "rén"}, {"c": "做", "p": "zuò"}, {"c": "好", "p": "hǎo"}, {"c": "事", "p": "shì"}, {"c": "的", "p": "de"}, {"c": "時", "p": "shí"}, {"c": "候", "p": "hou"}, {"c": "，", "p": ""}, {"c": "我", "p": "wǒ"}, {"c": "們", "p": "men"}, {"c": "就", "p": "jiù"}, {"c": "可", "p": "kě"}, {"c": "以", "p": "yǐ"}, {"c": "放", "p": "fàng"}, {"c": "一", "p": "yī"}, {"c": "張", "p": "zhāng"}, {"c": "『", "p": ""}, {"c": "笑", "p": "xiào"}, {"c": "臉", "p": "liǎn"}, {"c": "』", "p": ""}, {"c": "。", "p": ""}, {"c": "」", "p": ""}], "en": "Teacher Zhang said: 'Whenever someone does a good deed, we can put in a smiley face!'", "svg": "<svg viewBox=\"0 0 400 175\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"175\" rx=\"14\" fill=\"#ecfdf5\"/><circle cx=\"78\" cy=\"88\" r=\"46\" fill=\"#ffffff\" stroke=\"#059669\" stroke-width=\"3\" opacity=\"0.95\"/><text x=\"78\" y=\"102\" text-anchor=\"middle\" font-size=\"44\">🌟</text><text x=\"262\" y=\"78\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"800\" fill=\"#065f46\">做好事 → 放笑臉</text><text x=\"262\" y=\"108\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#059669\">Be kind to earn a smile!</text></svg>"}, {"zh": "「瓶子滿了，我們就可以開派對！」", "tokens": [{"c": "「", "p": ""}, {"c": "瓶", "p": "píng"}, {"c": "子", "p": "zi"}, {"c": "滿", "p": "mǎn"}, {"c": "了", "p": "le"}, {"c": "，", "p": ""}, {"c": "我", "p": "wǒ"}, {"c": "們", "p": "men"}, {"c": "就", "p": "jiù"}, {"c": "可", "p": "kě"}, {"c": "以", "p": "yǐ"}, {"c": "開", "p": "kāi"}, {"c": "派", "p": "pài"}, {"c": "對", "p": "duì"}, {"c": "！", "p": ""}, {"c": "」", "p": ""}], "en": "'When the jar is full, we can throw a party!'", "svg": "<svg viewBox=\"0 0 400 175\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"175\" rx=\"14\" fill=\"#f3e8ff\"/><circle cx=\"78\" cy=\"88\" r=\"46\" fill=\"#ffffff\" stroke=\"#9333ea\" stroke-width=\"3\" opacity=\"0.95\"/><text x=\"78\" y=\"102\" text-anchor=\"middle\" font-size=\"44\">🎉</text><text x=\"262\" y=\"78\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"800\" fill=\"#581c87\">瓶子滿了開派對！</text><text x=\"262\" y=\"108\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#9333ea\">Let's celebrate together!</text></svg>"}, {"zh": "早上，奇奇幫老師發中文書，張老師放了一張笑臉到「開心瓶」。", "tokens": [{"c": "早", "p": "zǎo"}, {"c": "上", "p": "shang"}, {"c": "，", "p": ""}, {"c": "奇", "p": "qí"}, {"c": "奇", "p": "qi"}, {"c": "幫", "p": "bāng"}, {"c": "老", "p": "lǎo"}, {"c": "師", "p": "shī"}, {"c": "發", "p": "fā"}, {"c": "中", "p": "zhōng"}, {"c": "文", "p": "wén"}, {"c": "書", "p": "shū"}, {"c": "，", "p": ""}, {"c": "張", "p": "zhāng"}, {"c": "老", "p": "lǎo"}, {"c": "師", "p": "shī"}, {"c": "放", "p": "fàng"}, {"c": "了", "p": "le"}, {"c": "一", "p": "yī"}, {"c": "張", "p": "zhāng"}, {"c": "笑", "p": "xiào"}, {"c": "臉", "p": "liǎn"}, {"c": "到", "p": "dào"}, {"c": "「", "p": ""}, {"c": "開", "p": "kāi"}, {"c": "心", "p": "xīn"}, {"c": "瓶", "p": "píng"}, {"c": "」", "p": ""}, {"c": "。", "p": ""}], "en": "In the morning, Qiqi helped the teacher hand out Chinese books, so Teacher Zhang put a smiley face in the Happy Jar.", "svg": "<svg viewBox=\"0 0 400 175\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"175\" rx=\"14\" fill=\"#e0f2fe\"/><circle cx=\"78\" cy=\"88\" r=\"46\" fill=\"#ffffff\" stroke=\"#0284c7\" stroke-width=\"3\" opacity=\"0.95\"/><text x=\"78\" y=\"102\" text-anchor=\"middle\" font-size=\"44\">📚</text><text x=\"262\" y=\"78\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"800\" fill=\"#075985\">奇奇發中文書</text><text x=\"262\" y=\"108\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#0284c7\">放一張笑臉！😊</text></svg>"}, {"zh": "下午，Tom給大家發點心和水果，張老師放了一張笑臉到「開心瓶」。", "tokens": [{"c": "下", "p": "xià"}, {"c": "午", "p": "wǔ"}, {"c": "，", "p": ""}, {"c": "T", "p": ""}, {"c": "o", "p": ""}, {"c": "m", "p": ""}, {"c": "給", "p": "gěi"}, {"c": "大", "p": "dà"}, {"c": "家", "p": "jiā"}, {"c": "發", "p": "fā"}, {"c": "點", "p": "diǎn"}, {"c": "心", "p": "xin"}, {"c": "和", "p": "hé"}, {"c": "水", "p": "shuǐ"}, {"c": "果", "p": "guǒ"}, {"c": "，", "p": ""}, {"c": "張", "p": "zhāng"}, {"c": "老", "p": "lǎo"}, {"c": "師", "p": "shī"}, {"c": "放", "p": "fàng"}, {"c": "了", "p": "le"}, {"c": "一", "p": "yī"}, {"c": "張", "p": "zhāng"}, {"c": "笑", "p": "xiào"}, {"c": "臉", "p": "liǎn"}, {"c": "到", "p": "dào"}, {"c": "「", "p": ""}, {"c": "開", "p": "kāi"}, {"c": "心", "p": "xīn"}, {"c": "瓶", "p": "píng"}, {"c": "」", "p": ""}, {"c": "。", "p": ""}], "en": "In the afternoon, Tom handed out snacks and fruit to everyone, so Teacher Zhang put a smiley face in the Happy Jar.", "svg": "<svg viewBox=\"0 0 400 175\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"175\" rx=\"14\" fill=\"#ffedd5\"/><circle cx=\"78\" cy=\"88\" r=\"46\" fill=\"#ffffff\" stroke=\"#ea580c\" stroke-width=\"3\" opacity=\"0.95\"/><text x=\"78\" y=\"102\" text-anchor=\"middle\" font-size=\"44\">🍓</text><text x=\"262\" y=\"78\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"800\" fill=\"#9a3412\">Tom 發點心和水果</text><text x=\"262\" y=\"108\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#ea580c\">又放一張笑臉！😊</text></svg>"}, {"zh": "放學了，沒有人和多多玩，他難過地哭了。", "tokens": [{"c": "放", "p": "fàng"}, {"c": "學", "p": "xué"}, {"c": "了", "p": "le"}, {"c": "，", "p": ""}, {"c": "沒", "p": "méi"}, {"c": "有", "p": "yǒu"}, {"c": "人", "p": "rén"}, {"c": "和", "p": "hé"}, {"c": "多", "p": "duō"}, {"c": "多", "p": "duo"}, {"c": "玩", "p": "wán"}, {"c": "，", "p": ""}, {"c": "他", "p": "tā"}, {"c": "難", "p": "nán"}, {"c": "過", "p": "guò"}, {"c": "地", "p": "de"}, {"c": "哭", "p": "kū"}, {"c": "了", "p": "le"}, {"c": "。", "p": ""}], "en": "After school, nobody played with Duoduo, so he felt sad and cried.", "svg": "<svg viewBox=\"0 0 400 175\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"175\" rx=\"14\" fill=\"#fee2e2\"/><circle cx=\"78\" cy=\"88\" r=\"46\" fill=\"#ffffff\" stroke=\"#dc2626\" stroke-width=\"3\" opacity=\"0.95\"/><text x=\"78\" y=\"102\" text-anchor=\"middle\" font-size=\"44\">😢</text><text x=\"262\" y=\"78\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"800\" fill=\"#991b1b\">沒有人和多多玩</text><text x=\"262\" y=\"108\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#dc2626\">他難過地哭了……</text></svg>"}, {"zh": "「我們一起玩兒吧！」", "tokens": [{"c": "「", "p": ""}, {"c": "我", "p": "wǒ"}, {"c": "們", "p": "men"}, {"c": "一", "p": "yī"}, {"c": "起", "p": "qǐ"}, {"c": "玩", "p": "wán"}, {"c": "兒", "p": "ér"}, {"c": "吧", "p": "ba"}, {"c": "！", "p": ""}, {"c": "」", "p": ""}], "en": "'Let's play together!'", "svg": "<svg viewBox=\"0 0 400 175\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"175\" rx=\"14\" fill=\"#dcfce7\"/><circle cx=\"78\" cy=\"88\" r=\"46\" fill=\"#ffffff\" stroke=\"#16a34a\" stroke-width=\"3\" opacity=\"0.95\"/><text x=\"78\" y=\"102\" text-anchor=\"middle\" font-size=\"44\">🤝</text><text x=\"262\" y=\"78\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"800\" fill=\"#14532d\">「我們一起玩兒吧！」</text><text x=\"262\" y=\"108\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#16a34a\">Inviting Duoduo to play!</text></svg>"}, {"zh": "第二天，張老師放了一張笑臉到「開心瓶」裏。", "tokens": [{"c": "第", "p": "dì"}, {"c": "二", "p": "èr"}, {"c": "天", "p": "tiān"}, {"c": "，", "p": ""}, {"c": "張", "p": "zhāng"}, {"c": "老", "p": "lǎo"}, {"c": "師", "p": "shī"}, {"c": "放", "p": "fàng"}, {"c": "了", "p": "le"}, {"c": "一", "p": "yī"}, {"c": "張", "p": "zhāng"}, {"c": "笑", "p": "xiào"}, {"c": "臉", "p": "liǎn"}, {"c": "到", "p": "dào"}, {"c": "「", "p": ""}, {"c": "開", "p": "kāi"}, {"c": "心", "p": "xīn"}, {"c": "瓶", "p": "píng"}, {"c": "」", "p": ""}, {"c": "裏", "p": "lǐ"}, {"c": "。", "p": ""}], "en": "The next day, Teacher Zhang put a smiley face into the Happy Jar.", "svg": "<svg viewBox=\"0 0 400 175\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"175\" rx=\"14\" fill=\"#fef9c3\"/><circle cx=\"78\" cy=\"88\" r=\"46\" fill=\"#ffffff\" stroke=\"#ca8a04\" stroke-width=\"3\" opacity=\"0.95\"/><text x=\"78\" y=\"102\" text-anchor=\"middle\" font-size=\"44\">😊</text><text x=\"262\" y=\"78\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"800\" fill=\"#854d0e\">第二天又放笑臉</text><text x=\"262\" y=\"108\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#ca8a04\">Inside the Happy Jar!</text></svg>"}, {"zh": "一個月過去了……開心瓶裏多了很多張「笑臉」。", "tokens": [{"c": "一", "p": "yī"}, {"c": "個", "p": "gè"}, {"c": "月", "p": "yuè"}, {"c": "過", "p": "guò"}, {"c": "去", "p": "qù"}, {"c": "了", "p": "le"}, {"c": "…", "p": ""}, {"c": "…", "p": ""}, {"c": "開", "p": "kāi"}, {"c": "心", "p": "xīn"}, {"c": "瓶", "p": "píng"}, {"c": "裏", "p": "lǐ"}, {"c": "多", "p": "duō"}, {"c": "了", "p": "le"}, {"c": "很", "p": "hěn"}, {"c": "多", "p": "duō"}, {"c": "張", "p": "zhāng"}, {"c": "「", "p": ""}, {"c": "笑", "p": "xiào"}, {"c": "臉", "p": "liǎn"}, {"c": "」", "p": ""}, {"c": "。", "p": ""}], "en": "One month passed... there were many more smiley faces in the Happy Jar!", "svg": "<svg viewBox=\"0 0 400 175\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"175\" rx=\"14\" fill=\"#e0f2fe\"/><circle cx=\"78\" cy=\"88\" r=\"46\" fill=\"#ffffff\" stroke=\"#0284c7\" stroke-width=\"3\" opacity=\"0.95\"/><text x=\"78\" y=\"102\" text-anchor=\"middle\" font-size=\"44\">🫙</text><text x=\"262\" y=\"78\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"800\" fill=\"#075985\">一個月過去了……</text><text x=\"262\" y=\"108\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#0284c7\">多了很多張笑臉！</text></svg>"}, {"zh": "「張老師，我們的開心瓶滿了！」", "tokens": [{"c": "「", "p": ""}, {"c": "張", "p": "zhāng"}, {"c": "老", "p": "lǎo"}, {"c": "師", "p": "shī"}, {"c": "，", "p": ""}, {"c": "我", "p": "wǒ"}, {"c": "們", "p": "men"}, {"c": "的", "p": "de"}, {"c": "開", "p": "kāi"}, {"c": "心", "p": "xīn"}, {"c": "瓶", "p": "píng"}, {"c": "滿", "p": "mǎn"}, {"c": "了", "p": "le"}, {"c": "！", "p": ""}, {"c": "」", "p": ""}], "en": "'Teacher Zhang, our Happy Jar is full!'", "svg": "<svg viewBox=\"0 0 400 175\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"175\" rx=\"14\" fill=\"#f3e8ff\"/><circle cx=\"78\" cy=\"88\" r=\"46\" fill=\"#ffffff\" stroke=\"#9333ea\" stroke-width=\"3\" opacity=\"0.95\"/><text x=\"78\" y=\"102\" text-anchor=\"middle\" font-size=\"44\">🙌</text><text x=\"262\" y=\"78\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"800\" fill=\"#581c87\">我們的開心瓶滿了！</text><text x=\"262\" y=\"108\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#9333ea\">Hooray! It's full!</text></svg>"}, {"zh": "「我們可以開派對啦！」", "tokens": [{"c": "「", "p": ""}, {"c": "我", "p": "wǒ"}, {"c": "們", "p": "men"}, {"c": "可", "p": "kě"}, {"c": "以", "p": "yǐ"}, {"c": "開", "p": "kāi"}, {"c": "派", "p": "pài"}, {"c": "對", "p": "duì"}, {"c": "啦", "p": "la"}, {"c": "！", "p": ""}, {"c": "」", "p": ""}], "en": "'We can throw a party!'", "svg": "<svg viewBox=\"0 0 400 175\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"175\" rx=\"14\" fill=\"#fce7f3\"/><circle cx=\"78\" cy=\"88\" r=\"46\" fill=\"#ffffff\" stroke=\"#db2777\" stroke-width=\"3\" opacity=\"0.95\"/><text x=\"78\" y=\"102\" text-anchor=\"middle\" font-size=\"44\">🎉</text><text x=\"262\" y=\"78\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"800\" fill=\"#831843\">我們可以開派對啦！</text><text x=\"262\" y=\"108\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#db2777\">Party time for everyone!</text></svg>"}];
+const VOCAB_DATA = [{"word": "開心", "pinyin": "kāi xīn", "emoji": "😄", "defZh": "快樂、高興。", "defEn": "happy", "example": "同學們，它叫「開心瓶」。"}, {"word": "瓶子", "pinyin": "píng zi", "emoji": "🫙", "defZh": "裝東西的圓筒狀容器。", "defEn": "bottle; jar", "example": "今天，張老師帶來了一個瓶子。"}, {"word": "老師", "pinyin": "lǎo shī", "emoji": "👩‍🏫", "defZh": "在學校教導學生的人。", "defEn": "teacher", "example": "張老師八點就到了！"}, {"word": "同學", "pinyin": "tóng xué", "emoji": "👧", "defZh": "在同一個班級學習的夥伴。", "defEn": "classmate", "example": "同學們，它叫「開心瓶」。"}, {"word": "叫", "pinyin": "jiào", "emoji": "🗣️", "defZh": "稱為、名字是；發出聲音。", "defEn": "to be called; to shout / meow", "example": "小貓在叫。"}, {"word": "好事", "pinyin": "hǎo shì", "emoji": "💖", "defZh": "幫助別人的善事。", "defEn": "good deed", "example": "我做了一件好事。"}, {"word": "事情", "pinyin": "shì qing", "emoji": "📋", "defZh": "需要做的各種事。", "defEn": "matter; things to do", "example": "事情好多！"}, {"word": "時候", "pinyin": "shí hou", "emoji": "⏰", "defZh": "時間、當……時。", "defEn": "time; when", "example": "有人做好事的時候。"}, {"word": "放", "pinyin": "fàng", "emoji": "📥", "defZh": "擺置、放入。", "defEn": "to put; place", "example": "我們就可以放一張「笑臉」。"}, {"word": "一張", "pinyin": "yī zhāng", "emoji": "🃏", "defZh": "紙片、笑臉貼紙的量詞。", "defEn": "one sheet / piece of", "example": "一（張）笑臉。"}, {"word": "笑臉", "pinyin": "xiào liǎn", "emoji": "😊", "defZh": "開心的微笑面孔。", "defEn": "smiley face", "example": "張老師放了一張笑臉到「開心瓶」。"}, {"word": "滿", "pinyin": "mǎn", "emoji": "🥤", "defZh": "全部裝滿、沒有空位。", "defEn": "full", "example": "瓶子滿了，我們就可以開派對！"}, {"word": "滿意", "pinyin": "mǎn yì", "emoji": "⭐", "defZh": "覺得很好、符合心意。", "defEn": "satisfied", "example": "我對這個結果很滿意。"}, {"word": "開派對", "pinyin": "kāi pài duì", "emoji": "🎉", "defZh": "舉辦熱鬧開心的慶祝聚會。", "defEn": "throw a party", "example": "瓶子滿了，我們就可以開派對！"}, {"word": "早上", "pinyin": "zǎo shang", "emoji": "🌅", "defZh": "一天開始、太陽升起的時候。", "defEn": "morning", "example": "早上，奇奇幫老師發中文書。"}, {"word": "下午", "pinyin": "xià wǔ", "emoji": "☀️", "defZh": "中午過後、傍晚之前。", "defEn": "afternoon", "example": "下午，Tom給大家發點心和水果。"}, {"word": "發", "pinyin": "fā", "emoji": "🤲", "defZh": "把東西分給大家。", "defEn": "to hand out; distribute", "example": "奇奇幫老師發中文書。"}, {"word": "中文書", "pinyin": "zhōng wén shū", "emoji": "📚", "defZh": "寫著中文的書本。", "defEn": "Chinese book", "example": "奇奇幫老師發中文書。"}, {"word": "點心", "pinyin": "diǎn xin", "emoji": "🍪", "defZh": "正餐之間吃的小食物。", "defEn": "snack; dessert", "example": "Tom給大家發點心和水果。"}, {"word": "水果", "pinyin": "shuǐ guǒ", "emoji": "🍎", "defZh": "香甜多汁的果實。", "defEn": "fruit", "example": "Tom給大家發點心和水果。"}, {"word": "放學", "pinyin": "fàng xué", "emoji": "🎒", "defZh": "下課離開學校回家。", "defEn": "school is over", "example": "放學了，沒有人和多多玩。"}, {"word": "難過", "pinyin": "nán guò", "emoji": "😢", "defZh": "心裏不開心、傷心。", "defEn": "sad; upset", "example": "他難過地哭了。"}, {"word": "哭", "pinyin": "kū", "emoji": "😭", "defZh": "傷心時流眼淚。", "defEn": "to cry", "example": "他難過地哭了。"}, {"word": "好", "pinyin": "hǎo", "emoji": "👍", "defZh": "棒、友善、令人滿意。", "defEn": "good; nice", "example": "我做了一件好事。"}, {"word": "高興", "pinyin": "gāo xìng", "emoji": "🥳", "defZh": "快樂、愉悅。", "defEn": "happy; glad", "example": "爸爸有時高興。"}, {"word": "就", "pinyin": "jiù", "emoji": "⚡", "defZh": "表示很快或結果立刻出現。", "defEn": "then; right away", "example": "老師八點就到了！"}, {"word": "打開", "pinyin": "dǎ kāi", "emoji": "🔓", "defZh": "把關著的東西弄開。", "defEn": "to open", "example": "請打開中文書。"}, {"word": "放下", "pinyin": "fàng xià", "emoji": "👇", "defZh": "把手裏的東西擺下來。", "defEn": "to put down", "example": "請把書放下。"}, {"word": "傷心", "pinyin": "shāng xīn", "emoji": "💔", "defZh": "非常難過。", "defEn": "sad; heartbroken", "example": "難過的時候，他很傷心。"}, {"word": "不開心", "pinyin": "bù kāi xīn", "emoji": "🙁", "defZh": "沒有笑容、不高興。", "defEn": "unhappy", "example": "妹妹有時不開心。"}, {"word": "爸爸", "pinyin": "bà ba", "emoji": "👨", "defZh": "父親。", "defEn": "dad; father", "example": "爸爸有時高興。"}, {"word": "媽媽", "pinyin": "mā ma", "emoji": "👩", "defZh": "母親。", "defEn": "mom; mother", "example": "媽媽有時很忙。"}, {"word": "哥哥", "pinyin": "gē ge", "emoji": "👦", "defZh": "比自己年長的男生手足。", "defEn": "older brother", "example": "哥哥幫我拿書包。"}, {"word": "弟弟", "pinyin": "dì di", "emoji": "🧒", "defZh": "比自己年幼的男生手足。", "defEn": "younger brother", "example": "弟弟有時不開心。"}, {"word": "姐姐", "pinyin": "jiě jie", "emoji": "👩", "defZh": "比自己年長的女生手足。", "defEn": "older sister", "example": "姐姐和我一起玩。"}, {"word": "妹妹", "pinyin": "mèi mei", "emoji": "👧", "defZh": "比自己年幼的女生手足。", "defEn": "younger sister", "example": "妹妹喜歡吃點心。"}, {"word": "講故事", "pinyin": "jiǎng gù shi", "emoji": "📖", "defZh": "說故事給別人聽。", "defEn": "to tell a story", "example": "老師正在講故事。"}, {"word": "一起", "pinyin": "yī qǐ", "emoji": "🤝", "defZh": "一同、共同。", "defEn": "together", "example": "我們一起玩兒吧！"}, {"word": "玩兒", "pinyin": "wán ér", "emoji": "⚽", "defZh": "遊戲、玩耍。", "defEn": "to play", "example": "我們一起玩兒吧！"}, {"word": "第二天", "pinyin": "dì èr tiān", "emoji": "📆", "defZh": "接下來的那一天、明天。", "defEn": "the next day", "example": "第二天，張老師放了一張笑臉。"}, {"word": "一個月", "pinyin": "yī gè yuè", "emoji": "🗓️", "defZh": "大約三十天的時間。", "defEn": "one month", "example": "一個月過去了……"}, {"word": "過去", "pinyin": "guò qù", "emoji": "⏳", "defZh": "時間流逝、離開。", "defEn": "to pass by (time)", "example": "一個月過去了，多了很多張笑臉。"}, {"word": "很多", "pinyin": "hěn duō", "emoji": "💯", "defZh": "數量非常多。", "defEn": "many; a lot of", "example": "開心瓶裏多了很多張「笑臉」。"}, {"word": "我們", "pinyin": "wǒ men", "emoji": "👨‍👩‍👧‍👦", "defZh": "我和大家。", "defEn": "we; us", "example": "我們可以開派對啦！"}, {"word": "可以", "pinyin": "kě yǐ", "emoji": "✅", "defZh": "能夠、被允許。", "defEn": "can; may", "example": "我們就可以開派對啦！"}];
+const REORDER_SENTENCES = [{"en": "Today Teacher Zhang brought a jar.", "target": "今天張老師帶來了一個瓶子。", "chunks": ["今天", "張老師", "帶來了", "一個瓶子。"]}, {"en": "Classmates, it is called the Happy Jar.", "target": "同學們，它叫開心瓶。", "chunks": ["同學們，", "它叫", "開心瓶。"]}, {"en": "When the jar is full, we can have a party!", "target": "瓶子滿了，我們就可以開派對！", "chunks": ["瓶子滿了，", "我們", "就可以", "開派對！"]}, {"en": "We can put in one smiley face.", "target": "我們就可以放一張笑臉。", "chunks": ["我們", "就可以", "放一張", "笑臉。"]}, {"en": "In the morning, Qiqi helped hand out Chinese books.", "target": "早上奇奇幫老師發中文書。", "chunks": ["早上", "奇奇", "幫老師", "發中文書。"]}, {"en": "Tom handed out snacks and fruit to everyone.", "target": "Tom給大家發點心和水果。", "chunks": ["Tom", "給大家", "發點心", "和水果。"]}, {"en": "School is over, and nobody played with Duoduo.", "target": "放學了，沒有人和多多玩。", "chunks": ["放學了，", "沒有人", "和多多玩。"]}, {"en": "He felt sad and cried.", "target": "他難過地哭了。", "chunks": ["他", "難過地", "哭了。"]}, {"en": "There are so many things to do!", "target": "事情好多！", "chunks": ["事情", "好多！"]}, {"en": "The teacher arrived at eight o'clock!", "target": "老師八點就到了！", "chunks": ["老師", "八點", "就到了！"]}, {"en": "The little cat is meowing.", "target": "小貓在叫。", "chunks": ["小貓", "在", "叫。"]}, {"en": "I did one good deed.", "target": "我做了一件好事。", "chunks": ["我", "做了", "一件", "好事。"]}, {"en": "Dad is sometimes happy.", "target": "爸爸有時高興。", "chunks": ["爸爸", "有時", "高興。"]}, {"en": "Sometimes he is very unhappy.", "target": "有時他很不開心。", "chunks": ["有時", "他很", "不開心。"]}];
+const QUIZ_QUESTIONS = [{"type": "課文理解", "q": "今天，張老師帶來了一個什麼？", "qEn": "What did Teacher Zhang bring today?", "options": ["氣球", "瓶子", "雨傘", "蛋糕"], "optionsPinyin": ["qì qiú", "píng zi", "yǔ sǎn", "dàn gāo"], "optionsEn": ["balloon", "jar / bottle", "umbrella", "cake"], "optionsEmoji": ["🎈", "🫙", "☂️", "🍰"], "ans": 1, "exp": "今天，張老師帶來了一個瓶子，叫「開心瓶」。"}, {"type": "課文理解", "q": "同學們做了什麼事，才可以放一張「笑臉」？", "qEn": "What must students do to put in a smiley face?", "options": ["吃糖果", "看電視", "睡午覺", "做好事"], "optionsPinyin": ["chī táng guǒ", "kàn diàn shì", "shuì wǔ jiào", "zuò hǎo shì"], "optionsEn": ["eat candy", "watch TV", "take a nap", "do a good deed"], "optionsEmoji": ["🍬", "📺", "😴", "💖"], "ans": 3, "exp": "有人做好事的時候，就可以放一張「笑臉」。"}, {"type": "課文理解", "q": "瓶子滿了以後，大家就可以做什麼？", "qEn": "What can everyone do when the jar is full?", "options": ["去爬山", "去買菜", "開派對", "寫作業"], "optionsPinyin": ["qù pá shān", "qù mǎi cài", "kāi pài duì", "xiě zuò yè"], "optionsEn": ["go hiking", "buy groceries", "throw a party", "do homework"], "optionsEmoji": ["⛰️", "🥬", "🎉", "📝"], "ans": 2, "exp": "瓶子滿了，我們就可以開派對！"}, {"type": "課文理解", "q": "早上，奇奇幫老師做什麼好事？", "qEn": "In the morning, what good deed did Qiqi do?", "options": ["澆小花", "掃地板", "擦黑板", "發中文書"], "optionsPinyin": ["jiāo xiǎo huā", "sǎo dì bǎn", "cā hēi bǎn", "fā zhōng wén shū"], "optionsEn": ["water flowers", "sweep the floor", "clean the board", "hand out Chinese books"], "optionsEmoji": ["🌸", "🧹", "🧽", "📚"], "ans": 3, "exp": "早上，奇奇幫老師發中文書。"}, {"type": "課文理解", "q": "下午，誰給大家發點心和水果？", "qEn": "In the afternoon, who handed out snacks and fruit?", "options": ["多多", "奇奇", "Tom", "張老師"], "optionsPinyin": ["duō duo", "qí qi", "Tom", "zhāng lǎo shī"], "optionsEn": ["Duoduo", "Qiqi", "Tom", "Teacher Zhang"], "optionsEmoji": ["😢", "🧒", "👦", "👩‍🏫"], "ans": 2, "exp": "下午，Tom給大家發點心和水果。"}, {"type": "課文理解", "q": "Tom 發了點心和什麼給大家？", "qEn": "Tom handed out snacks and what else?", "options": ["餅乾", "麵包", "牛奶", "水果"], "optionsPinyin": ["bǐng gān", "miàn bāo", "niú nǎi", "shuǐ guǒ"], "optionsEn": ["cookies", "bread", "milk", "fruit"], "optionsEmoji": ["🍪", "🍞", "🥛", "🍎"], "ans": 3, "exp": "Tom給大家發點心和水果。"}, {"type": "課文理解", "q": "放學了，誰沒有朋友一起玩？", "qEn": "After school, who had nobody to play with?", "options": ["多多", "Tom", "奇奇", "張老師"], "optionsPinyin": ["duō duo", "Tom", "qí qi", "zhāng lǎo shī"], "optionsEn": ["Duoduo", "Tom", "Qiqi", "Teacher Zhang"], "optionsEmoji": ["😢", "🍓", "📚", "👩‍🏫"], "ans": 0, "exp": "放學了，沒有人和多多玩。"}, {"type": "課文理解", "q": "多多沒有朋友陪他玩，他覺得怎麼樣？", "qEn": "How did Duoduo feel when nobody played with him?", "options": ["滿意", "難過", "開心", "高興"], "optionsPinyin": ["mǎn yì", "nán guò", "kāi xīn", "gāo xìng"], "optionsEn": ["satisfied", "sad", "cheerful", "happy"], "optionsEmoji": ["⭐", "😢", "😄", "🥳"], "ans": 1, "exp": "他難過地哭了。"}, {"type": "課文理解", "q": "這一天，張老師一共放了幾張笑臉到開心瓶？", "qEn": "How many smiley faces did Teacher Zhang put in today?", "options": ["一張", "三張", "四張", "兩張"], "optionsPinyin": ["yī zhāng", "sān zhāng", "sì zhāng", "liǎng zhāng"], "optionsEn": ["one", "three", "four", "two"], "optionsEmoji": ["1️⃣", "3️⃣", "4️⃣", "2️⃣"], "ans": 3, "exp": "早上奇奇一張，下午 Tom 一張，一共兩張笑臉。"}, {"type": "詞彙理解", "q": "如果看到多多難過地哭了，你會怎麼幫他？", "qEn": "If Duoduo is crying, what would be a good deed?", "options": ["笑話他", "不理他", "陪他玩", "搶他書"], "optionsPinyin": ["xiào huà tā", "bù lǐ tā", "péi tā wán", "qiǎng tā shū"], "optionsEn": ["laugh at him", "ignore him", "play with him", "grab his book"], "optionsEmoji": ["😝", "🙈", "🤝", "📕"], "ans": 2, "exp": "陪多多一起玩，就是一件很棒的好事！"}, {"type": "讀一讀圈一圈", "q": "一（＿＿）笑臉。", "qEn": "One ___ smiley face.", "options": ["個", "張", "國", "本"], "optionsPinyin": ["gè", "zhāng", "guó", "běn"], "optionsEn": ["general MW", "sheet (measure word)", "country", "book MW"], "optionsEmoji": ["⚪", "🃏", "🏳️", "📘"], "ans": 1, "exp": "貼紙、笑臉、紙片要用「張」：一張笑臉。"}, {"type": "讀一讀圈一圈", "q": "（＿＿）學了。", "qEn": "School is over.", "options": ["房", "放", "飯", "風"], "optionsPinyin": ["fáng", "fàng", "fàn", "fēng"], "optionsEn": ["room", "let out (放學)", "rice / meal", "wind"], "optionsEmoji": ["🏠", "🎒", "🍚", "💨"], "ans": 1, "exp": "離開學校回家是「放學」（fàng xué）。"}, {"type": "讀一讀圈一圈", "q": "（＿＿）情好多！", "qEn": "So many ___ to do!", "options": ["樹", "書", "事", "束"], "optionsPinyin": ["shù", "shū", "shì", "shù"], "optionsEn": ["tree", "book", "matter (事情)", "bundle"], "optionsEmoji": ["🌳", "📚", "📋", "💐"], "ans": 2, "exp": "正確寫法是「事情」（shì qing）。"}, {"type": "讀一讀圈一圈", "q": "老師八點（＿＿）到了！", "qEn": "The teacher arrived right at 8!", "options": ["就", "放", "叫", "事"], "optionsPinyin": ["jiù", "fàng", "jiào", "shì"], "optionsEn": ["already / right at", "put", "call", "matter"], "optionsEmoji": ["⚡", "📥", "🗣️", "📋"], "ans": 0, "exp": "「就」表示很快、早早地：老師八點就到了！"}, {"type": "比一比寫一寫", "q": "牛（＿＿）：要喝的白色飲料是？", "qEn": "Cow ___ (milk):", "options": ["奶", "媽", "姐", "好"], "optionsPinyin": ["nǎi", "mā", "jiě", "hǎo"], "optionsEn": ["milk (牛奶)", "mom", "older sister", "good"], "optionsEmoji": ["🥛", "👩", "👧", "👍"], "ans": 0, "exp": "「牛奶」是奶（nǎi），「女+子」才是好（hǎo）。"}, {"type": "比一比寫一寫", "q": "你（＿＿）：見面打招呼說？", "qEn": "Hello (你___)!", "options": ["奶", "叫", "好", "妹"], "optionsPinyin": ["nǎi", "jiào", "hǎo", "mèi"], "optionsEn": ["milk", "call", "good / hello", "little sister"], "optionsEmoji": ["🥛", "🗣️", "👋", "👧"], "ans": 2, "exp": "打招呼說「你好」（nǐ hǎo）。"}, {"type": "比一比寫一寫", "q": "（＿＿）子：樹上的綠色部分是？", "qEn": "___ (leaf):", "options": ["葉", "吃", "哭", "叫"], "optionsPinyin": ["yè", "chī", "kū", "jiào"], "optionsEn": ["leaf (葉子)", "eat", "cry", "call"], "optionsEmoji": ["🍃", "🍽️", "😭", "🗣️"], "ans": 0, "exp": "「葉子」的葉是口+世（簡體叶），大聲「叫」是口+丩。"}, {"type": "比一比寫一寫", "q": "大（＿＿）：大聲喊出來的動作是？", "qEn": "Shout loudly (大___):", "options": ["葉", "叫", "寫", "聽"], "optionsPinyin": ["yè", "jiào", "xiě", "tīng"], "optionsEn": ["leaf", "shout / call", "write", "listen"], "optionsEmoji": ["🍃", "📢", "✏️", "👂"], "ans": 1, "exp": "「大叫」的叫（jiào），不是葉子。"}, {"type": "看一看寫一寫", "q": "小貓在（＿＿）。", "qEn": "The kitten is ___.", "options": ["叫", "好", "滿", "放"], "optionsPinyin": ["jiào", "hǎo", "mǎn", "fàng"], "optionsEn": ["meowing / calling", "good", "full", "put"], "optionsEmoji": ["🐱", "👍", "🥤", "📥"], "ans": 0, "exp": "圖片裏小貓張開嘴巴喵喵叫：小貓在叫。"}, {"type": "看一看寫一寫", "q": "我做了一件（＿＿）事。", "qEn": "I did one ___ deed.", "options": ["叫", "哭", "高", "好"], "optionsPinyin": ["jiào", "kū", "gāo", "hǎo"], "optionsEn": ["call", "cry", "tall", "good"], "optionsEmoji": ["🗣️", "😭", "📏", "💖"], "ans": 3, "exp": "幫助別人就是「我做了一件好事」。"}, {"type": "連一連組詞", "q": "「滿」可以和哪個字組成詞語？", "qEn": "Which character pairs with 滿?", "options": ["情", "開", "意", "下"], "optionsPinyin": ["qíng", "kāi", "yì", "xià"], "optionsEn": ["feeling", "open", "滿意 (satisfied)", "down"], "optionsEmoji": ["💭", "🔓", "⭐", "👇"], "ans": 2, "exp": "滿 + 意 = 滿意（mǎn yì）。"}, {"type": "連一連組詞", "q": "「張」可以和哪個字組成詞語？", "qEn": "Which character pairs with 張?", "options": ["開", "下", "情", "意"], "optionsPinyin": ["kāi", "xià", "qíng", "yì"], "optionsEn": ["張開 (open wide)", "down", "feeling", "meaning"], "optionsEmoji": ["👐", "👇", "💭", "⭐"], "ans": 0, "exp": "張 + 開 = 張開（zhāng kāi）。"}, {"type": "連一連組詞", "q": "「事」可以和哪個字組成詞語？", "qEn": "Which character pairs with 事?", "options": ["情", "意", "下", "開"], "optionsPinyin": ["qíng", "yì", "xià", "kāi"], "optionsEn": ["事情 (matter)", "meaning", "down", "open"], "optionsEmoji": ["📋", "⭐", "👇", "🔓"], "ans": 0, "exp": "事 + 情 = 事情（shì qing）。"}, {"type": "連一連組詞", "q": "「放」可以和哪個字組成詞語？", "qEn": "Which character pairs with 放?", "options": ["下", "意", "臉", "情"], "optionsPinyin": ["xià", "yì", "liǎn", "qíng"], "optionsEn": ["放下 (put down)", "meaning", "face", "feeling"], "optionsEmoji": ["👇", "⭐", "😊", "📋"], "ans": 0, "exp": "放 + 下 = 放下（fàng xià）。"}, {"type": "看圖圈詞", "q": "水倒得滿滿的，要用哪個字？", "qEn": "The glass is completely ___:", "options": ["高", "滿", "叫", "兩"], "optionsPinyin": ["gāo", "mǎn", "jiào", "liǎng"], "optionsEn": ["tall", "full", "call", "two"], "optionsEmoji": ["📏", "🥤", "🗣️", "2️⃣"], "ans": 1, "exp": "水杯裝滿了，答案是「滿」（mǎn）。"}, {"type": "看圖圈詞", "q": "給五星評價、非常喜歡，是哪個詞？", "qEn": "Giving 5 stars means you are ___:", "options": ["放學", "心意", "事情", "滿意"], "optionsPinyin": ["fàng xué", "xīn yì", "shì qing", "mǎn yì"], "optionsEn": ["school over", "intention", "matter", "satisfied"], "optionsEmoji": ["🎒", "💌", "📋", "⭐"], "ans": 3, "exp": "點擊微笑星星就是「滿意」（mǎn yì）。"}, {"type": "家人的心情", "q": "哪一個詞語表示「流眼淚、很難過」？", "qEn": "Which word means 'sad / heartbroken'?", "options": ["開心", "滿意", "傷心", "高興"], "optionsPinyin": ["kāi xīn", "mǎn yì", "shāng xīn", "gāo xìng"], "optionsEn": ["joyful", "satisfied", "sad / heartbroken", "happy"], "optionsEmoji": ["😄", "⭐", "😭", "🥳"], "ans": 2, "exp": "「傷心」（shāng xīn）就是非常難過。"}, {"type": "家人的心情", "q": "選出「高興」的反義詞（意思相反）：", "qEn": "Choose the opposite of 高興 (happy):", "options": ["笑臉", "好事", "滿意", "不開心"], "optionsPinyin": ["xiào liǎn", "hǎo shì", "mǎn yì", "bù kāi xīn"], "optionsEn": ["smiley face", "good deed", "satisfied", "unhappy"], "optionsEmoji": ["😊", "💖", "⭐", "🙁"], "ans": 3, "exp": "「高興」的反義詞是「不開心」或「難過」。"}, {"type": "讀音辨析", "q": "「開心瓶」的「瓶」字，拼音是什麼？", "qEn": "What is the Pinyin for 瓶?", "options": ["míng", "píng", "pīng", "bǐng"], "optionsPinyin": ["míng", "píng", "pīng", "bǐng"], "optionsEn": ["bright", "jar / bottle", "ping", "cookie"], "optionsEmoji": ["☀️", "🫙", "🏓", "🍪"], "ans": 1, "exp": "「瓶子」的瓶讀作二聲 píng。"}, {"type": "讀音辨析", "q": "「開派對」的「派對」，拼音是什麼？", "qEn": "What is the Pinyin for 派對?", "options": ["pài dùi", "pài duì", "bài duì", "pāi duì"], "optionsPinyin": ["pài dùi", "pài duì", "bài duì", "pāi duì"], "optionsEn": ["typo", "party", "拜對", "clap"], "optionsEmoji": ["❌", "🎉", "🙏", "👏"], "ans": 1, "exp": "「派對」（party）讀作 pài duì。"}];
+
+const APP_ID = "Hazel_LA_20261223";
+const LEARNER_NAME = "Hazel";
+const LESSON_TITLE = "開心瓶（LingoAce L2U1）";
+const MISSED_KEY = APP_ID + "_missed";
+const VOICE_KEY = "Hazel_LA_preferred_voice";
+
+let storyIdx = 0;
+let showEn = false;
+let showFullText = false;
+let autoPlayActive = false;
+let autoPlayTimer = null;
+
+let fcIdx = 0;
+let vocabMode = "cards";
+let reIdx = 0;
+let rePlaced = [];
+let reBank = [];
+let reChecked = false;
+
+let quizOrder = QUIZ_QUESTIONS.map((_, i) => i);
+let currentRound = 0;
+let roundPos = 0;
+let quizAnswers = {};
+
+let vqQuestions = [];
+let vqRound = 0;
+let vqPos = 0;
+let vqAnswers = {};
+
+let missedItems = [];
+let currentAudioRate = 0.9;
+let voices = [];
+let selectedVoiceURI = "";
+
+function loadMissed() {
+  try {
+    const raw = localStorage.getItem(MISSED_KEY);
+    if (raw) missedItems = JSON.parse(raw) || [];
+  } catch (e) {}
+  updateMissedCount();
+}
+function saveMissed() {
+  try { localStorage.setItem(MISSED_KEY, JSON.stringify(missedItems)); } catch (e) {}
+  updateMissedCount();
+}
+function updateMissedCount() {
+  document.getElementById("missedCount").textContent = missedItems.length;
+}
+function addMissed(item) {
+  const key = item.kind + "|" + item.q;
+  if (!missedItems.some(m => (m.kind + "|" + m.q) === key)) {
+    missedItems.push(item);
+    saveMissed();
+  }
+}
+
+function showToast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(window._tTimer);
+  window._tTimer = setTimeout(() => el.classList.remove("show"), 2300);
+}
+
+function cleanSpeechText(text) {
+  if (!text) return "";
+  return String(text)
+    .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}]/gu, "")
+    .replace(/[＿_]+/g, "……")
+    .trim();
+}
+function cleanExplanationForSpeech(text) {
+  if (!text) return "";
+  return cleanSpeechText(text.replace(/（[^）]*[a-zA-Zāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ][^）]*）/g, "").replace(/\([^)]*[a-zA-Z][^)]*\)/g, ""));
+}
+
+function populateVoices() {
+  if (!("speechSynthesis" in window)) return;
+  const all = window.speechSynthesis.getVoices() || [];
+  const zh = all.filter(v => /zh|cmn|chinese|mandarin|cantonese/i.test(v.lang + " " + v.name));
+  zh.sort((a, b) => {
+    const score = v => {
+      const s = (v.name + " " + v.lang).toLowerCase();
+      if (s.includes("ting")) return 0;
+      if (s.includes("google") && (s.includes("tw") || s.includes("臺灣") || s.includes("台灣"))) return 1;
+      if (s.includes("meijia")) return 2;
+      if (s.includes("zh-tw")) return 3;
+      if (s.includes("zh-cn")) return 4;
+      return 5;
+    };
+    return score(a) - score(b);
+  });
+  voices = zh.slice(0, 8);
+  const sel = document.getElementById("voiceSelect");
+  try { selectedVoiceURI = localStorage.getItem(VOICE_KEY) || ""; } catch (e) {}
+  sel.innerHTML = "";
+  if (voices.length === 0) { sel.innerHTML = `<option value="">🗣️ 中文語音</option>`; return; }
+  voices.forEach(v => {
+    const o = document.createElement("option");
+    o.value = v.voiceURI; o.textContent = `🗣️ ${v.name.slice(0, 18)}`;
+    if (v.voiceURI === selectedVoiceURI) o.selected = true;
+    sel.appendChild(o);
+  });
+  if (!selectedVoiceURI && voices[0]) selectedVoiceURI = voices[0].voiceURI;
+}
+if ("speechSynthesis" in window) {
+  populateVoices();
+  window.speechSynthesis.onvoiceschanged = populateVoices;
+}
+function speakText(text, onEnd) {
+  if (!("speechSynthesis" in window)) { if (onEnd) onEnd(); return; }
+  const clean = cleanSpeechText(text);
+  if (!clean) { if (onEnd) onEnd(); return; }
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(clean);
+  u.lang = "zh-TW"; u.rate = currentAudioRate;
+  const chosen = voices.find(v => v.voiceURI === selectedVoiceURI) || voices[0];
+  if (chosen) u.voice = chosen;
+  if (onEnd) u.onend = onEnd;
+  window.speechSynthesis.speak(u);
+}
+
+function shuffleArr(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function switchTab(name) {
+  stopAutoPlay();
+  ["story", "vocab", "reorder", "quiz", "missed"].forEach(t => {
+    document.getElementById("view" + t[0].toUpperCase() + t.slice(1)).classList.toggle("hidden", t !== name);
+    document.getElementById("tab" + t[0].toUpperCase() + t.slice(1)).classList.toggle("active", t === name);
+  });
+  if (name === "story") renderStoryPage(false);
+  if (name === "vocab") renderVocab();
+  if (name === "reorder") renderReorder();
+  if (name === "quiz") renderQuiz();
+  if (name === "missed") renderMissed();
+}
+
+// Story Reader
+const sortedVocab = [...VOCAB_DATA].sort((a, b) => b.word.length - a.word.length);
+function buildRubyHtml(tokens) {
+  const chars = tokens.map(t => t.c).join("");
+  const hitMap = new Array(tokens.length).fill(null);
+  sortedVocab.forEach(v => {
+    let start = 0;
+    while ((start = chars.indexOf(v.word, start)) !== -1) {
+      if (hitMap.slice(start, start + v.word.length).every(x => x === null)) {
+        for (let k = 0; k < v.word.length; k++) hitMap[start + k] = { vocab: v, isStart: k === 0, isEnd: k === v.word.length - 1 };
+      }
+      start += v.word.length;
+    }
+  });
+  let html = "";
+  tokens.forEach((t, i) => {
+    const h = hitMap[i];
+    const unit = t.p ? `<ruby>${t.c}<rt>${t.p}</rt></ruby>` : `<span>${t.c}</span>`;
+    if (h && h.isStart) html += `<span class="kw-hit" data-word="${h.vocab.word}">`;
+    html += unit;
+    if (h && h.isEnd) html += `</span>`;
+  });
+  return html;
+}
+function renderStoryPage(autoSpeak) {
+  const p = STORY_PAGES[storyIdx];
+  document.getElementById("storyPageBadge").textContent = `第 ${storyIdx + 1} / ${STORY_PAGES.length} 頁`;
+  document.getElementById("storySvg").innerHTML = p.svg;
+  const rubyEl = document.getElementById("storyRuby");
+  rubyEl.innerHTML = buildRubyHtml(p.tokens);
+  rubyEl.querySelectorAll(".kw-hit").forEach(el => {
+    el.addEventListener("click", () => {
+      const w = VOCAB_DATA.find(v => v.word === el.dataset.word);
+      if (!w) return;
+      speakText(w.word);
+      document.getElementById("kwWord").textContent = `${w.emoji} ${w.word}`;
+      document.getElementById("kwPy").textContent = w.pinyin;
+      document.getElementById("kwZh").textContent = w.defZh;
+      document.getElementById("kwEn").textContent = w.defEn;
+      document.getElementById("kwPopup").classList.remove("hidden");
+    });
+  });
+  const enEl = document.getElementById("storyEn");
+  enEl.textContent = p.en; enEl.classList.toggle("hidden", !showEn);
+  document.getElementById("kwPopup").classList.add("hidden");
+  document.getElementById("btnStoryPrev").disabled = storyIdx === 0;
+  document.getElementById("btnStoryNext").disabled = storyIdx === STORY_PAGES.length - 1;
+  if (autoSpeak) speakText(p.zh);
+}
+function stopAutoPlay() {
+  autoPlayActive = false; clearTimeout(autoPlayTimer);
+  const b = document.getElementById("btnAutoPlay");
+  if (b) b.textContent = "▶ 連續朗讀 Auto-Play";
+}
+function runAutoPlay() {
+  if (!autoPlayActive) return;
+  const p = STORY_PAGES[storyIdx];
+  renderStoryPage(false);
+  speakText(p.zh, () => {
+    if (!autoPlayActive) return;
+    if (storyIdx < STORY_PAGES.length - 1) {
+      autoPlayTimer = setTimeout(() => { if (autoPlayActive) { storyIdx++; runAutoPlay(); } }, 550);
+    } else {
+      stopAutoPlay(); showToast("課文朗讀完畢！🎉");
+    }
+  });
+}
+function renderFullText() {
+  const root = document.getElementById("storyFullView");
+  root.innerHTML = "";
+  STORY_PAGES.forEach((p, i) => {
+    const div = document.createElement("div"); div.className = "full-item";
+    div.innerHTML = `<div><div style="font-weight:800;font-size:1.08rem;"><span style="color:#db2777;margin-right:6px;">${i + 1}.</span>${p.zh}</div>${showEn ? `<div style="font-size:0.86rem;color:#64748b;margin-top:2px;">${p.en}</div>` : ""}</div><button class="btn" type="button" style="padding:5px 10px;">🔊</button>`;
+    div.querySelector("button").addEventListener("click", () => speakText(p.zh));
+    root.appendChild(div);
+  });
+}
+
+// Vocab + Quick Quiz (3×20)
+function renderVocab() {
+  document.getElementById("vocabCardMode").classList.toggle("hidden", vocabMode !== "cards");
+  document.getElementById("vocabListMode").classList.toggle("hidden", vocabMode !== "list");
+  document.getElementById("vocabQuizMode").classList.toggle("hidden", vocabMode !== "quiz");
+  document.getElementById("vocabSearch").classList.toggle("hidden", vocabMode !== "list");
+  document.getElementById("btnVocabCards").classList.toggle("btn-primary", vocabMode === "cards");
+  document.getElementById("btnVocabList").classList.toggle("btn-primary", vocabMode === "list");
+  document.getElementById("btnVocabQuiz").classList.toggle("btn-primary", vocabMode === "quiz");
+  if (vocabMode === "quiz") { renderVocabQuiz(false); return; }
+  if (vocabMode === "cards") {
+    const v = VOCAB_DATA[fcIdx];
+    document.getElementById("fcCounter").textContent = `${fcIdx + 1} / ${VOCAB_DATA.length}`;
+    document.getElementById("fcEmoji").textContent = v.emoji;
+    document.getElementById("fcWord").textContent = v.word;
+    document.getElementById("fcPy").textContent = v.pinyin;
+    document.getElementById("fcDefZh").textContent = v.defZh;
+    document.getElementById("fcDefEn").textContent = v.defEn;
+    document.getElementById("fcExample").textContent = v.example;
+    document.getElementById("fcInner").classList.remove("flipped");
+    document.getElementById("btnFcPrev").disabled = fcIdx === 0;
+    document.getElementById("btnFcNext").disabled = fcIdx === VOCAB_DATA.length - 1;
+  } else {
+    const q = (document.getElementById("vocabSearch").value || "").toLowerCase().trim();
+    const list = document.getElementById("vocabListMode");
+    list.innerHTML = "";
+    VOCAB_DATA.filter(v => !q || (v.word + v.pinyin + v.defZh + v.defEn).toLowerCase().includes(q)).forEach(v => {
+      const d = document.createElement("div"); d.className = "vocab-tile";
+      d.innerHTML = `<div style="font-size:1.15rem;font-weight:900;">${v.emoji} ${v.word}</div><div style="font-size:0.84rem;color:#0284c7;font-weight:700;">${v.pinyin}</div><div style="font-size:0.84rem;margin-top:3px;">${v.defZh}</div><div style="font-size:0.8rem;color:#64748b;">${v.defEn}</div>`;
+      d.addEventListener("click", () => speakText(v.word));
+      list.appendChild(d);
+    });
+  }
+}
+
+const VQ_TYPE_LABELS = {
+  sound_to_word: "聽音選詞 Sound → Word",
+  pinyin_to_word: "看拼音選詞 Pinyin → Word",
+  meaning_to_word: "看意思選詞 Meaning → Word",
+  word_to_meaning: "看詞選意思 Word → Meaning",
+  word_to_pinyin: "看詞選拼音 Word → Pinyin"
+};
+function buildVqOptionObj(v, mode) {
+  if (mode === "word") return { text: v.word, py: v.pinyin, en: v.defEn, emoji: v.emoji };
+  if (mode === "pinyin") return { text: v.pinyin, py: v.word, en: v.defEn, emoji: v.emoji };
+  return { text: `${v.defEn}（${v.defZh}）`, py: v.pinyin, en: v.word, emoji: v.emoji };
+}
+function makeVqItem(v, qType) {
+  const others = shuffleArr(VOCAB_DATA.filter(x => x.word !== v.word)).slice(0, 3);
+  const optMode = (qType === "word_to_meaning") ? "meaning" : (qType === "word_to_pinyin") ? "pinyin" : "word";
+  const allEntries = shuffleArr([v, ...others]);
+  return {
+    word: v.word, pinyin: v.pinyin, defZh: v.defZh, defEn: v.defEn, qType, optMode,
+    options: allEntries.map(x => buildVqOptionObj(x, optMode)),
+    ans: allEntries.findIndex(x => x.word === v.word)
+  };
+}
+function generateVocabQuiz() {
+  const chosen = shuffleArr(VOCAB_DATA).slice(0, 30);
+  const wayATypes = ["sound_to_word", "pinyin_to_word", "meaning_to_word"];
+  const wayBTypes = ["word_to_meaning", "word_to_pinyin"];
+  const firstPool = [], secondPool = [];
+  chosen.forEach((v, i) => {
+    const tA = wayATypes[i % wayATypes.length];
+    const tB = wayBTypes[i % wayBTypes.length];
+    if (i % 2 === 0) { firstPool.push(makeVqItem(v, tA)); secondPool.push(makeVqItem(v, tB)); }
+    else { firstPool.push(makeVqItem(v, tB)); secondPool.push(makeVqItem(v, tA)); }
+  });
+  vqQuestions = [...shuffleArr(firstPool), ...shuffleArr(secondPool)];
+  vqRound = 0; vqPos = 0; vqAnswers = {};
+}
+function updateVqMeta() {
+  const answered = Object.keys(vqAnswers).length;
+  const correct = Object.entries(vqAnswers).filter(([k, v]) => vqQuestions[k] && vqQuestions[k].ans === v).length;
+  document.getElementById("vqProgress").textContent = `進度: ${answered} / ${vqQuestions.length} 題`;
+  document.getElementById("vqScore").textContent = `答對: ${correct} 題`;
+  document.querySelectorAll(".vq-rpill").forEach((b, i) => b.classList.toggle("active", i === vqRound));
+}
+function speakVqCurrent() {
+  const q = vqQuestions[vqRound * 20 + vqPos];
+  if (q) speakText(q.word);
+}
+function renderVocabQuiz(autoSpeak) {
+  if (vqQuestions.length === 0) generateVocabQuiz();
+  updateVqMeta();
+  const gIdx = vqRound * 20 + vqPos;
+  const q = vqQuestions[gIdx];
+  const letters = ["A", "B", "C", "D"];
+  const picked = vqAnswers[gIdx];
+  const isAnswered = picked !== undefined;
+
+  document.getElementById("vqTypeBadge").textContent = `${VQ_TYPE_LABELS[q.qType]} · 第 ${vqRound + 1} 輪 (${vqPos + 1}/20)`;
+  const promptEl = document.getElementById("vqPrompt");
+  const subEl = document.getElementById("vqPromptSub");
+  if (q.qType === "sound_to_word") {
+    promptEl.textContent = "🔊 仔細聽讀音，選出正確詞語"; promptEl.style.fontSize = "1.25rem";
+    subEl.textContent = `${q.word} · ${q.pinyin} · ${q.defEn}`;
+  } else if (q.qType === "pinyin_to_word") {
+    promptEl.textContent = q.pinyin; promptEl.style.fontSize = "1.9rem";
+    subEl.textContent = `${q.word} · ${q.defEn}`;
+  } else if (q.qType === "meaning_to_word") {
+    promptEl.textContent = q.defEn; promptEl.style.fontSize = "1.45rem";
+    subEl.textContent = `${q.defZh}（${q.word} · ${q.pinyin}）`;
+  } else {
+    promptEl.textContent = q.word; promptEl.style.fontSize = "2.2rem";
+    subEl.textContent = `${q.pinyin} · ${q.defEn}`;
+  }
+  subEl.classList.toggle("hidden", !isAnswered);
+
+  const optsEl = document.getElementById("vqOpts"); optsEl.innerHTML = "";
+  const bigChars = q.optMode === "word" && q.options.every(o => o.text.length <= 4);
+  q.options.forEach((opt, i) => {
+    const btn = document.createElement("button"); btn.type = "button";
+    btn.className = "q-opt" + (bigChars ? " big-chars" : ""); btn.disabled = isAnswered;
+    if (isAnswered) {
+      if (i === q.ans) btn.classList.add("correct");
+      else if (i === picked) btn.classList.add("wrong");
+    }
+    // Hazel: reveal emoji + Pinyin + English after clicking!
+    btn.innerHTML = `
+      <span class="q-opt-main"><span>${isAnswered ? opt.emoji + " " : ""}${letters[i]}.</span><span>${opt.text}</span></span>
+      ${isAnswered ? `<span class="q-opt-py">${opt.py}</span><span class="q-opt-en">${opt.en}</span>` : ""}
+    `;
+    btn.addEventListener("click", () => {
+      vqAnswers[gIdx] = i;
+      if (i !== q.ans) {
+        addMissed({
+          kind: `詞彙快測 · ${VQ_TYPE_LABELS[q.qType].split(" ")[0]}`,
+          q: q.qType === "sound_to_word" ? `聽音選詞：${q.word} (${q.pinyin})` :
+             q.qType === "pinyin_to_word" ? `看拼音選詞：${q.pinyin}` :
+             q.qType === "meaning_to_word" ? `看意思選詞：${q.defEn}` :
+             q.qType === "word_to_meaning" ? `看詞選意思：${q.word}` : `看詞選拼音：${q.word}`,
+          yours: q.options[i].text, correct: q.options[q.ans].text,
+          exp: `${q.word}（${q.pinyin}）：${q.defZh} / ${q.defEn}`
+        });
+      }
+      renderVocabQuiz(false);
+      speakText(q.word);
+    });
+    optsEl.appendChild(btn);
+  });
+  const expEl = document.getElementById("vqExp");
+  if (isAnswered) {
+    const ok = picked === q.ans;
+    expEl.className = "exp-box " + (ok ? "ok" : "miss");
+    expEl.textContent = (ok ? "✓ 答對啦！" : `✗ 再接再厲！正確答案：${letters[q.ans]}. ${q.options[q.ans].text}。`) + ` ${q.word}（${q.pinyin}）：${q.defZh}`;
+    expEl.classList.remove("hidden");
+  } else expEl.classList.add("hidden");
+
+  document.getElementById("btnVqPrev").disabled = (vqRound === 0 && vqPos === 0);
+  const nextBtn = document.getElementById("btnVqNext");
+  nextBtn.classList.toggle("hidden", !isAnswered);
+  nextBtn.textContent = (vqPos === 19 && vqRound === 2) ? "查看總結與錯題 →" : (vqPos === 19 ? `前往第 ${vqRound + 2} 輪 →` : "下一題 Next →");
+  if (autoSpeak && !isAnswered && q.qType !== "meaning_to_word") speakText(q.word);
+}
+
+// Reorder
+function initReorderItem(idx) {
+  reIdx = idx; rePlaced = [];
+  reBank = shuffleArr(REORDER_SENTENCES[idx].chunks.map((c, i) => ({ id: i, text: c })));
+  reChecked = false; renderReorder();
+}
+function renderReorder() {
+  const item = REORDER_SENTENCES[reIdx];
+  document.getElementById("reCounter").textContent = `第 ${reIdx + 1} / ${REORDER_SENTENCES.length} 題`;
+  document.getElementById("reEn").textContent = item.en;
+  const tray = document.getElementById("reTray"), bank = document.getElementById("reBank");
+  tray.innerHTML = ""; bank.innerHTML = "";
+  rePlaced.forEach((c, pos) => {
+    const b = document.createElement("button"); b.type = "button"; b.className = "chunk-btn"; b.textContent = c.text;
+    b.addEventListener("click", () => { if (reChecked) return; rePlaced.splice(pos, 1); reBank.push(c); renderReorder(); });
+    tray.appendChild(b);
+  });
+  reBank.forEach((c, pos) => {
+    const b = document.createElement("button"); b.type = "button"; b.className = "chunk-btn"; b.textContent = c.text;
+    b.addEventListener("click", () => { if (reChecked) return; speakText(c.text); reBank.splice(pos, 1); rePlaced.push(c); renderReorder(); });
+    bank.appendChild(b);
+  });
+  document.getElementById("btnRePrev").disabled = reIdx === 0;
+  document.getElementById("btnReNext").classList.toggle("hidden", !reChecked);
+  document.getElementById("btnReNext").disabled = reIdx >= REORDER_SENTENCES.length - 1;
+  if (!reChecked) document.getElementById("reFeedback").classList.add("hidden");
+}
+
+// Quiz (3 rounds × 10)
+function getQuizGlobalIdx() { return quizOrder[currentRound * 10 + roundPos]; }
+function updateQuizMeta() {
+  const answered = Object.keys(quizAnswers).length;
+  const correct = Object.entries(quizAnswers).filter(([k, v]) => QUIZ_QUESTIONS[k].ans === v).length;
+  document.getElementById("qProgress").textContent = `總進度: ${answered} / ${QUIZ_QUESTIONS.length} 題`;
+  document.getElementById("qScore").textContent = `答對: ${correct} 題`;
+  document.getElementById("btnQuizShuffle").classList.toggle("hidden", answered < QUIZ_QUESTIONS.length);
+  document.querySelectorAll(".r-pill:not(.vq-rpill)").forEach((b, i) => b.classList.toggle("active", i === currentRound));
+}
+function speakCurrentQuizQuestion() {
+  const q = QUIZ_QUESTIONS[getQuizGlobalIdx()];
+  const letters = ["A", "B", "C", "D"];
+  speakText(`${q.q} ` + q.options.map((o, i) => `${letters[i]}、${o}`).join("。"));
+}
+function renderQuiz(autoSpeak) {
+  updateQuizMeta();
+  const gIdx = getQuizGlobalIdx();
+  const q = QUIZ_QUESTIONS[gIdx];
+  const letters = ["A", "B", "C", "D"];
+  const picked = quizAnswers[gIdx];
+  const isAnswered = picked !== undefined;
+  const allShort = q.options.every(o => o.length <= 4);
+
+  document.getElementById("qTypeBadge").textContent = `${q.type} · 第 ${currentRound + 1} 輪 (${roundPos + 1}/10)`;
+  document.getElementById("qText").textContent = `${roundPos + 1}. ${q.q}`;
+  const enEl = document.getElementById("qEn");
+  enEl.textContent = q.qEn; enEl.classList.toggle("hidden", !isAnswered);
+
+  const optsEl = document.getElementById("qOpts"); optsEl.innerHTML = "";
+  q.options.forEach((opt, i) => {
+    const btn = document.createElement("button"); btn.type = "button";
+    btn.className = "q-opt" + (allShort ? " big-chars" : ""); btn.disabled = isAnswered;
+    if (isAnswered) {
+      if (i === q.ans) btn.classList.add("correct");
+      else if (i === picked) btn.classList.add("wrong");
+    }
+    // Hazel: reveal emoji + Pinyin + English on ALL options after clicking!
+    btn.innerHTML = `
+      <span class="q-opt-main"><span>${isAnswered ? q.optionsEmoji[i] + " " : ""}${letters[i]}.</span><span>${opt}</span></span>
+      ${isAnswered ? `<span class="q-opt-py">${q.optionsPinyin[i]}</span><span class="q-opt-en">${q.optionsEn[i]}</span>` : ""}
+    `;
+    btn.addEventListener("click", () => {
+      quizAnswers[gIdx] = i;
+      if (i !== q.ans) addMissed({ kind: "測驗 Quiz", q: q.q, yours: q.options[i], correct: q.options[q.ans], exp: q.exp });
+      renderQuiz(false);
+      speakText(cleanExplanationForSpeech(q.exp));
+    });
+    optsEl.appendChild(btn);
+  });
+  const expEl = document.getElementById("qExp");
+  if (isAnswered) {
+    const ok = picked === q.ans;
+    expEl.className = "exp-box " + (ok ? "ok" : "miss");
+    expEl.textContent = (ok ? "✓ 答對啦！" : `✗ 再接再厲！正確答案：${letters[q.ans]}. ${q.options[q.ans]}。`) + " " + q.exp;
+    expEl.classList.remove("hidden");
+  } else expEl.classList.add("hidden");
+
+  document.getElementById("btnQPrev").disabled = (currentRound === 0 && roundPos === 0);
+  const nextBtn = document.getElementById("btnQNext");
+  nextBtn.classList.toggle("hidden", !isAnswered);
+  nextBtn.textContent = (roundPos === 9 && currentRound === 2) ? "查看成績與錯題 →" : (roundPos === 9 ? `前往第 ${currentRound + 2} 輪 →` : "下一題 Next →");
+  if (autoSpeak && !isAnswered) speakCurrentQuizQuestion();
+}
+
+// Missed & Parent Summary
+function buildMissedReportText() {
+  const answered = Object.keys(quizAnswers).length;
+  const correct = Object.entries(quizAnswers).filter(([k, v]) => QUIZ_QUESTIONS[k].ans === v).length;
+  const vqAns = Object.keys(vqAnswers).length;
+  const vqOk = Object.entries(vqAnswers).filter(([k, v]) => vqQuestions[k] && vqQuestions[k].ans === v).length;
+  const lines = [
+    `【${LEARNER_NAME} 中文學習總結】`,
+    `課文：《${LESSON_TITLE}》`,
+    `課文測驗：${correct} / ${answered || QUIZ_QUESTIONS.length} 題（進度 ${answered}/${QUIZ_QUESTIONS.length}）`,
+    `詞彙快測：${vqOk} / ${vqAns || 60} 題（進度 ${vqAns}/60）`,
+    `待複習錯題：${missedItems.length} 題`,
+    ""
+  ];
+  if (missedItems.length === 0) lines.push("太棒了！目前沒有錯題！🎉");
+  else missedItems.forEach((m, i) => {
+    lines.push(`${i + 1}. [${m.kind}] ${m.q}`);
+    lines.push(`   ${LEARNER_NAME}答案：${m.yours} | 正確答案：${m.correct}`);
+  });
+  return lines.join("\n");
+}
+function fallbackCopyText(text) {
+  const ta = document.createElement("textarea");
+  ta.value = text; ta.style.position = "fixed"; ta.style.left = "-9999px";
+  document.body.appendChild(ta); ta.focus(); ta.select();
+  let ok = false; try { ok = document.execCommand("copy"); } catch (e) {}
+  document.body.removeChild(ta);
+  if (!ok) { try { window.prompt("請手動複製以下總結：", text); } catch (e) {} }
+  return ok;
+}
+function renderMissed() {
+  const answered = Object.keys(quizAnswers).length;
+  const correct = Object.entries(quizAnswers).filter(([k, v]) => QUIZ_QUESTIONS[k].ans === v).length;
+  const vqAns = Object.keys(vqAnswers).length;
+  const vqOk = Object.entries(vqAnswers).filter(([k, v]) => vqQuestions[k] && vqQuestions[k].ans === v).length;
+  document.getElementById("missedSummaryLine").textContent = `課文測驗：${correct}/${answered} · 詞彙快測：${vqOk}/${vqAns} · 待複習錯題：${missedItems.length} 題`;
+  const list = document.getElementById("missedList"); list.innerHTML = "";
+  if (missedItems.length === 0) {
+    list.innerHTML = `<div style="padding:20px;text-align:center;color:var(--muted);font-weight:700;background:#fffafc;border-radius:12px;">目前沒有錯題，繼續加油！🎉</div>`;
+    return;
+  }
+  missedItems.forEach((m, idx) => {
+    const div = document.createElement("div"); div.className = "missed-item";
+    div.innerHTML = `
+      <div style="font-size:0.78rem;font-weight:800;color:#db2777;margin-bottom:3px;">${m.kind}</div>
+      <div style="font-weight:800;font-size:1.02rem;margin-bottom:4px;">${m.q}</div>
+      <div style="font-size:0.9rem;color:#dc2626;font-weight:700;">你的答案：${m.yours}</div>
+      <div style="font-size:0.9rem;color:#16a34a;font-weight:800;">正確答案：${m.correct}</div>
+      ${m.exp ? `<div style="font-size:0.86rem;color:#475569;margin-top:4px;">${m.exp}</div>` : ""}
+      <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;">
+        <button class="btn btn-rep" type="button" style="padding:5px 11px;font-size:0.82rem;">🔊 朗讀</button>
+        <button class="btn btn-done" type="button" style="padding:5px 11px;font-size:0.82rem;">✓ 已掌握 Mark Mastered</button>
+      </div>
+    `;
+    div.querySelector(".btn-rep").addEventListener("click", () => speakText(m.correct + "。" + (m.exp ? cleanExplanationForSpeech(m.exp) : "")));
+    div.querySelector(".btn-done").addEventListener("click", () => { missedItems.splice(idx, 1); saveMissed(); renderMissed(); });
+    list.appendChild(div);
+  });
+}
+
+// Bindings
+document.getElementById("voiceSelect").addEventListener("change", e => {
+  selectedVoiceURI = e.target.value; try { localStorage.setItem(VOICE_KEY, selectedVoiceURI); } catch (err) {}
+});
+document.getElementById("rateSelect").addEventListener("change", e => { currentAudioRate = parseFloat(e.target.value) || 0.9; });
+
+document.getElementById("tabStory").addEventListener("click", () => switchTab("story"));
+document.getElementById("tabVocab").addEventListener("click", () => switchTab("vocab"));
+document.getElementById("tabReorder").addEventListener("click", () => switchTab("reorder"));
+document.getElementById("tabQuiz").addEventListener("click", () => { switchTab("quiz"); renderQuiz(true); });
+document.getElementById("tabMissed").addEventListener("click", () => switchTab("missed"));
+
+document.getElementById("btnStoryPrev").addEventListener("click", () => { stopAutoPlay(); if (storyIdx > 0) { storyIdx--; renderStoryPage(true); } });
+document.getElementById("btnStoryNext").addEventListener("click", () => { stopAutoPlay(); if (storyIdx < STORY_PAGES.length - 1) { storyIdx++; renderStoryPage(true); } });
+document.getElementById("btnStoryListen").addEventListener("click", () => speakText(STORY_PAGES[storyIdx].zh));
+document.getElementById("btnKwClose").addEventListener("click", () => document.getElementById("kwPopup").classList.add("hidden"));
+document.getElementById("btnToggleEn").addEventListener("click", () => {
+  showEn = !showEn;
+  document.getElementById("btnToggleEn").textContent = showEn ? "隱藏英文 Hide English" : "顯示英文 Show English";
+  if (showFullText) renderFullText(); else renderStoryPage(false);
+});
+document.getElementById("btnToggleFullText").addEventListener("click", () => {
+  stopAutoPlay(); showFullText = !showFullText;
+  document.getElementById("storySingleView").classList.toggle("hidden", showFullText);
+  document.getElementById("storyFullView").classList.toggle("hidden", !showFullText);
+  document.getElementById("btnToggleFullText").textContent = showFullText ? "📖 返回分頁 Pages" : "📜 全文總覽 Full Text";
+  if (showFullText) renderFullText(); else renderStoryPage(false);
+});
+document.getElementById("btnAutoPlay").addEventListener("click", () => {
+  if (autoPlayActive) { stopAutoPlay(); if ("speechSynthesis" in window) window.speechSynthesis.cancel(); }
+  else {
+    showFullText = false;
+    document.getElementById("storySingleView").classList.remove("hidden");
+    document.getElementById("storyFullView").classList.add("hidden");
+    autoPlayActive = true; document.getElementById("btnAutoPlay").textContent = "⏹ 停止朗讀 Stop";
+    runAutoPlay();
+  }
+});
+
+document.getElementById("btnVocabCards").addEventListener("click", () => { vocabMode = "cards"; renderVocab(); });
+document.getElementById("btnVocabList").addEventListener("click", () => { vocabMode = "list"; renderVocab(); });
+document.getElementById("btnVocabQuiz").addEventListener("click", () => {
+  vocabMode = "quiz"; if (vqQuestions.length === 0) generateVocabQuiz(); renderVocab(); renderVocabQuiz(true);
+});
+document.getElementById("vocabSearch").addEventListener("input", renderVocab);
+document.getElementById("fcWrap").addEventListener("click", e => { if (!e.target.closest("button")) document.getElementById("fcInner").classList.toggle("flipped"); });
+document.getElementById("btnFcPrev").addEventListener("click", () => { if (fcIdx > 0) { fcIdx--; renderVocab(); speakText(VOCAB_DATA[fcIdx].word); } });
+document.getElementById("btnFcNext").addEventListener("click", () => { if (fcIdx < VOCAB_DATA.length - 1) { fcIdx++; renderVocab(); speakText(VOCAB_DATA[fcIdx].word); } });
+document.getElementById("btnFcSpeakWord").addEventListener("click", () => speakText(VOCAB_DATA[fcIdx].word));
+document.getElementById("btnFcListen").addEventListener("click", () => { const v = VOCAB_DATA[fcIdx]; speakText(`${v.word}。${v.defZh}。例句：${v.example}`); });
+
+document.querySelectorAll(".vq-rpill").forEach(b => {
+  b.addEventListener("click", () => { vqRound = parseInt(b.dataset.vround, 10); vqPos = 0; renderVocabQuiz(true); });
+});
+document.getElementById("btnVqShuffle").addEventListener("click", () => { generateVocabQuiz(); showToast("詞彙快測已洗牌！（30詞 × 雙向 = 60題）🔀"); renderVocabQuiz(true); });
+document.getElementById("btnVqListen").addEventListener("click", speakVqCurrent);
+document.getElementById("btnVqPrev").addEventListener("click", () => { if (vqPos > 0) vqPos--; else if (vqRound > 0) { vqRound--; vqPos = 19; } renderVocabQuiz(false); });
+document.getElementById("btnVqNext").addEventListener("click", () => { if (vqPos < 19) { vqPos++; renderVocabQuiz(true); } else if (vqRound < 2) { vqRound++; vqPos = 0; renderVocabQuiz(true); } else switchTab("missed"); });
+
+document.getElementById("btnReHint").addEventListener("click", () => speakText(REORDER_SENTENCES[reIdx].target));
+document.getElementById("btnReReset").addEventListener("click", () => initReorderItem(reIdx));
+document.getElementById("btnRePrev").addEventListener("click", () => { if (reIdx > 0) initReorderItem(reIdx - 1); });
+document.getElementById("btnReNext").addEventListener("click", () => { if (reIdx < REORDER_SENTENCES.length - 1) initReorderItem(reIdx + 1); });
+document.getElementById("btnReCheck").addEventListener("click", () => {
+  const item = REORDER_SENTENCES[reIdx];
+  const yours = rePlaced.map(c => c.text).join("");
+  const norm = s => s.replace(/[，。！？、「」『』（）\s]/g, "");
+  const ok = norm(yours) === norm(item.target);
+  reChecked = true;
+  const fb = document.getElementById("reFeedback");
+  fb.className = "exp-box " + (ok ? "ok" : "miss");
+  fb.textContent = ok ? `✓ 太棒了！正確句子：${item.target}` : `✗ 再試試看！正確句子：${item.target}`;
+  fb.classList.remove("hidden");
+  if (!ok) addMissed({ kind: "重組句子 Reorder", q: item.en, yours: yours || "（未作答）", correct: item.target, exp: "" });
+  speakText(item.target); renderReorder();
+});
+
+document.querySelectorAll(".r-pill:not(.vq-rpill)").forEach(b => {
+  b.addEventListener("click", () => { currentRound = parseInt(b.dataset.round, 10); roundPos = 0; renderQuiz(true); });
+});
+document.getElementById("btnQListen").addEventListener("click", speakCurrentQuizQuestion);
+document.getElementById("btnQPrev").addEventListener("click", () => { if (roundPos > 0) roundPos--; else if (currentRound > 0) { currentRound--; roundPos = 9; } renderQuiz(false); });
+document.getElementById("btnQNext").addEventListener("click", () => { if (roundPos < 9) { roundPos++; renderQuiz(true); } else if (currentRound < 2) { currentRound++; roundPos = 0; renderQuiz(true); } else switchTab("missed"); });
+document.getElementById("btnQuizShuffle").addEventListener("click", () => {
+  quizOrder = shuffleArr(QUIZ_QUESTIONS.map((_, i) => i)); quizAnswers = {}; currentRound = 0; roundPos = 0;
+  showToast("已洗牌重測！🔀"); renderQuiz(true);
+});
+
+document.getElementById("btnCopyParent").addEventListener("click", () => {
+  const report = buildMissedReportText();
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(report).then(
+      () => showToast("已複製總結文字！📋"),
+      () => { if (fallbackCopyText(report)) showToast("已複製總結文字！📋"); }
+    );
+  } else if (fallbackCopyText(report)) showToast("已複製總結文字！📋");
+});
+document.getElementById("btnShareParent").addEventListener("click", () => {
+  const report = buildMissedReportText();
+  if (navigator.share) navigator.share({ title: `${LEARNER_NAME} 中文學習總結 — ${LESSON_TITLE}`, text: report }).catch(() => {});
+  else {
+    if (fallbackCopyText(report)) showToast("已複製總結，正在開啟簡訊…");
+    try { window.location.href = "sms:&body=" + encodeURIComponent(report); } catch (e) {}
+  }
+});
+
+loadMissed();
+initReorderItem(0);
+renderStoryPage(true);
+</script>
+</body>
+</html>
