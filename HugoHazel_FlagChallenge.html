@@ -1,0 +1,1453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>World Flag Challenge — Hugo &amp; Hazel (50 Flags)</title>
+<style>
+  :root {
+    --bg: #f1f5f9;
+    --surface: #ffffff;
+    --surface-2: #f8fafc;
+    --border: #e2e8f0;
+    --text: #0f172a;
+    --muted: #64748b;
+    --primary: #4f46e5;
+    --primary-dark: #4338ca;
+    --hugo: #2563eb;
+    --hugo-bg: #eff6ff;
+    --hugo-border: #93c5fd;
+    --hazel: #db2777;
+    --hazel-bg: #fdf2f8;
+    --hazel-border: #f9a8d4;
+    --mod: #0f172a;
+    --green: #16a34a;
+    --green-bg: #dcfce7;
+    --red: #dc2626;
+    --red-bg: #fee2e2;
+    --amber: #d97706;
+    --amber-bg: #fef3c7;
+    --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 4px 10px -4px rgba(15, 23, 42, 0.04);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.48;
+    -webkit-font-smoothing: antialiased;
+  }
+  .container {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 14px 12px 52px;
+  }
+  header {
+    background: linear-gradient(135deg, #0f172a 0%, #312e81 58%, #1d4ed8 100%);
+    color: #fff;
+    border-radius: 20px;
+    padding: 18px 20px 14px;
+    box-shadow: var(--shadow);
+    margin-bottom: 14px;
+  }
+  .header-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  .brand h1 {
+    margin: 0;
+    font-size: clamp(1.22rem, 3vw, 1.65rem);
+    letter-spacing: -0.02em;
+  }
+  .brand p {
+    margin: 3px 0 0;
+    font-size: 0.86rem;
+    color: #cbd5e1;
+  }
+  .nav-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255,255,255,0.16);
+  }
+  .tab-btn {
+    appearance: none;
+    border: 1px solid rgba(255,255,255,0.28);
+    background: rgba(255,255,255,0.1);
+    color: #fff;
+    padding: 7px 14px;
+    border-radius: 999px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .tab-btn:hover { background: rgba(255,255,255,0.22); }
+  .tab-btn.active {
+    background: #fff;
+    color: #0f172a;
+    border-color: #fff;
+  }
+
+  .btn {
+    appearance: none;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    padding: 10px 16px;
+    border-radius: 12px;
+    font-size: 0.92rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  .btn:hover:not(:disabled) { background: #f1f5f9; transform: translateY(-1px); }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .btn-header {
+    background: rgba(255,255,255,0.15);
+    border-color: rgba(255,255,255,0.28);
+    color: #fff;
+    padding: 8px 13px;
+    font-size: 0.85rem;
+  }
+  .btn-header:hover:not(:disabled) { background: rgba(255,255,255,0.26); }
+  .btn-primary {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+  }
+  .btn-primary:hover:not(:disabled) { background: var(--primary-dark); }
+  .btn-hugo {
+    background: var(--hugo);
+    border-color: var(--hugo);
+    color: #fff;
+  }
+  .btn-hugo:hover:not(:disabled) { background: #1d4ed8; }
+  .btn-hazel {
+    background: var(--hazel);
+    border-color: var(--hazel);
+    color: #fff;
+  }
+  .btn-hazel:hover:not(:disabled) { background: #be185d; }
+  .btn-mod {
+    background: var(--mod);
+    border-color: var(--mod);
+    color: #fff;
+  }
+  .btn-mod:hover:not(:disabled) { background: #1e293b; }
+  .btn-success {
+    background: var(--green);
+    border-color: var(--green);
+    color: #fff;
+  }
+  .btn-success:hover:not(:disabled) { background: #15803d; }
+  .btn-xl {
+    padding: 15px 24px;
+    font-size: 1.08rem;
+    border-radius: 14px;
+    width: 100%;
+    max-width: 380px;
+    box-shadow: 0 6px 16px rgba(15,23,42,0.14);
+  }
+
+  .card {
+    background: var(--surface);
+    border-radius: 20px;
+    padding: 18px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+  }
+
+  .status-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 800;
+  }
+  .pill-region { background: #eef2ff; color: #4338ca; }
+  .pill-hugo { background: var(--hugo-bg); color: var(--hugo); border: 1px solid var(--hugo-border); }
+  .pill-hazel { background: var(--hazel-bg); color: var(--hazel); border: 1px solid var(--hazel-border); }
+
+  .progress-wrap {
+    height: 8px;
+    background: #e2e8f0;
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 14px;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--hugo), var(--primary), var(--hazel));
+    transition: width 0.25s ease;
+  }
+
+  /* Stepper */
+  .turn-stepper {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    margin-bottom: 14px;
+  }
+  .step-pill {
+    text-align: center;
+    font-size: 0.74rem;
+    font-weight: 800;
+    padding: 6px 4px;
+    border-radius: 10px;
+    background: #f1f5f9;
+    color: #94a3b8;
+    border: 1.5px solid transparent;
+  }
+  .step-pill.done {
+    background: #dcfce7;
+    color: #166534;
+  }
+  .step-pill.active-hugo {
+    background: var(--hugo-bg);
+    color: var(--hugo);
+    border-color: var(--hugo);
+  }
+  .step-pill.active-hazel {
+    background: var(--hazel-bg);
+    color: var(--hazel);
+    border-color: var(--hazel);
+  }
+  .step-pill.active-mod {
+    background: #e2e8f0;
+    color: #0f172a;
+    border-color: #0f172a;
+  }
+  .step-pill.active-rev {
+    background: #fef3c7;
+    color: #92400e;
+    border-color: #f59e0b;
+  }
+
+  /* Flag display */
+  .flag-stage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: linear-gradient(180deg, #f8fafc 0%, #eef2ff 100%);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 16px 14px;
+    margin-bottom: 16px;
+  }
+  .flag-frame {
+    width: 100%;
+    max-width: 390px;
+    aspect-ratio: 3 / 2;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 12px 26px rgba(15, 23, 42, 0.16), 0 0 0 1px rgba(15, 23, 42, 0.12);
+    background: #fff;
+  }
+  .flag-frame svg { width: 100%; height: 100%; display: block; }
+
+  /* Turn Banner & Options */
+  .turn-box {
+    border-radius: 16px;
+    padding: 16px;
+    border: 2px solid var(--border);
+    margin-bottom: 12px;
+  }
+  .turn-box.hugo {
+    background: linear-gradient(180deg, #eff6ff 0%, #ffffff 100%);
+    border-color: var(--hugo-border);
+  }
+  .turn-box.hazel {
+    background: linear-gradient(180deg, #fdf2f8 0%, #ffffff 100%);
+    border-color: var(--hazel-border);
+  }
+  .turn-box.moderator {
+    background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+    border-color: #cbd5e1;
+  }
+  .turn-title {
+    margin: 0 0 12px;
+    font-size: 1.15rem;
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .turn-box.hugo .turn-title { color: var(--hugo); }
+  .turn-box.hazel .turn-title { color: var(--hazel); }
+
+  .opts-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  @media (max-width: 560px) {
+    .opts-grid { grid-template-columns: 1fr; }
+  }
+  .opt-btn {
+    width: 100%;
+    text-align: left;
+    padding: 14px 14px;
+    border-radius: 14px;
+    border: 2px solid var(--border);
+    background: #fff;
+    color: var(--text);
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.14s ease;
+  }
+  .opt-btn:hover { border-color: #64748b; transform: translateY(-1px); }
+  .turn-box.hugo .opt-btn:hover { border-color: var(--hugo); background: #eff6ff; }
+  .turn-box.hazel .opt-btn:hover { border-color: var(--hazel); background: #fdf2f8; }
+  .opt-letter {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    background: #f1f5f9;
+    color: #334155;
+    font-size: 0.9rem;
+    font-weight: 900;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .turn-box.hugo .opt-btn:hover .opt-letter { background: var(--hugo); color: #fff; }
+  .turn-box.hazel .opt-btn:hover .opt-letter { background: var(--hazel); color: #fff; }
+
+  /* Pass screen */
+  .handoff-card {
+    text-align: center;
+    padding: 28px 18px;
+    border-radius: 16px;
+    border: 2px dashed var(--border);
+    background: #f8fafc;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+  }
+  .handoff-card .big-emoji { font-size: 2.6rem; line-height: 1; }
+  .handoff-card h3 { margin: 0; font-size: 1.35rem; }
+  .handoff-card p { margin: 0; color: var(--muted); font-size: 0.94rem; max-width: 420px; }
+
+  /* Moderator locked summary */
+  .mod-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  @media (max-width: 520px) {
+    .mod-grid { grid-template-columns: 1fr; }
+  }
+  .mod-player {
+    border-radius: 14px;
+    padding: 12px 14px;
+    border: 2px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .mod-player.hugo { background: var(--hugo-bg); border-color: var(--hugo-border); }
+  .mod-player.hazel { background: var(--hazel-bg); border-color: var(--hazel-border); }
+  .mod-player .label { font-size: 0.84rem; font-weight: 800; }
+  .mod-player.hugo .label { color: var(--hugo); }
+  .mod-player.hazel .label { color: var(--hazel); }
+  .mod-player .choice { font-size: 1.05rem; font-weight: 800; color: var(--text); }
+
+  /* Reveal card */
+  .reveal-panel {
+    border-radius: 16px;
+    padding: 16px;
+    background: linear-gradient(180deg, #f0fdf4 0%, #ffffff 100%);
+    border: 2px solid #86efac;
+    margin-bottom: 14px;
+  }
+  .reveal-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 6px;
+    margin-bottom: 10px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #bbf7d0;
+  }
+  .reveal-header h2 { margin: 0; font-size: 1.35rem; color: #14532d; }
+  .reveal-header .cap-tag {
+    background: #dcfce7;
+    color: #166534;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 800;
+  }
+  .reveal-results {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  @media (max-width: 520px) {
+    .reveal-results { grid-template-columns: 1fr; }
+  }
+  .res-badge {
+    padding: 10px 12px;
+    border-radius: 12px;
+    font-size: 0.92rem;
+    font-weight: 700;
+    border: 1.5px solid var(--border);
+  }
+  .res-badge.ok { background: var(--green-bg); border-color: #86efac; color: #14532d; }
+  .res-badge.miss { background: var(--red-bg); border-color: #fca5a5; color: #7f1d1d; }
+
+  .info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  @media (max-width: 560px) {
+    .info-grid { grid-template-columns: 1fr; }
+  }
+  .info-tile {
+    background: #fff;
+    border: 1px solid #d1fae5;
+    border-radius: 12px;
+    padding: 10px 12px;
+  }
+  .info-tile .k {
+    font-size: 0.75rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #059669;
+    margin-bottom: 3px;
+  }
+  .info-tile .v {
+    font-size: 0.89rem;
+    color: #1e293b;
+  }
+  .info-tile.tip {
+    background: #fffbeb;
+    border-color: #fde68a;
+  }
+  .info-tile.tip .k { color: #b45309; }
+
+  /* Reveal Location Map */
+  .map-card {
+    margin-top: 12px;
+    border-radius: 14px;
+    border: 1.5px solid #bfdbfe;
+    background: #eff6ff;
+    overflow: hidden;
+  }
+  .map-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    background: #dbeafe;
+    border-bottom: 1px solid #bfdbfe;
+  }
+  .map-toolbar .title {
+    font-size: 0.84rem;
+    font-weight: 800;
+    color: #1e3a8a;
+  }
+  .map-toggle-group {
+    display: inline-flex;
+    gap: 6px;
+  }
+  .map-mode-btn {
+    appearance: none;
+    border: 1px solid #93c5fd;
+    background: #fff;
+    color: #1e3a8a;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .map-mode-btn.active {
+    background: #1d4ed8;
+    border-color: #1d4ed8;
+    color: #fff;
+  }
+  .map-viewport {
+    position: relative;
+    width: 100%;
+    height: 250px;
+    background: #dbeafe;
+  }
+  .map-viewport svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+  .map-caption {
+    padding: 6px 12px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #1e40af;
+    background: #eff6ff;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  @keyframes pulsePin {
+    0% { r: 6; opacity: 0.9; }
+    70% { r: 19; opacity: 0; }
+    100% { r: 19; opacity: 0; }
+  }
+  .pin-pulse {
+    animation: pulsePin 1.6s ease-out infinite;
+  }
+
+  /* Scoreboard */
+  .winner-banner {
+    text-align: center;
+    padding: 18px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #fef3c7 0%, #fffbeb 100%);
+    border: 1.5px solid #fcd34d;
+    margin-bottom: 16px;
+  }
+  .winner-banner h2 { margin: 0 0 4px; font-size: 1.4rem; color: #92400e; }
+  .winner-banner p { margin: 0; font-size: 0.94rem; color: #b45309; font-weight: 600; }
+  .score-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  @media (max-width: 520px) {
+    .score-cards { grid-template-columns: 1fr; }
+  }
+  .score-card {
+    border-radius: 16px;
+    padding: 16px;
+    text-align: center;
+    border: 2px solid var(--border);
+  }
+  .score-card.hugo { border-color: var(--hugo-border); background: var(--hugo-bg); }
+  .score-card.hazel { border-color: var(--hazel-border); background: var(--hazel-bg); }
+  .score-card .big-score { font-size: 2.3rem; font-weight: 900; line-height: 1.1; margin: 4px 0; }
+  .score-card.hugo .big-score { color: var(--hugo); }
+  .score-card.hazel .big-score { color: var(--hazel); }
+
+  .region-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 16px;
+    font-size: 0.92rem;
+  }
+  .region-table th, .region-table td {
+    padding: 9px 10px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+  }
+  .region-table th {
+    background: #f8fafc;
+    color: var(--muted);
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .review-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .filter-pill {
+    appearance: none;
+    border: 1px solid var(--border);
+    background: #fff;
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 0.84rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .filter-pill.active {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+  }
+  .review-list { display: flex; flex-direction: column; gap: 10px; }
+  .review-item {
+    display: grid;
+    grid-template-columns: 96px 1fr;
+    gap: 12px;
+    align-items: start;
+    padding: 12px;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    background: #f8fafc;
+  }
+  @media (max-width: 520px) {
+    .review-item { grid-template-columns: 1fr; }
+  }
+  .mini-flag {
+    width: 96px;
+    aspect-ratio: 3/2;
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 2px 6px rgba(15,23,42,0.14);
+    border: 1px solid rgba(15,23,42,0.12);
+    background: #fff;
+  }
+  .mini-flag svg { width: 100%; height: 100%; display: block; }
+
+  /* Atlas */
+  .atlas-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 12px;
+    margin-top: 8px;
+  }
+  .atlas-card {
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 10px;
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .atlas-flag {
+    width: 100%;
+    aspect-ratio: 3/2;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid rgba(15,23,42,0.12);
+    background: #fff;
+  }
+  .atlas-flag svg { width: 100%; height: 100%; display: block; }
+  .atlas-card h4 { margin: 2px 0 0; font-size: 0.98rem; }
+  .atlas-card .cap { font-size: 0.78rem; color: var(--primary-dark); font-weight: 700; }
+  .atlas-card .fact { font-size: 0.78rem; color: #334155; }
+  .atlas-card .tip-sm { font-size: 0.75rem; color: #92400e; background: #fffbeb; padding: 4px 6px; border-radius: 6px; }
+  .region-heading {
+    margin: 18px 0 8px;
+    font-size: 1.05rem;
+    color: var(--primary-dark);
+    padding-bottom: 4px;
+    border-bottom: 2px solid #e0e7ff;
+  }
+
+  .toast {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%) translateY(80px);
+    background: #0f172a;
+    color: #fff;
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.22);
+    opacity: 0;
+    transition: all 0.22s ease;
+    pointer-events: none;
+    z-index: 999;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+  .hidden { display: none !important; }
+  .controls-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-top: 10px;
+  }
+</style>
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="header-top">
+      <div class="brand">
+        <h1>🌍 World Flag Challenge — Hugo &amp; Hazel</h1>
+        <p>20 Shuffled Flags per Quiz · Pool of 50 Countries (Asia 20 · World 10 · Europe 20)</p>
+      </div>
+      <div>
+        <button class="btn btn-header" id="btnNewQuiz" type="button">🔀 New 20-Flag Quiz</button>
+      </div>
+    </div>
+    <nav class="nav-tabs" aria-label="Views">
+      <button class="tab-btn active" id="tabQuiz" type="button">🎮 Play Quiz (20)</button>
+      <button class="tab-btn" id="tabScore" type="button">🏆 Scoreboard</button>
+      <button class="tab-btn" id="tabAtlas" type="button">📚 Flag Atlas (50)</button>
+    </nav>
+  </header>
+
+  <!-- QUIZ VIEW -->
+  <section id="viewQuiz" class="card">
+    <div class="status-bar">
+      <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
+        <span class="pill" style="background:#f1f5f9;color:#0f172a;" id="lblCounter">Flag 1 / 20</span>
+        <span class="pill pill-region" id="lblRegion">Asia &amp; Pacific</span>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
+        <span class="pill pill-hugo" id="lblHugoLive">👦 Hugo: 0</span>
+        <span class="pill pill-hazel" id="lblHazelLive">👧 Hazel: 0</span>
+      </div>
+    </div>
+
+    <div class="progress-wrap"><div class="progress-fill" id="progressFill" style="width:5%"></div></div>
+
+    <div class="turn-stepper">
+      <div class="step-pill" id="stepHugo">1. Hugo</div>
+      <div class="step-pill" id="stepHazel">2. Hazel</div>
+      <div class="step-pill" id="stepMod">3. Moderator</div>
+      <div class="step-pill" id="stepReveal">4. Reveal</div>
+    </div>
+
+    <div class="flag-stage">
+      <div class="flag-frame" id="flagFrame"></div>
+    </div>
+
+    <div id="stageArea"></div>
+
+    <div class="controls-row">
+      <button class="btn" id="btnPrev" type="button">← Back</button>
+      <button class="btn" id="btnFinishEarly" type="button">🏁 Finish &amp; See Scores</button>
+    </div>
+  </section>
+
+  <!-- SCOREBOARD VIEW -->
+  <section id="viewScore" class="card hidden">
+    <div class="winner-banner">
+      <h2 id="winnerTitle">Scoreboard</h2>
+      <p id="winnerSub">Play the 20-flag quiz to see final scores!</p>
+    </div>
+
+    <div class="score-cards">
+      <div class="score-card hugo">
+        <div style="font-weight:800;color:var(--hugo);font-size:1.05rem;">👦 Hugo</div>
+        <div class="big-score" id="scoreHugo">0 / 20</div>
+        <div style="font-weight:700;color:#334155;" id="pctHugo">0%</div>
+        <div style="margin-top:4px;font-size:0.85rem;color:var(--muted);" id="starsHugo"></div>
+      </div>
+      <div class="score-card hazel">
+        <div style="font-weight:800;color:var(--hazel);font-size:1.05rem;">👧 Hazel</div>
+        <div class="big-score" id="scoreHazel">0 / 20</div>
+        <div style="font-weight:700;color:#334155;" id="pctHazel">0%</div>
+        <div style="margin-top:4px;font-size:0.85rem;color:var(--muted);" id="starsHazel"></div>
+      </div>
+    </div>
+
+    <table class="region-table">
+      <thead>
+        <tr>
+          <th>Region</th>
+          <th>Asked</th>
+          <th>👦 Hugo</th>
+          <th>👧 Hazel</th>
+        </tr>
+      </thead>
+      <tbody id="regionBody"></tbody>
+    </table>
+
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px;">
+      <button class="btn btn-primary" id="btnCopySummary" type="button">📋 Copy Results as Text</button>
+      <button class="btn btn-success" id="btnPlayAnother" type="button">🔀 Play New 20-Flag Quiz</button>
+    </div>
+
+    <h3 style="margin:0 0 10px;font-size:1.05rem;">Flag-by-Flag Review</h3>
+    <div class="review-filters">
+      <button class="filter-pill active" data-filter="missed" type="button">Missed by Either</button>
+      <button class="filter-pill" data-filter="hugo" type="button">Hugo Missed</button>
+      <button class="filter-pill" data-filter="hazel" type="button">Hazel Missed</button>
+      <button class="filter-pill" data-filter="all" type="button">All 20</button>
+    </div>
+    <div class="review-list" id="reviewList"></div>
+  </section>
+
+  <!-- ATLAS VIEW -->
+  <section id="viewAtlas" class="card hidden">
+    <h2 style="margin:0;font-size:1.25rem;">📚 Flag Atlas — All 50 Countries &amp; Territories</h2>
+    <p style="margin:4px 0 0;color:var(--muted);font-size:0.9rem;">Explore Asia &amp; Pacific (20), Major World Powers (10), and Europe (20) with capitals, meanings, and memory tips!</p>
+    <div id="atlasContent"></div>
+  </section>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const FLAG_POOL = [{"code": "CN", "name": "China", "region": "Asia & Pacific", "capital": "Beijing", "geo": "East Asia · Largest population neighbor", "fact": "The big gold star represents the Communist Party, and the four smaller stars point toward it to symbolize unity.", "bonus": "Beijing's Forbidden City has nearly 9,000 rooms, and China is home to the Great Wall and giant pandas.", "tip": "Count 5 gold stars tucked in the top-left corner on red.", "distractors": ["Vietnam", "Singapore", "North Korea"], "svg": "<rect width=\"900\" height=\"600\" fill=\"#DE2910\"/><polygon points=\"150.00,82.00 165.28,128.97 214.67,128.99 174.73,158.03 189.97,205.01 150.00,176.00 110.03,205.01 125.27,158.03 85.33,128.99 134.72,128.97\" fill=\"#FFDE00\"/><polygon points=\"303.99,55.75 303.06,72.97 318.94,79.67 302.28,84.11 300.81,101.29 291.44,86.81 274.65,90.72 285.52,77.34 276.61,62.57 292.70,68.78\" fill=\"#FFDE00\"/><polygon points=\"361.06,114.16 354.29,130.02 366.93,141.76 349.75,140.23 342.49,155.87 338.64,139.06 321.52,136.99 336.32,128.14 333.00,111.22 345.99,122.55\" fill=\"#FFDE00\"/><polygon points=\"345.00,182.00 350.58,198.31 367.83,198.58 354.04,208.94 359.11,225.42 345.00,215.50 330.89,225.42 335.96,208.94 322.17,198.58 339.42,198.31\" fill=\"#FFDE00\"/><polygon points=\"286.01,237.75 297.30,250.78 313.39,244.57 304.48,259.34 315.35,272.72 298.56,268.81 289.19,283.29 287.72,266.11 271.06,261.67 286.94,254.97\" fill=\"#FFDE00\"/>", "isoNum": "156", "lat": 39.9, "lon": 116.41, "zoom": 2.7}, {"code": "JP", "name": "Japan", "region": "Asia & Pacific", "capital": "Tokyo", "geo": "East Asia · Island nation", "fact": "Known as the Hinomaru ('circle of the sun'), the bright red circle represents the rising sun.", "bonus": "Tokyo is the world's largest metropolitan area, famous for bullet trains (Shinkansen) and Mount Fuji.", "tip": "White background + centered red circle (Bangladesh has a green background!).", "distractors": ["South Korea", "Bangladesh", "Palau"], "svg": "<rect width=\"900\" height=\"600\" fill=\"#FFFFFF\"/><circle cx=\"450\" cy=\"300\" r=\"180\" fill=\"#BC002D\"/>", "isoNum": "392", "lat": 35.68, "lon": 139.65, "zoom": 4.2}, {"code": "KR", "name": "South Korea", "region": "Asia & Pacific", "capital": "Seoul", "geo": "East Asia · Korean Peninsula", "fact": "The red and blue Taegeuk circle stands for balance in the universe, surrounded by four black trigrams (heaven, water, fire, earth).", "bonus": "South Korea invented the Hangul alphabet in 1443—it's praised as one of the easiest alphabets to learn.", "tip": "White flag with a red-and-blue swirl and 4 black corner bars.", "distractors": ["Japan", "Mongolia", "Thailand"], "svg": "<rect width=\"900\" height=\"600\" fill=\"#FFFFFF\"/><g transform=\"translate(450,300) rotate(-33.7)\"><circle r=\"138\" fill=\"#CD2E3A\"/><path d=\"M-138,0 A138,138 0 0,0 138,0 A69,69 0 0,1 0,0 A69,69 0 0,0 -138,0 Z\" fill=\"#0047A0\"/><circle cx=\"-69\" cy=\"0\" r=\"69\" fill=\"#CD2E3A\"/></g><g transform=\"translate(230,155) rotate(-56)\"><rect x=\"-60\" y=\"-34\" width=\"120\" height=\"16\" fill=\"#000\"/><rect x=\"-60\" y=\"-8\" width=\"120\" height=\"16\" fill=\"#000\"/><rect x=\"-60\" y=\"18\" width=\"120\" height=\"16\" fill=\"#000\"/></g><g transform=\"translate(670,155) rotate(56)\"><rect x=\"-60\" y=\"-34\" width=\"51.6\" height=\"16\" fill=\"#000\"/><rect x=\"8.4\" y=\"-34\" width=\"51.6\" height=\"16\" fill=\"#000\"/><rect x=\"-60\" y=\"-8\" width=\"120\" height=\"16\" fill=\"#000\"/><rect x=\"-60\" y=\"18\" width=\"51.6\" height=\"16\" fill=\"#000\"/><rect x=\"8.4\" y=\"18\" width=\"51.6\" height=\"16\" fill=\"#000\"/></g><g transform=\"translate(230,445) rotate(56)\"><rect x=\"-60\" y=\"-34\" width=\"120\" height=\"16\" fill=\"#000\"/><rect x=\"-60\" y=\"-8\" width=\"51.6\" height=\"16\" fill=\"#000\"/><rect x=\"8.4\" y=\"-8\" width=\"51.6\" height=\"16\" fill=\"#000\"/><rect x=\"-60\" y=\"18\" width=\"120\" height=\"16\" fill=\"#000\"/></g><g transform=\"translate(670,445) rotate(-56)\"><rect x=\"-60\" y=\"-34\" width=\"51.6\" height=\"16\" fill=\"#000\"/><rect x=\"8.4\" y=\"-34\" width=\"51.6\" height=\"16\" fill=\"#000\"/><rect x=\"-60\" y=\"-8\" width=\"51.6\" height=\"16\" fill=\"#000\"/><rect x=\"8.4\" y=\"-8\" width=\"51.6\" height=\"16\" fill=\"#000\"/><rect x=\"-60\" y=\"18\" width=\"51.6\" height=\"16\" fill=\"#000\"/><rect x=\"8.4\" y=\"18\" width=\"51.6\" height=\"16\" fill=\"#000\"/></g>", "isoNum": "410", "lat": 37.57, "lon": 126.98, "zoom": 5.5}, {"code": "HK", "name": "Hong Kong", "region": "Asia & Pacific", "capital": "Hong Kong", "geo": "East Asia · South China coast", "fact": "The white five-petal flower is the bauhinia (Hong Kong orchid tree), with a small red star inside each petal.", "bonus": "Hong Kong has more skyscrapers than any other city on Earth and famous double-decker trams running since 1904.", "tip": "Red flag + white 5-petal bauhinia flower right in the center.", "distractors": ["Macau", "China", "Singapore"], "svg": "<rect width=\"900\" height=\"600\" fill=\"#DE2910\"/><g transform=\"translate(450,300) rotate(0)\"><path d=\"M0,0 C-18,-45 -58,-92 -12,-142 C24,-146 58,-112 42,-58 C34,-30 16,-14 0,0 Z\" fill=\"#FFFFFF\"/><path d=\"M0,-28 C-2,-60 12,-92 8,-118\" fill=\"none\" stroke=\"#DE2910\" stroke-width=\"4\" stroke-linecap=\"round\"/><polygon points=\"11.00,-99.00 13.94,-90.05 23.36,-90.02 15.76,-84.45 18.64,-75.48 11.00,-81.00 3.36,-75.48 6.24,-84.45 -1.36,-90.02 8.06,-90.05\" fill=\"#DE2910\"/></g><g transform=\"translate(450,300) rotate(72)\"><path d=\"M0,0 C-18,-45 -58,-92 -12,-142 C24,-146 58,-112 42,-58 C34,-30 16,-14 0,0 Z\" fill=\"#FFFFFF\"/><path d=\"M0,-28 C-2,-60 12,-92 8,-118\" fill=\"none\" stroke=\"#DE2910\" stroke-width=\"4\" stroke-linecap=\"round\"/><polygon points=\"11.00,-99.00 13.94,-90.05 23.36,-90.02 15.76,-84.45 18.64,-75.48 11.00,-81.00 3.36,-75.48 6.24,-84.45 -1.36,-90.02 8.06,-90.05\" fill=\"#DE2910\"/></g><g transform=\"translate(450,300) rotate(144)\"><path d=\"M0,0 C-18,-45 -58,-92 -12,-142 C24,-146 58,-112 42,-58 C34,-30 16,-14 0,0 Z\" fill=\"#FFFFFF\"/><path d=\"M0,-28 C-2,-60 12,-92 8,-118\" fill=\"none\" stroke=\"#DE2910\" stroke-width=\"4\" stroke-linecap=\"round\"/><polygon points=\"11.00,-99.00 13.94,-90.05 23.36,-90.02 15.76,-84.45 18.64,-75.48 11.00,-81.00 3.36,-75.48 6.24,-84.45 -1.36,-90.02 8.06,-90.05\" fill=\"#DE2910\"/></g><g transform=\"translate(450,300) rotate(216)\"><path d=\"M0,0 C-18,-45 -58,-92 -12,-142 C24,-146 58,-112 42,-58 C34,-30 16,-14 0,0 Z\" fill=\"#FFFFFF\"/><path d=\"M0,-28 C-2,-60 12,-92 8,-118\" fill=\"none\" stroke=\"#DE2910\" stroke-width=\"4\" stroke-linecap=\"round\"/><polygon points=\"11.00,-99.00 13.94,-90.05 23.36,-90.02 15.76,-84.45 18.64,-75.48 11.00,-81.00 3.36,-75.48 6.24,-84.45 -1.36,-90.02 8.06,-90.05\" fill=\"#DE2910\"/></g><g transform=\"translate(450,300) rotate(288)\"><path d=\"M0,0 C-18,-45 -58,-92 -12,-142 C24,-146 58,-112 42,-58 C34,-30 16,-14 0,0 Z\" fill=\"#FFFFFF\"/><path d=\"M0,-28 C-2,-60 12,-92 8,-118\" fill=\"none\" stroke=\"#DE2910\" stroke-width=\"4\" stroke-linecap=\"round\"/><polygon points=\"11.00,-99.00 13.94,-90.05 23.36,-90.02 15.76,-84.45 18.64,-75.48 11.00,-81.00 3.36,-75.48 6.24,-84.45 -1.36,-90.02 8.06,-90.05\" fill=\"#DE2910\"/></g>", "isoNum": "344", "lat": 22.32, "lon": 114.17, "zoom": 6.2}, {"code": "MO", "name": "Macau", "region": "Asia & Pacific", "capital": "Macau", "geo": "East Asia · Across the Pearl River Delta from HK", "fact": "Shows a white three-petal lotus blossom above a stylized bridge and ocean waves, topped by an arc of five golden stars.", "bonus": "Macau is famous for its Portuguese egg tarts (pastéis de nata) and historic Ruins of St. Paul's!", "tip": "Green-teal flag with a lotus flower and bridge (vs. Hong Kong's red bauhinia).", "distractors": ["Hong Kong", "Singapore", "Pakistan"], "svg": "<rect width=\"900\" height=\"600\" fill=\"#00785E\"/><polygon points=\"450.00,123.00 455.29,137.72 470.92,138.20 458.56,147.78 462.93,162.80 450.00,154.00 437.07,162.80 441.44,147.78 429.08,138.20 444.71,137.72\" fill=\"#FFDE00\"/><polygon points=\"385.00,155.00 387.94,163.95 397.36,163.98 389.76,169.55 392.64,178.52 385.00,173.00 377.36,178.52 380.24,169.55 372.64,163.98 382.06,163.95\" fill=\"#FFDE00\"/><polygon points=\"345.00,199.00 347.94,207.95 357.36,207.98 349.76,213.55 352.64,222.52 345.00,217.00 337.36,222.52 340.24,213.55 332.64,207.98 342.06,207.95\" fill=\"#FFDE00\"/><polygon points=\"515.00,155.00 517.94,163.95 527.36,163.98 519.76,169.55 522.64,178.52 515.00,173.00 507.36,178.52 510.24,169.55 502.64,163.98 512.06,163.95\" fill=\"#FFDE00\"/><polygon points=\"555.00,199.00 557.94,207.95 567.36,207.98 559.76,213.55 562.64,222.52 555.00,217.00 547.36,222.52 550.24,213.55 542.64,207.98 552.06,207.95\" fill=\"#FFDE00\"/><path d=\"M450,355 C415,310 415,245 450,210 C485,245 485,310 450,355 Z\" fill=\"#FFFFFF\"/><path d=\"M438,358 C372,338 335,288 348,252 C398,262 435,302 448,352 Z\" fill=\"#FFFFFF\"/><path d=\"M462,358 C528,338 565,288 552,252 C502,262 465,302 452,352 Z\" fill=\"#FFFFFF\"/><path d=\"M318,382 Q450,348 582,382\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"10\" stroke-linecap=\"round\"/><path d=\"M348,408 Q450,382 552,408\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"8\" stroke-linecap=\"round\"/><path d=\"M388,434 Q450,416 512,434\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"7\" stroke-linecap=\"round\"/>", "isoNum": "446", "lat": 22.2, "lon": 113.54, "zoom": 6.2}, {"code": "TH", "name": "Thailand", "region": "Asia & Pacific", "capital": "Bangkok", "geo": "Southeast Asia · Mainland", "fact": "Its five horizontal stripes represent the nation (red), religion (white), and the monarchy (thick navy blue stripe).", "bonus": "Thailand's name means 'Land of the Free'—it's the only Southeast Asian country never colonized by Europe.", "tip": "Think of a sandwich: red-white-BIG NAVY-white-red.", "distractors": ["Netherlands", "France", "Laos"], "svg": "<rect width=\"900\" height=\"600\" fill=\"#A51931\"/><rect y=\"100\" width=\"900\" height=\"400\" fill=\"#F4F5F8\"/><rect y=\"200\" width=\"900\" height=\"200\" fill=\"#2D2A4A\"/>", "isoNum": "764", "lat": 13.76, "lon": 100.5, "zoom": 4.2}, {"code": "VN", "name": "Vietnam", "region": "Asia & Pacific", "capital": "Hanoi", "geo": "Southeast Asia · S-shaped coast", "fact": "The five points of the giant golden star represent farmers, workers, intellectuals, youth, and soldiers.", "bonus": "Vietnam is famous for phở noodle soup, Ha Long Bay's limestone islands, and the world's largest cave (Sơn Đoòng).", "tip": "One huge yellow star right in the middle of red (China has 5 small/big stars in the corner).", "distractors": ["China", "Turkey", "Myanmar"], "svg": "<rect width=\"900\" height=\"600\" fill=\"#DA251D\"/><polygon points=\"450.00,125.00 489.38,245.80 616.43,245.92 513.72,320.70 552.86,441.58 450.00,367.00 347.14,441.58 386.28,320.70 283.57,245.92 410.62,245.80\" fill=\"#FFFF00\"/>", "isoNum": "704", "lat": 21.03, "lon": 105.85, "zoom": 4.2}, {"code": "SG", "name": "Singapore", "region": "Asia & Pacific", "capital": "Singapore", "geo": "Southeast Asia · Island city-state", "fact": "The crescent moon symbolizes a young nation on the rise, and the five stars stand for democracy, peace, progress, justice, and equality.", "bonus": "Singapore is one of the world's few city-states and is famous for Changi Airport's giant indoor waterfall!", "tip": "Red over white with a crescent moon and 5 tiny white stars in the corner.", "distractors": ["Indonesia", "Malaysia", "Poland"], "svg": "<rect width=\"900\" height=\"300\" fill=\"#EF3340\"/><rect y=\"300\" width=\"900\" height=\"300\" fill=\"#FFFFFF\"/><circle cx=\"195\" cy=\"150\" r=\"102\" fill=\"#FFFFFF\"/><circle cx=\"228\" cy=\"150\" r=\"96\" fill=\"#EF3340\"/><polygon points=\"232.00,78.00 236.70,91.53 251.02,91.82 239.61,100.47 243.76,114.18 232.00,106.00 220.24,114.18 224.39,100.47 212.98,91.82 227.30,91.53\" fill=\"#fff\"/><polygon points=\"281.45,113.93 286.16,127.46 300.48,127.75 289.06,136.40 293.21,150.11 281.45,141.93 269.70,150.11 273.85,136.40 262.43,127.75 276.75,127.46\" fill=\"#fff\"/><polygon points=\"262.56,172.07 267.27,185.60 281.59,185.89 270.17,194.54 274.32,208.25 262.56,200.07 250.81,208.25 254.96,194.54 243.54,185.89 257.86,185.60\" fill=\"#fff\"/><polygon points=\"201.44,172.07 206.14,185.60 220.46,185.89 209.04,194.54 213.19,208.25 201.44,200.07 189.68,208.25 193.83,194.54 182.41,185.89 196.73,185.60\" fill=\"#fff\"/><polygon points=\"182.55,113.93 187.25,127.46 201.57,127.75 190.15,136.40 194.30,150.11 182.55,141.93 170.79,150.11 174.94,136.40 163.52,127.75 177.84,127.46\" fill=\"#fff\"/>", "isoNum": "702", "lat": 1.35, "lon": 103.82, "zoom": 5.8}, {"code": "MY", "name": "Malaysia", "region": "Asia & Pacific", "capital": "Kuala Lumpur", "geo": "Southeast Asia · Malay Peninsula & Borneo", "fact": "Called the Jalur Gemilang ('Stripes of Glory'), its 14 stripes and 14-point star represent Malaysia's states and federal territories.", "bonus": "Kuala Lumpur's Petronas Twin Towers were once the tallest buildings in the world and are connected by a skybridge.", "tip": "Looks like the US flag from far away, but has a yellow crescent and star in the blue box!", "distractors": ["United States", "Singapore", "Thailand"], "svg": "<rect y=\"0.00\" width=\"900\" height=\"43.36\" fill=\"#CC0001\"/><rect y=\"42.86\" width=\"900\" height=\"43.36\" fill=\"#FFFFFF\"/><rect y=\"85.71\" width=\"900\" height=\"43.36\" fill=\"#CC0001\"/><rect y=\"128.57\" width=\"900\" height=\"43.36\" fill=\"#FFFFFF\"/><rect y=\"171.43\" width=\"900\" height=\"43.36\" fill=\"#CC0001\"/><rect y=\"214.29\" width=\"900\" height=\"43.36\" fill=\"#FFFFFF\"/><rect y=\"257.14\" width=\"900\" height=\"43.36\" fill=\"#CC0001\"/><rect y=\"300.00\" width=\"900\" height=\"43.36\" fill=\"#FFFFFF\"/><rect y=\"342.86\" width=\"900\" height=\"43.36\" fill=\"#CC0001\"/><rect y=\"385.71\" width=\"900\" height=\"43.36\" fill=\"#FFFFFF\"/><rect y=\"428.57\" width=\"900\" height=\"43.36\" fill=\"#CC0001\"/><rect y=\"471.43\" width=\"900\" height=\"43.36\" fill=\"#FFFFFF\"/><rect y=\"514.29\" width=\"900\" height=\"43.36\" fill=\"#CC0001\"/><rect y=\"557.14\" width=\"900\" height=\"43.36\" fill=\"#FFFFFF\"/><rect width=\"450\" height=\"343\" fill=\"#010066\"/><circle cx=\"178\" cy=\"171\" r=\"102\" fill=\"#FFCC00\"/><circle cx=\"206\" cy=\"171\" r=\"88\" fill=\"#010066\"/><polygon points=\"288.00,105.00 294.90,140.78 316.64,111.54 307.33,146.76 339.60,129.85 315.93,157.55 352.35,156.31 319.00,171.00 352.35,185.69 315.93,184.45 339.60,212.15 307.33,195.24 316.64,230.46 294.90,201.22 288.00,237.00 281.10,201.22 259.36,230.46 268.67,195.24 236.40,212.15 260.07,184.45 223.65,185.69 257.00,171.00 223.65,156.31 260.07,157.55 236.40,129.85 268.67,146.76 259.36,111.54 281.10,140.78\" fill=\"#FFCC00\"/>", "isoNum": "458", "lat": 3.14, "lon": 101.69, "zoom": 4.2}, {"code": "ID", "name": "Indonesia", "region": "Asia & Pacific", "capital": "Jakarta", "geo": "Southeast Asia · World's largest archipelago", "fact": "Red stands for courage and physical strength; white stands for purity and spirit.", "bonus": "Indonesia spans over 17,000 islands and is the only wild home of the giant Komodo dragon!", "tip": "RED on top, WHITE on bottom — flip it upside down and it becomes Poland!", "distractors": ["Poland", "Singapore", "Austria"], "svg": "<rect width=\"900\" height=\"300\" fill=\"#FF0000\"/><rect y=\"300\" width=\"900\" height=\"300\" fill=\"#FFFFFF\"/>", "isoNum": "360", "lat": -6.21, "lon": 106.85, "zoom": 2.8}, {"code": "PH", "name": "Philippines", "region": "Asia & Pacific", "capital": "Manila", "geo": "Southeast Asia · Over 7,600 islands", "fact": "Its golden sun has 8 rays for the first 8 provinces to revolt for independence, and 3 stars for Luzon, Visayas, and Mindanao.", "bonus": "Fun flag secret: if the Philippines is ever at war, the flag is flipped upside-down with the red stripe on top!", "tip": "Blue over red with a white triangle, golden sun, and 3 little stars.", "distractors": ["Czech Republic", "Malaysia", "Thailand"], "svg": "<rect width=\"900\" height=\"300\" fill=\"#0038A8\"/><rect y=\"300\" width=\"900\" height=\"300\" fill=\"#CE1126\"/><polygon points=\"0,0 410,300 0,600\" fill=\"#FFFFFF\"/><line x1=\"192.0\" y1=\"300.0\" x2=\"238.0\" y2=\"300.0\" stroke=\"#FCD116\" stroke-width=\"12\" stroke-linecap=\"round\"/><line x1=\"179.1\" y1=\"331.1\" x2=\"211.6\" y2=\"363.6\" stroke=\"#FCD116\" stroke-width=\"12\" stroke-linecap=\"round\"/><line x1=\"148.0\" y1=\"344.0\" x2=\"148.0\" y2=\"390.0\" stroke=\"#FCD116\" stroke-width=\"12\" stroke-linecap=\"round\"/><line x1=\"116.9\" y1=\"331.1\" x2=\"84.4\" y2=\"363.6\" stroke=\"#FCD116\" stroke-width=\"12\" stroke-linecap=\"round\"/><line x1=\"104.0\" y1=\"300.0\" x2=\"58.0\" y2=\"300.0\" stroke=\"#FCD116\" stroke-width=\"12\" stroke-linecap=\"round\"/><line x1=\"116.9\" y1=\"268.9\" x2=\"84.4\" y2=\"236.4\" stroke=\"#FCD116\" stroke-width=\"12\" stroke-linecap=\"round\"/><line x1=\"148.0\" y1=\"256.0\" x2=\"148.0\" y2=\"210.0\" stroke=\"#FCD116\" stroke-width=\"12\" stroke-linecap=\"round\"/><line x1=\"179.1\" y1=\"268.9\" x2=\"211.6\" y2=\"236.4\" stroke=\"#FCD116\" stroke-width=\"12\" stroke-linecap=\"round\"/><circle cx=\"148\" cy=\"300\" r=\"42\" fill=\"#FCD116\"/><polygon points=\"52.00,66.00 57.88,83.91 76.73,83.97 61.51,95.09 67.28,113.03 52.00,102.00 36.72,113.03 42.49,95.09 27.27,83.97 46.12,83.91\" fill=\"#FCD116\"/><polygon points=\"52.00,482.00 57.88,499.91 76.73,499.97 61.51,511.09 67.28,529.03 52.00,518.00 36.72,529.03 42.49,511.09 27.27,499.97 46.12,499.91\" fill=\"#FCD116\"/><polygon points=\"334.00,274.00 339.88,291.91 358.73,291.97 343.51,303.09 349.28,321.03 334.00,310.00 318.72,321.03 324.49,303.09 309.27,291.97 328.12,291.91\" fill=\"#FCD116\"/>", "isoNum": "608", "lat": 14.6, "lon": 120.98, "zoom": 4.2}, {"code": "MM", "name": "Myanmar", "region": "Asia & Pacific", "capital": "Naypyidaw", "geo": "Southeast Asia · Between India and Thailand", "fact": "Yellow stands for solidarity, green for peace and nature, red for courage, and the big white star symbolizes the union.", "bonus": "Myanmar is home to Bagan, a magical plain dotted with over 2,000 ancient Buddhist temples.", "tip": "Yellow-green-red stripes with a bold white star right over the middle.", "distractors": ["Vietnam", "Laos", "Thailand"], "svg": "<rect width=\"900\" height=\"200\" fill=\"#FECB00\"/><rect y=\"200\" width=\"900\" height=\"200\" fill=\"#34B233\"/><rect y=\"400\" width=\"900\" height=\"200\" fill=\"#EA2839\"/><polygon points=\"450.00,120.00 493.50,255.13 635.46,254.74 520.38,337.87 564.62,472.76 450.00,389.00 335.38,472.76 379.62,337.87 264.54,254.74 406.50,255.13\" fill=\"#FFFFFF\"/>", "isoNum": "104", "lat": 19.76, "lon": 96.07, "zoom": 4.2}, {"code": "LA", "name": "Laos", "region": "Asia & Pacific", "capital": "Vientiane", "geo": "Southeast Asia · Landlocked along the Mekong River", "fact": "The white circle represents the full moon shining over the Mekong River and the unity of the country.", "bonus": "Laos is known as the 'Land of a Million Elephants' and is famous for sticky rice and Kuang Si waterfalls.", "tip": "Like Thailand's stripes, but with a big bright white full moon in the blue middle.", "distractors": ["Thailand", "Japan", "Vietnam"], "svg": "<rect width=\"900\" height=\"150\" fill=\"#CE1126\"/><rect y=\"150\" width=\"900\" height=\"300\" fill=\"#002868\"/><rect y=\"450\" width=\"900\" height=\"150\" fill=\"#CE1126\"/><circle cx=\"450\" cy=\"300\" r=\"108\" fill=\"#FFFFFF\"/>", "isoNum": "418", "lat": 17.97, "lon": 102.63, "zoom": 4.5}, {"code": "IN", "name": "India", "region": "Asia & Pacific", "capital": "New Delhi", "geo": "South Asia · Subcontinent", "fact": "The navy wheel in the center is the 24-spoke Ashoka Chakra, standing for constant progress, justice, and the 24 hours of the day.", "bonus": "India is home to the Taj Mahal, gave the world chess and the number zero, and has over 20 official languages!", "tip": "Orange (saffron)-white-green stripes with a blue spoked wheel in the center.", "distractors": ["Ireland", "Hungary", "Pakistan"], "svg": "<rect width=\"900\" height=\"200\" fill=\"#FF9933\"/><rect y=\"200\" width=\"900\" height=\"200\" fill=\"#FFFFFF\"/><rect y=\"400\" width=\"900\" height=\"200\" fill=\"#138808\"/><circle cx=\"450\" cy=\"300\" r=\"78\" fill=\"none\" stroke=\"#000080\" stroke-width=\"7\"/><circle cx=\"450\" cy=\"300\" r=\"14\" fill=\"#000080\"/><line x1=\"450\" y1=\"300\" x2=\"521.76\" y2=\"300.00\" stroke=\"#000080\" stroke-width=\"3.2\"/><line x1=\"450\" y1=\"300\" x2=\"519.31\" y2=\"318.57\" stroke=\"#000080\" stroke-width=\"3.2\"/><line x1=\"450\" y1=\"300\" x2=\"512.15\" y2=\"335.88\" stroke=\"#000080\" stroke-width=\"3.2\"/><line x1=\"450\" y1=\"300\" x2=\"500.74\" y2=\"350.74\" stroke=\"#000080\" stroke-width=\"3.2\"/><line x1=\"450\" y1=\"300\" x2=\"485.88\" y2=\"362.15\" stroke=\"#000080\" stroke-width=\"3.2\"/><line x1=\"450\" y1=\"300\" x2=\"468.57\" y2=\"369.31\" stroke=\"#000080\" stroke-width=\"3.2\"/><line x1=\"450\" y1=\"300\" x2=\"450.00\" y2=\"371.76\" stroke=\"#000080\" stroke-width=\"3.2\"/><line x1=\"450\" y1=\"300\" x2=\"431.43\" y2=\"369.31\" stroke=\"#000080\" stroke-width=\"3.2\"/><line x1=\"450\" y1=\"300\" x2=\"414.12\" y2=\"362.15\" stroke=\"#000080\" stroke-width=\"3.2\"/><line x1=\"450\" y1=\"300\" x2=\"399.26\" y2=\"350.74\" stroke=\"#000080\" stroke-width=\"3.2\"/><line x1=\"450\" y1=\"300\" x2=\"387.85\" y2=\"335.88\" stroke=\"#000080\" stroke-width=\"3.2\"/><line x1=\"450\" y1=\"300\" x2=\"380.69\" y2=\"318.57\" stroke=\"#000080\" stroke-width=\"3.2\"/><line x1=\"450\" y1=\"300\" x2=\"378.24\" y2=\"300.00\" stroke=\"#000080\" stroke-width=\"3.2\"/><line x1=\"450\" y1=\"300\" x2=\"380.69\" y2=\"281.43\" stroke=\"#000080\" stroke-width=\"3.2\"/><line x1=\"450\" y1=\"300\" x2=\"387.85\" y2=\"264.12\" stroke=\"#000080\" stroke-width=\"3.2\"/><line x1=\"450\" y1=\"300\" x2=\"399.26\" y2=\"249.26\" stroke=\"#000080\" stroke-width=\"3.2\"/><line x1=\"450\" y1=\"300\" x2=\"414.12\" y2=\"237.85\" stroke=\"#000080\" stroke-width=\"3.2\"/><line x1=\"450\" y1=\"300\" x2=\"431.43\" y2=\"230.69\" stroke=\"#000080\" stroke-width=\"3.2\"/><line x1=\"450\" y1=\"300\" x2=\"450.00\" y2=\"228.24\" stroke=\"#000080\" stroke-width=\"3.2\"/><line x1=\"450\" y1=\"300\" x2=\"468.57\" y2=\"230.69\" stroke=\"#000080\" stroke-width=\"3.2\"/><line x1=\"450\" y1=\"300\" x2=\"485.88\" y2=\"237.85\" stroke=\"#000080\" stroke-width=\"3.2\"/><line x1=\"450\" y1=\"300\" x2=\"500.74\" y2=\"249.26\" stroke=\"#000080\" stroke-width=\"3.2\"/><line x1=\"450\" y1=\"300\" x2=\"512.15\" y2=\"264.12\" stroke=\"#000080\" stroke-width=\"3.2\"/><line x1=\"450\" y1=\"300\" x2=\"519.31\" y2=\"281.43\" stroke=\"#000080\" stroke-width=\"3.2\"/>", "isoNum": "356", "lat": 28.61, "lon": 77.21, "zoom": 3.2}, {"code": "PK", "name": "Pakistan", "region": "Asia & Pacific", "capital": "Islamabad", "geo": "South Asia · Northwest of India", "fact": "Dark green stands for the Muslim majority, the white hoist stripe represents religious minorities, and the crescent and star symbolize progress and light.", "bonus": "Pakistan is home to K2, the second-highest mountain on Earth (8,611 m)!", "tip": "Dark green + white stripe on the left + white crescent and star.", "distractors": ["Turkey", "Bangladesh", "Saudi Arabia"], "svg": "<rect width=\"900\" height=\"600\" fill=\"#01411C\"/><rect width=\"225\" height=\"600\" fill=\"#FFFFFF\"/><circle cx=\"570\" cy=\"300\" r=\"155\" fill=\"#FFFFFF\"/><circle cx=\"606\" cy=\"272\" r=\"136\" fill=\"#01411C\"/><polygon points=\"674.83,181.40 663.91,217.49 694.73,239.20 657.04,239.97 645.91,275.99 633.53,240.38 595.83,240.93 625.87,218.15 613.71,182.47 644.65,204.00\" fill=\"#FFFFFF\"/>", "isoNum": "586", "lat": 33.68, "lon": 73.05, "zoom": 3.8}, {"code": "BD", "name": "Bangladesh", "region": "Asia & Pacific", "capital": "Dhaka", "geo": "South Asia · Ganges-Brahmaputra Delta", "fact": "The red circle is placed slightly left of center so it looks perfectly centered when waving in the wind!", "bonus": "Bangladesh contains the Sundarbans, the world's largest mangrove forest and home of the Royal Bengal tiger.", "tip": "Japan's red sun placed on a deep green background.", "distractors": ["Japan", "Pakistan", "Macau"], "svg": "<rect width=\"900\" height=\"600\" fill=\"#006A4E\"/><circle cx=\"405\" cy=\"300\" r=\"175\" fill=\"#F42A41\"/>", "isoNum": "050", "lat": 23.81, "lon": 90.41, "zoom": 4.8}, {"code": "AU", "name": "Australia", "region": "Asia & Pacific", "capital": "Canberra", "geo": "Oceania / Asia-Pacific · Continent-country", "fact": "The big 7-point white star is the Commonwealth Star, and the right side displays the Southern Cross constellation.", "bonus": "Australia's capital is Canberra (not Sydney!), and it is home to kangaroos, koalas, and the Great Barrier Reef.", "tip": "White stars = Australia! (New Zealand's stars are RED with white edges.)", "distractors": ["New Zealand", "United Kingdom", "United States"], "svg": "<rect width=\"900\" height=\"600\" fill=\"#00008B\"/><g><clipPath id=\"uj_450_300\"><rect width=\"450\" height=\"300\"/></clipPath><g clip-path=\"url(#uj_450_300)\"><rect width=\"450\" height=\"300\" fill=\"#012169\"/><path d=\"M0,0 L450,300 M450,0 L0,300\" stroke=\"#fff\" stroke-width=\"60.0\"/><path d=\"M0,0 L450,300 M450,0 L0,300\" stroke=\"#C8102E\" stroke-width=\"30.0\"/><path d=\"M225.0,0 L225.0,300 M0,150.0 L450,150.0\" stroke=\"#fff\" stroke-width=\"96.0\"/><path d=\"M225.0,0 L225.0,300 M0,150.0 L450,150.0\" stroke=\"#C8102E\" stroke-width=\"57.0\"/></g></g><polygon points=\"225.00,376.00 239.75,419.37 282.86,403.86 258.15,442.43 297.14,466.47 251.58,471.20 257.11,516.67 225.00,484.00 192.89,516.67 198.42,471.20 152.86,466.47 191.85,442.43 167.14,403.86 210.25,419.37\" fill=\"#FFFFFF\"/><polygon points=\"675.00,79.00 681.94,100.58 703.15,92.55 690.60,111.44 710.10,123.01 687.51,124.98 690.62,147.43 675.00,131.00 659.38,147.43 662.49,124.98 639.90,123.01 659.40,111.44 646.85,92.55 668.06,100.58\" fill=\"#FFFFFF\"/><polygon points=\"575.00,214.00 581.94,235.58 603.15,227.55 590.60,246.44 610.10,258.01 587.51,259.98 590.62,282.43 575.00,266.00 559.38,282.43 562.49,259.98 539.90,258.01 559.40,246.44 546.85,227.55 568.06,235.58\" fill=\"#FFFFFF\"/><polygon points=\"775.00,184.00 781.94,205.58 803.15,197.55 790.60,216.44 810.10,228.01 787.51,229.98 790.62,252.43 775.00,236.00 759.38,252.43 762.49,229.98 739.90,228.01 759.40,216.44 746.85,197.55 768.06,205.58\" fill=\"#FFFFFF\"/><polygon points=\"675.00,439.00 681.94,460.58 703.15,452.55 690.60,471.44 710.10,483.01 687.51,484.98 690.62,507.43 675.00,491.00 659.38,507.43 662.49,484.98 639.90,483.01 659.40,471.44 646.85,452.55 668.06,460.58\" fill=\"#FFFFFF\"/><polygon points=\"725.00,310.00 729.70,323.53 744.02,323.82 732.61,332.47 736.76,346.18 725.00,338.00 713.24,346.18 717.39,332.47 705.98,323.82 720.30,323.53\" fill=\"#FFFFFF\"/>", "isoNum": "036", "lat": -35.28, "lon": 149.13, "zoom": 2.4}, {"code": "NZ", "name": "New Zealand", "region": "Asia & Pacific", "capital": "Wellington", "geo": "Oceania / Asia-Pacific · Two main islands", "fact": "Unlike Australia's white stars, New Zealand's Southern Cross features four bright RED stars edged in white!", "bonus": "New Zealand is home to the flightless kiwi bird and was the filming location for The Lord of the Rings.", "tip": "Look for 4 RED stars with white outlines on the right side.", "distractors": ["Australia", "United Kingdom", "France"], "svg": "<rect width=\"900\" height=\"600\" fill=\"#00247D\"/><g><clipPath id=\"uj_450_300\"><rect width=\"450\" height=\"300\"/></clipPath><g clip-path=\"url(#uj_450_300)\"><rect width=\"450\" height=\"300\" fill=\"#012169\"/><path d=\"M0,0 L450,300 M450,0 L0,300\" stroke=\"#fff\" stroke-width=\"60.0\"/><path d=\"M0,0 L450,300 M450,0 L0,300\" stroke=\"#C8102E\" stroke-width=\"30.0\"/><path d=\"M225.0,0 L225.0,300 M0,150.0 L450,150.0\" stroke=\"#fff\" stroke-width=\"96.0\"/><path d=\"M225.0,0 L225.0,300 M0,150.0 L450,150.0\" stroke=\"#C8102E\" stroke-width=\"57.0\"/></g></g><polygon points=\"675.00,77.00 683.82,102.86 711.14,103.26 689.27,119.64 697.34,145.74 675.00,130.00 652.66,145.74 660.73,119.64 638.86,103.26 666.18,102.86\" fill=\"#CC142B\" stroke=\"#FFFFFF\" stroke-width=\"5\"/><polygon points=\"575.00,217.00 583.82,242.86 611.14,243.26 589.27,259.64 597.34,285.74 575.00,270.00 552.66,285.74 560.73,259.64 538.86,243.26 566.18,242.86\" fill=\"#CC142B\" stroke=\"#FFFFFF\" stroke-width=\"5\"/><polygon points=\"775.00,191.00 782.64,214.48 807.34,214.49 787.36,229.02 794.98,252.51 775.00,238.00 755.02,252.51 762.64,229.02 742.66,214.49 767.36,214.48\" fill=\"#CC142B\" stroke=\"#FFFFFF\" stroke-width=\"5\"/><polygon points=\"675.00,433.00 684.40,462.06 714.94,462.02 690.22,479.94 699.69,508.98 675.00,491.00 650.31,508.98 659.78,479.94 635.06,462.02 665.60,462.06\" fill=\"#CC142B\" stroke=\"#FFFFFF\" stroke-width=\"5\"/>", "isoNum": "554", "lat": -41.29, "lon": 174.78, "zoom": 3.4}, {"code": "AE", "name": "United Arab Emirates", "region": "Asia & Pacific", "capital": "Abu Dhabi", "geo": "West Asia / Middle East · Arabian Peninsula", "fact": "Uses the four Pan-Arab colors: red, green, white, and black, standing for courage, hope, peace, and strength.", "bonus": "Dubai (in the UAE) has the world's tallest building—the Burj Khalifa, standing 828 meters tall!", "tip": "Vertical red bar on the left + green, white, black stripes.", "distractors": ["Qatar", "Egypt", "Pakistan"], "svg": "<rect width=\"900\" height=\"200\" fill=\"#00732F\"/><rect y=\"200\" width=\"900\" height=\"200\" fill=\"#FFFFFF\"/><rect y=\"400\" width=\"900\" height=\"200\" fill=\"#000000\"/><rect width=\"225\" height=\"600\" fill=\"#FF0000\"/>", "isoNum": "784", "lat": 24.45, "lon": 54.38, "zoom": 4.8}, {"code": "QA", "name": "Qatar", "region": "Asia & Pacific", "capital": "Doha", "geo": "West Asia / Middle East · Persian Gulf", "fact": "The white zigzag border has exactly 9 points, symbolizing Qatar as the 9th member of the Gulf states.", "bonus": "Qatar's national flag is the widest in the world—official ratio 11:28, more than twice as wide as it is tall!", "tip": "Deep maroon/purple-red with a sharp 9-point white zigzag on the left.", "distractors": ["United Arab Emirates", "Turkey", "Switzerland"], "svg": "<rect width=\"900\" height=\"600\" fill=\"#8A1538\"/><polygon points=\"0,0 270,0 360,33.3 270,66.7 360,100.0 270,133.3 360,166.7 270,200.0 360,233.3 270,266.7 360,300.0 270,333.3 360,366.7 270,400.0 360,433.3 270,466.7 360,500.0 270,533.3 360,566.7 270,600.0 0,600\" fill=\"#FFFFFF\"/>", "isoNum": "634", "lat": 25.29, "lon": 51.53, "zoom": 5.5}, {"code": "US", "name": "United States", "region": "Major World", "capital": "Washington, D.C.", "geo": "North America · 50 states", "fact": "Its 50 stars stand for the 50 US states, and its 13 red and white stripes honor the original 13 colonies.", "bonus": "The US has the Statue of Liberty in New York, the Grand Canyon, and was the first country to land astronauts on the Moon.", "tip": "50 white stars in the blue corner (not a crescent moon—that's Malaysia!).", "distractors": ["Malaysia", "United Kingdom", "Canada"], "svg": "<rect width=\"900\" height=\"600\" fill=\"#FFFFFF\"/><rect y=\"0.00\" width=\"900\" height=\"46.65\" fill=\"#B22234\"/><rect y=\"92.31\" width=\"900\" height=\"46.65\" fill=\"#B22234\"/><rect y=\"184.62\" width=\"900\" height=\"46.65\" fill=\"#B22234\"/><rect y=\"276.92\" width=\"900\" height=\"46.65\" fill=\"#B22234\"/><rect y=\"369.23\" width=\"900\" height=\"46.65\" fill=\"#B22234\"/><rect y=\"461.54\" width=\"900\" height=\"46.65\" fill=\"#B22234\"/><rect y=\"553.85\" width=\"900\" height=\"46.65\" fill=\"#B22234\"/><rect width=\"390\" height=\"323\" fill=\"#3C3B6E\"/><polygon points=\"32.00,21.50 34.65,29.36 42.94,29.45 36.28,34.39 38.76,42.30 32.00,37.50 25.24,42.30 27.72,34.39 21.06,29.45 29.35,29.36\" fill=\"#fff\"/><polygon points=\"92.00,21.50 94.65,29.36 102.94,29.45 96.28,34.39 98.76,42.30 92.00,37.50 85.24,42.30 87.72,34.39 81.06,29.45 89.35,29.36\" fill=\"#fff\"/><polygon points=\"152.00,21.50 154.65,29.36 162.94,29.45 156.28,34.39 158.76,42.30 152.00,37.50 145.24,42.30 147.72,34.39 141.06,29.45 149.35,29.36\" fill=\"#fff\"/><polygon points=\"212.00,21.50 214.65,29.36 222.94,29.45 216.28,34.39 218.76,42.30 212.00,37.50 205.24,42.30 207.72,34.39 201.06,29.45 209.35,29.36\" fill=\"#fff\"/><polygon points=\"272.00,21.50 274.65,29.36 282.94,29.45 276.28,34.39 278.76,42.30 272.00,37.50 265.24,42.30 267.72,34.39 261.06,29.45 269.35,29.36\" fill=\"#fff\"/><polygon points=\"332.00,21.50 334.65,29.36 342.94,29.45 336.28,34.39 338.76,42.30 332.00,37.50 325.24,42.30 327.72,34.39 321.06,29.45 329.35,29.36\" fill=\"#fff\"/><polygon points=\"62.00,53.60 64.65,61.46 72.94,61.55 66.28,66.49 68.76,74.40 62.00,69.60 55.24,74.40 57.72,66.49 51.06,61.55 59.35,61.46\" fill=\"#fff\"/><polygon points=\"122.00,53.60 124.65,61.46 132.94,61.55 126.28,66.49 128.76,74.40 122.00,69.60 115.24,74.40 117.72,66.49 111.06,61.55 119.35,61.46\" fill=\"#fff\"/><polygon points=\"182.00,53.60 184.65,61.46 192.94,61.55 186.28,66.49 188.76,74.40 182.00,69.60 175.24,74.40 177.72,66.49 171.06,61.55 179.35,61.46\" fill=\"#fff\"/><polygon points=\"242.00,53.60 244.65,61.46 252.94,61.55 246.28,66.49 248.76,74.40 242.00,69.60 235.24,74.40 237.72,66.49 231.06,61.55 239.35,61.46\" fill=\"#fff\"/><polygon points=\"302.00,53.60 304.65,61.46 312.94,61.55 306.28,66.49 308.76,74.40 302.00,69.60 295.24,74.40 297.72,66.49 291.06,61.55 299.35,61.46\" fill=\"#fff\"/><polygon points=\"32.00,85.70 34.65,93.56 42.94,93.65 36.28,98.59 38.76,106.50 32.00,101.70 25.24,106.50 27.72,98.59 21.06,93.65 29.35,93.56\" fill=\"#fff\"/><polygon points=\"92.00,85.70 94.65,93.56 102.94,93.65 96.28,98.59 98.76,106.50 92.00,101.70 85.24,106.50 87.72,98.59 81.06,93.65 89.35,93.56\" fill=\"#fff\"/><polygon points=\"152.00,85.70 154.65,93.56 162.94,93.65 156.28,98.59 158.76,106.50 152.00,101.70 145.24,106.50 147.72,98.59 141.06,93.65 149.35,93.56\" fill=\"#fff\"/><polygon points=\"212.00,85.70 214.65,93.56 222.94,93.65 216.28,98.59 218.76,106.50 212.00,101.70 205.24,106.50 207.72,98.59 201.06,93.65 209.35,93.56\" fill=\"#fff\"/><polygon points=\"272.00,85.70 274.65,93.56 282.94,93.65 276.28,98.59 278.76,106.50 272.00,101.70 265.24,106.50 267.72,98.59 261.06,93.65 269.35,93.56\" fill=\"#fff\"/><polygon points=\"332.00,85.70 334.65,93.56 342.94,93.65 336.28,98.59 338.76,106.50 332.00,101.70 325.24,106.50 327.72,98.59 321.06,93.65 329.35,93.56\" fill=\"#fff\"/><polygon points=\"62.00,117.80 64.65,125.66 72.94,125.75 66.28,130.69 68.76,138.60 62.00,133.80 55.24,138.60 57.72,130.69 51.06,125.75 59.35,125.66\" fill=\"#fff\"/><polygon points=\"122.00,117.80 124.65,125.66 132.94,125.75 126.28,130.69 128.76,138.60 122.00,133.80 115.24,138.60 117.72,130.69 111.06,125.75 119.35,125.66\" fill=\"#fff\"/><polygon points=\"182.00,117.80 184.65,125.66 192.94,125.75 186.28,130.69 188.76,138.60 182.00,133.80 175.24,138.60 177.72,130.69 171.06,125.75 179.35,125.66\" fill=\"#fff\"/><polygon points=\"242.00,117.80 244.65,125.66 252.94,125.75 246.28,130.69 248.76,138.60 242.00,133.80 235.24,138.60 237.72,130.69 231.06,125.75 239.35,125.66\" fill=\"#fff\"/><polygon points=\"302.00,117.80 304.65,125.66 312.94,125.75 306.28,130.69 308.76,138.60 302.00,133.80 295.24,138.60 297.72,130.69 291.06,125.75 299.35,125.66\" fill=\"#fff\"/><polygon points=\"32.00,149.90 34.65,157.76 42.94,157.85 36.28,162.79 38.76,170.70 32.00,165.90 25.24,170.70 27.72,162.79 21.06,157.85 29.35,157.76\" fill=\"#fff\"/><polygon points=\"92.00,149.90 94.65,157.76 102.94,157.85 96.28,162.79 98.76,170.70 92.00,165.90 85.24,170.70 87.72,162.79 81.06,157.85 89.35,157.76\" fill=\"#fff\"/><polygon points=\"152.00,149.90 154.65,157.76 162.94,157.85 156.28,162.79 158.76,170.70 152.00,165.90 145.24,170.70 147.72,162.79 141.06,157.85 149.35,157.76\" fill=\"#fff\"/><polygon points=\"212.00,149.90 214.65,157.76 222.94,157.85 216.28,162.79 218.76,170.70 212.00,165.90 205.24,170.70 207.72,162.79 201.06,157.85 209.35,157.76\" fill=\"#fff\"/><polygon points=\"272.00,149.90 274.65,157.76 282.94,157.85 276.28,162.79 278.76,170.70 272.00,165.90 265.24,170.70 267.72,162.79 261.06,157.85 269.35,157.76\" fill=\"#fff\"/><polygon points=\"332.00,149.90 334.65,157.76 342.94,157.85 336.28,162.79 338.76,170.70 332.00,165.90 325.24,170.70 327.72,162.79 321.06,157.85 329.35,157.76\" fill=\"#fff\"/><polygon points=\"62.00,182.00 64.65,189.86 72.94,189.95 66.28,194.89 68.76,202.80 62.00,198.00 55.24,202.80 57.72,194.89 51.06,189.95 59.35,189.86\" fill=\"#fff\"/><polygon points=\"122.00,182.00 124.65,189.86 132.94,189.95 126.28,194.89 128.76,202.80 122.00,198.00 115.24,202.80 117.72,194.89 111.06,189.95 119.35,189.86\" fill=\"#fff\"/><polygon points=\"182.00,182.00 184.65,189.86 192.94,189.95 186.28,194.89 188.76,202.80 182.00,198.00 175.24,202.80 177.72,194.89 171.06,189.95 179.35,189.86\" fill=\"#fff\"/><polygon points=\"242.00,182.00 244.65,189.86 252.94,189.95 246.28,194.89 248.76,202.80 242.00,198.00 235.24,202.80 237.72,194.89 231.06,189.95 239.35,189.86\" fill=\"#fff\"/><polygon points=\"302.00,182.00 304.65,189.86 312.94,189.95 306.28,194.89 308.76,202.80 302.00,198.00 295.24,202.80 297.72,194.89 291.06,189.95 299.35,189.86\" fill=\"#fff\"/><polygon points=\"32.00,214.10 34.65,221.96 42.94,222.05 36.28,226.99 38.76,234.90 32.00,230.10 25.24,234.90 27.72,226.99 21.06,222.05 29.35,221.96\" fill=\"#fff\"/><polygon points=\"92.00,214.10 94.65,221.96 102.94,222.05 96.28,226.99 98.76,234.90 92.00,230.10 85.24,234.90 87.72,226.99 81.06,222.05 89.35,221.96\" fill=\"#fff\"/><polygon points=\"152.00,214.10 154.65,221.96 162.94,222.05 156.28,226.99 158.76,234.90 152.00,230.10 145.24,234.90 147.72,226.99 141.06,222.05 149.35,221.96\" fill=\"#fff\"/><polygon points=\"212.00,214.10 214.65,221.96 222.94,222.05 216.28,226.99 218.76,234.90 212.00,230.10 205.24,234.90 207.72,226.99 201.06,222.05 209.35,221.96\" fill=\"#fff\"/><polygon points=\"272.00,214.10 274.65,221.96 282.94,222.05 276.28,226.99 278.76,234.90 272.00,230.10 265.24,234.90 267.72,226.99 261.06,222.05 269.35,221.96\" fill=\"#fff\"/><polygon points=\"332.00,214.10 334.65,221.96 342.94,222.05 336.28,226.99 338.76,234.90 332.00,230.10 325.24,234.90 327.72,226.99 321.06,222.05 329.35,221.96\" fill=\"#fff\"/><polygon points=\"62.00,246.20 64.65,254.06 72.94,254.15 66.28,259.09 68.76,267.00 62.00,262.20 55.24,267.00 57.72,259.09 51.06,254.15 59.35,254.06\" fill=\"#fff\"/><polygon points=\"122.00,246.20 124.65,254.06 132.94,254.15 126.28,259.09 128.76,267.00 122.00,262.20 115.24,267.00 117.72,259.09 111.06,254.15 119.35,254.06\" fill=\"#fff\"/><polygon points=\"182.00,246.20 184.65,254.06 192.94,254.15 186.28,259.09 188.76,267.00 182.00,262.20 175.24,267.00 177.72,259.09 171.06,254.15 179.35,254.06\" fill=\"#fff\"/><polygon points=\"242.00,246.20 244.65,254.06 252.94,254.15 246.28,259.09 248.76,267.00 242.00,262.20 235.24,267.00 237.72,259.09 231.06,254.15 239.35,254.06\" fill=\"#fff\"/><polygon points=\"302.00,246.20 304.65,254.06 312.94,254.15 306.28,259.09 308.76,267.00 302.00,262.20 295.24,267.00 297.72,259.09 291.06,254.15 299.35,254.06\" fill=\"#fff\"/><polygon points=\"32.00,278.30 34.65,286.16 42.94,286.25 36.28,291.19 38.76,299.10 32.00,294.30 25.24,299.10 27.72,291.19 21.06,286.25 29.35,286.16\" fill=\"#fff\"/><polygon points=\"92.00,278.30 94.65,286.16 102.94,286.25 96.28,291.19 98.76,299.10 92.00,294.30 85.24,299.10 87.72,291.19 81.06,286.25 89.35,286.16\" fill=\"#fff\"/><polygon points=\"152.00,278.30 154.65,286.16 162.94,286.25 156.28,291.19 158.76,299.10 152.00,294.30 145.24,299.10 147.72,291.19 141.06,286.25 149.35,286.16\" fill=\"#fff\"/><polygon points=\"212.00,278.30 214.65,286.16 222.94,286.25 216.28,291.19 218.76,299.10 212.00,294.30 205.24,299.10 207.72,291.19 201.06,286.25 209.35,286.16\" fill=\"#fff\"/><polygon points=\"272.00,278.30 274.65,286.16 282.94,286.25 276.28,291.19 278.76,299.10 272.00,294.30 265.24,299.10 267.72,291.19 261.06,286.25 269.35,286.16\" fill=\"#fff\"/><polygon points=\"332.00,278.30 334.65,286.16 342.94,286.25 336.28,291.19 338.76,299.10 332.00,294.30 325.24,299.10 327.72,291.19 321.06,286.25 329.35,286.16\" fill=\"#fff\"/>", "isoNum": "840", "lat": 38.91, "lon": -77.04, "zoom": 2.3}, {"code": "CA", "name": "Canada", "region": "Major World", "capital": "Ottawa", "geo": "North America · 2nd-largest country by area", "fact": "The iconic red maple leaf has 11 points and officially became Canada's flag in 1965.", "bonus": "Canada has more lakes than all other countries combined, and is famous for maple syrup and Niagara Falls.", "tip": "Red bars on the sides, white middle, bold red maple leaf!", "distractors": ["Austria", "Denmark", "Switzerland"], "svg": "<rect width=\"900\" height=\"600\" fill=\"#FFFFFF\"/><rect width=\"225\" height=\"600\" fill=\"#FF0000\"/><rect x=\"675\" width=\"225\" height=\"600\" fill=\"#FF0000\"/><path d=\"M450,115 L476,188 L525,172 L505,270 L565,248 L552,290 L620,318 L588,342 L605,378 L508,365 L515,412 L462,406 L462,495 L438,495 L438,406 L385,412 L392,365 L295,378 L312,342 L280,318 L348,290 L335,248 L395,270 L375,172 L424,188 Z\" fill=\"#FF0000\"/>", "isoNum": "124", "lat": 45.42, "lon": -75.7, "zoom": 2.1}, {"code": "BR", "name": "Brazil", "region": "Major World", "capital": "Brasília", "geo": "South America · Largest country in South America", "fact": "The starry blue globe shows the exact night sky over Rio de Janeiro on November 15, 1889, when Brazil became a republic.", "bonus": "Home to most of the Amazon Rainforest, the giant Christ the Redeemer statue, and five World Cup football trophies!", "tip": "Green background + big yellow diamond + starry blue circle.", "distractors": ["Argentina", "Portugal", "South Africa"], "svg": "<rect width=\"900\" height=\"600\" fill=\"#009B3A\"/><polygon points=\"450,65 815,300 450,535 85,300\" fill=\"#FEDF00\"/><circle cx=\"450\" cy=\"300\" r=\"145\" fill=\"#002776\"/><path d=\"M312,268 Q450,218 588,318\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"26\"/><circle cx=\"450\" cy=\"355\" r=\"6\" fill=\"#fff\"/><circle cx=\"485\" cy=\"345\" r=\"5\" fill=\"#fff\"/><circle cx=\"415\" cy=\"335\" r=\"5\" fill=\"#fff\"/><circle cx=\"450\" cy=\"395\" r=\"5\" fill=\"#fff\"/><circle cx=\"505\" cy=\"380\" r=\"4\" fill=\"#fff\"/><circle cx=\"370\" cy=\"360\" r=\"5\" fill=\"#fff\"/><circle cx=\"530\" cy=\"320\" r=\"4\" fill=\"#fff\"/><circle cx=\"395\" cy=\"290\" r=\"4\" fill=\"#fff\"/><circle cx=\"485\" cy=\"255\" r=\"4\" fill=\"#fff\"/><circle cx=\"445\" cy=\"320\" r=\"4\" fill=\"#fff\"/><circle cx=\"430\" cy=\"370\" r=\"4\" fill=\"#fff\"/><circle cx=\"515\" cy=\"355\" r=\"3.5\" fill=\"#fff\"/>", "isoNum": "076", "lat": -15.79, "lon": -47.88, "zoom": 2.5}, {"code": "MX", "name": "Mexico", "region": "Major World", "capital": "Mexico City", "geo": "North America · South of the United States", "fact": "The center emblem shows an eagle perched on a prickly pear cactus with a snake, inspired by an ancient Aztec legend.", "bonus": "Chocolate, chili peppers, and avocados all originally came from Mexico—and it's famous for tacos and pyramids!", "tip": "Looks like Italy (green-white-red), plus an eagle crest right in the middle.", "distractors": ["Italy", "Ireland", "Hungary"], "svg": "<rect width=\"300\" height=\"600\" fill=\"#006847\"/><rect x=\"300\" width=\"300\" height=\"600\" fill=\"#FFFFFF\"/><rect x=\"600\" width=\"300\" height=\"600\" fill=\"#CE1126\"/><path d=\"M385,355 Q450,415 515,355\" fill=\"none\" stroke=\"#228B22\" stroke-width=\"10\" stroke-linecap=\"round\"/><ellipse cx=\"450\" cy=\"335\" rx=\"28\" ry=\"18\" fill=\"#1E7B1E\"/><circle cx=\"450\" cy=\"272\" r=\"32\" fill=\"#8B4513\"/><path d=\"M405,270 Q450,235 495,270 Q470,295 450,292 Q430,295 405,270 Z\" fill=\"#6B3410\"/><circle cx=\"450\" cy=\"242\" r=\"12\" fill=\"#8B4513\"/><path d=\"M460,242 L478,248 L462,254\" fill=\"#EAB308\"/>", "isoNum": "484", "lat": 19.43, "lon": -99.13, "zoom": 3.2}, {"code": "ZA", "name": "South Africa", "region": "Major World", "capital": "Pretoria / Cape Town / Bloemfontein", "geo": "Southern Africa · Tip of Africa", "fact": "The Y-shape represents diverse people coming together as one nation—it uses six vibrant colors!", "bonus": "South Africa is the only country in the world with three capital cities and is famous for safaris and penguins at Boulders Beach!", "tip": "Giant green sideways Y-shape connecting red, blue, black, and yellow.", "distractors": ["Nigeria", "Brazil", "United Arab Emirates"], "svg": "<rect width=\"900\" height=\"300\" fill=\"#E03C31\"/><rect y=\"300\" width=\"900\" height=\"300\" fill=\"#001489\"/><polygon points=\"0,0 135,0 450,235 900,235 900,365 450,365 135,600 0,600\" fill=\"#FFFFFF\"/><polygon points=\"0,0 92,0 432,255 900,255 900,345 432,345 92,600 0,600\" fill=\"#007749\"/><polygon points=\"0,68 292,300 0,532\" fill=\"#FFB81C\"/><polygon points=\"0,118 232,300 0,482\" fill=\"#000000\"/>", "isoNum": "710", "lat": -25.75, "lon": 28.23, "zoom": 3.4}, {"code": "NG", "name": "Nigeria", "region": "Major World", "capital": "Abuja", "geo": "West Africa · Most populous African country", "fact": "The two green vertical stripes represent Nigeria's lush forests and wealth, while white stands for peace.", "bonus": "Nigeria has over 500 spoken languages and is famous for its vibrant music, Jollof rice, and Nollywood films.", "tip": "Three simple vertical stripes: green-white-green!", "distractors": ["Ireland", "Italy", "Pakistan"], "svg": "<rect width=\"300\" height=\"600\" fill=\"#008751\"/><rect x=\"300\" width=\"300\" height=\"600\" fill=\"#FFFFFF\"/><rect x=\"600\" width=\"300\" height=\"600\" fill=\"#008751\"/>", "isoNum": "566", "lat": 9.08, "lon": 7.4, "zoom": 3.8}, {"code": "EG", "name": "Egypt", "region": "Major World", "capital": "Cairo", "geo": "North Africa · Nile River Valley", "fact": "The golden bird in the center is the Eagle of Saladin, watching over the red, white, and black bands.", "bonus": "Ancient Egyptians built the Great Pyramid of Giza over 4,500 years ago—the only surviving Wonder of the Ancient World!", "tip": "Red-white-black horizontal stripes with a golden eagle in the middle.", "distractors": ["Germany", "United Arab Emirates", "Hungary"], "svg": "<rect width=\"900\" height=\"200\" fill=\"#CE1126\"/><rect y=\"200\" width=\"900\" height=\"200\" fill=\"#FFFFFF\"/><rect y=\"400\" width=\"900\" height=\"200\" fill=\"#000000\"/><g transform=\"translate(450,300)\"><path d=\"M-38,-28 L-10,-15 L0,-38 L10,-15 L38,-28 L28,18 L42,35 L0,48 L-42,35 L-28,18 Z\" fill=\"#C09300\"/><rect x=\"-14\" y=\"-12\" width=\"28\" height=\"36\" rx=\"4\" fill=\"#FFFFFF\" stroke=\"#C09300\" stroke-width=\"3\"/></g>", "isoNum": "818", "lat": 30.04, "lon": 31.24, "zoom": 3.8}, {"code": "TR", "name": "Turkey", "region": "Major World", "capital": "Ankara", "geo": "Eurasia · Bridges Europe and Asia", "fact": "Its famous white crescent moon and five-point star sit on a bright red background and have inspired flags around the world.", "bonus": "Istanbul is the only major city that sits on two continents at once—Europe and Asia! Famous for hot-air balloons in Cappadocia.", "tip": "Bright red flag with a white crescent moon + 5-point star.", "distractors": ["Pakistan", "Singapore", "Vietnam"], "svg": "<rect width=\"900\" height=\"600\" fill=\"#E30A17\"/><circle cx=\"345\" cy=\"300\" r=\"150\" fill=\"#FFFFFF\"/><circle cx=\"388\" cy=\"300\" r=\"120\" fill=\"#E30A17\"/><polygon points=\"599.67,278.99 559.73,308.03 574.97,355.01 535.00,326.00 495.03,355.01 510.27,308.03 470.33,278.99 519.72,278.97 535.00,232.00 550.28,278.97\" fill=\"#FFFFFF\"/>", "isoNum": "792", "lat": 39.93, "lon": 32.86, "zoom": 4.0}, {"code": "AR", "name": "Argentina", "region": "Major World", "capital": "Buenos Aires", "geo": "South America · Southern Cone", "fact": "The golden sun in the white stripe is the 'Sun of May', celebrating Argentina's independence movement.", "bonus": "Argentina is home to Lionel Messi, tango dancing, Iguazu Falls, and some of the biggest dinosaur fossils ever found!", "tip": "Sky blue – white – sky blue with a glowing golden sun in the middle.", "distractors": ["Greece", "Ukraine", "Brazil"], "svg": "<rect width=\"900\" height=\"200\" fill=\"#74ACDF\"/><rect y=\"200\" width=\"900\" height=\"200\" fill=\"#FFFFFF\"/><rect y=\"400\" width=\"900\" height=\"200\" fill=\"#74ACDF\"/><line x1=\"450\" y1=\"300\" x2=\"518.0\" y2=\"300.0\" stroke=\"#F6B40E\" stroke-width=\"7\" stroke-linecap=\"round\"/><line x1=\"450\" y1=\"300\" x2=\"512.8\" y2=\"326.0\" stroke=\"#F6B40E\" stroke-width=\"7\" stroke-linecap=\"round\"/><line x1=\"450\" y1=\"300\" x2=\"498.1\" y2=\"348.1\" stroke=\"#F6B40E\" stroke-width=\"7\" stroke-linecap=\"round\"/><line x1=\"450\" y1=\"300\" x2=\"476.0\" y2=\"362.8\" stroke=\"#F6B40E\" stroke-width=\"7\" stroke-linecap=\"round\"/><line x1=\"450\" y1=\"300\" x2=\"450.0\" y2=\"368.0\" stroke=\"#F6B40E\" stroke-width=\"7\" stroke-linecap=\"round\"/><line x1=\"450\" y1=\"300\" x2=\"424.0\" y2=\"362.8\" stroke=\"#F6B40E\" stroke-width=\"7\" stroke-linecap=\"round\"/><line x1=\"450\" y1=\"300\" x2=\"401.9\" y2=\"348.1\" stroke=\"#F6B40E\" stroke-width=\"7\" stroke-linecap=\"round\"/><line x1=\"450\" y1=\"300\" x2=\"387.2\" y2=\"326.0\" stroke=\"#F6B40E\" stroke-width=\"7\" stroke-linecap=\"round\"/><line x1=\"450\" y1=\"300\" x2=\"382.0\" y2=\"300.0\" stroke=\"#F6B40E\" stroke-width=\"7\" stroke-linecap=\"round\"/><line x1=\"450\" y1=\"300\" x2=\"387.2\" y2=\"274.0\" stroke=\"#F6B40E\" stroke-width=\"7\" stroke-linecap=\"round\"/><line x1=\"450\" y1=\"300\" x2=\"401.9\" y2=\"251.9\" stroke=\"#F6B40E\" stroke-width=\"7\" stroke-linecap=\"round\"/><line x1=\"450\" y1=\"300\" x2=\"424.0\" y2=\"237.2\" stroke=\"#F6B40E\" stroke-width=\"7\" stroke-linecap=\"round\"/><line x1=\"450\" y1=\"300\" x2=\"450.0\" y2=\"232.0\" stroke=\"#F6B40E\" stroke-width=\"7\" stroke-linecap=\"round\"/><line x1=\"450\" y1=\"300\" x2=\"476.0\" y2=\"237.2\" stroke=\"#F6B40E\" stroke-width=\"7\" stroke-linecap=\"round\"/><line x1=\"450\" y1=\"300\" x2=\"498.1\" y2=\"251.9\" stroke=\"#F6B40E\" stroke-width=\"7\" stroke-linecap=\"round\"/><line x1=\"450\" y1=\"300\" x2=\"512.8\" y2=\"274.0\" stroke=\"#F6B40E\" stroke-width=\"7\" stroke-linecap=\"round\"/><circle cx=\"450\" cy=\"300\" r=\"36\" fill=\"#F6B40E\" stroke=\"#85340A\" stroke-width=\"3\"/>", "isoNum": "032", "lat": -34.6, "lon": -58.38, "zoom": 2.5}, {"code": "RU", "name": "Russia", "region": "Major World", "capital": "Moscow", "geo": "Eastern Europe & Northern Asia · Largest country", "fact": "Its white, blue, and red horizontal stripes date back to the 1600s and inspired the Pan-Slavic flag colors.", "bonus": "Russia spans 11 time zones and holds Lake Baikal—the deepest freshwater lake on Earth!", "tip": "White on top, blue middle, red bottom (Netherlands puts RED on top!).", "distractors": ["Netherlands", "France", "Czech Republic"], "svg": "<rect width=\"900\" height=\"200\" fill=\"#FFFFFF\"/><rect y=\"200\" width=\"900\" height=\"200\" fill=\"#0039A6\"/><rect y=\"400\" width=\"900\" height=\"200\" fill=\"#D52B1E\"/>", "isoNum": "643", "lat": 55.76, "lon": 37.62, "zoom": 1.9}, {"code": "GB", "name": "United Kingdom", "region": "Europe", "capital": "London", "geo": "Western Europe · British Isles", "fact": "The Union Jack combines the crosses of England (red +), Scotland (white X), and Ireland (red X)!", "bonus": "London's famous clock tower is called Elizabeth Tower—Big Ben is actually the nickname of the giant bell inside!", "tip": "Full-screen blue, white, and red overlapping crosses with no extra stars.", "distractors": ["Australia", "New Zealand", "France"], "svg": "<g><clipPath id=\"uj_900_600\"><rect width=\"900\" height=\"600\"/></clipPath><g clip-path=\"url(#uj_900_600)\"><rect width=\"900\" height=\"600\" fill=\"#012169\"/><path d=\"M0,0 L900,600 M900,0 L0,600\" stroke=\"#fff\" stroke-width=\"120.0\"/><path d=\"M0,0 L900,600 M900,0 L0,600\" stroke=\"#C8102E\" stroke-width=\"60.0\"/><path d=\"M450.0,0 L450.0,600 M0,300.0 L900,300.0\" stroke=\"#fff\" stroke-width=\"192.0\"/><path d=\"M450.0,0 L450.0,600 M0,300.0 L900,300.0\" stroke=\"#C8102E\" stroke-width=\"114.0\"/></g></g>", "isoNum": "826", "lat": 51.51, "lon": -0.13, "zoom": 4.8}, {"code": "FR", "name": "France", "region": "Europe", "capital": "Paris", "fact": "Known as the Tricolore (blue, white, red), it inspired dozens of other flags across Europe and the world.", "geo": "Western Europe · Mediterranean & Atlantic", "bonus": "Paris's Eiffel Tower grows about 15 cm taller in summer because the iron expands in the heat!", "tip": "Vertical stripes: Blue – White – Red. (Horizontal red-white-blue = Netherlands.)", "distractors": ["Netherlands", "Russia", "Italy"], "svg": "<rect width=\"300\" height=\"600\" fill=\"#002395\"/><rect x=\"300\" width=\"300\" height=\"600\" fill=\"#FFFFFF\"/><rect x=\"600\" width=\"300\" height=\"600\" fill=\"#ED2939\"/>", "isoNum": "250", "lat": 48.86, "lon": 2.35, "zoom": 4.4}, {"code": "DE", "name": "Germany", "region": "Europe", "capital": "Berlin", "geo": "Central Europe · Heart of Europe", "fact": "Its three bold horizontal stripes are black, red, and gold—a classic European tricolor.", "bonus": "Germany has over 20,000 castles, including Neuschwanstein Castle, which inspired Disney's Sleeping Beauty castle!", "tip": "Horizontal stripes: Black – Red – Gold. (Vertical = Belgium!)", "distractors": ["Belgium", "Netherlands", "Spain"], "svg": "<rect width=\"900\" height=\"200\" fill=\"#000000\"/><rect y=\"200\" width=\"900\" height=\"200\" fill=\"#DD0000\"/><rect y=\"400\" width=\"900\" height=\"200\" fill=\"#FFCE00\"/>", "isoNum": "276", "lat": 52.52, "lon": 13.4, "zoom": 4.6}, {"code": "IT", "name": "Italy", "region": "Europe", "capital": "Rome", "geo": "Southern Europe · Boot-shaped peninsula", "fact": "Green stands for the plains and hills, white for the snowy Alps, and red for independence.", "bonus": "Easy to remember like a Margherita pizza: green basil, white mozzarella, red tomato! Also home to the Colosseum and Venice.", "tip": "Vertical green-white-red with NO eagle in the center (eagle = Mexico!).", "distractors": ["Mexico", "Ireland", "Hungary"], "svg": "<rect width=\"300\" height=\"600\" fill=\"#009246\"/><rect x=\"300\" width=\"300\" height=\"600\" fill=\"#FFFFFF\"/><rect x=\"600\" width=\"300\" height=\"600\" fill=\"#CE2B37\"/>", "isoNum": "380", "lat": 41.9, "lon": 12.5, "zoom": 4.6}, {"code": "IE", "name": "Ireland", "region": "Europe", "capital": "Dublin", "geo": "Western Europe · Emerald Isle", "fact": "Green represents Irish tradition, orange represents the Protestant community, and white in the middle stands for lasting peace between them.", "bonus": "Halloween actually started in ancient Ireland from a harvest festival called Samhain!", "tip": "Vertical green-white-ORANGE (Italy has red on the right!).", "distractors": ["Italy", "Nigeria", "Mexico"], "svg": "<rect width=\"300\" height=\"600\" fill=\"#169B62\"/><rect x=\"300\" width=\"300\" height=\"600\" fill=\"#FFFFFF\"/><rect x=\"600\" width=\"300\" height=\"600\" fill=\"#FF883E\"/>", "isoNum": "372", "lat": 53.35, "lon": -6.26, "zoom": 5.2}, {"code": "ES", "name": "Spain", "region": "Europe", "capital": "Madrid", "geo": "Southern Europe · Iberian Peninsula", "fact": "The yellow middle stripe is twice as wide as each red stripe, displaying Spain's royal coat of arms on the left.", "bonus": "Barcelona's Sagrada Família church has been under construction since 1882—over 140 years!", "tip": "Red – WIDE YELLOW – red, with a royal crest shifted left.", "distractors": ["Portugal", "Germany", "Austria"], "svg": "<rect width=\"900\" height=\"150\" fill=\"#AA151B\"/><rect y=\"150\" width=\"900\" height=\"300\" fill=\"#F1BF00\"/><rect y=\"450\" width=\"900\" height=\"150\" fill=\"#AA151B\"/><g transform=\"translate(275,300)\"><rect x=\"-68\" y=\"-60\" width=\"16\" height=\"118\" fill=\"#E5E7EB\" stroke=\"#9CA3AF\" stroke-width=\"2\"/><rect x=\"52\" y=\"-60\" width=\"16\" height=\"118\" fill=\"#E5E7EB\" stroke=\"#9CA3AF\" stroke-width=\"2\"/><path d=\"M-40,-45 H40 V15 C40,55 0,72 0,72 C0,72 -40,55 -40,15 Z\" fill=\"#C60B1E\" stroke=\"#92400E\" stroke-width=\"4\"/><rect x=\"0\" y=\"-45\" width=\"40\" height=\"50\" fill=\"#FFFFFF\"/><rect x=\"0\" y=\"5\" width=\"40\" height=\"40\" fill=\"#FACC15\"/><path d=\"M-36,-62 Q0,-92 36,-62 Z\" fill=\"#DC2626\" stroke=\"#D97706\" stroke-width=\"4\"/><circle cx=\"0\" cy=\"0\" r=\"14\" fill=\"#1D4ED8\"/></g>", "isoNum": "724", "lat": 40.42, "lon": -3.7, "zoom": 4.4}, {"code": "PT", "name": "Portugal", "region": "Europe", "capital": "Lisbon", "geo": "Southern Europe · Western edge of Europe", "fact": "The golden armillary sphere behind the shield honors Portugal's historic sea explorers and navigators.", "bonus": "Portuguese is spoken by over 250 million people worldwide (including Brazil and Macau!), and Lisbon is famous for its yellow trams.", "tip": "Green on the left, red on the right, golden globe + shield on the seam.", "distractors": ["Spain", "Italy", "Brazil"], "svg": "<rect width=\"360\" height=\"600\" fill=\"#006600\"/><rect x=\"360\" width=\"540\" height=\"600\" fill=\"#FF0000\"/><circle cx=\"360\" cy=\"300\" r=\"102\" fill=\"none\" stroke=\"#FFFF00\" stroke-width=\"14\"/><ellipse cx=\"360\" cy=\"300\" rx=\"102\" ry=\"38\" fill=\"none\" stroke=\"#FFFF00\" stroke-width=\"10\" transform=\"rotate(-24 360 300)\"/><path d=\"M312,248 H408 V318 C408,358 360,378 360,378 C360,378 312,358 312,318 Z\" fill=\"#FFFFFF\" stroke=\"#FF0000\" stroke-width=\"16\"/><circle cx=\"360\" cy=\"312\" r=\"10\" fill=\"#003399\"/><circle cx=\"340\" cy=\"292\" r=\"8\" fill=\"#003399\"/><circle cx=\"380\" cy=\"292\" r=\"8\" fill=\"#003399\"/>", "isoNum": "620", "lat": 38.72, "lon": -9.14, "zoom": 4.8}, {"code": "NL", "name": "Netherlands", "region": "Europe", "capital": "Amsterdam", "geo": "Western Europe · Low Countries", "fact": "Red, white, and blue horizontal stripes—it is one of the oldest tricolor flags still in continuous use today!", "bonus": "Amsterdam has more bicycles than people and is famous for tulips, windmills, and canals.", "tip": "Horizontal: Red – White – Blue. (White on top = Russia!)", "distractors": ["France", "Russia", "Thailand"], "svg": "<rect width=\"900\" height=\"200\" fill=\"#AE1C28\"/><rect y=\"200\" width=\"900\" height=\"200\" fill=\"#FFFFFF\"/><rect y=\"400\" width=\"900\" height=\"200\" fill=\"#21468B\"/>", "isoNum": "528", "lat": 52.37, "lon": 4.9, "zoom": 5.6}, {"code": "BE", "name": "Belgium", "region": "Europe", "capital": "Brussels", "geo": "Western Europe · EU Headquarters", "fact": "Same three colors as Germany (black, yellow, red), arranged vertically instead of horizontally!", "bonus": "Belgium is famous for waffles, fries, chocolate, and comic books like The Adventures of Tintin and The Smurfs!", "tip": "Vertical stripes: Black – Yellow – Red (sideways Germany!).", "distractors": ["Germany", "France", "Ireland"], "svg": "<rect width=\"300\" height=\"600\" fill=\"#000000\"/><rect x=\"300\" width=\"300\" height=\"600\" fill=\"#FAE042\"/><rect x=\"600\" width=\"300\" height=\"600\" fill=\"#ED2939\"/>", "isoNum": "056", "lat": 50.85, "lon": 4.35, "zoom": 5.6}, {"code": "CH", "name": "Switzerland", "region": "Europe", "capital": "Bern", "geo": "Central Europe · The Alps", "fact": "One of only two square national flags in the world (the other is Vatican City)! The bold white cross is a global symbol of neutrality and aid.", "bonus": "Switzerland has four national languages (German, French, Italian, and Romansh) and is home to the Matterhorn mountain.", "tip": "Bold centered plus-sign (+) white cross on bright red (Denmark's cross is off-center!).", "distractors": ["Denmark", "Austria", "Canada"], "svg": "<rect width=\"900\" height=\"600\" fill=\"#FF0000\"/><rect x=\"392\" y=\"120\" width=\"116\" height=\"360\" fill=\"#FFFFFF\"/><rect x=\"270\" y=\"242\" width=\"360\" height=\"116\" fill=\"#FFFFFF\"/>", "isoNum": "756", "lat": 46.95, "lon": 7.45, "zoom": 5.6}, {"code": "AT", "name": "Austria", "region": "Europe", "capital": "Vienna", "geo": "Central Europe · Alpine country", "fact": "One of the oldest flags in the world—legend says it dates back to a medieval duke's white tunic turning red in battle except under his belt!", "bonus": "Vienna is called the 'City of Music'—famous composers like Mozart, Beethoven, and Haydn all lived there!", "tip": "Simple horizontal sandwich: Red – White – Red.", "distractors": ["Canada", "Switzerland", "Poland"], "svg": "<rect width=\"900\" height=\"200\" fill=\"#ED2939\"/><rect y=\"200\" width=\"900\" height=\"200\" fill=\"#FFFFFF\"/><rect y=\"400\" width=\"900\" height=\"200\" fill=\"#ED2939\"/>", "isoNum": "040", "lat": 48.21, "lon": 16.37, "zoom": 5.4}, {"code": "CZ", "name": "Czech Republic", "region": "Europe", "capital": "Prague", "geo": "Central Europe · Bohemia & Moravia", "fact": "Adds a blue triangle on the hoist side to the classic white-over-red Bohemian colors to stand out from Poland.", "bonus": "Prague Castle is the largest ancient castle complex in the world, and the Czech word 'robota' gave English the word 'robot'!", "tip": "Blue triangle on the left + white on top, red on bottom (no sun/stars!).", "distractors": ["Philippines", "Poland", "Russia"], "svg": "<rect width=\"900\" height=\"300\" fill=\"#FFFFFF\"/><rect y=\"300\" width=\"900\" height=\"300\" fill=\"#D7141A\"/><polygon points=\"0,0 450,300 0,600\" fill=\"#11457E\"/>", "isoNum": "203", "lat": 50.08, "lon": 14.44, "zoom": 5.4}, {"code": "HU", "name": "Hungary", "region": "Europe", "capital": "Budapest", "geo": "Central Europe · Danube River", "fact": "Red represents strength, white stands for faithfulness, and green stands for hope.", "bonus": "Budapest is famous for its stunning Parliament building—and a Hungarian professor invented the Rubik's Cube!", "tip": "Horizontal Red – White – Green (flip sideways to get Italy!).", "distractors": ["Italy", "India", "Austria"], "svg": "<rect width=\"900\" height=\"200\" fill=\"#CD2A3E\"/><rect y=\"200\" width=\"900\" height=\"200\" fill=\"#FFFFFF\"/><rect y=\"400\" width=\"900\" height=\"200\" fill=\"#436F4D\"/>", "isoNum": "348", "lat": 47.5, "lon": 19.04, "zoom": 5.4}, {"code": "SE", "name": "Sweden", "region": "Europe", "capital": "Stockholm", "geo": "Northern Europe · Scandinavia", "fact": "Its bright golden Nordic cross on a sky-blue field has been flown since the 1500s.", "bonus": "Sweden is home to IKEA, Minecraft, and the famous Icehotel rebuilt every winter out of frozen river ice!", "tip": "Blue background + YELLOW Nordic cross (Ukraine has no cross!).", "distractors": ["Finland", "Ukraine", "Norway"], "svg": "<rect width=\"900\" height=\"600\" fill=\"#006AA7\"/><rect x=\"260\" width=\"115\" height=\"600\" fill=\"#FECC00\"/><rect y=\"242\" width=\"900\" height=\"115\" fill=\"#FECC00\"/>", "isoNum": "752", "lat": 59.33, "lon": 18.07, "zoom": 3.8}, {"code": "NO", "name": "Norway", "region": "Europe", "capital": "Oslo", "geo": "Northern Europe · Fjords & Arctic", "fact": "Nicknamed the 'mother of all flags' because you can spot the flags of Indonesia, Poland, France, Finland, Thailand, and the Netherlands hidden inside it!", "bonus": "Norway has dramatic deep ocean valleys called fjords and the Northern Lights dance across its winter skies.", "tip": "Red background + navy blue cross outlined in white.", "distractors": ["Denmark", "Finland", "Sweden"], "svg": "<rect width=\"900\" height=\"600\" fill=\"#BA0C2F\"/><rect x=\"240\" width=\"150\" height=\"600\" fill=\"#FFFFFF\"/><rect y=\"225\" width=\"900\" height=\"150\" fill=\"#FFFFFF\"/><rect x=\"275\" width=\"80\" height=\"600\" fill=\"#00205B\"/><rect y=\"260\" width=\"900\" height=\"80\" fill=\"#00205B\"/>", "isoNum": "578", "lat": 59.91, "lon": 10.75, "zoom": 3.6}, {"code": "DK", "name": "Denmark", "region": "Europe", "capital": "Copenhagen", "geo": "Northern Europe · Scandinavia", "fact": "Called the Dannebrog, it holds the Guinness World Record for the oldest continuously used national flag in the world!", "bonus": "Denmark is the birthplace of LEGO bricks and fairy-tale author Hans Christian Andersen (The Little Mermaid!).", "tip": "Red background + single white Nordic cross shifted toward the left.", "distractors": ["Switzerland", "Norway", "Sweden"], "svg": "<rect width=\"900\" height=\"600\" fill=\"#C8102E\"/><rect x=\"270\" width=\"95\" height=\"600\" fill=\"#FFFFFF\"/><rect y=\"252\" width=\"900\" height=\"95\" fill=\"#FFFFFF\"/>", "isoNum": "208", "lat": 55.68, "lon": 12.57, "zoom": 5.2}, {"code": "FI", "name": "Finland", "region": "Europe", "capital": "Helsinki", "geo": "Northern Europe · Land of a Thousand Lakes", "fact": "Blue represents Finland's sparkling lakes and sky, while white represents its thick winter snow.", "bonus": "Finland has more saunas than cars and is home to Santa Claus Village in snowy Lapland!", "tip": "White background + deep blue Nordic cross.", "distractors": ["Sweden", "Greece", "Norway"], "svg": "<rect width=\"900\" height=\"600\" fill=\"#FFFFFF\"/><rect x=\"260\" width=\"130\" height=\"600\" fill=\"#003580\"/><rect y=\"235\" width=\"900\" height=\"130\" fill=\"#003580\"/>", "isoNum": "246", "lat": 60.17, "lon": 24.94, "zoom": 3.8}, {"code": "GR", "name": "Greece", "region": "Europe", "capital": "Athens", "geo": "Southern Europe · Aegean Sea & Islands", "fact": "The 9 blue and white stripes stand for the 9 syllables of the Greek motto 'Eleftheria i thanatos' ('Freedom or death').", "bonus": "Ancient Greece invented the Olympic Games and democracy, and Athens is named after the goddess Athena!", "tip": "Blue-and-white stripes + white cross in the blue top-left corner.", "distractors": ["Argentina", "Finland", "United States"], "svg": "<rect y=\"0.00\" width=\"900\" height=\"67.17\" fill=\"#0D5EAF\"/><rect y=\"66.67\" width=\"900\" height=\"67.17\" fill=\"#FFFFFF\"/><rect y=\"133.33\" width=\"900\" height=\"67.17\" fill=\"#0D5EAF\"/><rect y=\"200.00\" width=\"900\" height=\"67.17\" fill=\"#FFFFFF\"/><rect y=\"266.67\" width=\"900\" height=\"67.17\" fill=\"#0D5EAF\"/><rect y=\"333.33\" width=\"900\" height=\"67.17\" fill=\"#FFFFFF\"/><rect y=\"400.00\" width=\"900\" height=\"67.17\" fill=\"#0D5EAF\"/><rect y=\"466.67\" width=\"900\" height=\"67.17\" fill=\"#FFFFFF\"/><rect y=\"533.33\" width=\"900\" height=\"67.17\" fill=\"#0D5EAF\"/><rect width=\"333\" height=\"333\" fill=\"#0D5EAF\"/><rect x=\"133\" width=\"67\" height=\"333\" fill=\"#FFFFFF\"/><rect y=\"133\" width=\"333\" height=\"67\" fill=\"#FFFFFF\"/>", "isoNum": "300", "lat": 37.98, "lon": 23.73, "zoom": 4.8}, {"code": "PL", "name": "Poland", "region": "Europe", "capital": "Warsaw", "geo": "Central Europe · Baltic Sea coast", "fact": "White on top represents purity and peace; red on the bottom stands for courage.", "bonus": "Poland is home to European bison in ancient forests and the famous astronomer Nicolaus Copernicus.", "tip": "Think of SNOW (white) on top of Poland! (Indonesia has red on top.)", "distractors": ["Indonesia", "Singapore", "Czech Republic"], "svg": "<rect width=\"900\" height=\"300\" fill=\"#FFFFFF\"/><rect y=\"300\" width=\"900\" height=\"300\" fill=\"#DC143C\"/>", "isoNum": "616", "lat": 52.23, "lon": 21.01, "zoom": 4.6}, {"code": "UA", "name": "Ukraine", "region": "Europe", "capital": "Kyiv", "geo": "Eastern Europe · Black Sea coast", "fact": "Bright blue represents the wide open sky, and golden yellow represents endless wheat fields stretching below!", "bonus": "Ukraine is nicknamed the 'Breadbasket of Europe' because its rich dark soil grows huge amounts of wheat and sunflowers.", "tip": "Blue sky on top, yellow wheat on bottom—no cross or stars!", "distractors": ["Sweden", "Argentina", "Poland"], "svg": "<rect width=\"900\" height=\"300\" fill=\"#005BBB\"/><rect y=\"300\" width=\"900\" height=\"300\" fill=\"#FFD500\"/>", "isoNum": "804", "lat": 50.45, "lon": 30.52, "zoom": 4.0}];
+const LETTERS = ["A", "B", "C", "D"];
+const QUIZ_SIZE = 20;
+
+let state = {
+  quiz: [],          // 20 shuffled question objects with shuffled options
+  currentIdx: 0,
+  phase: "hugo",     // "hugo" | "pass_to_hazel" | "hazel" | "pass_to_mod" | "moderator" | "revealed"
+  hugo: {},        // { [indexInQuiz]: optIdx }
+  hazel: {},       // { [indexInQuiz]: optIdx }
+  revealed: {},    // { [indexInQuiz]: true }
+  view: "quiz",
+  reviewFilter: "missed",
+  mapMode: "world"
+};
+
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function startNewQuiz() {
+  // Pick a balanced, fresh random set of 20 from the 50-flag pool:
+  // 8 Asia & Pacific + 4 Major World + 8 Europe = 20 flags, shuffled together every time!
+  const asia = shuffle(FLAG_POOL.filter(f => f.region === "Asia & Pacific")).slice(0, 8);
+  const world = shuffle(FLAG_POOL.filter(f => f.region === "Major World")).slice(0, 4);
+  const europe = shuffle(FLAG_POOL.filter(f => f.region === "Europe")).slice(0, 8);
+  const chosen = shuffle([...asia, ...world, ...europe]);
+
+  // Balanced A/B/C/D target positions across the 20 questions
+  const targets = shuffle([0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3]);
+
+  state.quiz = chosen.map((flag, i) => {
+    const dists = shuffle(flag.distractors.slice());
+    const opts = dists.slice(0, 3);
+    const ans = targets[i];
+    opts.splice(ans, 0, flag.name);
+    return { ...flag, options: opts, ans };
+  });
+  state.currentIdx = 0;
+  state.phase = "hugo";
+  state.hugo = {};
+  state.hazel = {};
+  state.revealed = {};
+  switchView("quiz");
+  showToast("New shuffled 20-flag quiz ready! 🎲");
+}
+
+let WORLD_COUNTRIES = null;
+let WORLD_LOAD_PROMISE = null;
+let WORLD_LOAD_ERROR = false;
+
+function ensureWorldMap() {
+  if (WORLD_COUNTRIES) return Promise.resolve(WORLD_COUNTRIES);
+  if (WORLD_LOAD_PROMISE) return WORLD_LOAD_PROMISE;
+  WORLD_LOAD_PROMISE = fetch("https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json")
+    .then(r => {
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.json();
+    })
+    .then(topology => {
+      WORLD_COUNTRIES = topojson.feature(topology, topology.objects.countries);
+      return WORLD_COUNTRIES;
+    })
+    .catch(err => {
+      WORLD_LOAD_ERROR = true;
+      return null;
+    });
+  return WORLD_LOAD_PROMISE;
+}
+
+function renderLocationMap(q) {
+  const box = document.getElementById("revealMapBox");
+  if (!box) return;
+  const mode = state.mapMode || "world";
+  const w = 680, h = 250;
+
+  if (!window.d3 || !window.topojson) {
+    box.innerHTML = `<div style="display:flex;align-items:center;justify-content:center;height:100%;color:#1e3a8a;font-weight:700;padding:16px;text-align:center;">📍 ${q.name} · Capital: ${q.capital} (${q.lat.toFixed(2)}°, ${q.lon.toFixed(2)}°)</div>`;
+    return;
+  }
+
+  if (!WORLD_COUNTRIES) {
+    box.innerHTML = `<div style="display:flex;align-items:center;justify-content:center;height:100%;color:#1e3a8a;font-weight:700;">${WORLD_LOAD_ERROR ? `📍 ${q.name} (${q.lat.toFixed(2)}°, ${q.lon.toFixed(2)}°)` : "Loading world map…"}</div>`;
+    if (!WORLD_LOAD_ERROR) {
+      ensureWorldMap().then(() => {
+        if (state.phase === "revealed") renderLocationMap(q);
+      });
+    }
+    return;
+  }
+
+  const svg = d3.select(box).html("").append("svg")
+    .attr("viewBox", `0 0 ${w} ${h}`)
+    .attr("role", "img")
+    .attr("aria-label", `World map showing location of ${q.name}`);
+
+  svg.append("rect").attr("width", w).attr("height", h).attr("fill", "#bfdbfe");
+
+  let projection;
+  if (mode === "zoom") {
+    const scale = 128 * (q.zoom || 4.0);
+    projection = d3.geoMercator()
+      .center([q.lon, q.lat])
+      .scale(scale)
+      .translate([w / 2, h / 2]);
+  } else {
+    projection = d3.geoNaturalEarth1()
+      .fitExtent([[12, 10], [w - 12, h - 10]], WORLD_COUNTRIES);
+  }
+
+  const path = d3.geoPath().projection(projection);
+
+  // Graticule lines for crisp atlas look
+  svg.append("path")
+    .datum(d3.geoGraticule10())
+    .attr("d", path)
+    .attr("fill", "none")
+    .attr("stroke", "rgba(255,255,255,0.45)")
+    .attr("stroke-width", 0.6);
+
+  // All countries
+  const targetIso = String(q.isoNum).padStart(3, "0");
+  svg.selectAll("path.country")
+    .data(WORLD_COUNTRIES.features)
+    .join("path")
+    .attr("class", "country")
+    .attr("d", path)
+    .attr("fill", d => String(d.id).padStart(3, "0") === targetIso ? "#ef4444" : "#f8fafc")
+    .attr("stroke", d => String(d.id).padStart(3, "0") === targetIso ? "#991b1b" : "#94a3b8")
+    .attr("stroke-width", d => String(d.id).padStart(3, "0") === targetIso ? 1.5 : 0.6);
+
+  // Pin marker at capital
+  const pt = projection([q.lon, q.lat]);
+  if (pt && Number.isFinite(pt[0]) && Number.isFinite(pt[1])) {
+    const g = svg.append("g").attr("transform", `translate(${pt[0].toFixed(1)},${pt[1].toFixed(1)})`);
+    g.append("circle").attr("class", "pin-pulse").attr("r", 6).attr("fill", "#ef4444");
+    g.append("circle").attr("r", 6.5).attr("fill", "#dc2626").attr("stroke", "#ffffff").attr("stroke-width", 2.2);
+
+    // Label pill (flip side if near right edge)
+    const labelText = `${q.name} (${q.capital})`;
+    const goLeft = pt[0] > w - 180;
+    const tx = goLeft ? -12 : 12;
+    const textEl = g.append("text")
+      .attr("x", tx)
+      .attr("y", 4)
+      .attr("text-anchor", goLeft ? "end" : "start")
+      .attr("font-size", "12px")
+      .attr("font-weight", "800")
+      .attr("fill", "#0f172a")
+      .text(labelText);
+
+    const bbox = textEl.node().getBBox();
+    g.insert("rect", "text")
+      .attr("x", bbox.x - 6)
+      .attr("y", bbox.y - 3)
+      .attr("width", bbox.width + 12)
+      .attr("height", bbox.height + 6)
+      .attr("rx", 6)
+      .attr("fill", "rgba(255,255,255,0.92)")
+      .attr("stroke", "#dc2626")
+      .attr("stroke-width", 1.2);
+  }
+}
+
+function showToast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => el.classList.remove("show"), 2300);
+}
+
+function computeStats() {
+  const total = state.quiz.length;
+  let hOk = 0, zOk = 0, revCount = 0;
+  const regions = {
+    "Asia & Pacific": { total: 0, h: 0, z: 0 },
+    "Major World": { total: 0, h: 0, z: 0 },
+    "Europe": { total: 0, h: 0, z: 0 }
+  };
+  state.quiz.forEach((q, i) => {
+    regions[q.region].total++;
+    const h = state.hugo[i];
+    const z = state.hazel[i];
+    if (state.revealed[i]) revCount++;
+    if (h === q.ans) { hOk++; regions[q.region].h++; }
+    if (z === q.ans) { zOk++; regions[q.region].z++; }
+  });
+  return { total, hOk, zOk, revCount, regions };
+}
+
+function starRating(pct) {
+  if (pct >= 90) return "⭐⭐⭐ Flag Master!";
+  if (pct >= 75) return "⭐⭐ Super Explorer!";
+  if (pct >= 50) return "⭐ Nice Work!";
+  return "🌱 Great Practice — Try Again!";
+}
+
+function switchView(v) {
+  state.view = v;
+  document.getElementById("viewQuiz").classList.toggle("hidden", v !== "quiz");
+  document.getElementById("viewScore").classList.toggle("hidden", v !== "score");
+  document.getElementById("viewAtlas").classList.toggle("hidden", v !== "atlas");
+  document.getElementById("tabQuiz").classList.toggle("active", v === "quiz");
+  document.getElementById("tabScore").classList.toggle("active", v === "score");
+  document.getElementById("tabAtlas").classList.toggle("active", v === "atlas");
+  if (v === "score") renderScoreboard();
+  if (v === "atlas") renderAtlas();
+  if (v === "quiz") renderQuiz();
+}
+
+function setStepper(phase) {
+  const sH = document.getElementById("stepHugo");
+  const sZ = document.getElementById("stepHazel");
+  const sM = document.getElementById("stepMod");
+  const sR = document.getElementById("stepReveal");
+  [sH, sZ, sM, sR].forEach(el => el.className = "step-pill");
+  if (phase === "hugo") {
+    sH.classList.add("active-hugo");
+  } else if (phase === "pass_to_hazel" || phase === "hazel") {
+    sH.classList.add("done");
+    sZ.classList.add("active-hazel");
+  } else if (phase === "pass_to_mod" || phase === "moderator") {
+    sH.classList.add("done");
+    sZ.classList.add("done");
+    sM.classList.add("active-mod");
+  } else if (phase === "revealed") {
+    sH.classList.add("done");
+    sZ.classList.add("done");
+    sM.classList.add("done");
+    sR.classList.add("active-rev");
+  }
+}
+
+function renderQuiz() {
+  const idx = state.currentIdx;
+  const q = state.quiz[idx];
+  if (!q) return;
+
+  const stats = computeStats();
+  const revIds = Object.keys(state.revealed).map(Number);
+  const hRevOk = revIds.filter(i => state.hugo[i] === state.quiz[i].ans).length;
+  const zRevOk = revIds.filter(i => state.hazel[i] === state.quiz[i].ans).length;
+
+  document.getElementById("lblCounter").textContent = `Flag ${idx + 1} / ${QUIZ_SIZE}`;
+  document.getElementById("lblRegion").textContent = q.region;
+  document.getElementById("lblHugoLive").textContent = `👦 Hugo: ${hRevOk}/${revIds.length}`;
+  document.getElementById("lblHazelLive").textContent = `👧 Hazel: ${zRevOk}/${revIds.length}`;
+  document.getElementById("progressFill").style.width = `${((idx + 1) / QUIZ_SIZE) * 100}%`;
+  setStepper(state.phase);
+
+  // Flag visual (hide during handoff? Keep flag visible during Hugo/Hazel/Mod/Reveal, or blur on pass screen so it's dramatic!)
+  const flagFrame = document.getElementById("flagFrame");
+  if (state.phase === "pass_to_hazel" || state.phase === "pass_to_mod") {
+    flagFrame.innerHTML = `<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#e0e7ff,#fdf2f8);font-size:3rem;">🙈</div>`;
+  } else {
+    flagFrame.innerHTML = `<svg viewBox="0 0 900 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="National flag">${q.svg}</svg>`;
+  }
+
+  const stage = document.getElementById("stageArea");
+  stage.innerHTML = "";
+
+  if (state.phase === "hugo") {
+    const box = document.createElement("div");
+    box.className = "turn-box hugo";
+    box.innerHTML = `<div class="turn-title"><span>👦 Hugo's Turn</span><span style="font-size:0.82rem;font-weight:700;">Tap your answer!</span></div><div class="opts-grid" id="optsWrap"></div>`;
+    stage.appendChild(box);
+    const wrap = box.querySelector("#optsWrap");
+    q.options.forEach((opt, oi) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "opt-btn";
+      b.innerHTML = `<span class="opt-letter">${LETTERS[oi]}</span><span>${opt}</span>`;
+      b.addEventListener("click", () => {
+        state.hugo[idx] = oi;
+        state.phase = "pass_to_hazel";
+        renderQuiz();
+      });
+      wrap.appendChild(b);
+    });
+  } else if (state.phase === "pass_to_hazel") {
+    const card = document.createElement("div");
+    card.className = "handoff-card";
+    card.innerHTML = `
+      <div class="big-emoji">🔒</div>
+      <h3>Hugo locked in his answer!</h3>
+      <p>No peeking! Hand the screen to Hazel so she can pick her answer.</p>
+      <button class="btn btn-hazel btn-xl" id="btnPassHazel" type="button">Pass to Hazel →</button>
+    `;
+    stage.appendChild(card);
+    card.querySelector("#btnPassHazel").addEventListener("click", () => {
+      state.phase = "hazel";
+      renderQuiz();
+    });
+  } else if (state.phase === "hazel") {
+    const box = document.createElement("div");
+    box.className = "turn-box hazel";
+    box.innerHTML = `<div class="turn-title"><span>👧 Hazel's Turn</span><span style="font-size:0.82rem;font-weight:700;">Tap your answer!</span></div><div class="opts-grid" id="optsWrap"></div>`;
+    stage.appendChild(box);
+    const wrap = box.querySelector("#optsWrap");
+    q.options.forEach((opt, oi) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "opt-btn";
+      b.innerHTML = `<span class="opt-letter">${LETTERS[oi]}</span><span>${opt}</span>`;
+      b.addEventListener("click", () => {
+        state.hazel[idx] = oi;
+        state.phase = "pass_to_mod";
+        renderQuiz();
+      });
+      wrap.appendChild(b);
+    });
+  } else if (state.phase === "pass_to_mod") {
+    const card = document.createElement("div");
+    card.className = "handoff-card";
+    card.innerHTML = `
+      <div class="big-emoji">🎉</div>
+      <h3>Both answers are locked in!</h3>
+      <p>Pass the screen back to the Moderator to compare picks and reveal the flag.</p>
+      <button class="btn btn-mod btn-xl" id="btnPassMod" type="button">Back to Moderator →</button>
+    `;
+    stage.appendChild(card);
+    card.querySelector("#btnPassMod").addEventListener("click", () => {
+      state.phase = "moderator";
+      renderQuiz();
+    });
+  } else if (state.phase === "moderator") {
+    const hChoice = state.hugo[idx] !== undefined ? `${LETTERS[state.hugo[idx]]}. ${q.options[state.hugo[idx]]}` : "—";
+    const zChoice = state.hazel[idx] !== undefined ? `${LETTERS[state.hazel[idx]]}. ${q.options[state.hazel[idx]]}` : "—";
+    const box = document.createElement("div");
+    box.className = "turn-box moderator";
+    box.innerHTML = `
+      <div class="turn-title"><span>🧑‍⚖️ Moderator Ready to Reveal</span></div>
+      <div class="mod-grid">
+        <div class="mod-player hugo">
+          <div class="label">👦 Hugo picked</div>
+          <div class="choice">${hChoice}</div>
+          <button class="btn" id="btnRedoHugo" type="button" style="padding:5px 10px;font-size:0.78rem;align-self:flex-start;">Change Hugo</button>
+        </div>
+        <div class="mod-player hazel">
+          <div class="label">👧 Hazel picked</div>
+          <div class="choice">${zChoice}</div>
+          <button class="btn" id="btnRedoHazel" type="button" style="padding:5px 10px;font-size:0.78rem;align-self:flex-start;">Change Hazel</button>
+        </div>
+      </div>
+      <div style="text-align:center;">
+        <button class="btn btn-success btn-xl" id="btnRevealNow" type="button">✨ Reveal Answer &amp; Info</button>
+      </div>
+    `;
+    stage.appendChild(box);
+    box.querySelector("#btnRedoHugo").addEventListener("click", () => { state.phase = "hugo"; renderQuiz(); });
+    box.querySelector("#btnRedoHazel").addEventListener("click", () => { state.phase = "hazel"; renderQuiz(); });
+    box.querySelector("#btnRevealNow").addEventListener("click", () => {
+      state.revealed[idx] = true;
+      state.phase = "revealed";
+      renderQuiz();
+    });
+  } else if (state.phase === "revealed") {
+    const hIdx = state.hugo[idx];
+    const zIdx = state.hazel[idx];
+    const hOk = hIdx === q.ans;
+    const zOk = zIdx === q.ans;
+    const isLast = idx >= QUIZ_SIZE - 1;
+
+    const panel = document.createElement("div");
+    panel.className = "reveal-panel";
+    panel.innerHTML = `
+      <div class="reveal-header">
+        <h2>${LETTERS[q.ans]}. ${q.name}</h2>
+        <span class="cap-tag">🏛️ Capital: ${q.capital}</span>
+      </div>
+      <div class="reveal-results">
+        <div class="res-badge ${hOk ? 'ok' : 'miss'}">
+          👦 Hugo: ${hOk ? '✓ Correct!' : '✗ Missed'} (${hIdx !== undefined ? q.options[hIdx] : 'No answer'})
+        </div>
+        <div class="res-badge ${zOk ? 'ok' : 'miss'}">
+          👧 Hazel: ${zOk ? '✓ Correct!' : '✗ Missed'} (${zIdx !== undefined ? q.options[zIdx] : 'No answer'})
+        </div>
+      </div>
+      <div class="info-grid">
+        <div class="info-tile">
+          <div class="k">🚩 About the Flag</div>
+          <div class="v">${q.fact}</div>
+        </div>
+        <div class="info-tile">
+          <div class="k">🌟 Did You Know?</div>
+          <div class="v">${q.bonus}</div>
+        </div>
+        <div class="info-tile">
+          <div class="k">📍 Where in the World</div>
+          <div class="v">${q.geo}</div>
+        </div>
+        <div class="info-tile tip">
+          <div class="k">💡 How to Remember It</div>
+          <div class="v">${q.tip}</div>
+        </div>
+      </div>
+      <div class="map-card">
+        <div class="map-toolbar">
+          <span class="title">🗺️ Where is ${q.name}?</span>
+          <div class="map-toggle-group">
+            <button type="button" class="map-mode-btn ${state.mapMode === 'world' ? 'active' : ''}" id="btnMapWorld">🌍 World</button>
+            <button type="button" class="map-mode-btn ${state.mapMode === 'zoom' ? 'active' : ''}" id="btnMapZoom">🔍 Zoom In</button>
+          </div>
+        </div>
+        <div class="map-viewport" id="revealMapBox"></div>
+        <div class="map-caption">
+          <span>📍 Capital Pin: <strong>${q.capital}</strong></span>
+          <span>Lat ${q.lat.toFixed(2)}°, Lon ${q.lon.toFixed(2)}°</span>
+        </div>
+      </div>
+      <div style="text-align:center;margin-top:14px;">
+        <button class="btn ${isLast ? 'btn-success' : 'btn-primary'} btn-xl" id="btnNextFlag" type="button">
+          ${isLast ? '🏁 See Final Scores!' : 'Next Flag (Hugo Starts) →'}
+        </button>
+      </div>
+    `;
+    stage.appendChild(panel);
+    panel.querySelector("#btnMapWorld").addEventListener("click", () => {
+      state.mapMode = "world";
+      panel.querySelector("#btnMapWorld").classList.add("active");
+      panel.querySelector("#btnMapZoom").classList.remove("active");
+      renderLocationMap(q);
+    });
+    panel.querySelector("#btnMapZoom").addEventListener("click", () => {
+      state.mapMode = "zoom";
+      panel.querySelector("#btnMapZoom").classList.add("active");
+      panel.querySelector("#btnMapWorld").classList.remove("active");
+      renderLocationMap(q);
+    });
+    renderLocationMap(q);
+    panel.querySelector("#btnNextFlag").addEventListener("click", () => {
+      if (isLast) {
+        switchView("score");
+      } else {
+        state.currentIdx++;
+        state.phase = state.revealed[state.currentIdx] ? "revealed" : "hugo";
+        renderQuiz();
+      }
+    });
+  }
+
+  document.getElementById("btnPrev").disabled = idx === 0;
+}
+
+function renderScoreboard() {
+  const s = computeStats();
+  const hPct = s.total ? Math.round((s.hOk / s.total) * 100) : 0;
+  const zPct = s.total ? Math.round((s.zOk / s.total) * 100) : 0;
+
+  document.getElementById("scoreHugo").textContent = `${s.hOk} / ${s.total}`;
+  document.getElementById("pctHugo").textContent = `${hPct}%`;
+  document.getElementById("starsHugo").textContent = starRating(hPct);
+
+  document.getElementById("scoreHazel").textContent = `${s.zOk} / ${s.total}`;
+  document.getElementById("pctHazel").textContent = `${zPct}%`;
+  document.getElementById("starsHazel").textContent = starRating(zPct);
+
+  const bt = document.getElementById("winnerTitle");
+  const bs = document.getElementById("winnerSub");
+  if (s.revCount === 0) {
+    bt.textContent = "Ready to Start!";
+    bs.textContent = "Complete the 20-flag quiz to see Hugo and Hazel's scores.";
+  } else if (s.hOk > s.zOk) {
+    bt.textContent = "🏆 Hugo Takes the Trophy!";
+    bs.textContent = `Hugo ${s.hOk} – Hazel ${s.zOk} out of ${s.total} flags`;
+  } else if (s.zOk > s.hOk) {
+    bt.textContent = "🏆 Hazel Takes the Trophy!";
+    bs.textContent = `Hazel ${s.zOk} – Hugo ${s.hOk} out of ${s.total} flags`;
+  } else {
+    bt.textContent = "🤝 It's a Tie!";
+    bs.textContent = `Both Hugo and Hazel scored ${s.hOk} out of ${s.total}!`;
+  }
+
+  const tbody = document.getElementById("regionBody");
+  tbody.innerHTML = "";
+  ["Asia & Pacific", "Major World", "Europe"].forEach(r => {
+    const row = s.regions[r];
+    if (row.total === 0) return;
+    const tr = document.createElement("tr");
+    tr.innerHTML = `<td><strong>${r}</strong></td><td>${row.total}</td><td style="color:var(--hugo);font-weight:700;">${row.h} / ${row.total}</td><td style="color:var(--hazel);font-weight:700;">${row.z} / ${row.total}</td>`;
+    tbody.appendChild(tr);
+  });
+
+  const list = document.getElementById("reviewList");
+  list.innerHTML = "";
+  const items = state.quiz.map((q, i) => ({ q, i })).filter(({ q, i }) => {
+    const hOk = state.hugo[i] === q.ans;
+    const zOk = state.hazel[i] === q.ans;
+    if (state.reviewFilter === "missed") return !hOk || !zOk;
+    if (state.reviewFilter === "hugo") return !hOk;
+    if (state.reviewFilter === "hazel") return !zOk;
+    return true;
+  });
+
+  if (items.length === 0) {
+    list.innerHTML = `<div style="padding:18px;text-align:center;color:var(--muted);font-weight:600;background:#f8fafc;border-radius:12px;">Zero misses here — incredible! 🎉</div>`;
+    return;
+  }
+
+  items.forEach(({ q, i }) => {
+    const hIdx = state.hugo[i];
+    const zIdx = state.hazel[i];
+    const hTxt = hIdx !== undefined ? q.options[hIdx] : "—";
+    const zTxt = zIdx !== undefined ? q.options[zIdx] : "—";
+    const hB = hIdx === q.ans ? `<span style="color:var(--green);font-weight:800;">✓ ${hTxt}</span>` : `<span style="color:var(--red);font-weight:700;">✗ ${hTxt}</span>`;
+    const zB = zIdx === q.ans ? `<span style="color:var(--green);font-weight:800;">✓ ${zTxt}</span>` : `<span style="color:var(--red);font-weight:700;">✗ ${zTxt}</span>`;
+
+    const el = document.createElement("div");
+    el.className = "review-item";
+    el.innerHTML = `
+      <div class="mini-flag"><svg viewBox="0 0 900 600" xmlns="http://www.w3.org/2000/svg">${q.svg}</svg></div>
+      <div>
+        <div style="font-weight:800;font-size:0.98rem;">#${i + 1} · ${q.name} <span style="font-size:0.78rem;color:var(--primary-dark);font-weight:700;">(Capital: ${q.capital} · ${q.region})</span></div>
+        <div style="font-size:0.86rem;margin-top:3px;display:flex;flex-wrap:wrap;gap:14px;">
+          <span><strong>👦 Hugo:</strong> ${hB}</span>
+          <span><strong>👧 Hazel:</strong> ${zB}</span>
+        </div>
+        <div style="font-size:0.82rem;color:#334155;margin-top:4px;">${q.fact} <em>${q.bonus}</em></div>
+      </div>
+    `;
+    list.appendChild(el);
+  });
+}
+
+function renderAtlas() {
+  const root = document.getElementById("atlasContent");
+  if (root.dataset.built === "1") return;
+  root.innerHTML = "";
+  ["Asia & Pacific", "Major World", "Europe"].forEach(region => {
+    const flags = FLAG_POOL.filter(q => q.region === region);
+    const h = document.createElement("h3");
+    h.className = "region-heading";
+    h.textContent = `${region} (${flags.length})`;
+    root.appendChild(h);
+    const grid = document.createElement("div");
+    grid.className = "atlas-grid";
+    flags.forEach(q => {
+      const card = document.createElement("div");
+      card.className = "atlas-card";
+      card.innerHTML = `
+        <div class="atlas-flag"><svg viewBox="0 0 900 600" xmlns="http://www.w3.org/2000/svg">${q.svg}</svg></div>
+        <h4>${q.name}</h4>
+        <div class="cap">🏛️ ${q.capital}</div>
+        <div class="fact">${q.fact}</div>
+        <div class="tip-sm">💡 ${q.tip}</div>
+      `;
+      grid.appendChild(card);
+    });
+    root.appendChild(grid);
+  });
+  root.dataset.built = "1";
+}
+
+function buildSummaryText() {
+  const s = computeStats();
+  const hPct = s.total ? Math.round((s.hOk / s.total) * 100) : 0;
+  const zPct = s.total ? Math.round((s.zOk / s.total) * 100) : 0;
+  const lines = [
+    `World Flag Challenge Results (20 of 50 Flags)`,
+    `Hugo: ${s.hOk}/${s.total} (${hPct}%)`,
+    `Hazel: ${s.zOk}/${s.total} (${zPct}%)`,
+    "",
+    "By Region:"
+  ];
+  ["Asia & Pacific", "Major World", "Europe"].forEach(r => {
+    const row = s.regions[r];
+    if (row.total > 0) lines.push(`- ${r}: Hugo ${row.h}/${row.total}, Hazel ${row.z}/${row.total}`);
+  });
+  const hMissed = state.quiz.filter((q, i) => state.hugo[i] !== q.ans).map(q => q.name);
+  const zMissed = state.quiz.filter((q, i) => state.hazel[i] !== q.ans).map(q => q.name);
+  lines.push("");
+  lines.push(`Hugo missed (${hMissed.length}): ${hMissed.length ? hMissed.join(", ") : "None!"}`);
+  lines.push(`Hazel missed (${zMissed.length}): ${zMissed.length ? zMissed.join(", ") : "None!"}`);
+  return lines.join("\n");
+}
+
+function copyFallback(text) {
+  const ta = document.createElement("textarea");
+  ta.value = text;
+  ta.style.position = "fixed";
+  ta.style.left = "-9999px";
+  document.body.appendChild(ta);
+  ta.select();
+  let ok = false;
+  try { ok = document.execCommand("copy"); } catch (e) {}
+  document.body.removeChild(ta);
+  return ok;
+}
+
+// Events
+document.getElementById("tabQuiz").addEventListener("click", () => switchView("quiz"));
+document.getElementById("tabScore").addEventListener("click", () => switchView("score"));
+document.getElementById("tabAtlas").addEventListener("click", () => switchView("atlas"));
+document.getElementById("btnNewQuiz").addEventListener("click", startNewQuiz);
+document.getElementById("btnPlayAnother").addEventListener("click", startNewQuiz);
+
+document.getElementById("btnPrev").addEventListener("click", () => {
+  if (state.currentIdx > 0) {
+    state.currentIdx--;
+    state.phase = state.revealed[state.currentIdx] ? "revealed" : "hugo";
+    renderQuiz();
+  }
+});
+
+document.getElementById("btnFinishEarly").addEventListener("click", () => {
+  switchView("score");
+});
+
+document.getElementById("btnCopySummary").addEventListener("click", () => {
+  const text = buildSummaryText();
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(
+      () => showToast("Results copied!"),
+      () => showToast(copyFallback(text) ? "Results copied!" : "Copy failed — try selecting manually.")
+    );
+  } else {
+    showToast(copyFallback(text) ? "Results copied!" : "Copy failed — try selecting manually.");
+  }
+});
+
+document.querySelectorAll(".filter-pill").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".filter-pill").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    state.reviewFilter = btn.dataset.filter;
+    renderScoreboard();
+  });
+});
+
+// Init
+ensureWorldMap();
+startNewQuiz();
+</script>
+</body>
+</html>
