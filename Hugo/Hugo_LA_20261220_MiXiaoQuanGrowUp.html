@@ -1,0 +1,1436 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>不想長大 — Hugo 中文學習</title>
+<style>
+  :root {
+    --bg: #f4f7fb;
+    --card: #ffffff;
+    --ink: #0f172a;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --primary: #2563eb;
+    --primary-dark: #1d4ed8;
+    --accent: #f59e0b;
+    --accent-bg: #fef3c7;
+    --green: #16a34a;
+    --green-bg: #dcfce7;
+    --red: #dc2626;
+    --red-bg: #fee2e2;
+    --shadow: 0 10px 26px rgba(15, 23, 42, 0.08);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", "Segoe UI", sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.5;
+  }
+
+  /* Sticky compact two-row header */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+    color: #fff;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.16);
+  }
+  .h-row1 {
+    max-width: 960px;
+    margin: 0 auto;
+    min-height: 44px;
+    padding: 6px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .h-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+  .badge-xue {
+    width: 28px; height: 28px;
+    border-radius: 8px;
+    background: #fbbf24; color: #1e3a8a;
+    font-weight: 900; font-size: 16px;
+    display: inline-flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .brand-title { font-weight: 800; font-size: 0.94rem; white-space: nowrap; }
+  .dir-link {
+    color: #dbeafe; text-decoration: none;
+    font-size: 0.8rem; font-weight: 700;
+    background: rgba(255,255,255,0.14);
+    padding: 4px 9px; border-radius: 999px;
+    white-space: nowrap;
+  }
+  .h-right {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .learner-pill {
+    background: rgba(255,255,255,0.18);
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+  .ctrl-select {
+    background: rgba(255,255,255,0.95);
+    color: #0f172a;
+    border: none;
+    border-radius: 8px;
+    padding: 4px 7px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    max-width: 140px;
+  }
+
+  .h-row2 {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 6px 12px 9px;
+    display: flex;
+    gap: 7px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .h-row2::-webkit-scrollbar { display: none; }
+  .tab-pill {
+    appearance: none;
+    border: 1px solid rgba(255,255,255,0.28);
+    background: rgba(255,255,255,0.12);
+    color: #fff;
+    padding: 6px 13px;
+    border-radius: 999px;
+    font-size: 0.84rem;
+    font-weight: 700;
+    white-space: nowrap;
+    flex-shrink: 0;
+    cursor: pointer;
+  }
+  .tab-pill.active {
+    background: #fff;
+    color: #1e3a8a;
+    border-color: #fff;
+  }
+
+  main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 16px 12px 54px;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 18px;
+    box-shadow: var(--shadow);
+  }
+  .btn {
+    appearance: none;
+    border: 1.5px solid var(--border);
+    background: #fff;
+    color: var(--ink);
+    padding: 9px 15px;
+    border-radius: 11px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: all 0.14s ease;
+  }
+  .btn:hover:not(:disabled) { background: #f1f5f9; }
+  .btn:disabled { opacity: 0.42; cursor: not-allowed; }
+  .btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+  .btn-primary:hover:not(:disabled) { background: var(--primary-dark); }
+  .btn-amber { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .btn-green { background: var(--green); border-color: var(--green); color: #fff; }
+  .hidden { display: none !important; }
+
+  /* Story Reader */
+  .story-top {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
+    margin-bottom: 12px;
+  }
+  .page-badge {
+    background: #eff6ff; color: var(--primary-dark);
+    padding: 4px 11px; border-radius: 999px;
+    font-size: 0.84rem; font-weight: 800;
+  }
+  .svg-wrap {
+    max-width: 420px;
+    margin: 0 auto 14px;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  .svg-wrap svg { width: 100%; height: auto; display: block; }
+  .ruby-stage {
+    text-align: center;
+    padding: 16px 10px;
+    font-size: 30px;
+    line-height: 2.5;
+    font-weight: 700;
+    color: #0f172a;
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    margin-bottom: 12px;
+  }
+  @media (max-width: 600px) {
+    .ruby-stage { font-size: 25px; line-height: 2.4; }
+  }
+  ruby { ruby-align: center; margin: 0 1px; }
+  rt { font-size: 0.42em; color: #2563eb; font-weight: 700; letter-spacing: 0.01em; }
+  .kw-hit {
+    border-bottom: 2.5px dashed #f59e0b;
+    background: rgba(254, 243, 199, 0.55);
+    border-radius: 5px;
+    padding: 0 2px;
+    cursor: pointer;
+  }
+  .story-en {
+    background: #eff6ff;
+    border-left: 4px solid var(--primary);
+    padding: 10px 14px;
+    border-radius: 10px;
+    color: #1e3a8a;
+    font-size: 0.96rem;
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+  .story-nav {
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px;
+    margin-top: 10px;
+  }
+  .kw-popup {
+    margin-top: 12px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: var(--accent-bg);
+    border: 1.5px solid #fcd34d;
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 10px;
+  }
+
+  /* Full text list */
+  .full-item {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 10px;
+  }
+
+  /* Vocab */
+  .vocab-controls {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
+    margin-bottom: 14px;
+  }
+  .flashcard-wrap {
+    perspective: 1000px;
+    max-width: 440px;
+    margin: 0 auto 16px;
+    cursor: pointer;
+  }
+  .flashcard {
+    position: relative;
+    width: 100%;
+    min-height: 255px;
+    transition: transform 0.5s;
+    transform-style: preserve-3d;
+  }
+  .flashcard.flipped { transform: rotateY(180deg); }
+  .fc-face {
+    position: absolute; inset: 0;
+    backface-visibility: hidden;
+    border-radius: 18px;
+    padding: 22px;
+    border: 2px solid #bfdbfe;
+    background: linear-gradient(180deg, #eff6ff 0%, #ffffff 100%);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center;
+    box-shadow: var(--shadow);
+  }
+  .fc-back {
+    transform: rotateY(180deg);
+    background: linear-gradient(180deg, #fefce8 0%, #ffffff 100%);
+    border-color: #fde68a;
+  }
+  .vocab-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 10px;
+  }
+  .vocab-tile {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px;
+    background: #f8fafc;
+    cursor: pointer;
+  }
+  .vocab-tile:hover { border-color: var(--primary); background: #eff6ff; }
+
+  /* Reorder */
+  .tray, .bank {
+    min-height: 68px;
+    border-radius: 14px;
+    padding: 12px;
+    display: flex; flex-wrap: wrap; gap: 8px;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+  .tray { background: #eff6ff; border: 2px dashed #93c5fd; }
+  .bank { background: #f8fafc; border: 2px solid var(--border); }
+  .chunk-btn {
+    appearance: none;
+    border: 1.5px solid #cbd5e1;
+    background: #fff;
+    color: #0f172a;
+    padding: 10px 14px;
+    border-radius: 12px;
+    font-size: 1.05rem;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 2px 5px rgba(15,23,42,0.06);
+  }
+  .tray .chunk-btn { border-color: var(--primary); background: #dbeafe; color: #1e3a8a; }
+
+  /* Quiz */
+  .round-pills {
+    display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; align-items: center;
+  }
+  .r-pill {
+    appearance: none; border: 1.5px solid var(--border); background: #fff;
+    padding: 6px 12px; border-radius: 999px; font-size: 0.84rem; font-weight: 700; cursor: pointer;
+  }
+  .r-pill.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+  .q-text {
+    font-size: 1.28rem; font-weight: 800; margin: 10px 0 6px;
+  }
+  .q-en {
+    font-size: 0.96rem; color: #475569; font-weight: 600; margin-bottom: 12px;
+  }
+  .quiz-opts {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin: 12px 0;
+  }
+  @media (max-width: 560px) {
+    .quiz-opts { grid-template-columns: 1fr; }
+  }
+  .q-opt {
+    appearance: none;
+    text-align: left;
+    border: 2px solid var(--border);
+    background: #fff;
+    border-radius: 14px;
+    padding: 14px 14px;
+    cursor: pointer;
+    display: flex; flex-direction: column; gap: 3px;
+    transition: all 0.14s ease;
+  }
+  .q-opt:hover:not(:disabled) { border-color: var(--primary); background: #eff6ff; }
+  .q-opt.correct { border-color: var(--green) !important; background: var(--green-bg) !important; color: #14532d !important; }
+  .q-opt.wrong { border-color: var(--red) !important; background: var(--red-bg) !important; color: #7f1d1d !important; }
+  .q-opt-main {
+    font-size: 1.12rem; font-weight: 800; display: flex; align-items: center; gap: 8px;
+  }
+  .q-opt.big-chars .q-opt-main {
+    font-size: 28px; justify-content: center;
+  }
+  .q-opt-py { font-size: 0.84rem; color: #2563eb; font-weight: 700; }
+  .q-opt-en { font-size: 0.84rem; color: #334155; font-weight: 600; }
+  .exp-box {
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin-top: 10px;
+    font-size: 0.94rem;
+    font-weight: 600;
+  }
+  .exp-box.ok { background: var(--green-bg); border: 1.5px solid #86efac; color: #14532d; }
+  .exp-box.miss { background: var(--red-bg); border: 1.5px solid #fca5a5; color: #7f1d1d; }
+
+  /* Missed / Parent summary */
+  .missed-item {
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 12px 14px;
+    background: #f8fafc;
+    margin-bottom: 10px;
+  }
+  .toast {
+    position: fixed; bottom: 20px; left: 50%;
+    transform: translateX(-50%) translateY(80px);
+    background: #0f172a; color: #fff;
+    padding: 10px 18px; border-radius: 999px;
+    font-size: 0.88rem; font-weight: 700;
+    opacity: 0; transition: all 0.2s ease; z-index: 999; pointer-events: none;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+  .search-input {
+    padding: 7px 12px; border-radius: 10px; border: 1.5px solid var(--border);
+    font-size: 0.9rem; min-width: 180px;
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="h-row1">
+    <div class="h-left">
+      <span class="badge-xue">學</span>
+      <span class="brand-title">學習中心 Learning Portal</span>
+      <a class="dir-link" href="https://jactong-san.github.io/learning/" target="_blank" rel="noopener">🏠 Directory</a>
+    </div>
+    <div class="h-right">
+      <span class="learner-pill">Hugo · 不想長大</span>
+      <select class="ctrl-select" id="voiceSelect" aria-label="語音 Voice" title="選擇中文語音">
+        <option value="">🗣️ 中文語音</option>
+      </select>
+      <select class="ctrl-select" id="rateSelect" aria-label="語速 Speed" title="選擇語速">
+        <option value="0.7">🔊 0.7x</option>
+        <option value="0.9" selected>🔊 0.9x</option>
+        <option value="1.2">🔊 1.2x</option>
+      </select>
+    </div>
+  </div>
+  <nav class="h-row2" aria-label="功能選單">
+    <button class="tab-pill active" id="tabStory" type="button">📖 課文 Story</button>
+    <button class="tab-pill" id="tabVocab" type="button">🧠 詞彙 Vocab (60)</button>
+    <button class="tab-pill" id="tabReorder" type="button">🧩 重組句子 Reorder (16)</button>
+    <button class="tab-pill" id="tabQuiz" type="button">🎯 測驗 Quiz (30題)</button>
+    <button class="tab-pill" id="tabMissed" type="button">📌 錯題 Missed (<span id="missedCount">0</span>)</button>
+  </nav>
+</header>
+
+<main>
+  <!-- TAB 1: STORY -->
+  <section id="viewStory" class="card">
+    <div class="story-top">
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <span class="page-badge" id="storyPageBadge">第 1 / 24 頁</span>
+        <span style="font-size:0.86rem;color:var(--muted);font-weight:700;">《米小圈上學記 · 不想長大》</span>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;">
+        <button class="btn" id="btnToggleFullText" type="button">📜 全文總覽 Full Text</button>
+        <button class="btn" id="btnToggleEn" type="button">顯示英文 Show English</button>
+        <button class="btn btn-amber" id="btnAutoPlay" type="button">▶ 連續朗讀 Auto-Play</button>
+      </div>
+    </div>
+
+    <div id="storySingleView">
+      <div class="svg-wrap" id="storySvg"></div>
+      <div class="ruby-stage" id="storyRuby"></div>
+      <div class="story-en hidden" id="storyEn"></div>
+      <div class="story-nav">
+        <button class="btn" id="btnStoryPrev" type="button">← 上一頁 Prev</button>
+        <button class="btn btn-primary" id="btnStoryListen" type="button">🔊 朗讀本頁 Listen</button>
+        <button class="btn btn-primary" id="btnStoryNext" type="button">下一頁 Next →</button>
+      </div>
+      <div class="kw-popup hidden" id="kwPopup">
+        <div>
+          <div style="font-size:1.15rem;font-weight:900;" id="kwWord"></div>
+          <div style="font-size:0.86rem;color:#2563eb;font-weight:700;" id="kwPy"></div>
+          <div style="font-size:0.9rem;margin-top:3px;" id="kwZh"></div>
+          <div style="font-size:0.84rem;color:#64748b;" id="kwEn"></div>
+        </div>
+        <button class="btn" id="btnKwClose" type="button" style="padding:4px 9px;">✕</button>
+      </div>
+    </div>
+
+    <div id="storyFullView" class="hidden"></div>
+  </section>
+
+  <!-- TAB 2: VOCAB -->
+  <section id="viewVocab" class="card hidden">
+    <div class="vocab-controls">
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <button class="btn btn-primary" id="btnVocabCards" type="button">🃏 互動字卡</button>
+        <button class="btn" id="btnVocabList" type="button">📚 詞彙總覽</button>
+        <button class="btn" id="btnVocabQuiz" type="button">⚡ 快速測驗 (60題)</button>
+      </div>
+      <input class="search-input hidden" id="vocabSearch" type="search" placeholder="搜尋詞語 / Pinyin / English…">
+    </div>
+
+    <div id="vocabCardMode">
+      <div style="text-align:center;margin-bottom:8px;font-weight:800;color:var(--muted);" id="fcCounter">1 / 60</div>
+      <div class="flashcard-wrap" id="fcWrap">
+        <div class="flashcard" id="fcInner">
+          <div class="fc-face">
+            <div style="font-size:2.6rem;margin-bottom:6px;" id="fcEmoji"></div>
+            <div style="font-size:2.2rem;font-weight:900;" id="fcWord"></div>
+            <div style="font-size:1.05rem;color:#2563eb;font-weight:700;margin-top:4px;" id="fcPy"></div>
+            <div style="font-size:0.8rem;color:var(--muted);margin-top:12px;">點擊翻面 Tap to flip</div>
+          </div>
+          <div class="fc-face fc-back">
+            <div style="font-size:1.05rem;font-weight:800;margin-bottom:4px;" id="fcDefZh"></div>
+            <div style="font-size:0.95rem;color:#475569;font-weight:600;margin-bottom:10px;" id="fcDefEn"></div>
+            <div style="font-size:0.9rem;background:#fff;padding:8px 12px;border-radius:10px;border:1px solid #fde68a;" id="fcExample"></div>
+            <button class="btn btn-primary" id="btnFcListen" type="button" style="margin-top:12px;">🔊 完整朗讀</button>
+          </div>
+        </div>
+      </div>
+      <div class="story-nav" style="max-width:440px;margin:0 auto;">
+        <button class="btn" id="btnFcPrev" type="button">← 上一個</button>
+        <button class="btn" id="btnFcSpeakWord" type="button">🔊 讀詞語</button>
+        <button class="btn btn-primary" id="btnFcNext" type="button">下一個 →</button>
+      </div>
+    </div>
+
+    <div id="vocabListMode" class="vocab-grid hidden"></div>
+
+    <div id="vocabQuizMode" class="hidden">
+      <div class="round-pills">
+        <button class="r-pill vq-rpill active" data-vround="0" type="button">第 1 輪 (20題)</button>
+        <button class="r-pill vq-rpill" data-vround="1" type="button">第 2 輪 (20題)</button>
+        <button class="r-pill vq-rpill" data-vround="2" type="button">第 3 輪 (20題)</button>
+        <button class="btn" id="btnVqShuffle" type="button" style="margin-left:auto;padding:5px 12px;font-size:0.82rem;">🔀 洗牌新題 Shuffle</button>
+      </div>
+      <div class="story-top" style="margin-bottom:8px;">
+        <span class="page-badge" id="vqProgress">進度: 0 / 60 題</span>
+        <span style="font-size:0.88rem;font-weight:800;color:var(--green);" id="vqScore">答對: 0 題</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+        <span class="page-badge" style="background:#fef3c7;color:#92400e;" id="vqTypeBadge">聽音選詞</span>
+        <button class="btn" id="btnVqListen" type="button">🔊 再聽一次 Audio</button>
+      </div>
+      <div class="q-text" id="vqPrompt" style="text-align:center;font-size:1.7rem;padding:12px 10px;background:#f8fafc;border:1px solid var(--border);border-radius:14px;margin:10px 0 6px;"></div>
+      <div class="q-en hidden" id="vqPromptSub" style="text-align:center;"></div>
+      <div class="quiz-opts" id="vqOpts"></div>
+      <div class="exp-box hidden" id="vqExp"></div>
+      <div class="story-nav">
+        <button class="btn" id="btnVqPrev" type="button">← 上一題</button>
+        <button class="btn btn-primary hidden" id="btnVqNext" type="button">下一題 Next →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: REORDER -->
+  <section id="viewReorder" class="card hidden">
+    <div class="story-top">
+      <span class="page-badge" id="reCounter">第 1 / 16 題</span>
+      <button class="btn" id="btnReHint" type="button">🔊 聽句子提示</button>
+    </div>
+    <div style="font-size:0.96rem;color:#475569;font-weight:600;margin-bottom:10px;" id="reEn"></div>
+    <div style="font-size:0.8rem;font-weight:800;color:var(--muted);margin-bottom:4px;">點擊詞卡排成正確句子：</div>
+    <div class="tray" id="reTray"></div>
+    <div class="bank" id="reBank"></div>
+    <div id="reFeedback" class="exp-box hidden"></div>
+    <div class="story-nav">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn" id="btnRePrev" type="button">← 上一題</button>
+        <button class="btn" id="btnReReset" type="button">↺ 重排 Reset</button>
+        <button class="btn btn-primary" id="btnReCheck" type="button">✓ 檢查答案 Check</button>
+      </div>
+      <button class="btn btn-green hidden" id="btnReNext" type="button">下一題 Next →</button>
+    </div>
+  </section>
+
+  <!-- TAB 4: QUIZ -->
+  <section id="viewQuiz" class="card hidden">
+    <div class="round-pills">
+      <button class="r-pill active" data-round="0" type="button">第 1 輪 Round 1</button>
+      <button class="r-pill" data-round="1" type="button">第 2 輪 Round 2</button>
+      <button class="r-pill" data-round="2" type="button">第 3 輪 Round 3</button>
+      <button class="btn hidden" id="btnQuizShuffle" type="button" style="margin-left:auto;padding:5px 12px;font-size:0.82rem;">🔀 洗牌重測 Shuffle</button>
+    </div>
+    <div class="story-top" style="margin-bottom:8px;">
+      <span class="page-badge" id="qProgress">總進度: 0 / 30 題</span>
+      <span style="font-size:0.88rem;font-weight:800;color:var(--green);" id="qScore">答對: 0 題</span>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+      <span class="page-badge" style="background:#fef3c7;color:#92400e;" id="qTypeBadge">閱讀理解</span>
+      <button class="btn" id="btnQListen" type="button">🔊 朗讀題目與選項</button>
+    </div>
+    <div class="q-text" id="qText"></div>
+    <div class="q-en hidden" id="qEn"></div>
+    <div class="quiz-opts" id="qOpts"></div>
+    <div class="exp-box hidden" id="qExp"></div>
+    <div class="story-nav">
+      <button class="btn" id="btnQPrev" type="button">← 上一題</button>
+      <button class="btn btn-primary hidden" id="btnQNext" type="button">下一題 Next →</button>
+    </div>
+  </section>
+
+  <!-- TAB 5: MISSED / RESULTS -->
+  <section id="viewMissed" class="card hidden">
+    <div class="story-top">
+      <div>
+        <h2 style="margin:0;font-size:1.2rem;">📌 錯題與成績總結 Missed &amp; Results</h2>
+        <div style="font-size:0.88rem;color:var(--muted);font-weight:600;" id="missedSummaryLine">測驗進度：0 / 30 題 · 答對：0 題</div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;">
+        <button class="btn btn-primary" id="btnShareParent" type="button">📤 Share with Mommy</button>
+        <button class="btn" id="btnCopyParent" type="button">📋 Copy as Text</button>
+      </div>
+    </div>
+    <div id="missedList"></div>
+  </section>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const STORY_PAGES = [{"zh": "八月二十八日，星期四。不想長大。", "tokens": [{"c": "八", "p": "bā"}, {"c": "月", "p": "yuè"}, {"c": "二", "p": "èr"}, {"c": "十", "p": "shí"}, {"c": "八", "p": "bā"}, {"c": "日", "p": "rì"}, {"c": "，", "p": ""}, {"c": "星", "p": "xīng"}, {"c": "期", "p": "qī"}, {"c": "四", "p": "sì"}, {"c": "。", "p": ""}, {"c": "不", "p": "bù"}, {"c": "想", "p": "xiǎng"}, {"c": "長", "p": "zhǎng"}, {"c": "大", "p": "dà"}, {"c": "。", "p": ""}], "en": "Thursday, August 28 — I Don't Want to Grow Up.", "svg": "<svg viewBox=\"0 0 400 175\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"175\" rx=\"14\" fill=\"#eff6ff\"/><circle cx=\"78\" cy=\"88\" r=\"46\" fill=\"#ffffff\" stroke=\"#2563eb\" stroke-width=\"3\" opacity=\"0.92\"/><text x=\"78\" y=\"102\" text-anchor=\"middle\" font-size=\"44\">📅</text><text x=\"262\" y=\"78\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"800\" fill=\"#1e3a8a\">不想長大</text><text x=\"262\" y=\"108\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#2563eb\">8月28日 · 星期四</text></svg>"}, {"zh": "下星期一是一個很重要的日子，因為我要到秋實小學去念一年級啦。", "tokens": [{"c": "下", "p": "xià"}, {"c": "星", "p": "xīng"}, {"c": "期", "p": "qī"}, {"c": "一", "p": "yī"}, {"c": "是", "p": "shì"}, {"c": "一", "p": "yī"}, {"c": "個", "p": "gè"}, {"c": "很", "p": "hěn"}, {"c": "重", "p": "zhòng"}, {"c": "要", "p": "yào"}, {"c": "的", "p": "de"}, {"c": "日", "p": "rì"}, {"c": "子", "p": "zi"}, {"c": "，", "p": ""}, {"c": "因", "p": "yīn"}, {"c": "為", "p": "wèi"}, {"c": "我", "p": "wǒ"}, {"c": "要", "p": "yào"}, {"c": "到", "p": "dào"}, {"c": "秋", "p": "qiū"}, {"c": "實", "p": "shí"}, {"c": "小", "p": "xiǎo"}, {"c": "學", "p": "xué"}, {"c": "去", "p": "qù"}, {"c": "念", "p": "niàn"}, {"c": "一", "p": "yī"}, {"c": "年", "p": "nián"}, {"c": "級", "p": "jí"}, {"c": "啦", "p": "la"}, {"c": "。", "p": ""}], "en": "Next Monday is a very important day, because I'm going to Qiushi Primary School to start first grade!", "svg": "<svg viewBox=\"0 0 400 175\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"175\" rx=\"14\" fill=\"#fef3c7\"/><circle cx=\"78\" cy=\"88\" r=\"46\" fill=\"#ffffff\" stroke=\"#d97706\" stroke-width=\"3\" opacity=\"0.92\"/><text x=\"78\" y=\"102\" text-anchor=\"middle\" font-size=\"44\">🏫</text><text x=\"262\" y=\"78\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"800\" fill=\"#92400e\">秋實小學</text><text x=\"262\" y=\"108\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#d97706\">我要去念一年級啦！</text></svg>"}, {"zh": "別以為我會高興得跳起來，其實我一點都不想去，也不想長大。", "tokens": [{"c": "別", "p": "bié"}, {"c": "以", "p": "yǐ"}, {"c": "為", "p": "wéi"}, {"c": "我", "p": "wǒ"}, {"c": "會", "p": "huì"}, {"c": "高", "p": "gāo"}, {"c": "興", "p": "xìng"}, {"c": "得", "p": "de"}, {"c": "跳", "p": "tiào"}, {"c": "起", "p": "qǐ"}, {"c": "來", "p": "lái"}, {"c": "，", "p": ""}, {"c": "其", "p": "qí"}, {"c": "實", "p": "shí"}, {"c": "我", "p": "wǒ"}, {"c": "一", "p": "yī"}, {"c": "點", "p": "diǎn"}, {"c": "都", "p": "dōu"}, {"c": "不", "p": "bù"}, {"c": "想", "p": "xiǎng"}, {"c": "去", "p": "qù"}, {"c": "，", "p": ""}, {"c": "也", "p": "yě"}, {"c": "不", "p": "bù"}, {"c": "想", "p": "xiǎng"}, {"c": "長", "p": "zhǎng"}, {"c": "大", "p": "dà"}, {"c": "。", "p": ""}], "en": "Don't think I'm jumping for joy—actually, I don't want to go at all, and I don't want to grow up.", "svg": "<svg viewBox=\"0 0 400 175\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"175\" rx=\"14\" fill=\"#fce7f3\"/><circle cx=\"78\" cy=\"88\" r=\"46\" fill=\"#ffffff\" stroke=\"#db2777\" stroke-width=\"3\" opacity=\"0.92\"/><text x=\"78\" y=\"102\" text-anchor=\"middle\" font-size=\"44\">😔</text><text x=\"262\" y=\"78\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"800\" fill=\"#831843\">一點都不想去</text><text x=\"262\" y=\"108\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#db2777\">也不想長大……</text></svg>"}, {"zh": "我喜歡待在幼兒園裏做遊戲、唱歌、跳舞，還可以吃很多好吃的東西。", "tokens": [{"c": "我", "p": "wǒ"}, {"c": "喜", "p": "xǐ"}, {"c": "歡", "p": "huan"}, {"c": "待", "p": "dāi"}, {"c": "在", "p": "zài"}, {"c": "幼", "p": "yòu"}, {"c": "兒", "p": "ér"}, {"c": "園", "p": "yuán"}, {"c": "裏", "p": "lǐ"}, {"c": "做", "p": "zuò"}, {"c": "遊", "p": "yóu"}, {"c": "戲", "p": "xì"}, {"c": "、", "p": ""}, {"c": "唱", "p": "chàng"}, {"c": "歌", "p": "gē"}, {"c": "、", "p": ""}, {"c": "跳", "p": "tiào"}, {"c": "舞", "p": "wǔ"}, {"c": "，", "p": ""}, {"c": "還", "p": "hái"}, {"c": "可", "p": "kě"}, {"c": "以", "p": "yǐ"}, {"c": "吃", "p": "chī"}, {"c": "很", "p": "hěn"}, {"c": "多", "p": "duō"}, {"c": "好", "p": "hǎo"}, {"c": "吃", "p": "chī"}, {"c": "的", "p": "de"}, {"c": "東", "p": "dōng"}, {"c": "西", "p": "xi"}, {"c": "。", "p": ""}], "en": "I like staying in kindergarten to play games, sing, dance, and eat lots of yummy snacks.", "svg": "<svg viewBox=\"0 0 400 175\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"175\" rx=\"14\" fill=\"#ecfdf5\"/><circle cx=\"78\" cy=\"88\" r=\"46\" fill=\"#ffffff\" stroke=\"#059669\" stroke-width=\"3\" opacity=\"0.92\"/><text x=\"78\" y=\"102\" text-anchor=\"middle\" font-size=\"44\">🎵</text><text x=\"262\" y=\"78\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"800\" fill=\"#065f46\">快樂幼兒園</text><text x=\"262\" y=\"108\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#059669\">做遊戲 · 唱歌 · 跳舞</text></svg>"}, {"zh": "可是沒有辦法，老爸老媽是不會同意的。", "tokens": [{"c": "可", "p": "kě"}, {"c": "是", "p": "shì"}, {"c": "沒", "p": "méi"}, {"c": "有", "p": "yǒu"}, {"c": "辦", "p": "bàn"}, {"c": "法", "p": "fǎ"}, {"c": "，", "p": ""}, {"c": "老", "p": "lǎo"}, {"c": "爸", "p": "bà"}, {"c": "老", "p": "lǎo"}, {"c": "媽", "p": "mā"}, {"c": "是", "p": "shì"}, {"c": "不", "p": "bù"}, {"c": "會", "p": "huì"}, {"c": "同", "p": "tóng"}, {"c": "意", "p": "yì"}, {"c": "的", "p": "de"}, {"c": "。", "p": ""}], "en": "But there's nothing I can do—Dad and Mom will never agree.", "svg": "<svg viewBox=\"0 0 400 175\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"175\" rx=\"14\" fill=\"#f1f5f9\"/><circle cx=\"78\" cy=\"88\" r=\"46\" fill=\"#ffffff\" stroke=\"#475569\" stroke-width=\"3\" opacity=\"0.92\"/><text x=\"78\" y=\"102\" text-anchor=\"middle\" font-size=\"44\">🙅</text><text x=\"262\" y=\"78\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"800\" fill=\"#0f172a\">老爸老媽不會同意</text><text x=\"262\" y=\"108\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#475569\">沒有辦法啊……</text></svg>"}, {"zh": "在大人的腦袋裏永遠都是上小學、上中學、上大學，甚至是成為博士。", "tokens": [{"c": "在", "p": "zài"}, {"c": "大", "p": "dà"}, {"c": "人", "p": "rén"}, {"c": "的", "p": "de"}, {"c": "腦", "p": "nǎo"}, {"c": "袋", "p": "dai"}, {"c": "裏", "p": "lǐ"}, {"c": "永", "p": "yǒng"}, {"c": "遠", "p": "yuǎn"}, {"c": "都", "p": "dōu"}, {"c": "是", "p": "shì"}, {"c": "上", "p": "shàng"}, {"c": "小", "p": "xiǎo"}, {"c": "學", "p": "xué"}, {"c": "、", "p": ""}, {"c": "上", "p": "shàng"}, {"c": "中", "p": "zhōng"}, {"c": "學", "p": "xué"}, {"c": "、", "p": ""}, {"c": "上", "p": "shàng"}, {"c": "大", "p": "dà"}, {"c": "學", "p": "xué"}, {"c": "，", "p": ""}, {"c": "甚", "p": "shèn"}, {"c": "至", "p": "zhì"}, {"c": "是", "p": "shì"}, {"c": "成", "p": "chéng"}, {"c": "為", "p": "wéi"}, {"c": "博", "p": "bó"}, {"c": "士", "p": "shì"}, {"c": "。", "p": ""}], "en": "In grown-ups' heads, it's always primary school, middle school, university, and even becoming a PhD!", "svg": "<svg viewBox=\"0 0 400 175\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"175\" rx=\"14\" fill=\"#ede9fe\"/><circle cx=\"78\" cy=\"88\" r=\"46\" fill=\"#ffffff\" stroke=\"#7c3aed\" stroke-width=\"3\" opacity=\"0.92\"/><text x=\"78\" y=\"102\" text-anchor=\"middle\" font-size=\"44\">🎓</text><text x=\"262\" y=\"78\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"800\" fill=\"#4c1d95\">上小學 → 上大學</text><text x=\"262\" y=\"108\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#7c3aed\">甚至成為博士！</text></svg>"}, {"zh": "今天，我不小心把心願告訴了老爸，他一聽就急了。", "tokens": [{"c": "今", "p": "jīn"}, {"c": "天", "p": "tiān"}, {"c": "，", "p": ""}, {"c": "我", "p": "wǒ"}, {"c": "不", "p": "bù"}, {"c": "小", "p": "xiǎo"}, {"c": "心", "p": "xīn"}, {"c": "把", "p": "bǎ"}, {"c": "心", "p": "xīn"}, {"c": "願", "p": "yuàn"}, {"c": "告", "p": "gào"}, {"c": "訴", "p": "su"}, {"c": "了", "p": "le"}, {"c": "老", "p": "lǎo"}, {"c": "爸", "p": "bà"}, {"c": "，", "p": ""}, {"c": "他", "p": "tā"}, {"c": "一", "p": "yī"}, {"c": "聽", "p": "tīng"}, {"c": "就", "p": "jiù"}, {"c": "急", "p": "jí"}, {"c": "了", "p": "le"}, {"c": "。", "p": ""}], "en": "Today I accidentally told Dad my wish, and he immediately got anxious.", "svg": "<svg viewBox=\"0 0 400 175\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"175\" rx=\"14\" fill=\"#fee2e2\"/><circle cx=\"78\" cy=\"88\" r=\"46\" fill=\"#ffffff\" stroke=\"#dc2626\" stroke-width=\"3\" opacity=\"0.92\"/><text x=\"78\" y=\"102\" text-anchor=\"middle\" font-size=\"44\">😲</text><text x=\"262\" y=\"78\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"800\" fill=\"#991b1b\">不小心告訴老爸</text><text x=\"262\" y=\"108\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#dc2626\">老爸一聽就急了！</text></svg>"}, {"zh": "「這怎麼可以，你不去學知識，將來怎麼能成為一名特別特別著名的作家呢。」", "tokens": [{"c": "「", "p": ""}, {"c": "這", "p": "zhè"}, {"c": "怎", "p": "zěn"}, {"c": "麼", "p": "me"}, {"c": "可", "p": "kě"}, {"c": "以", "p": "yǐ"}, {"c": "，", "p": ""}, {"c": "你", "p": "nǐ"}, {"c": "不", "p": "bù"}, {"c": "去", "p": "qù"}, {"c": "學", "p": "xué"}, {"c": "知", "p": "zhī"}, {"c": "識", "p": "shi"}, {"c": "，", "p": ""}, {"c": "將", "p": "jiāng"}, {"c": "來", "p": "lái"}, {"c": "怎", "p": "zěn"}, {"c": "麼", "p": "me"}, {"c": "能", "p": "néng"}, {"c": "成", "p": "chéng"}, {"c": "為", "p": "wéi"}, {"c": "一", "p": "yī"}, {"c": "名", "p": "míng"}, {"c": "特", "p": "tè"}, {"c": "別", "p": "bié"}, {"c": "特", "p": "tè"}, {"c": "別", "p": "bié"}, {"c": "著", "p": "zhù"}, {"c": "名", "p": "míng"}, {"c": "的", "p": "de"}, {"c": "作", "p": "zuò"}, {"c": "家", "p": "jiā"}, {"c": "呢", "p": "ne"}, {"c": "。", "p": ""}, {"c": "」", "p": ""}], "en": "'How could that be? If you don't learn knowledge, how will you become a super-famous writer?'", "svg": "<svg viewBox=\"0 0 400 175\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"175\" rx=\"14\" fill=\"#fff7ed\"/><circle cx=\"78\" cy=\"88\" r=\"46\" fill=\"#ffffff\" stroke=\"#ea580c\" stroke-width=\"3\" opacity=\"0.92\"/><text x=\"78\" y=\"102\" text-anchor=\"middle\" font-size=\"44\">✍️</text><text x=\"262\" y=\"78\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"800\" fill=\"#9a3412\">「著名的作家？」</text><text x=\"262\" y=\"108\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#ea580c\">不去學知識怎麼行！</text></svg>"}, {"zh": "「啊？作家？前幾天不還是畫家嗎？」「哦！對，對，是畫家，口誤口誤！」", "tokens": [{"c": "「", "p": ""}, {"c": "啊", "p": "a"}, {"c": "？", "p": ""}, {"c": "作", "p": "zuò"}, {"c": "家", "p": "jiā"}, {"c": "？", "p": ""}, {"c": "前", "p": "qián"}, {"c": "幾", "p": "jǐ"}, {"c": "天", "p": "tiān"}, {"c": "不", "p": "bù"}, {"c": "還", "p": "hái"}, {"c": "是", "p": "shì"}, {"c": "畫", "p": "huà"}, {"c": "家", "p": "jiā"}, {"c": "嗎", "p": "ma"}, {"c": "？", "p": ""}, {"c": "」", "p": ""}, {"c": "「", "p": ""}, {"c": "哦", "p": "ò"}, {"c": "！", "p": ""}, {"c": "對", "p": "duì"}, {"c": "，", "p": ""}, {"c": "對", "p": "duì"}, {"c": "，", "p": ""}, {"c": "是", "p": "shì"}, {"c": "畫", "p": "huà"}, {"c": "家", "p": "jiā"}, {"c": "，", "p": ""}, {"c": "口", "p": "kǒu"}, {"c": "誤", "p": "wù"}, {"c": "口", "p": "kǒu"}, {"c": "誤", "p": "wù"}, {"c": "！", "p": ""}, {"c": "」", "p": ""}], "en": "'Huh? Writer? Wasn't it painter a few days ago?' 'Oh! Right, painter—slip of the tongue!'", "svg": "<svg viewBox=\"0 0 400 175\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"175\" rx=\"14\" fill=\"#fef9c3\"/><circle cx=\"78\" cy=\"88\" r=\"46\" fill=\"#ffffff\" stroke=\"#ca8a04\" stroke-width=\"3\" opacity=\"0.92\"/><text x=\"78\" y=\"102\" text-anchor=\"middle\" font-size=\"44\">🎨</text><text x=\"262\" y=\"78\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"800\" fill=\"#854d0e\">作家？畫家？</text><text x=\"262\" y=\"108\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#ca8a04\">口誤口誤，哈哈哈！</text></svg>"}, {"zh": "老爸總是這樣，真拿他沒辦法。", "tokens": [{"c": "老", "p": "lǎo"}, {"c": "爸", "p": "bà"}, {"c": "總", "p": "zǒng"}, {"c": "是", "p": "shì"}, {"c": "這", "p": "zhè"}, {"c": "樣", "p": "yàng"}, {"c": "，", "p": ""}, {"c": "真", "p": "zhēn"}, {"c": "拿", "p": "ná"}, {"c": "他", "p": "tā"}, {"c": "沒", "p": "méi"}, {"c": "辦", "p": "bàn"}, {"c": "法", "p": "fǎ"}, {"c": "。", "p": ""}], "en": "Dad is always like this—there's really no dealing with him.", "svg": "<svg viewBox=\"0 0 400 175\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"175\" rx=\"14\" fill=\"#f1f5f9\"/><circle cx=\"78\" cy=\"88\" r=\"46\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"3\" opacity=\"0.92\"/><text x=\"78\" y=\"102\" text-anchor=\"middle\" font-size=\"44\">🤷</text><text x=\"262\" y=\"78\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"800\" fill=\"#1e293b\">真拿老爸沒辦法</text><text x=\"262\" y=\"108\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#64748b\">總是這麼搞笑！</text></svg>"}, {"zh": "小學裏沒有飯後水果，沒有草莓蛋糕，沒有淘氣堡，也沒有可愛的西西老師。", "tokens": [{"c": "小", "p": "xiǎo"}, {"c": "學", "p": "xué"}, {"c": "裏", "p": "lǐ"}, {"c": "沒", "p": "méi"}, {"c": "有", "p": "yǒu"}, {"c": "飯", "p": "fàn"}, {"c": "後", "p": "hòu"}, {"c": "水", "p": "shuǐ"}, {"c": "果", "p": "guǒ"}, {"c": "，", "p": ""}, {"c": "沒", "p": "méi"}, {"c": "有", "p": "yǒu"}, {"c": "草", "p": "cǎo"}, {"c": "莓", "p": "méi"}, {"c": "蛋", "p": "dàn"}, {"c": "糕", "p": "gāo"}, {"c": "，", "p": ""}, {"c": "沒", "p": "méi"}, {"c": "有", "p": "yǒu"}, {"c": "淘", "p": "táo"}, {"c": "氣", "p": "qì"}, {"c": "堡", "p": "bǎo"}, {"c": "，", "p": ""}, {"c": "也", "p": "yě"}, {"c": "沒", "p": "méi"}, {"c": "有", "p": "yǒu"}, {"c": "可", "p": "kě"}, {"c": "愛", "p": "ài"}, {"c": "的", "p": "de"}, {"c": "西", "p": "xī"}, {"c": "西", "p": "xi"}, {"c": "老", "p": "lǎo"}, {"c": "師", "p": "shī"}, {"c": "。", "p": ""}], "en": "Primary school has no after-lunch fruit, no strawberry cake, no ball pit, and no lovely Teacher Xixi.", "svg": "<svg viewBox=\"0 0 400 175\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"175\" rx=\"14\" fill=\"#fdf2f8\"/><circle cx=\"78\" cy=\"88\" r=\"46\" fill=\"#ffffff\" stroke=\"#db2777\" stroke-width=\"3\" opacity=\"0.92\"/><text x=\"78\" y=\"102\" text-anchor=\"middle\" font-size=\"44\">🍰</text><text x=\"262\" y=\"78\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"800\" fill=\"#9d174d\">沒有草莓蛋糕</text><text x=\"262\" y=\"108\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#db2777\">也沒有淘氣堡和西西老師</text></svg>"}, {"zh": "如果我能有一根魔法棒就好了，可以把自己變成永遠只有六歲。", "tokens": [{"c": "如", "p": "rú"}, {"c": "果", "p": "guǒ"}, {"c": "我", "p": "wǒ"}, {"c": "能", "p": "néng"}, {"c": "有", "p": "yǒu"}, {"c": "一", "p": "yī"}, {"c": "根", "p": "gēn"}, {"c": "魔", "p": "mó"}, {"c": "法", "p": "fǎ"}, {"c": "棒", "p": "bàng"}, {"c": "就", "p": "jiù"}, {"c": "好", "p": "hǎo"}, {"c": "了", "p": "le"}, {"c": "，", "p": ""}, {"c": "可", "p": "kě"}, {"c": "以", "p": "yǐ"}, {"c": "把", "p": "bǎ"}, {"c": "自", "p": "zì"}, {"c": "己", "p": "jǐ"}, {"c": "變", "p": "biàn"}, {"c": "成", "p": "chéng"}, {"c": "永", "p": "yǒng"}, {"c": "遠", "p": "yuǎn"}, {"c": "只", "p": "zhǐ"}, {"c": "有", "p": "yǒu"}, {"c": "六", "p": "liù"}, {"c": "歲", "p": "suì"}, {"c": "。", "p": ""}], "en": "If only I had a magic wand—I'd turn myself into a forever six-year-old!", "svg": "<svg viewBox=\"0 0 400 175\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"175\" rx=\"14\" fill=\"#eef2ff\"/><circle cx=\"78\" cy=\"88\" r=\"46\" fill=\"#ffffff\" stroke=\"#4f46e5\" stroke-width=\"3\" opacity=\"0.92\"/><text x=\"78\" y=\"102\" text-anchor=\"middle\" font-size=\"44\">🪄</text><text x=\"262\" y=\"78\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"800\" fill=\"#312e81\">如果有魔法棒</text><text x=\"262\" y=\"108\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#4f46e5\">永遠只有六歲！</text></svg>"}, {"zh": "我要把老爸變成四歲，然後嚴厲地批評他。如果他不聽，我就狠狠地修理他！", "tokens": [{"c": "我", "p": "wǒ"}, {"c": "要", "p": "yào"}, {"c": "把", "p": "bǎ"}, {"c": "老", "p": "lǎo"}, {"c": "爸", "p": "bà"}, {"c": "變", "p": "biàn"}, {"c": "成", "p": "chéng"}, {"c": "四", "p": "sì"}, {"c": "歲", "p": "suì"}, {"c": "，", "p": ""}, {"c": "然", "p": "rán"}, {"c": "後", "p": "hòu"}, {"c": "嚴", "p": "yán"}, {"c": "厲", "p": "lì"}, {"c": "地", "p": "de"}, {"c": "批", "p": "pī"}, {"c": "評", "p": "píng"}, {"c": "他", "p": "tā"}, {"c": "。", "p": ""}, {"c": "如", "p": "rú"}, {"c": "果", "p": "guǒ"}, {"c": "他", "p": "tā"}, {"c": "不", "p": "bù"}, {"c": "聽", "p": "tīng"}, {"c": "，", "p": ""}, {"c": "我", "p": "wǒ"}, {"c": "就", "p": "jiù"}, {"c": "狠", "p": "hěn"}, {"c": "狠", "p": "hěn"}, {"c": "地", "p": "de"}, {"c": "修", "p": "xiū"}, {"c": "理", "p": "lǐ"}, {"c": "他", "p": "tā"}, {"c": "！", "p": ""}], "en": "I'd turn Dad into a four-year-old and scold him strictly. If he didn't listen, I'd really teach him a lesson!", "svg": "<svg viewBox=\"0 0 400 175\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"175\" rx=\"14\" fill=\"#ffedd5\"/><circle cx=\"78\" cy=\"88\" r=\"46\" fill=\"#ffffff\" stroke=\"#ea580c\" stroke-width=\"3\" opacity=\"0.92\"/><text x=\"78\" y=\"102\" text-anchor=\"middle\" font-size=\"44\">😤</text><text x=\"262\" y=\"78\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"800\" fill=\"#9a3412\">把老爸變成四歲</text><text x=\"262\" y=\"108\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#ea580c\">嚴厲批評 · 狠狠修理！</text></svg>"}, {"zh": "這篇日記千萬千萬不能讓老爸看見，否則他肯定會狠狠地修理我的。", "tokens": [{"c": "這", "p": "zhè"}, {"c": "篇", "p": "piān"}, {"c": "日", "p": "rì"}, {"c": "記", "p": "jì"}, {"c": "千", "p": "qiān"}, {"c": "萬", "p": "wàn"}, {"c": "千", "p": "qiān"}, {"c": "萬", "p": "wàn"}, {"c": "不", "p": "bù"}, {"c": "能", "p": "néng"}, {"c": "讓", "p": "ràng"}, {"c": "老", "p": "lǎo"}, {"c": "爸", "p": "bà"}, {"c": "看", "p": "kàn"}, {"c": "見", "p": "jiàn"}, {"c": "，", "p": ""}, {"c": "否", "p": "fǒu"}, {"c": "則", "p": "zé"}, {"c": "他", "p": "tā"}, {"c": "肯", "p": "kěn"}, {"c": "定", "p": "dìng"}, {"c": "會", "p": "huì"}, {"c": "狠", "p": "hěn"}, {"c": "狠", "p": "hěn"}, {"c": "地", "p": "de"}, {"c": "修", "p": "xiū"}, {"c": "理", "p": "lǐ"}, {"c": "我", "p": "wǒ"}, {"c": "的", "p": "de"}, {"c": "。", "p": ""}], "en": "I must NEVER let Dad read this diary entry, otherwise he'll definitely punish me!", "svg": "<svg viewBox=\"0 0 400 175\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"175\" rx=\"14\" fill=\"#fef2f2\"/><circle cx=\"78\" cy=\"88\" r=\"46\" fill=\"#ffffff\" stroke=\"#dc2626\" stroke-width=\"3\" opacity=\"0.92\"/><text x=\"78\" y=\"102\" text-anchor=\"middle\" font-size=\"44\">📓</text><text x=\"262\" y=\"78\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"800\" fill=\"#991b1b\">千萬別讓老爸看見</text><text x=\"262\" y=\"108\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#dc2626\">否則肯定修理我！</text></svg>"}, {"zh": "（老爸評語：米小圈，你完了，我看見啦。）", "tokens": [{"c": "（", "p": ""}, {"c": "老", "p": "lǎo"}, {"c": "爸", "p": "bà"}, {"c": "評", "p": "píng"}, {"c": "語", "p": "yǔ"}, {"c": "：", "p": ""}, {"c": "米", "p": "mǐ"}, {"c": "小", "p": "xiǎo"}, {"c": "圈", "p": "quān"}, {"c": "，", "p": ""}, {"c": "你", "p": "nǐ"}, {"c": "完", "p": "wán"}, {"c": "了", "p": "le"}, {"c": "，", "p": ""}, {"c": "我", "p": "wǒ"}, {"c": "看", "p": "kàn"}, {"c": "見", "p": "jiàn"}, {"c": "啦", "p": "la"}, {"c": "。", "p": ""}, {"c": "）", "p": ""}], "en": "(Dad's comment: Mi Xiaoquan, you're doomed—I saw it!)", "svg": "<svg viewBox=\"0 0 400 175\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"175\" rx=\"14\" fill=\"#fee2e2\"/><circle cx=\"78\" cy=\"88\" r=\"46\" fill=\"#ffffff\" stroke=\"#b91c1c\" stroke-width=\"3\" opacity=\"0.92\"/><text x=\"78\" y=\"102\" text-anchor=\"middle\" font-size=\"44\">👀</text><text x=\"262\" y=\"78\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"800\" fill=\"#7f1d1d\">老爸評語</text><text x=\"262\" y=\"108\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#b91c1c\">「米小圈，你完了！」</text></svg>"}, {"zh": "吃完晚飯，老媽把我的書包塞得鼓鼓的，我背了背，哇！好沉啊。", "tokens": [{"c": "吃", "p": "chī"}, {"c": "完", "p": "wán"}, {"c": "晚", "p": "wǎn"}, {"c": "飯", "p": "fàn"}, {"c": "，", "p": ""}, {"c": "老", "p": "lǎo"}, {"c": "媽", "p": "mā"}, {"c": "把", "p": "bǎ"}, {"c": "我", "p": "wǒ"}, {"c": "的", "p": "de"}, {"c": "書", "p": "shū"}, {"c": "包", "p": "bāo"}, {"c": "塞", "p": "sāi"}, {"c": "得", "p": "de"}, {"c": "鼓", "p": "gǔ"}, {"c": "鼓", "p": "gǔ"}, {"c": "的", "p": "de"}, {"c": "，", "p": ""}, {"c": "我", "p": "wǒ"}, {"c": "背", "p": "bēi"}, {"c": "了", "p": "le"}, {"c": "背", "p": "bēi"}, {"c": "，", "p": ""}, {"c": "哇", "p": "wā"}, {"c": "！", "p": ""}, {"c": "好", "p": "hǎo"}, {"c": "沉", "p": "chén"}, {"c": "啊", "p": "a"}, {"c": "。", "p": ""}], "en": "After dinner, Mom stuffed my backpack full of books and supplies. I tried it on—whoa, so heavy!", "svg": "<svg viewBox=\"0 0 400 175\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"175\" rx=\"14\" fill=\"#e0f2fe\"/><circle cx=\"78\" cy=\"88\" r=\"46\" fill=\"#ffffff\" stroke=\"#0284c7\" stroke-width=\"3\" opacity=\"0.92\"/><text x=\"78\" y=\"102\" text-anchor=\"middle\" font-size=\"44\">🎒</text><text x=\"262\" y=\"78\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"800\" fill=\"#075985\">塞得鼓鼓的書包</text><text x=\"262\" y=\"108\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#0284c7\">哇！好沉啊！</text></svg>"}, {"zh": "老媽告訴我，我即將成為正式的小學生了，所以不能再讓大人繫鞋帶和洗襪子了。", "tokens": [{"c": "老", "p": "lǎo"}, {"c": "媽", "p": "mā"}, {"c": "告", "p": "gào"}, {"c": "訴", "p": "su"}, {"c": "我", "p": "wǒ"}, {"c": "，", "p": ""}, {"c": "我", "p": "wǒ"}, {"c": "即", "p": "jí"}, {"c": "將", "p": "jiāng"}, {"c": "成", "p": "chéng"}, {"c": "為", "p": "wéi"}, {"c": "正", "p": "zhèng"}, {"c": "式", "p": "shì"}, {"c": "的", "p": "de"}, {"c": "小", "p": "xiǎo"}, {"c": "學", "p": "xué"}, {"c": "生", "p": "shēng"}, {"c": "了", "p": "le"}, {"c": "，", "p": ""}, {"c": "所", "p": "suǒ"}, {"c": "以", "p": "yǐ"}, {"c": "不", "p": "bù"}, {"c": "能", "p": "néng"}, {"c": "再", "p": "zài"}, {"c": "讓", "p": "ràng"}, {"c": "大", "p": "dà"}, {"c": "人", "p": "rén"}, {"c": "繫", "p": "jì"}, {"c": "鞋", "p": "xié"}, {"c": "帶", "p": "dài"}, {"c": "和", "p": "hé"}, {"c": "洗", "p": "xǐ"}, {"c": "襪", "p": "wà"}, {"c": "子", "p": "zi"}, {"c": "了", "p": "le"}, {"c": "。", "p": ""}], "en": "Mom told me I'm about to be an official primary student, so I can't have adults tie my shoes or wash my socks anymore.", "svg": "<svg viewBox=\"0 0 400 175\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"175\" rx=\"14\" fill=\"#ecfdf5\"/><circle cx=\"78\" cy=\"88\" r=\"46\" fill=\"#ffffff\" stroke=\"#059669\" stroke-width=\"3\" opacity=\"0.92\"/><text x=\"78\" y=\"102\" text-anchor=\"middle\" font-size=\"44\">👟</text><text x=\"262\" y=\"78\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"800\" fill=\"#065f46\">正式的小學生</text><text x=\"262\" y=\"108\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#059669\">自己繫鞋帶、洗襪子！</text></svg>"}, {"zh": "「啊？不是吧？我最討厭洗襪子啦。」", "tokens": [{"c": "「", "p": ""}, {"c": "啊", "p": "ǎ"}, {"c": "？", "p": ""}, {"c": "不", "p": "bú"}, {"c": "是", "p": "shì"}, {"c": "吧", "p": "ba"}, {"c": "？", "p": ""}, {"c": "我", "p": "wǒ"}, {"c": "最", "p": "zuì"}, {"c": "討", "p": "tǎo"}, {"c": "厭", "p": "yàn"}, {"c": "洗", "p": "xǐ"}, {"c": "襪", "p": "wà"}, {"c": "子", "p": "zi"}, {"c": "啦", "p": "la"}, {"c": "。", "p": ""}, {"c": "」", "p": ""}], "en": "'What? No way! I hate washing socks the most!'", "svg": "<svg viewBox=\"0 0 400 175\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"175\" rx=\"14\" fill=\"#fef3c7\"/><circle cx=\"78\" cy=\"88\" r=\"46\" fill=\"#ffffff\" stroke=\"#d97706\" stroke-width=\"3\" opacity=\"0.92\"/><text x=\"78\" y=\"102\" text-anchor=\"middle\" font-size=\"44\">🧦</text><text x=\"262\" y=\"78\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"800\" fill=\"#92400e\">我最討厭洗襪子</text><text x=\"262\" y=\"108\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#d97706\">不是吧？！</text></svg>"}, {"zh": "老媽說：「要不就讓你爸爸幫你洗襪子，然後你洗你爸爸的襪子。」", "tokens": [{"c": "老", "p": "lǎo"}, {"c": "媽", "p": "mā"}, {"c": "說", "p": "shuō"}, {"c": "：", "p": ""}, {"c": "「", "p": ""}, {"c": "要", "p": "yào"}, {"c": "不", "p": "bù"}, {"c": "就", "p": "jiù"}, {"c": "讓", "p": "ràng"}, {"c": "你", "p": "nǐ"}, {"c": "爸", "p": "bà"}, {"c": "爸", "p": "ba"}, {"c": "幫", "p": "bāng"}, {"c": "你", "p": "nǐ"}, {"c": "洗", "p": "xǐ"}, {"c": "襪", "p": "wà"}, {"c": "子", "p": "zi"}, {"c": "，", "p": ""}, {"c": "然", "p": "rán"}, {"c": "後", "p": "hòu"}, {"c": "你", "p": "nǐ"}, {"c": "洗", "p": "xǐ"}, {"c": "你", "p": "nǐ"}, {"c": "爸", "p": "bà"}, {"c": "爸", "p": "ba"}, {"c": "的", "p": "de"}, {"c": "襪", "p": "wà"}, {"c": "子", "p": "zi"}, {"c": "。", "p": ""}, {"c": "」", "p": ""}], "en": "Mom said: 'How about your dad washes your socks, and then you wash your dad's socks?'", "svg": "<svg viewBox=\"0 0 400 175\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"175\" rx=\"14\" fill=\"#f3e8ff\"/><circle cx=\"78\" cy=\"88\" r=\"46\" fill=\"#ffffff\" stroke=\"#7e22ce\" stroke-width=\"3\" opacity=\"0.92\"/><text x=\"78\" y=\"102\" text-anchor=\"middle\" font-size=\"44\">🔄</text><text x=\"262\" y=\"78\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"800\" fill=\"#581c87\">交換洗襪子？</text><text x=\"262\" y=\"108\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#7e22ce\">好主意還是壞主意？</text></svg>"}, {"zh": "「不、不、不，我們還是自己洗自己的吧。」老爸襪子的殺傷力太大了！", "tokens": [{"c": "「", "p": ""}, {"c": "不", "p": "bù"}, {"c": "、", "p": ""}, {"c": "不", "p": "bù"}, {"c": "、", "p": ""}, {"c": "不", "p": "bù"}, {"c": "，", "p": ""}, {"c": "我", "p": "wǒ"}, {"c": "們", "p": "men"}, {"c": "還", "p": "hái"}, {"c": "是", "p": "shì"}, {"c": "自", "p": "zì"}, {"c": "己", "p": "jǐ"}, {"c": "洗", "p": "xǐ"}, {"c": "自", "p": "zì"}, {"c": "己", "p": "jǐ"}, {"c": "的", "p": "de"}, {"c": "吧", "p": "ba"}, {"c": "。", "p": ""}, {"c": "」", "p": ""}, {"c": "老", "p": "lǎo"}, {"c": "爸", "p": "bà"}, {"c": "襪", "p": "wà"}, {"c": "子", "p": "zi"}, {"c": "的", "p": "de"}, {"c": "殺", "p": "shā"}, {"c": "傷", "p": "shāng"}, {"c": "力", "p": "lì"}, {"c": "太", "p": "tài"}, {"c": "大", "p": "dà"}, {"c": "了", "p": "le"}, {"c": "！", "p": ""}], "en": "'No, no, no! Let's wash our own!' Dad's socks are way too lethal—I'd never dare wash them!", "svg": "<svg viewBox=\"0 0 400 175\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"175\" rx=\"14\" fill=\"#fee2e2\"/><circle cx=\"78\" cy=\"88\" r=\"46\" fill=\"#ffffff\" stroke=\"#dc2626\" stroke-width=\"3\" opacity=\"0.92\"/><text x=\"78\" y=\"102\" text-anchor=\"middle\" font-size=\"44\">🦨</text><text x=\"262\" y=\"78\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"800\" fill=\"#991b1b\">殺傷力太大了！</text><text x=\"262\" y=\"108\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#dc2626\">老爸的襪子太臭啦！</text></svg>"}, {"zh": "比洗襪子更讓我頭痛的就屬繫鞋帶了，我怎麼學也學不會。", "tokens": [{"c": "比", "p": "bǐ"}, {"c": "洗", "p": "xǐ"}, {"c": "襪", "p": "wà"}, {"c": "子", "p": "zi"}, {"c": "更", "p": "gèng"}, {"c": "讓", "p": "ràng"}, {"c": "我", "p": "wǒ"}, {"c": "頭", "p": "tóu"}, {"c": "痛", "p": "tòng"}, {"c": "的", "p": "de"}, {"c": "就", "p": "jiù"}, {"c": "屬", "p": "shǔ"}, {"c": "繫", "p": "jì"}, {"c": "鞋", "p": "xié"}, {"c": "帶", "p": "dài"}, {"c": "了", "p": "le"}, {"c": "，", "p": ""}, {"c": "我", "p": "wǒ"}, {"c": "怎", "p": "zěn"}, {"c": "麼", "p": "me"}, {"c": "學", "p": "xué"}, {"c": "也", "p": "yě"}, {"c": "學", "p": "xué"}, {"c": "不", "p": "bù"}, {"c": "會", "p": "huì"}, {"c": "。", "p": ""}], "en": "Even more of a headache than washing socks is tying shoelaces—I just can't learn it!", "svg": "<svg viewBox=\"0 0 400 175\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"175\" rx=\"14\" fill=\"#e0e7ff\"/><circle cx=\"78\" cy=\"88\" r=\"46\" fill=\"#ffffff\" stroke=\"#4338ca\" stroke-width=\"3\" opacity=\"0.92\"/><text x=\"78\" y=\"102\" text-anchor=\"middle\" font-size=\"44\">🤕</text><text x=\"262\" y=\"78\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"800\" fill=\"#312e81\">更頭痛的是繫鞋帶</text><text x=\"262\" y=\"108\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#4338ca\">怎麼學也學不會！</text></svg>"}, {"zh": "我覺得如果我成為著名畫家，就可以雇人幫我繫鞋帶了。", "tokens": [{"c": "我", "p": "wǒ"}, {"c": "覺", "p": "jué"}, {"c": "得", "p": "de"}, {"c": "如", "p": "rú"}, {"c": "果", "p": "guǒ"}, {"c": "我", "p": "wǒ"}, {"c": "成", "p": "chéng"}, {"c": "為", "p": "wéi"}, {"c": "著", "p": "zhù"}, {"c": "名", "p": "míng"}, {"c": "畫", "p": "huà"}, {"c": "家", "p": "jiā"}, {"c": "，", "p": ""}, {"c": "就", "p": "jiù"}, {"c": "可", "p": "kě"}, {"c": "以", "p": "yǐ"}, {"c": "雇", "p": "gù"}, {"c": "人", "p": "rén"}, {"c": "幫", "p": "bāng"}, {"c": "我", "p": "wǒ"}, {"c": "繫", "p": "jì"}, {"c": "鞋", "p": "xié"}, {"c": "帶", "p": "dài"}, {"c": "了", "p": "le"}, {"c": "。", "p": ""}], "en": "I figured if I become a famous painter, I'll be rich enough to hire someone to tie my shoes!", "svg": "<svg viewBox=\"0 0 400 175\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"175\" rx=\"14\" fill=\"#fef9c3\"/><circle cx=\"78\" cy=\"88\" r=\"46\" fill=\"#ffffff\" stroke=\"#ca8a04\" stroke-width=\"3\" opacity=\"0.92\"/><text x=\"78\" y=\"102\" text-anchor=\"middle\" font-size=\"44\">💰</text><text x=\"262\" y=\"78\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"800\" fill=\"#854d0e\">雇人幫我繫鞋帶</text><text x=\"262\" y=\"108\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#ca8a04\">老媽批評我的金錢論！</text></svg>"}, {"zh": "老媽鼓勵我：「世上無難事，只怕有心人。」可兩個半小時後，老媽崩潰了。", "tokens": [{"c": "老", "p": "lǎo"}, {"c": "媽", "p": "mā"}, {"c": "鼓", "p": "gǔ"}, {"c": "勵", "p": "lì"}, {"c": "我", "p": "wǒ"}, {"c": "：", "p": ""}, {"c": "「", "p": ""}, {"c": "世", "p": "shì"}, {"c": "上", "p": "shàng"}, {"c": "無", "p": "wú"}, {"c": "難", "p": "nán"}, {"c": "事", "p": "shì"}, {"c": "，", "p": ""}, {"c": "只", "p": "zhǐ"}, {"c": "怕", "p": "pà"}, {"c": "有", "p": "yǒu"}, {"c": "心", "p": "xīn"}, {"c": "人", "p": "rén"}, {"c": "。", "p": ""}, {"c": "」", "p": ""}, {"c": "可", "p": "kě"}, {"c": "兩", "p": "liǎng"}, {"c": "個", "p": "gè"}, {"c": "半", "p": "bàn"}, {"c": "小", "p": "xiǎo"}, {"c": "時", "p": "shí"}, {"c": "後", "p": "hòu"}, {"c": "，", "p": ""}, {"c": "老", "p": "lǎo"}, {"c": "媽", "p": "mā"}, {"c": "崩", "p": "bēng"}, {"c": "潰", "p": "kuì"}, {"c": "了", "p": "le"}, {"c": "。", "p": ""}], "en": "Mom encouraged me: 'Nothing is impossible to a willing heart.' Two and a half hours later, Mom finally broke down!", "svg": "<svg viewBox=\"0 0 400 175\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"175\" rx=\"14\" fill=\"#fce7f3\"/><circle cx=\"78\" cy=\"88\" r=\"46\" fill=\"#ffffff\" stroke=\"#db2777\" stroke-width=\"3\" opacity=\"0.92\"/><text x=\"78\" y=\"102\" text-anchor=\"middle\" font-size=\"44\">😵</text><text x=\"262\" y=\"78\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"800\" fill=\"#831843\">兩個半小時過去了</text><text x=\"262\" y=\"108\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#db2777\">老媽終於崩潰啦！</text></svg>"}, {"zh": "最後，老媽同意以後幫我繫鞋帶，但襪子一定要自己洗。老媽萬歲！", "tokens": [{"c": "最", "p": "zuì"}, {"c": "後", "p": "hòu"}, {"c": "，", "p": ""}, {"c": "老", "p": "lǎo"}, {"c": "媽", "p": "mā"}, {"c": "同", "p": "tóng"}, {"c": "意", "p": "yì"}, {"c": "以", "p": "yǐ"}, {"c": "後", "p": "hòu"}, {"c": "幫", "p": "bāng"}, {"c": "我", "p": "wǒ"}, {"c": "繫", "p": "jì"}, {"c": "鞋", "p": "xié"}, {"c": "帶", "p": "dài"}, {"c": "，", "p": ""}, {"c": "但", "p": "dàn"}, {"c": "襪", "p": "wà"}, {"c": "子", "p": "zi"}, {"c": "一", "p": "yī"}, {"c": "定", "p": "dìng"}, {"c": "要", "p": "yào"}, {"c": "自", "p": "zì"}, {"c": "己", "p": "jǐ"}, {"c": "洗", "p": "xǐ"}, {"c": "。", "p": ""}, {"c": "老", "p": "lǎo"}, {"c": "媽", "p": "mā"}, {"c": "萬", "p": "wàn"}, {"c": "歲", "p": "suì"}, {"c": "！", "p": ""}], "en": "In the end, Mom agreed to tie my shoelaces from now on, as long as I wash my own socks. Long live Mom!", "svg": "<svg viewBox=\"0 0 400 175\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"175\" rx=\"14\" fill=\"#dcfce7\"/><circle cx=\"78\" cy=\"88\" r=\"46\" fill=\"#ffffff\" stroke=\"#16a34a\" stroke-width=\"3\" opacity=\"0.92\"/><text x=\"78\" y=\"102\" text-anchor=\"middle\" font-size=\"44\">🙌</text><text x=\"262\" y=\"78\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"800\" fill=\"#14532d\">老媽萬歲！</text><text x=\"262\" y=\"108\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#16a34a\">以後幫我繫鞋帶啦！</text></svg>"}];
+const VOCAB_DATA = [{"word": "重要", "pinyin": "zhòng yào", "emoji": "⭐", "defZh": "非常有關係、不能忽視的。", "defEn": "important", "example": "下星期一是一個很重要的日子。"}, {"word": "以為", "pinyin": "yǐ wéi", "emoji": "🤔", "defZh": "原來的想法或看法（常和事實不同）。", "defEn": "to think / assume (often mistakenly)", "example": "別以為我會高興得跳起來。"}, {"word": "其實", "pinyin": "qí shí", "emoji": "💡", "defZh": "表示所說的是真實情況。", "defEn": "actually; in fact", "example": "其實我一點都不想去。"}, {"word": "長大", "pinyin": "zhǎng dà", "emoji": "📏", "defZh": "年紀變大、身體成長。", "defEn": "to grow up", "example": "我一點都不想去，也不想長大。"}, {"word": "幼兒園", "pinyin": "yòu ér yuán", "emoji": "🧸", "defZh": "給小小朋友上學玩耍的地方。", "defEn": "kindergarten", "example": "我喜歡待在幼兒園裏做遊戲。"}, {"word": "同意", "pinyin": "tóng yì", "emoji": "👍", "defZh": "贊成別人的意見或要求。", "defEn": "to agree", "example": "老爸老媽是不會同意的。"}, {"word": "腦袋", "pinyin": "nǎo dai", "emoji": "🧠", "defZh": "頭；腦子。", "defEn": "head; mind", "example": "在大人的腦袋裏永遠都是上小學。"}, {"word": "永遠", "pinyin": "yǒng yuǎn", "emoji": "♾️", "defZh": "一直不變、長久不斷。", "defEn": "forever; always", "example": "把自己變成永遠只有六歲。"}, {"word": "甚至", "pinyin": "shèn zhì", "emoji": "📈", "defZh": "強調更進一步的情況。", "defEn": "even", "example": "上大學，甚至是成為博士。"}, {"word": "博士", "pinyin": "bó shì", "emoji": "🎓", "defZh": "最高的大學學位。", "defEn": "PhD; doctor (academic degree)", "example": "甚至是成為博士。"}, {"word": "不小心", "pinyin": "bù xiǎo xīn", "emoji": "🙈", "defZh": "沒注意、失誤。", "defEn": "accidentally; carelessly", "example": "今天，我不小心把心願告訴了老爸。"}, {"word": "心願", "pinyin": "xīn yuàn", "emoji": "🌠", "defZh": "心裏希望達成的願望。", "defEn": "wish; hope", "example": "我不小心把心願告訴了老爸。"}, {"word": "知識", "pinyin": "zhī shi", "emoji": "📚", "defZh": "學到的學問和道理。", "defEn": "knowledge", "example": "你不去學知識，將來怎麼能成為作家？"}, {"word": "將來", "pinyin": "jiāng lái", "emoji": "🔮", "defZh": "以後的日子、未來。", "defEn": "in the future", "example": "將來怎麼能成為著名的作家呢？"}, {"word": "特別", "pinyin": "tè bié", "emoji": "✨", "defZh": "非常、很不一般。", "defEn": "especially; very", "example": "成為一名特別特別著名的作家。"}, {"word": "著名", "pinyin": "zhù míng", "emoji": "🏆", "defZh": "非常有名氣。", "defEn": "famous; well-known", "example": "特別特別著名的作家。"}, {"word": "作家", "pinyin": "zuò jiā", "emoji": "✍️", "defZh": "專門寫書、寫文章的人。", "defEn": "writer; author", "example": "成為一名著名的作家。"}, {"word": "畫家", "pinyin": "huà jiā", "emoji": "🎨", "defZh": "專門畫畫的人。", "defEn": "painter; artist", "example": "前幾天不還是畫家嗎？"}, {"word": "口誤", "pinyin": "kǒu wù", "emoji": "🙊", "defZh": "說話時不小心說錯了詞。", "defEn": "slip of the tongue", "example": "哦！對，對，是畫家，口誤口誤！"}, {"word": "辦法", "pinyin": "bàn fǎ", "emoji": "🧩", "defZh": "解決問題的方法。", "defEn": "way; method; solution", "example": "老爸總是這樣，真拿他沒辦法。"}, {"word": "魔法棒", "pinyin": "mó fǎ bàng", "emoji": "🪄", "defZh": "童話裏能施展魔法的棍子。", "defEn": "magic wand", "example": "如果我能有一根魔法棒就好了。"}, {"word": "嚴厲", "pinyin": "yán lì", "emoji": "😠", "defZh": "非常嚴格、不寬容。", "defEn": "strict; severe", "example": "然後嚴厲地批評他。"}, {"word": "批評", "pinyin": "pī píng", "emoji": "🗣️", "defZh": "指出缺點或錯誤並責備。", "defEn": "to criticize", "example": "老媽嚴厲批評了我的金錢論。"}, {"word": "修理", "pinyin": "xiū lǐ", "emoji": "🔧", "defZh": "（口語）教訓、懲罰；原意是修補。", "defEn": "(colloquial) teach a lesson; fix", "example": "否則他肯定會狠狠地修理我的。"}, {"word": "千萬", "pinyin": "qiān wàn", "emoji": "⚠️", "defZh": "表示再三叮囑、一定要注意。", "defEn": "by all means; definitely (don't)", "example": "這篇日記千萬千萬不能讓老爸看見。"}, {"word": "否則", "pinyin": "fǒu zé", "emoji": "🚨", "defZh": "如果不這樣的話。", "defEn": "otherwise", "example": "否則他肯定會狠狠地修理我的。"}, {"word": "評語", "pinyin": "píng yǔ", "emoji": "📝", "defZh": "看完文章或日記後寫下的評論。", "defEn": "comment; remark", "example": "老爸評語：米小圈，你完了！"}, {"word": "鼓鼓的", "pinyin": "gǔ gǔ de", "emoji": "🎒", "defZh": "塞得滿滿、圓凸凸的樣子。", "defEn": "bulging; stuffed full", "example": "老媽把我的書包塞得鼓鼓的。"}, {"word": "正式", "pinyin": "zhèng shì", "emoji": "📛", "defZh": "合乎標準、真正的。", "defEn": "formal; official", "example": "我即將成為一名正式的小學生了。"}, {"word": "繫鞋帶", "pinyin": "jì xié dài", "emoji": "👟", "defZh": "把鞋子的帶子打結綁好。", "defEn": "to tie shoelaces", "example": "不能再讓大人給我繫鞋帶。"}, {"word": "討厭", "pinyin": "tǎo yàn", "emoji": "😖", "defZh": "非常不喜歡、反感。", "defEn": "to hate; dislike", "example": "我最討厭洗襪子啦。"}, {"word": "殺傷力", "pinyin": "shā shāng lì", "emoji": "💥", "defZh": "破壞或傷害的力量（文中誇張幽默用法）。", "defEn": "destructive power (humorous: stinkiness!)", "example": "老爸襪子的殺傷力太大了。"}, {"word": "頭痛", "pinyin": "tóu tòng", "emoji": "🤕", "defZh": "腦袋疼；形容事情很令人煩惱。", "defEn": "headache; troublesome", "example": "比洗襪子更讓我頭痛的就屬繫鞋帶了。"}, {"word": "雇人", "pinyin": "gù rén", "emoji": "💰", "defZh": "花錢請別人幫忙做事。", "defEn": "to hire someone", "example": "那樣我就可以雇人幫我繫鞋帶了。"}, {"word": "鼓勵", "pinyin": "gǔ lì", "emoji": "👏", "defZh": "給人信心和勇氣，讓人繼續努力。", "defEn": "to encourage", "example": "老媽鼓勵我：「世上無難事，只怕有心人。」"}, {"word": "崩潰", "pinyin": "bēng kuì", "emoji": "😵", "defZh": "（口語）受不了、撐不下去。", "defEn": "to break down; collapse", "example": "兩個半小時過去了，老媽終於崩潰了。"}, {"word": "星期四", "pinyin": "xīng qī sì", "emoji": "📅", "defZh": "一個星期中的第四天。", "defEn": "Thursday", "example": "八月二十八日，星期四。"}, {"word": "高興", "pinyin": "gāo xìng", "emoji": "😄", "defZh": "心裏覺得開心、快樂。", "defEn": "happy; glad", "example": "別以為我會高興得跳起來。"}, {"word": "跳起來", "pinyin": "tiào qǐ lái", "emoji": "🦘", "defZh": "用力向上躍起。", "defEn": "to jump up", "example": "別以為我會高興得跳起來。"}, {"word": "想", "pinyin": "xiǎng", "emoji": "💭", "defZh": "希望；心裏打算。", "defEn": "to want; to think", "example": "其實我一點都不想去，也不想長大。"}, {"word": "遊戲", "pinyin": "yóu xì", "emoji": "🎮", "defZh": "好玩有趣的活動。", "defEn": "game; play", "example": "我喜歡待在幼兒園裏做遊戲。"}, {"word": "唱歌", "pinyin": "chàng gē", "emoji": "🎤", "defZh": "發出音樂般的聲音來唱歌曲。", "defEn": "to sing", "example": "做遊戲、唱歌、跳舞。"}, {"word": "跳舞", "pinyin": "tiào wǔ", "emoji": "💃", "defZh": "配合音樂節奏擺動身體。", "defEn": "to dance", "example": "做遊戲、唱歌、跳舞。"}, {"word": "東西", "pinyin": "dōng xi", "emoji": "🍎", "defZh": "物品；這裏指食物。", "defEn": "things; stuff", "example": "還可以吃很多好吃的東西。"}, {"word": "小學", "pinyin": "xiǎo xué", "emoji": "🏫", "defZh": "幼兒園之後念的基礎學校。", "defEn": "primary school", "example": "我要到秋實小學去念一年級啦。"}, {"word": "中學", "pinyin": "zhōng xué", "emoji": "🏛️", "defZh": "小學之後念的學校。", "defEn": "middle school; secondary school", "example": "上小學、上中學、上大學。"}, {"word": "大學", "pinyin": "dà xué", "emoji": "🎓", "defZh": "中學畢業後最高級的學校。", "defEn": "university; college", "example": "上小學、上中學、上大學。"}, {"word": "急", "pinyin": "jí", "emoji": "😰", "defZh": "心裏著急、緊張。", "defEn": "anxious; worried; hurried", "example": "他一聽就急了。"}, {"word": "總是", "pinyin": "zǒng shì", "emoji": "🔁", "defZh": "一直都是這樣，常常如此。", "defEn": "always", "example": "老爸總是這樣，真拿他沒辦法。"}, {"word": "水果", "pinyin": "shuǐ guǒ", "emoji": "🍉", "defZh": "可以吃的多汁植物果實。", "defEn": "fruit", "example": "小學裏沒有飯後水果。"}, {"word": "草莓", "pinyin": "cǎo méi", "emoji": "🍓", "defZh": "紅色酸甜的小果子。", "defEn": "strawberry", "example": "小學裏沒有草莓蛋糕。"}, {"word": "蛋糕", "pinyin": "dàn gāo", "emoji": "🍰", "defZh": "用麵粉、蛋、糖烤成的甜點。", "defEn": "cake", "example": "小學裏沒有草莓蛋糕。"}, {"word": "淘氣堡", "pinyin": "táo qì bǎo", "emoji": "🏰", "defZh": "給小朋友玩的室內充氣波波池樂園。", "defEn": "indoor play castle / ball pit", "example": "小學裏沒有淘氣堡。"}, {"word": "可愛", "pinyin": "kě ài", "emoji": "🥰", "defZh": "令人喜歡、討人愛。", "defEn": "cute; lovely", "example": "也沒有可愛的西西老師。"}, {"word": "老師", "pinyin": "lǎo shī", "emoji": "👩‍🏫", "defZh": "在學校教導學生的人。", "defEn": "teacher", "example": "也沒有可愛的西西老師。"}, {"word": "日記", "pinyin": "rì jì", "emoji": "📓", "defZh": "每天記錄生活和心情的小筆記。", "defEn": "diary", "example": "這篇日記千萬千萬不能讓老爸看見。"}, {"word": "書包", "pinyin": "shū bāo", "emoji": "🎒", "defZh": "裝書本和文具背去上學的包包。", "defEn": "schoolbag; backpack", "example": "老媽把我的書包塞得鼓鼓的。"}, {"word": "沉", "pinyin": "chén", "emoji": "🏋️", "defZh": "分量很重。", "defEn": "heavy", "example": "我背了背，哇！好沉啊。"}, {"word": "襪子", "pinyin": "wà zi", "emoji": "🧦", "defZh": "穿在腳上的布套。", "defEn": "socks", "example": "我最討厭洗襪子啦。"}, {"word": "萬歲", "pinyin": "wàn suì", "emoji": "🙌", "defZh": "歡呼讚美、希望長久美好的話。", "defEn": "long live; hooray", "example": "哈哈……老媽萬歲！"}];
+const REORDER_SENTENCES = [{"en": "Next Monday is a very important day.", "target": "下星期一是一個很重要的日子。", "chunks": ["下星期一", "是一個", "很重要的", "日子。"]}, {"en": "Don't think I will jump up happily.", "target": "別以為我會高興得跳起來。", "chunks": ["別以為", "我會", "高興得", "跳起來。"]}, {"en": "I don't want to go at all, and I don't want to grow up.", "target": "我一點都不想去，也不想長大。", "chunks": ["我一點", "都不想去，", "也不想", "長大。"]}, {"en": "I like staying in kindergarten to play games.", "target": "我喜歡待在幼兒園裏做遊戲。", "chunks": ["我喜歡", "待在幼兒園裏", "做遊戲。"]}, {"en": "In grown-ups' minds, it is always going to school.", "target": "在大人的腦袋裏永遠都是上小學。", "chunks": ["在大人的", "腦袋裏", "永遠都是", "上小學。"]}, {"en": "Today I accidentally told Dad my wish.", "target": "今天我不小心把心願告訴了老爸。", "chunks": ["今天", "我不小心", "把心願", "告訴了老爸。"]}, {"en": "If I had a magic wand, that would be great.", "target": "如果我能有一根魔法棒就好了。", "chunks": ["如果我", "能有一根", "魔法棒", "就好了。"]}, {"en": "I want to turn Dad into a four-year-old.", "target": "我要把老爸變成四歲。", "chunks": ["我要把", "老爸", "變成", "四歲。"]}, {"en": "This diary must never be seen by Dad.", "target": "這篇日記千萬不能讓老爸看見。", "chunks": ["這篇日記", "千萬不能", "讓老爸", "看見。"]}, {"en": "Otherwise he will definitely teach me a lesson.", "target": "否則他肯定會狠狠地修理我的。", "chunks": ["否則他", "肯定會", "狠狠地", "修理我的。"]}, {"en": "After dinner, Mom stuffed my backpack full.", "target": "吃完晚飯，老媽把書包塞得鼓鼓的。", "chunks": ["吃完晚飯，", "老媽把書包", "塞得", "鼓鼓的。"]}, {"en": "I am about to become an official primary student.", "target": "我即將成為一名正式的小學生了。", "chunks": ["我即將", "成為一名", "正式的", "小學生了。"]}, {"en": "Let's still wash our own socks!", "target": "我們還是自己洗自己的吧。", "chunks": ["我們", "還是", "自己洗", "自己的吧。"]}, {"en": "Dad's socks are way too powerful (stinky)!", "target": "老爸襪子的殺傷力太大了。", "chunks": ["老爸襪子的", "殺傷力", "太大了。"]}, {"en": "Nothing in the world is difficult if you put your heart into it.", "target": "世上無難事，只怕有心人。", "chunks": ["世上無難事，", "只怕", "有心人。"]}, {"en": "Two and a half hours passed, and Mom finally broke down.", "target": "兩個半小時過去了，老媽終於崩潰了。", "chunks": ["兩個半小時", "過去了，", "老媽終於", "崩潰了。"]}];
+const QUIZ_QUESTIONS = [{"type": "閱讀理解", "q": "這篇日記是什麼時候寫的？", "qEn": "When was this diary entry written?", "options": ["10月1日星期五", "8月28日星期四", "9月1日星期一", "8月20日星期三"], "optionsPinyin": ["shí yuè yī rì xīng qī wǔ", "bā yuè èr shí bā rì xīng qī sì", "jiǔ yuè yī rì xīng qī yī", "bā yuè èr shí rì xīng qī sān"], "optionsEn": ["Fri, Oct 1", "Thu, Aug 28", "Mon, Sep 1", "Wed, Aug 20"], "ans": 1, "exp": "日記標題下面清楚寫著「8月28日 星期四」。"}, {"type": "閱讀理解", "q": "米小圈下星期一要去哪裏？", "qEn": "Where is Mi Xiaoquan going next Monday?", "options": ["中山國中", "快樂幼兒園", "北京大學", "秋實小學"], "optionsPinyin": ["zhōng shān guó zhōng", "kuài lè yòu ér yuán", "běi jīng dà xué", "qiū shí xiǎo xué"], "optionsEn": ["Zhongshan Middle School", "Happy Kindergarten", "Peking University", "Qiushi Primary School"], "ans": 3, "exp": "他要到「秋實小學」去念一年級啦。"}, {"type": "閱讀理解", "q": "米小圈為什麼不想長大、不想上小學？", "qEn": "Why doesn't Mi Xiaoquan want to grow up or start primary school?", "options": ["他不會寫自己名字", "喜歡幼兒園的點心和遊戲", "他想在家裏睡懶覺", "小學離家非常遠"], "optionsPinyin": ["tā bù huì xiě zì jǐ míng zi", "xǐ huan yòu ér yuán de diǎn xīn hé yóu xì", "tā xiǎng zài jiā lǐ shuì lǎn jiào", "xiǎo xué lí jiā fēi cháng yuǎn"], "optionsEn": ["Can't write his name", "Loves kindergarten snacks & games", "Wants to sleep in", "Primary school is far"], "ans": 1, "exp": "他喜歡幼兒園裏做遊戲、唱歌、跳舞和吃好吃的東西。"}, {"type": "閱讀理解", "q": "下列哪一樣「不是」米小圈提到幼兒園裏有的？", "qEn": "Which one did Mi Xiaoquan NOT mention kindergarten having?", "options": ["淘氣堡", "免費冰淇淋", "飯後水果", "草莓蛋糕"], "optionsPinyin": ["táo qì bǎo", "miǎn fèi bīng qí lín", "fàn hòu shuǐ guǒ", "cǎo méi dàn gāo"], "optionsEn": ["Play castle / ball pit", "Free ice cream", "After-meal fruit", "Strawberry cake"], "ans": 1, "exp": "課文提到小學裏沒有飯後水果、草莓蛋糕、淘氣堡和西西老師。"}, {"type": "閱讀理解", "q": "老爸一開始不小心說錯，希望米小圈將來成為什麼？", "qEn": "At first, what did Dad accidentally say he wanted Mi Xiaoquan to become?", "options": ["著名的廚師", "著名的老師", "著名的作家", "著名的博士"], "optionsPinyin": ["zhù míng de chú shī", "zhù míng de lǎo shī", "zhù míng de zuò jiā", "zhù míng de bó shì"], "optionsEn": ["Famous chef", "Famous teacher", "Famous writer", "Famous PhD"], "ans": 2, "exp": "老爸急了說成「作家」（zuò jiā），後來才改口說是「畫家」。"}, {"type": "詞彙理解", "q": "「哦！對，對，是畫家，口誤口誤！」中的「口誤」是什麼意思？", "qEn": "What does 「口誤」 mean?", "options": ["不小心說錯話", "聽錯別人的問題", "吃東西咬到舌頭", "寫字寫錯筆畫"], "optionsPinyin": ["bù xiǎo xīn shuō cuò huà", "tīng cuò bié rén de wèn tí", "chī dōng xi yǎo dào shé tóu", "xiě zì xiě cuò bǐ huà"], "optionsEn": ["Slip of the tongue", "Misheard a question", "Bit tongue while eating", "Wrong stroke in writing"], "ans": 0, "exp": "「口誤」（kǒu wù）就是說話時不小心說錯了詞。"}, {"type": "閱讀理解", "q": "如果米小圈有一根魔法棒，他想把自己變成幾歲？", "qEn": "With a magic wand, what age would Mi Xiaoquan turn himself into?", "options": ["永遠十歲", "永遠八歲", "永遠六歲", "永遠四歲"], "optionsPinyin": ["yǒng yuǎn shí suì", "yǒng yuǎn bā suì", "yǒng yuǎn liù suì", "yǒng yuǎn sì suì"], "optionsEn": ["Forever 10", "Forever 8", "Forever 6", "Forever 4"], "ans": 2, "exp": "他想把自己變成「永遠只有六歲」。"}, {"type": "閱讀理解", "q": "米小圈想用魔法棒把老爸變成幾歲？", "qEn": "What age did Mi Xiaoquan want to turn Dad into?", "options": ["一歲", "四歲", "六歲", "兩歲"], "optionsPinyin": ["yī suì", "sì suì", "liù suì", "liǎng suì"], "optionsEn": ["1 year old", "4 years old", "6 years old", "2 years old"], "ans": 1, "exp": "他說要把老爸變成「四歲」，然後嚴厲批評他。"}, {"type": "閱讀理解", "q": "米小圈為什麼說日記千萬不能讓老爸看見？", "qEn": "Why must Dad never see the diary?", "options": ["怕老爸狠狠修理他", "怕老爸拿去給老師", "怕老爸看不懂字", "怕老爸撕掉日記本"], "optionsPinyin": ["pà lǎo bà hěn hěn xiū lǐ tā", "pà lǎo bà ná qù gěi lǎo shī", "pà lǎo bà kàn bù dǒng zì", "pà lǎo bà sī diào rì jì běn"], "optionsEn": ["Afraid Dad will punish him", "Afraid Dad gives it to teacher", "Dad can't read it", "Dad tears it up"], "ans": 0, "exp": "否則老爸肯定會狠狠地修理他。"}, {"type": "閱讀理解", "q": "老爸在日記下面的「老爸評語」寫了什麼？", "qEn": "What did Dad write in his comment under the diary?", "options": ["寫得真好，加十分", "下次記得寫日期", "你完了，我看見啦", "我也想要魔法棒"], "optionsPinyin": ["xiě de zhēn hǎo, jiā shí fēn", "xià cì jì de xiě rì qī", "nǐ wán le, wǒ kàn jiàn la", "wǒ yě xiǎng yào mó fǎ bàng"], "optionsEn": ["Great writing, +10!", "Remember the date", "You're doomed, I saw it!", "I want a wand too"], "ans": 2, "exp": "老爸評語幽默地寫著：「米小圈，你完了，我看見啦。」"}, {"type": "閱讀理解", "q": "吃完晚飯，老媽把米小圈的書包塞得怎麼樣？", "qEn": "After dinner, how did Mom pack Mi Xiaoquan's backpack?", "options": ["鼓鼓的、好沉啊", "空空的、很輕巧", "只放了一支鉛筆", "整整齊齊放滿零食"], "optionsPinyin": ["gǔ gǔ de, hǎo chén a", "kōng kōng de, hěn qīng qiǎo", "zhǐ fàng le yī zhī qiān bǐ", "zhěng zhěng qí qí fàng mǎn líng shí"], "optionsEn": ["Bulging & very heavy", "Empty & light", "Just one pencil", "Full of snacks"], "ans": 0, "exp": "老媽把書包塞得鼓鼓的，裏面全是書本和學習用品，好沉啊！"}, {"type": "閱讀理解", "q": "成為正式小學生後，老媽說不能再讓大人幫他做哪兩件事？", "qEn": "Which two things did Mom say adults can't do for him anymore?", "options": ["做早飯和講故事", "洗臉和刷牙", "繫鞋帶和洗襪子", "買書包和削鉛筆"], "optionsPinyin": ["zuò zǎo fàn hé jiǎng gù shi", "xǐ liǎn hé shuā yá", "jì xié dài hé xǐ wà zi", "mǎi shū bāo hé xiāo qiān bǐ"], "optionsEn": ["Breakfast & stories", "Wash face & brush teeth", "Tie shoes & wash socks", "Buy bag & sharpen pencils"], "ans": 2, "exp": "老媽說不能再讓大人給他「繫鞋帶和洗襪子」了。"}, {"type": "閱讀理解", "q": "米小圈最討厭做哪一件事？", "qEn": "What does Mi Xiaoquan hate doing the most?", "options": ["寫日記", "吃蛋糕", "唱兒歌", "洗襪子"], "optionsPinyin": ["xiě rì jì", "chī dàn gāo", "chàng ér gē", "xǐ wà zi"], "optionsEn": ["Writing diary", "Eating cake", "Singing songs", "Washing socks"], "ans": 3, "exp": "他說：「啊？不是吧？我最討厭洗襪子啦。」"}, {"type": "閱讀理解", "q": "米小圈為什麼馬上拒絕洗爸爸的襪子？", "qEn": "Why did Mi Xiaoquan immediately refuse to wash Dad's socks?", "options": ["他找不到洗衣粉", "爸爸不喜歡他幫忙", "爸爸的襪子太新了", "老爸襪子殺傷力太大"], "optionsPinyin": ["tā zhǎo bù dào xǐ yī fěn", "bà ba bù xǐ huan tā bāng máng", "bà ba de wà zi tài xīn le", "lǎo bà wà zi shā shāng lì tài dà"], "optionsEn": ["No detergent", "Dad dislikes help", "Too new", "Dad's socks are too lethal!"], "ans": 3, "exp": "他開玩笑說「老爸襪子的殺傷力太大了」，不敢洗！"}, {"type": "閱讀理解", "q": "比洗襪子更讓米小圈頭痛的事情是什麼？", "qEn": "What gives Mi Xiaoquan an even bigger headache than washing socks?", "options": ["寫作業", "收拾書包", "早起上學", "繫鞋帶"], "optionsPinyin": ["xiě zuò yè", "shōu shí shū bāo", "zǎo qǐ shàng xué", "jì xié dài"], "optionsEn": ["Homework", "Packing bag", "Waking up early", "Tying shoelaces"], "ans": 3, "exp": "比洗襪子更讓他頭痛的就屬「繫鞋帶」了，怎麼學也學不會。"}, {"type": "閱讀理解", "q": "米小圈覺得未來自己變成著名畫家後，怎麼解決繫鞋帶的問題？", "qEn": "How did Mi Xiaoquan plan to solve tying shoes once he's a famous painter?", "options": ["雇人幫他繫鞋帶", "只穿沒有鞋帶的鞋", "永遠不走出家門", "讓小狗幫他繫鞋帶"], "optionsPinyin": ["gù rén bāng wǒ jì xié dài", "zhǐ chuān méi yǒu xié dài de xié", "yǒng yuǎn bù zǒu chū jiā mén", "ràng xiǎo gǒu bāng tā jì xié dài"], "optionsEn": ["Hire someone to tie them", "Only wear slip-ons", "Stay home forever", "Let a dog tie them"], "ans": 0, "exp": "他想有錢後可以「雇人幫我繫鞋帶」。"}, {"type": "閱讀理解", "q": "老媽聽到米小圈想雇人繫鞋帶，有什麼反應？", "qEn": "How did Mom react to his idea of hiring someone to tie his shoes?", "options": ["笑得肚子都疼了", "立刻給他零用錢", "誇獎他非常聰明", "嚴厲批評他的金錢論"], "optionsPinyin": ["xiào de dù zi dōu téng le", "lì kè gěi tā líng yòng qián", "kuā jiǎng tā fēi cháng cōng míng", "yán lì pī píng tā de jīn qián lùn"], "optionsEn": ["Laughed hard", "Gave him allowance", "Praised him", "Strictly criticized his money theory"], "ans": 3, "exp": "老媽「嚴厲批評了我的金錢論」。"}, {"type": "閱讀理解", "q": "老媽教米小圈繫鞋帶多久後終於崩潰了？", "qEn": "How long did Mom try teaching him to tie shoelaces before breaking down?", "options": ["兩個半小時", "一個小時", "半個小時", "五分鐘"], "optionsPinyin": ["liǎng gè bàn xiǎo shí", "yī gè xiǎo shí", "bàn gè xiǎo shí", "wǔ fēn zhōng"], "optionsEn": ["2.5 hours", "1 hour", "30 minutes", "5 minutes"], "ans": 0, "exp": "課文最後說「兩個半小時過去了，我還是不會，老媽終於崩潰了」。"}, {"type": "閱讀理解", "q": "故事最後，老媽答應了什麼條件？", "qEn": "At the end, what deal did Mom agree to?", "options": ["幫繫鞋帶，但自己洗襪子", "幫洗襪子，但自己繫鞋帶", "買一雙新拖鞋給他", "兩件事情都幫他做"], "optionsPinyin": ["bāng jì xié dài, dàn zì jǐ xǐ wà zi", "bāng xǐ wà zi, dàn zì jǐ jì xié dài", "mǎi yī shuāng xīn tuō xié gěi tā", "liǎng jiàn shì qing dōu bāng tā zuò"], "optionsEn": ["Tie shoes, wash own socks", "Wash socks, tie own shoes", "Buy new slippers", "Do both for him"], "ans": 0, "exp": "老媽同意以後幫他繫鞋帶，但襪子一定要自己洗。"}, {"type": "閱讀理解", "q": "最後米小圈開心地喊了什麼？", "qEn": "What did Mi Xiaoquan happily shout at the end?", "options": ["幼稚園萬歲！", "老媽萬歲！", "老爸萬歲！", "魔法棒萬歲！"], "optionsPinyin": ["yòu zhì yuán wàn suì!", "lǎo mā wàn suì!", "lǎo bà wàn suì!", "mó fǎ bàng wàn suì!"], "optionsEn": ["Long live kindergarten!", "Long live Mom!", "Long live Dad!", "Long live magic wand!"], "ans": 1, "exp": "他開心地大喊：「哈哈……老媽萬歲！」"}, {"type": "成語與名句", "q": "「世上無難事，＿＿＿。」請填入正確的句子。", "qEn": "Complete the saying: 'Nothing in the world is difficult, ___.'", "options": ["只怕沒時間", "只要睡大覺", "只怕有心人", "只怕下雨天"], "optionsPinyin": ["zhǐ pà méi shí jiān", "zhǐ yào shuì dà jiào", "zhǐ pà yǒu xīn rén", "zhǐ pà xià yǔ tiān"], "optionsEn": ["only lack time", "just take a nap", "only feared by the willing", "only rainy days"], "ans": 2, "exp": "「世上無難事，只怕有心人」意思是只要肯用心去做，沒有什麼難事。"}, {"type": "詞彙理解", "q": "「書包塞得鼓鼓的」中，「鼓鼓的」形容什麼？", "qEn": "What does 「鼓鼓的」 describe?", "options": ["破了一個大洞", "非常扁非常薄", "塞得滿滿凸起來", "濕答答的"], "optionsPinyin": ["pò le yī gè dà dòng", "fēi cháng biǎn fēi cháng báo", "sāi de mǎn mǎn tū qǐ lái", "shī dā dā de"], "optionsEn": ["Torn with a hole", "Very flat & thin", "Bulging & stuffed full", "Soaking wet"], "ans": 2, "exp": "「鼓鼓的」（gǔ gǔ de）形容書包裏裝得非常滿、凸出來的樣子。"}, {"type": "詞彙理解", "q": "「千萬不能讓老爸看見，否則他肯定會修理我。」中的「否則」意思是：", "qEn": "What does 「否則」 mean?", "options": ["所以我們一起", "而且更加", "雖然如此", "如果不這樣的話"], "optionsPinyin": ["suǒ yǐ wǒ men yī qǐ", "ér qiě gèng jiā", "suī rán rú cǐ", "rú guǒ bù zhè yàng de huà"], "optionsEn": ["so together", "and even more", "even though", "otherwise; if not"], "ans": 3, "exp": "「否則」（fǒu zé）表示如果不那樣做的話，就會發生後面的結果。"}, {"type": "詞彙辨析", "q": "選出「非常有名氣」的意思所對應的詞語：", "qEn": "Choose the word that means 'very famous':", "options": ["正式", "鼓勵", "嚴重", "著名"], "optionsPinyin": ["zhèng shì", "gǔ lì", "yán zhòng", "zhù míng"], "optionsEn": ["Official", "Encourage", "Serious", "Famous"], "ans": 3, "exp": "「著名」（zhù míng）就是非常有名氣的意思。"}, {"type": "讀音辨析", "q": "「繫鞋帶」的「繫」字，正確的拼音是什麼？", "qEn": "What is the correct Pinyin of 「繫」 in 「繫鞋帶」?", "options": ["jì", "qì", "xì", "lì"], "optionsPinyin": ["jì", "qì", "xì", "lì"], "optionsEn": ["jì (to tie)", "qì", "xì (system/dept)", "lì"], "ans": 0, "exp": "打結綁起來的時候，「繫鞋帶」的「繫」讀作 jì。"}, {"type": "詞彙理解", "q": "「比洗襪子更讓我頭痛」中，「頭痛」在這裏的意思是：", "qEn": "What does 「頭痛」 mean here?", "options": ["剛剛撞到桌子", "發燒感冒了", "非常令人煩惱", "忘記帶帽子"], "optionsPinyin": ["gāng gāng zhuàng dào zhuō zi", "fā shāo gǎn mào le", "fēi cháng lìng rén fán nǎo", "wàng jì dài mào zi"], "optionsEn": ["Bumped the desk", "Has a fever", "Very troublesome", "Forgot a hat"], "ans": 2, "exp": "「頭痛」除了真的頭疼，也常比喻讓人覺得很難、很煩惱的事情。"}, {"type": "詞彙辨析", "q": "下列哪一組是「近義詞」（意思相近）？", "qEn": "Which pair are synonyms?", "options": ["同意 — 反對", "著名 — 出名", "正式 — 隨便", "嚴厲 — 溫柔"], "optionsPinyin": ["tóng yì — fǎn duì", "zhù míng — chū míng", "zhèng shì — suí biàn", "yán lì — wēn róu"], "optionsEn": ["agree — oppose", "famous — well-known", "formal — casual", "strict — gentle"], "ans": 1, "exp": "「著名」和「出名」意思相近，都是很有名氣。"}, {"type": "詞彙辨析", "q": "下列哪一組是「反義詞」（意思相反）？", "qEn": "Which pair are antonyms?", "options": ["同意 — 反對", "鼓勵 — 加油", "特別 — 非常", "心願 — 願望"], "optionsPinyin": ["tóng yì — fǎn duì", "gǔ lì — jiā yóu", "tè bié — fēi cháng", "xīn yuàn — yuàn wàng"], "optionsEn": ["agree — oppose", "encourage — cheer", "especially — very", "wish — dream"], "ans": 0, "exp": "「同意」與「反對」是一組反義詞。"}, {"type": "詞彙理解", "q": "「雇人幫我繫鞋帶」中的「雇」字是什麼意思？", "qEn": "What does 「雇」 mean in 「雇人幫我繫鞋帶」?", "options": ["用魔法變出來", "花錢請人幫忙", "叫家人免費做", "拜託陌生朋友"], "optionsPinyin": ["yòng mó fǎ biàn chū lái", "huā qián qǐng rén bāng máng", "jiào jiā rén miǎn fèi zuò", "bài tuō mò shēng péng yǒu"], "optionsEn": ["Use magic", "Pay to hire someone", "Ask family for free", "Ask a stranger"], "ans": 1, "exp": "「雇」（gù）就是花錢請人來替自己做事。"}, {"type": "詞彙理解", "q": "「老媽終於崩潰了」中的「崩潰」在這個搞笑故事裏形容：", "qEn": "What does 「崩潰」 describe in this funny story?", "options": ["開心地去睡覺", "教到完全受不了", "高興得跳起來", "馬上出門買菜"], "optionsPinyin": ["kāi xīn de qù shuì jiào", "jiāo dào wán quán shòu bù liǎo", "gāo xìng de tiào qǐ lái", "mǎ shàng chū mén mǎi cài"], "optionsEn": ["Happily sleeping", "Totally overwhelmed/gave up", "Jumping for joy", "Grocery shopping"], "ans": 1, "exp": "老媽教了兩個半小時還是教不會，所以幽默地說「終於崩潰了」。"}];
+
+const APP_ID = "Hugo_LA_20261223";
+const LEARNER_NAME = "Hugo";
+const LESSON_TITLE = "不想長大（米小圈上學記）";
+const MISSED_KEY = APP_ID + "_missed";
+const VOICE_KEY = "Hugo_LA_preferred_voice";
+
+let storyIdx = 0;
+let showEn = false;
+let showFullText = false;
+let autoPlayActive = false;
+let autoPlayTimer = null;
+
+let fcIdx = 0;
+let reIdx = 0;
+let rePlaced = [];
+let reBank = [];
+let reChecked = false;
+
+let quizOrder = QUIZ_QUESTIONS.map((_, i) => i);
+let currentRound = 0;
+let roundPos = 0;
+let quizAnswers = {}; // { [origIdx]: pickedOptIdx }
+
+let vqQuestions = [];  // 60 questions = 3 rounds × 20 (30 words × 2 complementary directions each)
+let vqRound = 0;
+let vqPos = 0;
+let vqAnswers = {};   // { [globalIdx 0..59]: pickedOptIdx }
+
+let missedItems = [];
+let currentAudioRate = 0.9;
+let voices = [];
+let selectedVoiceURI = "";
+
+// Safe localStorage helpers
+function loadMissed() {
+  try {
+    const raw = localStorage.getItem(MISSED_KEY);
+    if (raw) missedItems = JSON.parse(raw) || [];
+  } catch (e) {}
+  updateMissedCount();
+}
+function saveMissed() {
+  try { localStorage.setItem(MISSED_KEY, JSON.stringify(missedItems)); } catch (e) {}
+  updateMissedCount();
+}
+function updateMissedCount() {
+  document.getElementById("missedCount").textContent = missedItems.length;
+}
+function addMissed(item) {
+  const key = item.kind + "|" + item.q;
+  if (!missedItems.some(m => (m.kind + "|" + m.q) === key)) {
+    missedItems.push(item);
+    saveMissed();
+  }
+}
+
+function showToast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(window._tTimer);
+  window._tTimer = setTimeout(() => el.classList.remove("show"), 2300);
+}
+
+// Speech engine & sanitization
+function cleanSpeechText(text) {
+  if (!text) return "";
+  return String(text)
+    .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}]/gu, "")
+    .replace(/[＿_]+/g, "……")
+    .trim();
+}
+function cleanExplanationForSpeech(text) {
+  if (!text) return "";
+  return cleanSpeechText(text.replace(/（[^）]*[a-zA-Zāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ][^）]*）/g, "").replace(/\([^)]*[a-zA-Z][^)]*\)/g, ""));
+}
+
+function populateVoices() {
+  if (!("speechSynthesis" in window)) return;
+  const all = window.speechSynthesis.getVoices() || [];
+  const zh = all.filter(v => /zh|cmn|chinese|mandarin|cantonese/i.test(v.lang + " " + v.name));
+  // Prioritize Tingting / Google Taiwan / Meijia / zh-TW
+  zh.sort((a, b) => {
+    const score = v => {
+      const s = (v.name + " " + v.lang).toLowerCase();
+      if (s.includes("ting")) return 0;
+      if (s.includes("google") && (s.includes("tw") || s.includes("臺灣") || s.includes("台灣"))) return 1;
+      if (s.includes("meijia")) return 2;
+      if (s.includes("zh-tw")) return 3;
+      if (s.includes("zh-cn")) return 4;
+      return 5;
+    };
+    return score(a) - score(b);
+  });
+  voices = zh.slice(0, 8);
+  const sel = document.getElementById("voiceSelect");
+  try { selectedVoiceURI = localStorage.getItem(VOICE_KEY) || ""; } catch (e) {}
+  sel.innerHTML = "";
+  if (voices.length === 0) {
+    sel.innerHTML = `<option value="">🗣️ 中文語音</option>`;
+    return;
+  }
+  voices.forEach(v => {
+    const o = document.createElement("option");
+    o.value = v.voiceURI;
+    o.textContent = `🗣️ ${v.name.slice(0, 18)}`;
+    if (v.voiceURI === selectedVoiceURI) o.selected = true;
+    sel.appendChild(o);
+  });
+  if (!selectedVoiceURI && voices[0]) selectedVoiceURI = voices[0].voiceURI;
+}
+
+if ("speechSynthesis" in window) {
+  populateVoices();
+  window.speechSynthesis.onvoiceschanged = populateVoices;
+}
+
+function speakText(text, onEnd) {
+  if (!("speechSynthesis" in window)) { if (onEnd) onEnd(); return; }
+  const clean = cleanSpeechText(text);
+  if (!clean) { if (onEnd) onEnd(); return; }
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(clean);
+  u.lang = "zh-TW";
+  u.rate = currentAudioRate;
+  const chosen = voices.find(v => v.voiceURI === selectedVoiceURI) || voices[0];
+  if (chosen) u.voice = chosen;
+  if (onEnd) u.onend = onEnd;
+  window.speechSynthesis.speak(u);
+}
+
+// Tabs
+function switchTab(name) {
+  stopAutoPlay();
+  ["story", "vocab", "reorder", "quiz", "missed"].forEach(t => {
+    document.getElementById("view" + t[0].toUpperCase() + t.slice(1)).classList.toggle("hidden", t !== name);
+    document.getElementById("tab" + t[0].toUpperCase() + t.slice(1)).classList.toggle("active", t === name);
+  });
+  if (name === "story") renderStoryPage(false);
+  if (name === "vocab") renderVocab();
+  if (name === "reorder") renderReorder();
+  if (name === "quiz") renderQuiz();
+  if (name === "missed") renderMissed();
+}
+
+// Tab 1: Story Reader
+const sortedVocab = [...VOCAB_DATA].sort((a, b) => b.word.length - a.word.length);
+
+function buildRubyHtml(tokens) {
+  const chars = tokens.map(t => t.c).join("");
+  const hitMap = new Array(tokens.length).fill(null);
+  sortedVocab.forEach(v => {
+    let start = 0;
+    while ((start = chars.indexOf(v.word, start)) !== -1) {
+      if (hitMap.slice(start, start + v.word.length).every(x => x === null)) {
+        for (let k = 0; k < v.word.length; k++) {
+          hitMap[start + k] = { vocab: v, isStart: k === 0, isEnd: k === v.word.length - 1 };
+        }
+      }
+      start += v.word.length;
+    }
+  });
+  let html = "";
+  tokens.forEach((t, i) => {
+    const h = hitMap[i];
+    const unit = t.p ? `<ruby>${t.c}<rt>${t.p}</rt></ruby>` : `<span>${t.c}</span>`;
+    if (h && h.isStart) html += `<span class="kw-hit" data-word="${h.vocab.word}">`;
+    html += unit;
+    if (h && h.isEnd) html += `</span>`;
+  });
+  return html;
+}
+
+function renderStoryPage(autoSpeak) {
+  const p = STORY_PAGES[storyIdx];
+  document.getElementById("storyPageBadge").textContent = `第 ${storyIdx + 1} / ${STORY_PAGES.length} 頁`;
+  document.getElementById("storySvg").innerHTML = p.svg;
+  const rubyEl = document.getElementById("storyRuby");
+  rubyEl.innerHTML = buildRubyHtml(p.tokens);
+  rubyEl.querySelectorAll(".kw-hit").forEach(el => {
+    el.addEventListener("click", () => {
+      const w = VOCAB_DATA.find(v => v.word === el.dataset.word);
+      if (!w) return;
+      speakText(w.word);
+      document.getElementById("kwWord").textContent = `${w.emoji} ${w.word}`;
+      document.getElementById("kwPy").textContent = w.pinyin;
+      document.getElementById("kwZh").textContent = w.defZh;
+      document.getElementById("kwEn").textContent = w.defEn;
+      document.getElementById("kwPopup").classList.remove("hidden");
+    });
+  });
+  const enEl = document.getElementById("storyEn");
+  enEl.textContent = p.en;
+  enEl.classList.toggle("hidden", !showEn);
+  document.getElementById("kwPopup").classList.add("hidden");
+  document.getElementById("btnStoryPrev").disabled = storyIdx === 0;
+  document.getElementById("btnStoryNext").disabled = storyIdx === STORY_PAGES.length - 1;
+  if (autoSpeak) speakText(p.zh);
+}
+
+function stopAutoPlay() {
+  autoPlayActive = false;
+  clearTimeout(autoPlayTimer);
+  const b = document.getElementById("btnAutoPlay");
+  if (b) b.textContent = "▶ 連續朗讀 Auto-Play";
+}
+
+function runAutoPlay() {
+  if (!autoPlayActive) return;
+  const p = STORY_PAGES[storyIdx];
+  renderStoryPage(false);
+  speakText(p.zh, () => {
+    if (!autoPlayActive) return;
+    if (storyIdx < STORY_PAGES.length - 1) {
+      autoPlayTimer = setTimeout(() => {
+        if (!autoPlayActive) return;
+        storyIdx++;
+        runAutoPlay();
+      }, 550);
+    } else {
+      stopAutoPlay();
+      showToast("課文朗讀完畢！🎉");
+    }
+  });
+}
+
+function renderFullText() {
+  const root = document.getElementById("storyFullView");
+  root.innerHTML = "";
+  STORY_PAGES.forEach((p, i) => {
+    const div = document.createElement("div");
+    div.className = "full-item";
+    div.innerHTML = `
+      <div>
+        <div style="font-weight:800;font-size:1.05rem;"><span style="color:#2563eb;margin-right:6px;">${i + 1}.</span>${p.zh}</div>
+        ${showEn ? `<div style="font-size:0.86rem;color:#64748b;margin-top:2px;">${p.en}</div>` : ""}
+      </div>
+      <button class="btn" type="button" style="padding:5px 10px;">🔊</button>
+    `;
+    div.querySelector("button").addEventListener("click", () => speakText(p.zh));
+    root.appendChild(div);
+  });
+}
+
+// Tab 2: Vocab
+let vocabMode = "cards";
+function renderVocab() {
+  document.getElementById("vocabCardMode").classList.toggle("hidden", vocabMode !== "cards");
+  document.getElementById("vocabListMode").classList.toggle("hidden", vocabMode !== "list");
+  document.getElementById("vocabQuizMode").classList.toggle("hidden", vocabMode !== "quiz");
+  document.getElementById("vocabSearch").classList.toggle("hidden", vocabMode !== "list");
+  document.getElementById("btnVocabCards").classList.toggle("btn-primary", vocabMode === "cards");
+  document.getElementById("btnVocabList").classList.toggle("btn-primary", vocabMode === "list");
+  document.getElementById("btnVocabQuiz").classList.toggle("btn-primary", vocabMode === "quiz");
+  if (vocabMode === "quiz") { renderVocabQuiz(false); return; }
+  if (vocabMode === "cards") {
+    const v = VOCAB_DATA[fcIdx];
+    document.getElementById("fcCounter").textContent = `${fcIdx + 1} / ${VOCAB_DATA.length}`;
+    document.getElementById("fcEmoji").textContent = v.emoji;
+    document.getElementById("fcWord").textContent = v.word;
+    document.getElementById("fcPy").textContent = v.pinyin;
+    document.getElementById("fcDefZh").textContent = v.defZh;
+    document.getElementById("fcDefEn").textContent = v.defEn;
+    document.getElementById("fcExample").textContent = v.example;
+    document.getElementById("fcInner").classList.remove("flipped");
+    document.getElementById("btnFcPrev").disabled = fcIdx === 0;
+    document.getElementById("btnFcNext").disabled = fcIdx === VOCAB_DATA.length - 1;
+  } else {
+    const q = (document.getElementById("vocabSearch").value || "").toLowerCase().trim();
+    const list = document.getElementById("vocabListMode");
+    list.innerHTML = "";
+    VOCAB_DATA.filter(v => !q || (v.word + v.pinyin + v.defZh + v.defEn).toLowerCase().includes(q)).forEach(v => {
+      const d = document.createElement("div");
+      d.className = "vocab-tile";
+      d.innerHTML = `
+        <div style="font-size:1.15rem;font-weight:900;">${v.emoji} ${v.word}</div>
+        <div style="font-size:0.84rem;color:#2563eb;font-weight:700;">${v.pinyin}</div>
+        <div style="font-size:0.84rem;margin-top:3px;">${v.defZh}</div>
+        <div style="font-size:0.8rem;color:#64748b;">${v.defEn}</div>
+      `;
+      d.addEventListener("click", () => speakText(v.word));
+      list.appendChild(d);
+    });
+  }
+}
+
+
+// Vocab Quick Quiz: 3 rounds × 20 questions = 60 total
+// Every sampled word (30 words) is tested BOTH ways:
+//   Way A (→ Word): sound_to_word | pinyin_to_word | meaning_to_word
+//   Way B (Word →): word_to_meaning | word_to_pinyin
+const VQ_TYPE_LABELS = {
+  sound_to_word: "聽音選詞 Sound → Word",
+  pinyin_to_word: "看拼音選詞 Pinyin → Word",
+  meaning_to_word: "看意思選詞 Meaning → Word",
+  word_to_meaning: "看詞選意思 Word → Meaning",
+  word_to_pinyin: "看詞選拼音 Word → Pinyin"
+};
+
+function buildVqOptionObj(v, mode) {
+  if (mode === "word") return { text: v.word, py: v.pinyin, en: v.defEn, isWord: true };
+  if (mode === "pinyin") return { text: v.pinyin, py: v.word, en: v.defEn, isWord: false };
+  return { text: `${v.defEn}（${v.defZh}）`, py: v.pinyin, en: v.word, isWord: false };
+}
+
+function makeVqItem(v, qType) {
+  const others = shuffleArr(VOCAB_DATA.filter(x => x.word !== v.word)).slice(0, 3);
+  const optMode = (qType === "word_to_meaning") ? "meaning" : (qType === "word_to_pinyin") ? "pinyin" : "word";
+  const allEntries = shuffleArr([v, ...others]);
+  const ansIdx = allEntries.findIndex(x => x.word === v.word);
+  return {
+    word: v.word,
+    pinyin: v.pinyin,
+    defZh: v.defZh,
+    defEn: v.defEn,
+    qType,
+    optMode,
+    options: allEntries.map(x => buildVqOptionObj(x, optMode)),
+    ans: ansIdx
+  };
+}
+
+function generateVocabQuiz() {
+  // Pick 30 distinct words from VOCAB_DATA so each gets BOTH directions (30 × 2 = 60 questions)
+  const chosen = shuffleArr(VOCAB_DATA).slice(0, 30);
+  const wayATypes = ["sound_to_word", "pinyin_to_word", "meaning_to_word"];
+  const wayBTypes = ["word_to_meaning", "word_to_pinyin"];
+
+  // Put half of Way A + half of Way B in separate halves so the same word isn't adjacent!
+  const firstPool = [];
+  const secondPool = [];
+  chosen.forEach((v, i) => {
+    const tA = wayATypes[i % wayATypes.length];
+    const tB = wayBTypes[i % wayBTypes.length];
+    if (i % 2 === 0) {
+      firstPool.push(makeVqItem(v, tA));
+      secondPool.push(makeVqItem(v, tB));
+    } else {
+      firstPool.push(makeVqItem(v, tB));
+      secondPool.push(makeVqItem(v, tA));
+    }
+  });
+  vqQuestions = [...shuffleArr(firstPool), ...shuffleArr(secondPool)];
+  vqRound = 0;
+  vqPos = 0;
+  vqAnswers = {};
+}
+
+function updateVqMeta() {
+  const answered = Object.keys(vqAnswers).length;
+  const correct = Object.entries(vqAnswers).filter(([k, v]) => vqQuestions[k] && vqQuestions[k].ans === v).length;
+  document.getElementById("vqProgress").textContent = `進度: ${answered} / ${vqQuestions.length} 題`;
+  document.getElementById("vqScore").textContent = `答對: ${correct} 題`;
+  document.querySelectorAll(".vq-rpill").forEach((b, i) => b.classList.toggle("active", i === vqRound));
+}
+
+function speakVqCurrent() {
+  const q = vqQuestions[vqRound * 20 + vqPos];
+  if (!q) return;
+  speakText(q.word);
+}
+
+function renderVocabQuiz(autoSpeak) {
+  if (vqQuestions.length === 0) generateVocabQuiz();
+  updateVqMeta();
+  const gIdx = vqRound * 20 + vqPos;
+  const q = vqQuestions[gIdx];
+  const letters = ["A", "B", "C", "D"];
+  const picked = vqAnswers[gIdx];
+  const isAnswered = picked !== undefined;
+
+  document.getElementById("vqTypeBadge").textContent = `${VQ_TYPE_LABELS[q.qType]} · 第 ${vqRound + 1} 輪 (${vqPos + 1}/20)`;
+  const promptEl = document.getElementById("vqPrompt");
+  const subEl = document.getElementById("vqPromptSub");
+
+  if (q.qType === "sound_to_word") {
+    promptEl.textContent = "🔊 仔細聽讀音，選出正確詞語";
+    promptEl.style.fontSize = "1.25rem";
+    subEl.textContent = `${q.word} · ${q.pinyin} · ${q.defEn}`;
+  } else if (q.qType === "pinyin_to_word") {
+    promptEl.textContent = q.pinyin;
+    promptEl.style.fontSize = "1.9rem";
+    subEl.textContent = `${q.word} · ${q.defEn}`;
+  } else if (q.qType === "meaning_to_word") {
+    promptEl.textContent = q.defEn;
+    promptEl.style.fontSize = "1.45rem";
+    subEl.textContent = `${q.defZh}（${q.word} · ${q.pinyin}）`;
+  } else {
+    promptEl.textContent = q.word;
+    promptEl.style.fontSize = "2.2rem";
+    subEl.textContent = `${q.pinyin} · ${q.defEn}`;
+  }
+  subEl.classList.toggle("hidden", !isAnswered);
+
+  const optsEl = document.getElementById("vqOpts");
+  optsEl.innerHTML = "";
+  const bigChars = q.optMode === "word" && q.options.every(o => o.text.length <= 4);
+
+  q.options.forEach((opt, i) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "q-opt" + (bigChars ? " big-chars" : "");
+    btn.disabled = isAnswered;
+    if (isAnswered) {
+      if (i === q.ans) btn.classList.add("correct");
+      else if (i === picked) btn.classList.add("wrong");
+    }
+    // Hugo: NO emojis on options! Reveal Pinyin + English/Chinese support after clicking
+    btn.innerHTML = `
+      <span class="q-opt-main"><span>${letters[i]}.</span><span>${opt.text}</span></span>
+      ${isAnswered ? `<span class="q-opt-py">${opt.py}</span><span class="q-opt-en">${opt.en}</span>` : ""}
+    `;
+    btn.addEventListener("click", () => {
+      vqAnswers[gIdx] = i;
+      if (i !== q.ans) {
+        const promptLabel = q.qType === "sound_to_word" ? `聽音選詞：${q.word} (${q.pinyin})` :
+                            q.qType === "pinyin_to_word" ? `看拼音選詞：${q.pinyin}` :
+                            q.qType === "meaning_to_word" ? `看意思選詞：${q.defEn}` :
+                            q.qType === "word_to_meaning" ? `看詞選意思：${q.word}` :
+                            `看詞選拼音：${q.word}`;
+        addMissed({
+          kind: `詞彙快測 · ${VQ_TYPE_LABELS[q.qType].split(" ")[0]}`,
+          q: promptLabel,
+          yours: q.options[i].text,
+          correct: q.options[q.ans].text,
+          exp: `${q.word}（${q.pinyin}）：${q.defZh} / ${q.defEn}`
+        });
+      }
+      renderVocabQuiz(false);
+      speakText(q.word);
+    });
+    optsEl.appendChild(btn);
+  });
+
+  const expEl = document.getElementById("vqExp");
+  if (isAnswered) {
+    const ok = picked === q.ans;
+    expEl.className = "exp-box " + (ok ? "ok" : "miss");
+    expEl.textContent = (ok ? "✓ 答對啦！" : `✗ 再接再厲！正確答案：${letters[q.ans]}. ${q.options[q.ans].text}。`) + ` ${q.word}（${q.pinyin}）：${q.defZh}`;
+    expEl.classList.remove("hidden");
+  } else {
+    expEl.classList.add("hidden");
+  }
+
+  document.getElementById("btnVqPrev").disabled = (vqRound === 0 && vqPos === 0);
+  const nextBtn = document.getElementById("btnVqNext");
+  nextBtn.classList.toggle("hidden", !isAnswered);
+  nextBtn.textContent = (vqPos === 19 && vqRound === 2) ? "查看總結與錯題 →" : (vqPos === 19 ? `前往第 ${vqRound + 2} 輪 →` : "下一題 Next →");
+
+  if (autoSpeak && !isAnswered && (q.qType === "sound_to_word" || q.qType === "word_to_meaning" || q.qType === "word_to_pinyin")) {
+    speakText(q.word);
+  }
+}
+
+// Tab 3: Reorder
+function shuffleArr(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function initReorderItem(idx) {
+  reIdx = idx;
+  rePlaced = [];
+  reBank = shuffleArr(REORDER_SENTENCES[idx].chunks.map((c, i) => ({ id: i, text: c })));
+  reChecked = false;
+  renderReorder();
+}
+
+function renderReorder() {
+  const item = REORDER_SENTENCES[reIdx];
+  document.getElementById("reCounter").textContent = `第 ${reIdx + 1} / ${REORDER_SENTENCES.length} 題`;
+  document.getElementById("reEn").textContent = item.en;
+  const tray = document.getElementById("reTray");
+  const bank = document.getElementById("reBank");
+  tray.innerHTML = "";
+  bank.innerHTML = "";
+  rePlaced.forEach((c, pos) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "chunk-btn"; b.textContent = c.text;
+    b.addEventListener("click", () => {
+      if (reChecked) return;
+      rePlaced.splice(pos, 1);
+      reBank.push(c);
+      renderReorder();
+    });
+    tray.appendChild(b);
+  });
+  reBank.forEach((c, pos) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "chunk-btn"; b.textContent = c.text;
+    b.addEventListener("click", () => {
+      if (reChecked) return;
+      speakText(c.text);
+      reBank.splice(pos, 1);
+      rePlaced.push(c);
+      renderReorder();
+    });
+    bank.appendChild(b);
+  });
+  document.getElementById("btnRePrev").disabled = reIdx === 0;
+  document.getElementById("btnReNext").classList.toggle("hidden", !reChecked);
+  document.getElementById("btnReNext").disabled = reIdx >= REORDER_SENTENCES.length - 1;
+  if (!reChecked) document.getElementById("reFeedback").classList.add("hidden");
+}
+
+// Tab 4: Quiz
+function getQuizGlobalIdx() {
+  return quizOrder[currentRound * 10 + roundPos];
+}
+function updateQuizMeta() {
+  const answered = Object.keys(quizAnswers).length;
+  const correct = Object.entries(quizAnswers).filter(([k, v]) => QUIZ_QUESTIONS[k].ans === v).length;
+  document.getElementById("qProgress").textContent = `總進度: ${answered} / ${QUIZ_QUESTIONS.length} 題`;
+  document.getElementById("qScore").textContent = `答對: ${correct} 題`;
+  document.getElementById("btnQuizShuffle").classList.toggle("hidden", answered < QUIZ_QUESTIONS.length);
+  document.querySelectorAll(".r-pill").forEach((b, i) => b.classList.toggle("active", i === currentRound));
+}
+function speakCurrentQuizQuestion() {
+  const q = QUIZ_QUESTIONS[getQuizGlobalIdx()];
+  const letters = ["A", "B", "C", "D"];
+  const text = `${q.q} ` + q.options.map((o, i) => `${letters[i]}、${o}`).join("。");
+  speakText(text);
+}
+function renderQuiz(autoSpeak) {
+  updateQuizMeta();
+  const gIdx = getQuizGlobalIdx();
+  const q = QUIZ_QUESTIONS[gIdx];
+  const letters = ["A", "B", "C", "D"];
+  const picked = quizAnswers[gIdx];
+  const isAnswered = picked !== undefined;
+  const allShort = q.options.every(o => o.length <= 4);
+
+  document.getElementById("qTypeBadge").textContent = `${q.type} · 第 ${currentRound + 1} 輪 (${roundPos + 1}/10)`;
+  document.getElementById("qText").textContent = `${roundPos + 1}. ${q.q}`;
+  const enEl = document.getElementById("qEn");
+  enEl.textContent = q.qEn;
+  enEl.classList.toggle("hidden", !isAnswered);
+
+  const optsEl = document.getElementById("qOpts");
+  optsEl.innerHTML = "";
+  q.options.forEach((opt, i) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "q-opt" + (allShort ? " big-chars" : "");
+    btn.disabled = isAnswered;
+    if (isAnswered) {
+      if (i === q.ans) btn.classList.add("correct");
+      else if (i === picked) btn.classList.add("wrong");
+    }
+    // Hugo: NO emojis on options! Show Pinyin + English on ALL options after clicking
+    btn.innerHTML = `
+      <span class="q-opt-main"><span>${letters[i]}.</span><span>${opt}</span></span>
+      ${isAnswered ? `<span class="q-opt-py">${q.optionsPinyin[i]}</span><span class="q-opt-en">${q.optionsEn[i]}</span>` : ""}
+    `;
+    btn.addEventListener("click", () => {
+      quizAnswers[gIdx] = i;
+      if (i !== q.ans) {
+        addMissed({
+          kind: "測驗 Quiz",
+          q: q.q,
+          yours: q.options[i],
+          correct: q.options[q.ans],
+          exp: q.exp
+        });
+      }
+      renderQuiz(false);
+      speakText(cleanExplanationForSpeech(q.exp));
+    });
+    optsEl.appendChild(btn);
+  });
+
+  const expEl = document.getElementById("qExp");
+  if (isAnswered) {
+    const ok = picked === q.ans;
+    expEl.className = "exp-box " + (ok ? "ok" : "miss");
+    expEl.textContent = (ok ? "✓ 答對啦！" : `✗ 再接再厲！正確答案：${letters[q.ans]}. ${q.options[q.ans]}。`) + " " + q.exp;
+    expEl.classList.remove("hidden");
+  } else {
+    expEl.classList.add("hidden");
+  }
+
+  document.getElementById("btnQPrev").disabled = (currentRound === 0 && roundPos === 0);
+  const nextBtn = document.getElementById("btnQNext");
+  nextBtn.classList.toggle("hidden", !isAnswered);
+  nextBtn.textContent = (roundPos === 9 && currentRound === 2) ? "查看成績與錯題 →" : (roundPos === 9 ? `前往第 ${currentRound + 2} 輪 →` : "下一題 Next →");
+
+  if (autoSpeak && !isAnswered) speakCurrentQuizQuestion();
+}
+
+// Tab 5: Missed & Parent Sharing
+function buildMissedReportText() {
+  const answered = Object.keys(quizAnswers).length;
+  const correct = Object.entries(quizAnswers).filter(([k, v]) => QUIZ_QUESTIONS[k].ans === v).length;
+  const vqAns = Object.keys(vqAnswers).length;
+  const vqOk = Object.entries(vqAnswers).filter(([k, v]) => vqQuestions[k] && vqQuestions[k].ans === v).length;
+  const lines = [
+    `【${LEARNER_NAME} 中文學習總結】`,
+    `課文：《${LESSON_TITLE}》`,
+    `課文測驗：${correct} / ${answered || QUIZ_QUESTIONS.length} 題（進度 ${answered}/${QUIZ_QUESTIONS.length}）`,
+    `詞彙快測：${vqOk} / ${vqAns || 60} 題（進度 ${vqAns}/60）`,
+    `待複習錯題：${missedItems.length} 題`,
+    ""
+  ];
+  if (missedItems.length === 0) {
+    lines.push("太棒了！目前沒有錯題！🎉");
+  } else {
+    missedItems.forEach((m, i) => {
+      lines.push(`${i + 1}. [${m.kind}] ${m.q}`);
+      lines.push(`   ${LEARNER_NAME}答案：${m.yours} | 正確答案：${m.correct}`);
+    });
+  }
+  return lines.join("\n");
+}
+
+function fallbackCopyText(text) {
+  const ta = document.createElement("textarea");
+  ta.value = text;
+  ta.style.position = "fixed";
+  ta.style.left = "-9999px";
+  document.body.appendChild(ta);
+  ta.focus();
+  ta.select();
+  let ok = false;
+  try { ok = document.execCommand("copy"); } catch (e) {}
+  document.body.removeChild(ta);
+  if (!ok) {
+    try { window.prompt("請手動複製以下總結：", text); } catch (e) {}
+  }
+  return ok;
+}
+
+function renderMissed() {
+  const answered = Object.keys(quizAnswers).length;
+  const correct = Object.entries(quizAnswers).filter(([k, v]) => QUIZ_QUESTIONS[k].ans === v).length;
+  const vqAns = Object.keys(vqAnswers).length;
+  const vqOk = Object.entries(vqAnswers).filter(([k, v]) => vqQuestions[k] && vqQuestions[k].ans === v).length;
+  document.getElementById("missedSummaryLine").textContent = `課文測驗：${correct}/${answered} · 詞彙快測：${vqOk}/${vqAns} · 待複習錯題：${missedItems.length} 題`;
+
+  const list = document.getElementById("missedList");
+  list.innerHTML = "";
+  if (missedItems.length === 0) {
+    list.innerHTML = `<div style="padding:20px;text-align:center;color:var(--muted);font-weight:700;background:#f8fafc;border-radius:12px;">目前沒有錯題，繼續加油！🎉</div>`;
+    return;
+  }
+  missedItems.forEach((m, idx) => {
+    const div = document.createElement("div");
+    div.className = "missed-item";
+    div.innerHTML = `
+      <div style="font-size:0.78rem;font-weight:800;color:#2563eb;margin-bottom:3px;">${m.kind}</div>
+      <div style="font-weight:800;font-size:1.02rem;margin-bottom:4px;">${m.q}</div>
+      <div style="font-size:0.9rem;color:#dc2626;font-weight:700;">你的答案：${m.yours}</div>
+      <div style="font-size:0.9rem;color:#16a34a;font-weight:800;">正確答案：${m.correct}</div>
+      ${m.exp ? `<div style="font-size:0.86rem;color:#475569;margin-top:4px;">${m.exp}</div>` : ""}
+      <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;">
+        <button class="btn btn-rep" type="button" style="padding:5px 11px;font-size:0.82rem;">🔊 朗讀</button>
+        <button class="btn btn-done" type="button" style="padding:5px 11px;font-size:0.82rem;">✓ 已掌握 Mark Mastered</button>
+      </div>
+    `;
+    div.querySelector(".btn-rep").addEventListener("click", () => speakText(m.correct + "。" + (m.exp ? cleanExplanationForSpeech(m.exp) : "")));
+    div.querySelector(".btn-done").addEventListener("click", () => {
+      missedItems.splice(idx, 1);
+      saveMissed();
+      renderMissed();
+    });
+    list.appendChild(div);
+  });
+}
+
+// Events
+document.getElementById("voiceSelect").addEventListener("change", e => {
+  selectedVoiceURI = e.target.value;
+  try { localStorage.setItem(VOICE_KEY, selectedVoiceURI); } catch (err) {}
+});
+document.getElementById("rateSelect").addEventListener("change", e => {
+  currentAudioRate = parseFloat(e.target.value) || 0.9;
+});
+
+document.getElementById("tabStory").addEventListener("click", () => switchTab("story"));
+document.getElementById("tabVocab").addEventListener("click", () => switchTab("vocab"));
+document.getElementById("tabReorder").addEventListener("click", () => switchTab("reorder"));
+document.getElementById("tabQuiz").addEventListener("click", () => { switchTab("quiz"); renderQuiz(true); });
+document.getElementById("tabMissed").addEventListener("click", () => switchTab("missed"));
+
+document.getElementById("btnStoryPrev").addEventListener("click", () => {
+  stopAutoPlay();
+  if (storyIdx > 0) { storyIdx--; renderStoryPage(true); }
+});
+document.getElementById("btnStoryNext").addEventListener("click", () => {
+  stopAutoPlay();
+  if (storyIdx < STORY_PAGES.length - 1) { storyIdx++; renderStoryPage(true); }
+});
+document.getElementById("btnStoryListen").addEventListener("click", () => speakText(STORY_PAGES[storyIdx].zh));
+document.getElementById("btnKwClose").addEventListener("click", () => document.getElementById("kwPopup").classList.add("hidden"));
+document.getElementById("btnToggleEn").addEventListener("click", () => {
+  showEn = !showEn;
+  document.getElementById("btnToggleEn").textContent = showEn ? "隱藏英文 Hide English" : "顯示英文 Show English";
+  if (showFullText) renderFullText(); else renderStoryPage(false);
+});
+document.getElementById("btnToggleFullText").addEventListener("click", () => {
+  stopAutoPlay();
+  showFullText = !showFullText;
+  document.getElementById("storySingleView").classList.toggle("hidden", showFullText);
+  document.getElementById("storyFullView").classList.toggle("hidden", !showFullText);
+  document.getElementById("btnToggleFullText").textContent = showFullText ? "📖 返回分頁 Pages" : "📜 全文總覽 Full Text";
+  if (showFullText) renderFullText(); else renderStoryPage(false);
+});
+document.getElementById("btnAutoPlay").addEventListener("click", () => {
+  if (autoPlayActive) {
+    stopAutoPlay();
+    if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+  } else {
+    showFullText = false;
+    document.getElementById("storySingleView").classList.remove("hidden");
+    document.getElementById("storyFullView").classList.add("hidden");
+    autoPlayActive = true;
+    document.getElementById("btnAutoPlay").textContent = "⏹ 停止朗讀 Stop";
+    runAutoPlay();
+  }
+});
+
+document.getElementById("btnVocabCards").addEventListener("click", () => { vocabMode = "cards"; renderVocab(); });
+document.getElementById("btnVocabList").addEventListener("click", () => { vocabMode = "list"; renderVocab(); });
+document.getElementById("btnVocabQuiz").addEventListener("click", () => {
+  vocabMode = "quiz";
+  if (vqQuestions.length === 0) generateVocabQuiz();
+  renderVocab();
+  renderVocabQuiz(true);
+});
+document.querySelectorAll(".vq-rpill").forEach(b => {
+  b.addEventListener("click", () => {
+    vqRound = parseInt(b.dataset.vround, 10);
+    vqPos = 0;
+    renderVocabQuiz(true);
+  });
+});
+document.getElementById("btnVqShuffle").addEventListener("click", () => {
+  generateVocabQuiz();
+  showToast("詞彙快測已洗牌！（30詞 × 雙向 = 60題）🔀");
+  renderVocabQuiz(true);
+});
+document.getElementById("btnVqListen").addEventListener("click", speakVqCurrent);
+document.getElementById("btnVqPrev").addEventListener("click", () => {
+  if (vqPos > 0) vqPos--;
+  else if (vqRound > 0) { vqRound--; vqPos = 19; }
+  renderVocabQuiz(false);
+});
+document.getElementById("btnVqNext").addEventListener("click", () => {
+  if (vqPos < 19) { vqPos++; renderVocabQuiz(true); }
+  else if (vqRound < 2) { vqRound++; vqPos = 0; renderVocabQuiz(true); }
+  else switchTab("missed");
+});
+document.getElementById("vocabSearch").addEventListener("input", renderVocab);
+document.getElementById("fcWrap").addEventListener("click", e => {
+  if (e.target.closest("button")) return;
+  document.getElementById("fcInner").classList.toggle("flipped");
+});
+document.getElementById("btnFcPrev").addEventListener("click", () => { if (fcIdx > 0) { fcIdx--; renderVocab(); speakText(VOCAB_DATA[fcIdx].word); } });
+document.getElementById("btnFcNext").addEventListener("click", () => { if (fcIdx < VOCAB_DATA.length - 1) { fcIdx++; renderVocab(); speakText(VOCAB_DATA[fcIdx].word); } });
+document.getElementById("btnFcSpeakWord").addEventListener("click", () => speakText(VOCAB_DATA[fcIdx].word));
+document.getElementById("btnFcListen").addEventListener("click", () => {
+  const v = VOCAB_DATA[fcIdx];
+  speakText(`${v.word}。${v.defZh}。例句：${v.example}`);
+});
+
+document.getElementById("btnReHint").addEventListener("click", () => speakText(REORDER_SENTENCES[reIdx].target));
+document.getElementById("btnReReset").addEventListener("click", () => initReorderItem(reIdx));
+document.getElementById("btnRePrev").addEventListener("click", () => { if (reIdx > 0) initReorderItem(reIdx - 1); });
+document.getElementById("btnReNext").addEventListener("click", () => { if (reIdx < REORDER_SENTENCES.length - 1) initReorderItem(reIdx + 1); });
+document.getElementById("btnReCheck").addEventListener("click", () => {
+  const item = REORDER_SENTENCES[reIdx];
+  const yours = rePlaced.map(c => c.text).join("");
+  const norm = s => s.replace(/[，。！？、「」『』（）\\s]/g, "");
+  const ok = norm(yours) === norm(item.target);
+  reChecked = true;
+  const fb = document.getElementById("reFeedback");
+  fb.className = "exp-box " + (ok ? "ok" : "miss");
+  fb.textContent = ok ? `✓ 太棒了！正確句子：${item.target}` : `✗ 再試試看！正確句子：${item.target}`;
+  fb.classList.remove("hidden");
+  if (!ok) addMissed({ kind: "重組句子 Reorder", q: item.en, yours: yours || "（未作答）", correct: item.target, exp: "" });
+  speakText(item.target);
+  renderReorder();
+});
+
+document.querySelectorAll(".r-pill").forEach(b => {
+  b.addEventListener("click", () => {
+    currentRound = parseInt(b.dataset.round, 10);
+    roundPos = 0;
+    renderQuiz(true);
+  });
+});
+document.getElementById("btnQListen").addEventListener("click", speakCurrentQuizQuestion);
+document.getElementById("btnQPrev").addEventListener("click", () => {
+  if (roundPos > 0) roundPos--;
+  else if (currentRound > 0) { currentRound--; roundPos = 9; }
+  renderQuiz(false);
+});
+document.getElementById("btnQNext").addEventListener("click", () => {
+  if (roundPos < 9) { roundPos++; renderQuiz(true); }
+  else if (currentRound < 2) { currentRound++; roundPos = 0; renderQuiz(true); }
+  else switchTab("missed");
+});
+document.getElementById("btnQuizShuffle").addEventListener("click", () => {
+  quizOrder = shuffleArr(QUIZ_QUESTIONS.map((_, i) => i));
+  quizAnswers = {};
+  currentRound = 0;
+  roundPos = 0;
+  showToast("已洗牌重測！🔀");
+  renderQuiz(true);
+});
+
+document.getElementById("btnCopyParent").addEventListener("click", () => {
+  const report = buildMissedReportText();
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(report).then(
+      () => showToast("已複製總結文字！📋"),
+      () => { if (fallbackCopyText(report)) showToast("已複製總結文字！📋"); }
+    );
+  } else {
+    if (fallbackCopyText(report)) showToast("已複製總結文字！📋");
+  }
+});
+
+document.getElementById("btnShareParent").addEventListener("click", () => {
+  const report = buildMissedReportText();
+  if (navigator.share) {
+    navigator.share({ title: `${LEARNER_NAME} 中文學習總結 — ${LESSON_TITLE}`, text: report })
+      .catch(() => {});
+  } else {
+    const smsUrl = "sms:&body=" + encodeURIComponent(report);
+    if (fallbackCopyText(report)) showToast("已複製總結，正在開啟簡訊…");
+    try { window.location.href = smsUrl; } catch (e) {}
+  }
+});
+
+// Init
+loadMissed();
+initReorderItem(0);
+renderStoryPage(true);
+</script>
+</body>
+</html>
