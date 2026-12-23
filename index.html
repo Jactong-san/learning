@@ -48,13 +48,6 @@
       font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
       letter-spacing: 0.025em;
     }
-    .hidden {
-      display: none !important;
-    }
-    button, a {
-      touch-action: manipulation;
-      -webkit-tap-highlight-color: transparent;
-    }
   </style>
 </head>
 <body class="bg-stone-100 text-stone-800 font-sans min-h-screen flex flex-col selection:bg-amber-200 selection:text-amber-900">
@@ -102,7 +95,7 @@
   <!-- =====================================================================
        VIEW 1: 3-STEP DRILL-DOWN DIRECTORY (PAGE 1: LEARNER -> PAGE 2: SUBJECT -> PAGE 3: CONTENT)
        ===================================================================== -->
-  <main id="masterDirectoryView" class="flex-1 max-w-5xl w-full mx-auto p-4 md:p-8 space-y-8">
+  <main id="masterDirectoryView" class="flex-1 max-w-4xl w-full mx-auto p-4 md:p-8 space-y-8">
     <!-- Breadcrumb Bar -->
     <div id="directoryBreadcrumb" class="flex items-center justify-center space-x-2 text-xs md:text-sm font-semibold text-stone-600 bg-white px-4 py-2.5 rounded-2xl border border-stone-200 shadow-sm w-fit mx-auto">
       <button onclick="goToStep1Learner()" class="hover:text-amber-800 transition-colors">🏠 選擇學習者 Learner</button>
@@ -112,16 +105,16 @@
       <span id="bcSubjectLabel" class="hidden text-amber-800 font-bold"></span>
     </div>
 
-    <!-- PAGE 1: CHOOSE HUGO, HAZEL, OR CHALLENGER -->
+    <!-- PAGE 1: CHOOSE HUGO OR HAZEL -->
     <section id="dirPage1Learner" class="space-y-6">
       <div class="text-center space-y-2">
         <span class="inline-block bg-amber-100 text-amber-900 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Step 1 · 選擇學習者</span>
         <h2 class="font-serif font-bold text-2xl md:text-3xl text-stone-900">請選擇學習者 Select Learner</h2>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-2xl mx-auto">
         <!-- Hugo Card -->
-        <button type="button" onclick="goToStep2Subject('hugo')" class="group bg-white hover:bg-amber-50/70 rounded-3xl p-8 shadow-md border-2 border-stone-200 hover:border-amber-500 transition-all text-center space-y-4 cursor-pointer">
+        <button onclick="goToStep2Subject('hugo')" class="group bg-white hover:bg-amber-50/70 rounded-3xl p-8 shadow-md border-2 border-stone-200 hover:border-amber-500 transition-all text-center space-y-4 cursor-pointer">
           <div class="w-20 h-20 rounded-3xl bg-amber-100 text-4xl flex items-center justify-center mx-auto group-hover:scale-105 transition-transform">👦</div>
           <div>
             <h3 class="font-serif font-bold text-3xl text-stone-900">Hugo</h3>
@@ -131,23 +124,13 @@
         </button>
 
         <!-- Hazel Card -->
-        <button type="button" onclick="goToStep2Subject('hazel')" class="group bg-white hover:bg-rose-50/70 rounded-3xl p-8 shadow-md border-2 border-stone-200 hover:border-rose-500 transition-all text-center space-y-4 cursor-pointer">
+        <button onclick="goToStep2Subject('hazel')" class="group bg-white hover:bg-rose-50/70 rounded-3xl p-8 shadow-md border-2 border-stone-200 hover:border-rose-500 transition-all text-center space-y-4 cursor-pointer">
           <div class="w-20 h-20 rounded-3xl bg-rose-100 text-4xl flex items-center justify-center mx-auto group-hover:scale-105 transition-transform">👧</div>
           <div>
             <h3 class="font-serif font-bold text-3xl text-stone-900">Hazel</h3>
             <p class="text-xs text-stone-500 font-medium mt-1">French · 普通話 Mandarin</p>
           </div>
           <span class="inline-block bg-stone-900 group-hover:bg-rose-700 text-white text-xs font-bold px-5 py-2.5 rounded-xl transition-colors">進入課程 Enter →</span>
-        </button>
-
-        <!-- Challenger Card -->
-        <button type="button" onclick="goToStep2Challenge()" class="group bg-white hover:bg-indigo-50/70 rounded-3xl p-8 shadow-md border-2 border-stone-200 hover:border-indigo-600 transition-all text-center space-y-4 cursor-pointer">
-          <div class="w-20 h-20 rounded-3xl bg-indigo-100 text-4xl flex items-center justify-center mx-auto group-hover:scale-105 transition-transform">🏆</div>
-          <div>
-            <h3 class="font-serif font-bold text-3xl text-stone-900">Challenger</h3>
-            <p class="text-xs text-stone-500 font-medium mt-1">雙人挑戰 · Flag Challenge</p>
-          </div>
-          <span class="inline-block bg-indigo-700 group-hover:bg-indigo-800 text-white text-xs font-bold px-5 py-2.5 rounded-xl transition-colors">開始挑戰 Play →</span>
         </button>
       </div>
     </section>
@@ -188,22 +171,6 @@
       </div>
     </section>
 
-    <!-- PAGE 2 (CHALLENGER): CHALLENGE LIST -->
-    <section id="dirPage2Challenge" class="hidden space-y-6">
-      <div class="text-center space-y-2">
-        <span class="inline-block bg-indigo-100 text-indigo-900 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">🏆 Challenger · 挑戰關卡</span>
-        <h2 class="font-serif font-bold text-2xl md:text-3xl text-stone-900">選擇挑戰 Select Challenge</h2>
-      </div>
-
-      <div id="challengeUnitsContainer" class="max-w-2xl mx-auto space-y-4"></div>
-
-      <div class="text-center pt-2">
-        <button type="button" onclick="goToStep1Learner()" class="bg-white hover:bg-stone-50 text-stone-700 border border-stone-300 px-5 py-2.5 rounded-xl text-xs font-semibold shadow-sm">
-          ← 返回選擇學習者 Back to Learners
-        </button>
-      </div>
-    </section>
-
     <!-- PAGE 3: CONTENT UNITS -->
     <section id="dirPage3Content" class="hidden space-y-6">
       <div class="text-center space-y-2">
@@ -230,16 +197,6 @@
   <script>
     let selectedLearner = 'hugo';
     let selectedSubject = 'mandarin';
-
-    const CHALLENGES = [
-      {
-        date: 'Challenge #1',
-        title: '🌍 World Flag Challenge (50 Flags)',
-        subtitle: '20 張洗牌國旗雙人對戰 · 50 國旗圖鑑與世界地圖定位',
-        badge: '🚩 首批挑戰 First Challenge',
-        url: 'HugoHazel_FlagChallenge.html'
-      }
-    ];
 
     // Exact GitHub repository filenames matching user's repo screenshot
 const CURRICULUM_TREE = {
@@ -284,15 +241,7 @@ const CURRICULUM_TREE = {
           }
         ],
         mandarin: [          
-           
- {
-            date: '2026.12.20',
-            title: '👶 米小圈 不想長大 (Don't want to grow up)',
-            subtitle: 'Do you want to grow up?',
-            badge: '✨ 最新 New',
-            url: 'Hugo/Hugo_LA_20261220_MiXiaoQuanGrowUp.html'
-          },
-{
+           {
             date: '2026.12.13',
             title: '👨‍🎨 東郭先生 與 狼 (Mr Dong Guo and Wolf)',
             subtitle: 'Will the Wolf eat 東郭先生?',
@@ -385,12 +334,6 @@ const CURRICULUM_TREE = {
         ],
         mandarin: [
           {
-            date: '2026.12.20',
-            title: '開心瓶 (Bottle of Happiness)',
-            subtitle: 'Do you want a Happy Bottle at Parkview?',
-            badge: '✨ 最新 New',
-            url: 'Hazel/Hazel_LA_20261220_HappyBottle'
-          },          {
             date: '2026.12.13',
             title: '難過 (Feeling Sad)',
             badge: '✨ 最新 New',
@@ -426,7 +369,6 @@ const CURRICULUM_TREE = {
     function goToStep1Learner() {
       document.getElementById('dirPage1Learner').classList.remove('hidden');
       document.getElementById('dirPage2Subject').classList.add('hidden');
-      document.getElementById('dirPage2Challenge').classList.add('hidden');
       document.getElementById('dirPage3Content').classList.add('hidden');
 
       document.getElementById('bcSep1').classList.add('hidden');
@@ -442,51 +384,17 @@ const CURRICULUM_TREE = {
 
       document.getElementById('dirPage1Learner').classList.add('hidden');
       document.getElementById('dirPage2Subject').classList.remove('hidden');
-      document.getElementById('dirPage2Challenge').classList.add('hidden');
       document.getElementById('dirPage3Content').classList.add('hidden');
 
       document.getElementById('bcSep1').classList.remove('hidden');
       const bcLearnerBtn = document.getElementById('bcLearnerBtn');
       bcLearnerBtn.classList.remove('hidden');
-      bcLearnerBtn.onclick = () => goToStep2Subject(selectedLearner);
       bcLearnerBtn.textContent = `${learner.emoji} ${learner.name}`;
       document.getElementById('bcSep2').classList.add('hidden');
       document.getElementById('bcSubjectLabel').classList.add('hidden');
 
       document.getElementById('page2LearnerBadge').textContent = `${learner.emoji} ${learner.name} · Step 2 選擇科目`;
       document.getElementById('page2Heading').textContent = `${learner.name} 的學習科目 Select Subject`;
-    }
-
-    function goToStep2Challenge() {
-      document.getElementById('dirPage1Learner').classList.add('hidden');
-      document.getElementById('dirPage2Subject').classList.add('hidden');
-      document.getElementById('dirPage2Challenge').classList.remove('hidden');
-      document.getElementById('dirPage3Content').classList.add('hidden');
-
-      document.getElementById('bcSep1').classList.remove('hidden');
-      const bcLearnerBtn = document.getElementById('bcLearnerBtn');
-      bcLearnerBtn.classList.remove('hidden');
-      bcLearnerBtn.onclick = () => goToStep2Challenge();
-      bcLearnerBtn.textContent = '🏆 Challenger';
-      document.getElementById('bcSep2').classList.add('hidden');
-      document.getElementById('bcSubjectLabel').classList.add('hidden');
-
-      const container = document.getElementById('challengeUnitsContainer');
-      container.innerHTML = CHALLENGES.map(c => `
-        <a href="${c.url}" class="block group p-5 rounded-3xl bg-white hover:bg-indigo-50/60 border-2 border-stone-200 hover:border-indigo-400 transition-all shadow-sm space-y-2">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-mono font-bold bg-indigo-900 text-white px-3 py-1 rounded-lg">${c.date}</span>
-            <span class="text-xs font-semibold text-indigo-900 bg-indigo-100 px-3 py-1 rounded-full">${c.badge}</span>
-          </div>
-          <div class="flex items-center justify-between pt-1">
-            <div>
-              <h4 class="font-serif font-bold text-lg text-stone-900 group-hover:text-indigo-900">${c.title}</h4>
-              <p class="text-xs text-stone-600 mt-0.5">${c.subtitle}</p>
-            </div>
-            <span class="text-indigo-800 font-bold text-xl group-hover:translate-x-1 transition-transform">↗</span>
-          </div>
-        </a>
-      `).join('');
     }
 
     function goToStep3Content(subjectKey) {
@@ -498,7 +406,6 @@ const CURRICULUM_TREE = {
 
       document.getElementById('dirPage1Learner').classList.add('hidden');
       document.getElementById('dirPage2Subject').classList.add('hidden');
-      document.getElementById('dirPage2Challenge').classList.add('hidden');
       document.getElementById('dirPage3Content').classList.remove('hidden');
 
       document.getElementById('bcSep2').classList.remove('hidden');
@@ -530,7 +437,7 @@ const CURRICULUM_TREE = {
           <div class="flex items-center justify-between pt-1">
             <div>
               <h4 class="font-serif font-bold text-lg text-stone-900 group-hover:text-amber-900">${u.title}</h4>
-              <p class="text-xs text-stone-600 mt-0.5">${u.subtitle || ''}</p>
+              <p class="text-xs text-stone-600 mt-0.5">${u.subtitle}</p>
             </div>
             <span class="text-amber-800 font-bold text-xl group-hover:translate-x-1 transition-transform">↗</span>
           </div>
@@ -538,13 +445,29 @@ const CURRICULUM_TREE = {
       `).join('');
     }
 
-    function changeAudioSpeed(val) {
-      try {
-        localStorage.setItem('learningPortalAudioSpeed', String(val));
-      } catch (e) {}
+    function bindLearnerButtons() {
+      const hugoBtn = document.querySelector('button[onclick*="goToStep2Subject(\'hugo\')"]');
+      const hazelBtn = document.querySelector('button[onclick*="goToStep2Subject(\'hazel\')"]');
+      if (hugoBtn) {
+        hugoBtn.style.touchAction = 'manipulation';
+        hugoBtn.addEventListener('touchend', (e) => {
+          e.preventDefault();
+          goToStep2Subject('hugo');
+        }, { passive: false });
+      }
+      if (hazelBtn) {
+        hazelBtn.style.touchAction = 'manipulation';
+        hazelBtn.addEventListener('touchend', (e) => {
+          e.preventDefault();
+          goToStep2Subject('hazel');
+        }, { passive: false });
+      }
     }
 
-    goToStep1Learner();
+    window.onload = function() {
+      bindLearnerButtons();
+      goToStep1Learner();
+    };
   </script>
 </body>
 </html>
