@@ -19,6 +19,7 @@
 // =========================================================================
 
 window.PORTAL_VIDEOS = [
+  { id: 'v20261224234921', date: '2026-12-24', title: 'Hong Kong Singapore Housing', tag: 'History', thumb: '', url: 'https://www.facebook.com/share/r/1JeKKCYnnY/?mibextid=wwXIfr'},
   { id: 'v20261224234123', date: '2026-12-24', title: 'Real life - Rottendam’s Cube House at Netherlands', tag: 'Architect', thumb: '', url: 'https://www.facebook.com/share/r/1KZxFuGAf4/?mibextid=wwXIfr'},
   { id: 'v20261224233959', date: '2026-12-24', title: 'Rotterdam’s Cube House', tag: 'Architect', thumb: '', url: 'https://www.facebook.com/share/v/1aRucgG1Ne/?mibextid=wwXIfr'},
   { id: 'v20261224233436', date: '2026-12-24', title: 'Ping Pong at home', tag: 'Sports', thumb: '', url: 'https://www.facebook.com/share/r/1BkrCEk5mY/?mibextid=wwXIfr'},
