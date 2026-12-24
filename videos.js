@@ -19,6 +19,7 @@
 // =========================================================================
 
 window.PORTAL_VIDEOS = [
+  { id: 'v20261224233436', date: '2026-12-24', title: 'Ping Pong at home', tag: 'Sports', thumb: '', url: 'https://www.facebook.com/share/r/1BkrCEk5mY/?mibextid=wwXIfr'},
   { id: 'v20261224233339', date: '2026-12-24', title: 'Singapore Changi Airport', tag: 'Architect', thumb: '', url: 'https://www.facebook.com/share/r/195quoucx9/?mibextid=wwXIfr'},
   { id: 'v20261224225750', date: '2026-12-24', title: 'Hong Kong Zhuhai Macau Bridge', tag: 'Architect', thumb: '', url: 'https://www.facebook.com/share/r/1Cg4sPY4YM/?mibextid=wwXIfr'},
   { id: 'v20261224225408', date: '2026-12-24', title: 'Hyatt Regency @ San Francisco ', tag: 'Architect', thumb: '', url: 'https://www.facebook.com/share/v/1AFLfxh577/?mibextid=wwXIfr'},
