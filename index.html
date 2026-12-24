@@ -22,7 +22,7 @@
   <!-- Google Fonts -->
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700;900&family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;700&display=swap" rel="stylesheet">
   <!-- Daily videos data file (edit videos.js to add new videos without touching index.html) -->
-  <script src="videos.js"></script>
+  <script src="videos.js?v=2"></script>
   <style>
     .hidden {
       display: none !important;
@@ -236,6 +236,8 @@
           <button type="button" id="filterStarred" onclick="setVideoFilter('starred')" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition-all">⭐ Starred</button>
           <button type="button" id="filterWatched" onclick="setVideoFilter('watched')" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition-all">✓ Watched</button>
         </div>
+        <!-- Auto-generated Category Tag Filter Pills -->
+        <div id="videoTagFilters" class="flex flex-wrap items-center gap-1.5 pt-2 border-t border-stone-100"></div>      
       </div>
 
       <!-- Primary Videos Queue -->
@@ -288,6 +290,31 @@
     let videoProfile = 'hugo';
     let videoFilter = 'all';
     let showWatchedDrawer = false;
+        let videoTag = 'ALL';
+
+    const TAG_ICONS = {
+      'Architect': { emoji: '🏛️', bg: 'bg-amber-100 text-amber-900' },
+      'Geography': { emoji: '🌍', bg: 'bg-sky-100 text-sky-900' },
+      'Ping Pong': { emoji: '🏓', bg: 'bg-orange-100 text-orange-900' },
+      'Physics':   { emoji: '⚡', bg: 'bg-indigo-100 text-indigo-900' },
+      'Biology':   { emoji: '🧬', bg: 'bg-emerald-100 text-emerald-900' },
+      'Mandarin':  { emoji: '🏮', bg: 'bg-red-100 text-red-900' },
+      'French':    { emoji: '🇫🇷', bg: 'bg-blue-100 text-blue-900' },
+      'Science':   { emoji: '🔬', bg: 'bg-teal-100 text-teal-900' },
+      'Math':      { emoji: '📐', bg: 'bg-purple-100 text-purple-900' },
+      'Sports':    { emoji: '⚽', bg: 'bg-lime-100 text-lime-900' },
+      'History':   { emoji: '📜', bg: 'bg-stone-200 text-stone-800' },
+      'Fun':       { emoji: '🎉', bg: 'bg-pink-100 text-pink-900' }
+    };
+
+    function getTagMeta(tag) {
+      return TAG_ICONS[tag] || { emoji: '🎬', bg: 'bg-stone-100 text-stone-700' };
+    }
+
+    function setVideoTag(tag) {
+      videoTag = tag;
+      renderVideosPage();
+    }
     let toastTimer = null;
     let lastUndoAction = null;
 
@@ -656,20 +683,34 @@
       const safeDate = escapeHtml(v.date);
       const safeTag = escapeHtml(v.tag);
       const safeUrl = escapeHtml(v.url);
+      const safeThumb = escapeHtml(v.thumb || '');
+      const meta = getTagMeta(v.tag);
+
+      const mediaHtml = safeThumb
+        ? `<div class="w-16 h-16 sm:w-20 sm:h-16 rounded-xl overflow-hidden shrink-0 ${meta.bg} flex items-center justify-center border border-stone-200">
+             <img src="${safeThumb}" alt="${safeTitle}" class="w-full h-full object-cover" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
+             <span class="hidden text-2xl">${meta.emoji}</span>
+           </div>`
+        : `<div class="w-14 h-14 sm:w-16 sm:h-16 rounded-xl shrink-0 ${meta.bg} flex items-center justify-center text-2xl border border-black/5">
+             ${meta.emoji}
+           </div>`;
 
       return `
         <div class="bg-white rounded-2xl p-4 border-2 ${isWatched ? 'border-stone-200 opacity-75' : 'border-emerald-200 shadow-sm'} flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition-all">
-          <div class="space-y-1.5 min-w-0">
-            <div class="flex flex-wrap items-center gap-1.5">
-              <span class="text-[11px] font-mono font-bold bg-stone-800 text-white px-2 py-0.5 rounded-md">${safeDate}</span>
-              ${showNew ? '<span class="text-[10px] font-bold bg-emerald-600 text-white px-2 py-0.5 rounded-full uppercase">NEW</span>' : ''}
-              ${safeTag ? `<span class="text-[11px] font-semibold bg-stone-100 text-stone-600 px-2 py-0.5 rounded-full">${safeTag}</span>` : ''}
-              ${isWatched ? '<span class="text-[11px] font-semibold bg-stone-200 text-stone-600 px-2 py-0.5 rounded-full">✓ Watched</span>' : ''}
+          <div class="flex items-center gap-3 min-w-0">
+            ${mediaHtml}
+            <div class="space-y-1.5 min-w-0">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="text-[11px] font-mono font-bold bg-stone-800 text-white px-2 py-0.5 rounded-md">${safeDate}</span>
+                ${showNew ? '<span class="text-[10px] font-bold bg-emerald-600 text-white px-2 py-0.5 rounded-full uppercase">NEW</span>' : ''}
+                ${safeTag ? `<span class="text-[11px] font-semibold ${meta.bg} px-2 py-0.5 rounded-full">${meta.emoji} ${safeTag}</span>` : ''}
+                ${isWatched ? '<span class="text-[11px] font-semibold bg-stone-200 text-stone-600 px-2 py-0.5 rounded-full">✓ Watched</span>' : ''}
+              </div>
+              <h4 class="font-serif font-bold text-base text-stone-900 leading-snug">${safeTitle}</h4>
             </div>
-            <h4 class="font-serif font-bold text-base text-stone-900 truncate">${safeTitle}</h4>
           </div>
 
-          <div class="flex items-center gap-2 shrink-0">
+          <div class="flex items-center gap-2 shrink-0 sm:pl-2">
             <button type="button" onclick="toggleVideoStar('${safeId}')" title="Star video" class="px-3 py-2 rounded-xl text-xs font-bold border transition-colors ${isStarred ? 'bg-amber-100 border-amber-400 text-amber-800' : 'bg-stone-50 border-stone-200 text-stone-600 hover:bg-stone-100'}">
               ${isStarred ? '⭐ Starred' : '☆ Star'}
             </button>
@@ -685,8 +726,34 @@
     }
 
     function renderVideosPage() {
-      const videos = getVideosList().slice().sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+      const allVideos = getVideosList().slice().sort((a, b) => (b.date || '').localeCompare(a.date || ''));
       const state = loadVideoState(videoProfile);
+
+      const tagCounts = {};
+      allVideos.forEach(v => {
+        const t = (v.tag || '').trim();
+        if (t) tagCounts[t] = (tagCounts[t] || 0) + 1;
+      });
+      const tags = Object.keys(tagCounts).sort();
+      if (videoTag !== 'ALL' && !tagCounts[videoTag]) videoTag = 'ALL';
+
+      const tagContainer = document.getElementById('videoTagFilters');
+      if (tagContainer) {
+        if (tags.length === 0) {
+          tagContainer.classList.add('hidden');
+        } else {
+          tagContainer.classList.remove('hidden');
+          const allPill = `<button type="button" onclick="setVideoTag('ALL')" class="px-2.5 py-1 rounded-full text-[11px] font-bold border transition-all ${videoTag === 'ALL' ? 'bg-stone-800 border-stone-800 text-white' : 'bg-white border-stone-200 text-stone-600 hover:bg-stone-100'}">All Topics (${allVideos.length})</button>`;
+          const tagPills = tags.map(t => {
+            const meta = getTagMeta(t);
+            const active = videoTag === t;
+            return `<button type="button" onclick="setVideoTag('${escapeHtml(t)}')" class="px-2.5 py-1 rounded-full text-[11px] font-bold border transition-all ${active ? 'bg-stone-800 border-stone-800 text-white' : 'bg-white border-stone-200 text-stone-600 hover:bg-stone-100'}">${meta.emoji} ${escapeHtml(t)} (${tagCounts[t]})</button>`;
+          }).join('');
+          tagContainer.innerHTML = allPill + tagPills;
+        }
+      }
+
+      const videos = videoTag === 'ALL' ? allVideos : allVideos.filter(v => (v.tag || '').trim() === videoTag);
 
       // Profile buttons active styling
       const hugoBtn = document.getElementById('videoProfileHugo');
