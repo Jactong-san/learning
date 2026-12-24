@@ -4,22 +4,28 @@
 // To add 5–6 new videos each day:
 //   1. Copy one line inside PORTAL_VIDEOS below and paste it at the TOP.
 //   2. Give it a unique id (e.g. 'v20261225-01').
-//   3. Set today's date ('YYYY-MM-DD'), a short title, optional tag, and url.
+//   3. Set date ('YYYY-MM-DD'), title, tag, url, and optional thumb (image URL).
 //   4. Save & upload videos.js to GitHub — no need to edit index.html!
+//
+// How to add a NEW tag:
+//   - Just type the new tag name on any video (e.g. tag: 'History').
+//   - index.html reads all tags automatically and creates the filter pill!
+//   - Optionally add an emoji/color for it in TAG_ICONS inside index.html.
 //
 // Notes:
 //   - Keeping the same `id` preserves each child's Watched & Starred status.
 //   - Any unwatched video dated within the last 2 days shows a "NEW" badge.
+//   - Leave thumb: '' empty to show the automatic category icon card.
 // =========================================================================
 
 window.PORTAL_VIDEOS = [
-  { id: 'v20261224-01', date: '2026-12-24', title: 'Facebook Reel #1', tag: 'Reel', url: 'https://www.facebook.com/share/r/1MQYCuPbgt/?mibextid=wwXIfr' },
-  { id: 'v20261224-02', date: '2026-12-24', title: 'Facebook Reel #2', tag: 'Reel', url: 'https://www.facebook.com/share/r/1ABmkw7bvN/?mibextid=wwXIfr' },
-  { id: 'v20261224-03', date: '2026-12-24', title: 'Facebook Reel #3', tag: 'Reel', url: 'https://www.facebook.com/share/r/1CdsWL321i/?mibextid=wwXIfr' },
-  { id: 'v20261224-04', date: '2026-12-24', title: 'Facebook Reel #4', tag: 'Reel', url: 'https://www.facebook.com/share/r/1CprAPLBBK/?mibextid=wwXIfr' },
-  { id: 'v20261224-05', date: '2026-12-24', title: 'Facebook Reel #5', tag: 'Reel', url: 'https://www.facebook.com/share/r/1KnPqA2ZWi/?mibextid=wwXIfr' },
-  { id: 'v20261224-06', date: '2026-12-24', title: 'Facebook Reel #6', tag: 'Reel', url: 'https://www.facebook.com/share/r/1KqLzUnv1E/?mibextid=wwXIfr' },
-  { id: 'v20261224-07', date: '2026-12-24', title: 'Facebook Reel #7', tag: 'Reel', url: 'https://www.facebook.com/share/r/1AMuV6MMdv/?mibextid=wwXIfr' },
-  { id: 'v20261224-08', date: '2026-12-24', title: 'Facebook Reel #8', tag: 'Reel', url: 'https://www.facebook.com/share/r/1KhSdRnhB9/?mibextid=wwXIfr' },
-  { id: 'v20261224-09', date: '2026-12-24', title: 'Facebook Reel #9', tag: 'Reel', url: 'https://www.facebook.com/reel/2283246532225968/?fs=e&mibextid=wwXIfr' }
+  { id: 'v20261224-01', date: '2026-12-24', title: '5 key numbers in home', tag: 'Architect', thumb: '', url: 'https://www.facebook.com/share/r/1MQYCuPbgt/?mibextid=wwXIfr' },
+  { id: 'v20261224-02', date: '2026-12-24', title: 'Stramp : integrated staircase + ramp', tag: 'Architect', thumb: '', url: 'https://www.facebook.com/share/r/1ABmkw7bvN/?mibextid=wwXIfr' },
+  { id: 'v20261224-03', date: '2026-12-24', title: 'Mountain Dwellings in Copenhagen', tag: 'Architect', thumb: '', url: 'https://www.facebook.com/share/r/1CdsWL321i/?mibextid=wwXIfr' },
+  { id: 'v20261224-04', date: '2026-12-24', title: 'What else feels the same in Singapore and Hong Kong?', tag: 'Geography', thumb: '', url: 'https://www.facebook.com/share/r/1CprAPLBBK/?mibextid=wwXIfr' },
+  { id: 'v20261224-05', date: '2026-12-24', title: '6 Serves Types, 4 Different Blade Contact Zones', tag: 'Ping Pong', thumb: '', url: 'https://www.facebook.com/share/r/1KnPqA2ZWi/?mibextid=wwXIfr' },
+  { id: 'v20261224-06', date: '2026-12-24', title: 'Why HK is full of skyscrapers?', tag: 'Geography', thumb: '', url: 'https://www.facebook.com/share/r/1KqLzUnv1E/?mibextid=wwXIfr' },
+  { id: 'v20261224-07', date: '2026-12-24', title: 'Where do you aim when you pee?', tag: 'Physics', thumb: '', url: 'https://www.facebook.com/share/r/1AMuV6MMdv/?mibextid=wwXIfr' },
+  { id: 'v20261224-08', date: '2026-12-24', title: 'Hospital design in six moves', tag: 'Architect', thumb: '', url: 'https://www.facebook.com/share/r/1KhSdRnhB9/?mibextid=wwXIfr' },
+  { id: 'v20261224-09', date: '2026-12-24', title: 'How can you clean your blood?', tag: 'Biology', thumb: '', url: 'https://www.facebook.com/reel/2283246532225968/?fs=e&mibextid=wwXIfr' }
 ];
