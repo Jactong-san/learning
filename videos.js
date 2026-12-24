@@ -19,6 +19,7 @@
 // =========================================================================
 
 window.PORTAL_VIDEOS = [
+  { id: 'v20261224225750', date: '2026-12-24', title: 'Hong Kong Zhuhai Macau Bridge', tag: 'Architect', thumb: '', url: 'https://www.facebook.com/share/r/1Cg4sPY4YM/?mibextid=wwXIfr'},
   { id: 'v20261224225408', date: '2026-12-24', title: 'Hyatt Regency @ San Francisco ', tag: 'Architect', thumb: '', url: 'https://www.facebook.com/share/v/1AFLfxh577/?mibextid=wwXIfr'},
   { id: 'v20261224171537', date: '2026-12-24', title: 'Bridges', tag: 'Architect', thumb: '', url: 'https://www.facebook.com/share/v/1A8hBkJ9ea/?mibextid=wwXIfr'},
   { id: 'v20261224163800', date: '2026-12-24', title: 'Active Chicken Farm', tag: 'Architect', thumb: '', url: 'https://youtube.com/shorts/pp2YCWZ3YeY?si=01eHwzU3m_p2r-RR'},
