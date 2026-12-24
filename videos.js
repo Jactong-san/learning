@@ -19,6 +19,7 @@
 // =========================================================================
 
 window.PORTAL_VIDEOS = [
+  { id: 'v20261224152549', date: '2026-12-24', title: 'Chicken and Fish Farm', tag: 'Architect', thumb: '', url: 'https://youtube.com/shorts/eeHNU0C7isg?si=0l1nH0ybJvcN24up'},
   { id: 'v20261224151501', date: '2026-12-24', title: 'Amphibious House', tag: 'Architect', thumb: '', url: 'https://www.facebook.com/share/r/1GJzDD5jWg/?mibextid=wwXIfr'},
   { id: 'v20261224-01', date: '2026-12-24', title: '5 key numbers in a home', tag: 'Architect', thumb: '', url: 'https://www.facebook.com/share/r/1MQYCuPbgt/?mibextid=wwXIfr' },
   { id: 'v20261224-02', date: '2026-12-24', title: 'Stramp : integrated staircase + ramp', tag: 'Architect', thumb: '', url: 'https://www.facebook.com/share/r/1ABmkw7bvN/?mibextid=wwXIfr' },
