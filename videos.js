@@ -19,6 +19,7 @@
 // =========================================================================
 
 window.PORTAL_VIDEOS = [
+  { id: 'v20261224171537', date: '2026-12-24', title: 'Bridges', tag: 'Architect', thumb: '', url: 'https://www.facebook.com/share/v/1A8hBkJ9ea/?mibextid=wwXIfr'},
   { id: 'v20261224163800', date: '2026-12-24', title: 'Active Chicken Farm', tag: 'Architect', thumb: '', url: 'https://youtube.com/shorts/pp2YCWZ3YeY?si=01eHwzU3m_p2r-RR'},
   { id: 'v20261224152549', date: '2026-12-24', title: 'Chicken and Fish Farm', tag: 'Architect', thumb: '', url: 'https://youtube.com/shorts/eeHNU0C7isg?si=0l1nH0ybJvcN24up'},
   { id: 'v20261224151501', date: '2026-12-24', title: 'Amphibious House', tag: 'Architect', thumb: '', url: 'https://www.facebook.com/share/r/1GJzDD5jWg/?mibextid=wwXIfr'},
