@@ -1,0 +1,1343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hazel French · à/en/au/aux &amp; Adjective Order</title>
+<style>
+  :root {
+    --bg: #f6f4ef;
+    --card: #ffffff;
+    --ink: #23201c;
+    --muted: #6c645a;
+    --line: #e4ded3;
+    --brand: #3b4cca;
+    --brand-soft: #eef0ff;
+    --accent-a: #e11d48; --accent-a-bg: #ffe4e6;
+    --accent-en: #7c3aed; --accent-en-bg: #f3e8ff;
+    --accent-au: #0284c7; --accent-au-bg: #e0f2fe;
+    --accent-aux: #d97706; --accent-aux-bg: #fef3c7;
+    --good: #15803d; --good-bg: #dcfce7;
+    --bad: #b91c1c; --bad-bg: #fee2e2;
+    --radius: 18px;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.5;
+    -webkit-tap-highlight-color: transparent;
+  }
+  button, select { font-family: inherit; cursor: pointer; touch-action: manipulation; }
+  .hidden { display: none !important; }
+
+  /* Two-row compact sticky header */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: #ffffff;
+    border-bottom: 1px solid var(--line);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+  }
+  .hdr-row1 {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 8px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-height: 44px;
+  }
+  .brand { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .badge-fr {
+    background: var(--brand);
+    color: #fff;
+    font-weight: 800;
+    font-size: 12px;
+    padding: 5px 8px;
+    border-radius: 9px;
+    flex-shrink: 0;
+  }
+  .hdr-title {
+    font-weight: 800;
+    font-size: 14px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .dir-link {
+    text-decoration: none;
+    background: #23201c;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 5px 9px;
+    border-radius: 9px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .hdr-controls { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+  .voice-select {
+    max-width: 130px;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 6px;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    background: #faf9f6;
+    color: var(--ink);
+  }
+  .auto-btn {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 5px 9px;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    background: #eef0ff;
+    color: var(--brand);
+    white-space: nowrap;
+  }
+  .auto-btn.off { background: #f3f2ef; color: var(--muted); }
+
+  .hdr-row2 {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 6px 12px 8px;
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    white-space: nowrap;
+    border-top: 1px solid #f0ece4;
+    scrollbar-width: none;
+  }
+  .hdr-row2::-webkit-scrollbar { display: none; }
+  .nav-pill {
+    flex-shrink: 0;
+    border: 1px solid var(--line);
+    background: #faf9f6;
+    color: var(--ink);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 6px 12px;
+    border-radius: 999px;
+    transition: all 0.15s;
+  }
+  .nav-pill.active {
+    background: var(--brand);
+    border-color: var(--brand);
+    color: #fff;
+  }
+
+  main { max-width: 920px; margin: 0 auto; padding: 16px 12px 48px; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.03);
+    margin-bottom: 14px;
+  }
+  h2 { margin: 0 0 6px; font-size: 20px; }
+  h3 { margin: 0 0 8px; font-size: 16px; }
+  .sub { margin: 0; color: var(--muted); font-size: 13px; }
+  #tts-status { font-size: 11px; color: var(--muted); margin-top: 6px; }
+
+  /* Golden Rules Grids */
+  .flow-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .rule-box {
+    border-radius: 14px;
+    padding: 14px;
+    border: 2px solid transparent;
+  }
+  .rule-a { background: var(--accent-a-bg); border-color: #fda4af; }
+  .rule-en { background: var(--accent-en-bg); border-color: #d8b4fe; }
+  .rule-au { background: var(--accent-au-bg); border-color: #7dd3fc; }
+  .rule-aux { background: var(--accent-aux-bg); border-color: #fcd34d; }
+  .rule-pill {
+    display: inline-block;
+    font-weight: 900;
+    font-size: 22px;
+    padding: 2px 12px;
+    border-radius: 10px;
+    background: #fff;
+    margin-bottom: 6px;
+  }
+  .rule-a .rule-pill { color: var(--accent-a); }
+  .rule-en .rule-pill { color: var(--accent-en); }
+  .rule-au .rule-pill { color: var(--accent-au); }
+  .rule-aux .rule-pill { color: var(--accent-aux); }
+  .tap-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: #fff;
+    border: 1px solid rgba(0,0,0,0.08);
+    border-radius: 999px;
+    padding: 4px 10px;
+    font-size: 12px;
+    font-weight: 700;
+    margin: 3px 3px 0 0;
+  }
+  .tap-chip:active { transform: scale(0.96); }
+
+  /* Sandwich visualizer */
+  .sandwich-grid { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 10px; }
+  .sandwich-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: #faf9f6;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 12px;
+  }
+  .parts { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .part {
+    padding: 4px 10px;
+    border-radius: 8px;
+    font-weight: 800;
+    font-size: 14px;
+  }
+  .p-before { background: #ffe4e6; color: #be123c; }
+  .p-noun { background: #e5e7eb; color: #111827; }
+  .p-after { background: #e0f2fe; color: #0369a1; }
+  .p-det { background: #fef3c7; color: #92400e; }
+
+  /* Flash Game */
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .btn-group { display: flex; flex-wrap: wrap; gap: 6px; }
+  .btn-sm {
+    border: 1px solid var(--line);
+    background: #fff;
+    padding: 6px 11px;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .btn-sm.active { background: var(--brand); border-color: var(--brand); color: #fff; }
+  .stat-bar { display: flex; flex-wrap: wrap; gap: 8px; font-size: 12px; font-weight: 700; }
+  .stat-pill {
+    background: #faf9f6;
+    border: 1px solid var(--line);
+    padding: 5px 10px;
+    border-radius: 999px;
+  }
+
+  .geo-stage {
+    text-align: center;
+    padding: 24px 14px;
+    border-radius: 16px;
+    background: #faf9f6;
+    border: 2px dashed var(--line);
+    margin: 10px 0 14px;
+  }
+  .geo-flag { font-size: 56px; line-height: 1.1; }
+  .geo-phrase { font-size: 28px; font-weight: 900; margin: 10px 0 4px; }
+  .blank-slot {
+    display: inline-block;
+    min-width: 74px;
+    border-bottom: 4px solid var(--brand);
+    color: var(--brand);
+    padding: 0 8px;
+    margin-right: 6px;
+  }
+  .geo-en { color: var(--muted); font-size: 14px; font-weight: 600; }
+
+  .prep-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  @media (min-width: 600px) { .prep-grid { grid-template-columns: repeat(4, 1fr); } }
+  .prep-btn {
+    padding: 18px 10px;
+    border-radius: 16px;
+    font-size: 24px;
+    font-weight: 900;
+    border: 3px solid transparent;
+    transition: transform 0.1s;
+  }
+  .prep-btn:active { transform: scale(0.96); }
+  .prep-btn[data-val="à"] { background: var(--accent-a-bg); color: var(--accent-a); border-color: #fda4af; }
+  .prep-btn[data-val="en"] { background: var(--accent-en-bg); color: var(--accent-en); border-color: #d8b4fe; }
+  .prep-btn[data-val="au"] { background: var(--accent-au-bg); color: var(--accent-au); border-color: #7dd3fc; }
+  .prep-btn[data-val="aux"] { background: var(--accent-aux-bg); color: var(--accent-aux); border-color: #fcd34d; }
+  .prep-btn.correct { background: var(--good-bg) !important; color: var(--good) !important; border-color: #16a34a !important; }
+  .prep-btn.wrong { background: var(--bad-bg) !important; color: var(--bad) !important; border-color: #dc2626 !important; }
+  .prep-btn:disabled { cursor: default; opacity: 0.72; }
+  .prep-btn.correct:disabled, .prep-btn.wrong:disabled { opacity: 1; }
+
+  /* Feedback panel */
+  .feedback {
+    margin-top: 14px;
+    padding: 14px;
+    border-radius: 14px;
+    border: 2px solid var(--line);
+  }
+  .feedback.ok { background: var(--good-bg); border-color: #86efac; color: #14532d; }
+  .feedback.no { background: var(--bad-bg); border-color: #fca5a5; color: #7f1d1d; }
+  .fb-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; align-items: center; }
+  .btn-primary {
+    background: var(--brand);
+    color: #fff;
+    border: none;
+    font-weight: 800;
+    font-size: 14px;
+    padding: 10px 18px;
+    border-radius: 12px;
+  }
+  .btn-secondary {
+    background: #fff;
+    color: var(--ink);
+    border: 1px solid var(--line);
+    font-weight: 700;
+    font-size: 13px;
+    padding: 9px 14px;
+    border-radius: 12px;
+  }
+
+  /* Word order builder */
+  .tile-zone {
+    min-height: 62px;
+    border: 2px dashed var(--brand);
+    background: var(--brand-soft);
+    border-radius: 14px;
+    padding: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin: 10px 0;
+  }
+  .tile-bank {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 10px 0 14px;
+  }
+  .word-tile {
+    background: #fff;
+    border: 2px solid var(--line);
+    border-radius: 12px;
+    padding: 8px 14px;
+    font-size: 15px;
+    font-weight: 800;
+    box-shadow: 0 2px 0 rgba(0,0,0,0.06);
+  }
+  .word-tile.used { opacity: 0.35; pointer-events: none; }
+  .word-tile.picked { background: var(--brand); color: #fff; border-color: var(--brand); }
+
+  /* MC Options */
+  .mc-grid { display: grid; grid-template-columns: 1fr; gap: 8px; margin-top: 12px; }
+  @media (min-width: 600px) { .mc-grid { grid-template-columns: 1fr 1fr; } }
+  .mc-opt {
+    text-align: left;
+    padding: 12px 14px;
+    border-radius: 14px;
+    border: 2px solid var(--line);
+    background: #fff;
+    font-weight: 700;
+    font-size: 14px;
+  }
+  .mc-opt.correct { background: var(--good-bg); border-color: #16a34a; color: #14532d; }
+  .mc-opt.wrong { background: var(--bad-bg); border-color: #dc2626; color: #7f1d1d; }
+
+  /* Flashcards 3D */
+  .fc-wrap { perspective: 1000px; max-width: 480px; margin: 12px auto; }
+  .fc-card {
+    position: relative;
+    width: 100%;
+    min-height: 230px;
+    transform-style: preserve-3d;
+    transition: transform 0.45s;
+    cursor: pointer;
+  }
+  .fc-card.flipped { transform: rotateY(180deg); }
+  .fc-face {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    background: #fff;
+    border: 2px solid var(--line);
+    border-radius: 20px;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+  .fc-back { transform: rotateY(180deg); background: #faf9ff; border-color: #c7d2fe; }
+  .fc-word { font-size: 28px; font-weight: 900; margin: 6px 0; }
+  .fc-ipa { font-size: 13px; color: var(--muted); font-family: monospace; }
+  .fc-type {
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    background: var(--brand-soft);
+    color: var(--brand);
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+
+  /* Summary & Missed */
+  .summary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px;
+    margin: 12px 0;
+  }
+  .kpi {
+    background: #faf9f6;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 14px;
+    text-align: center;
+  }
+  .kpi-num { font-size: 28px; font-weight: 900; color: var(--brand); }
+  .kpi-lbl { font-size: 12px; color: var(--muted); font-weight: 700; }
+  .missed-item {
+    background: #faf9f6;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 12px;
+    margin-bottom: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px;
+    align-items: center;
+  }
+  table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 13px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+  th { background: #faf9f6; font-size: 11px; text-transform: uppercase; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hdr-row1">
+    <div class="brand">
+      <span class="badge-fr">FR</span>
+      <span class="hdr-title">Hazel · à/en/au/aux &amp; Adjectives</span>
+      <a class="dir-link" href="https://jactong-san.github.io/learning/">🏠 Directory</a>
+    </div>
+    <div class="hdr-controls">
+      <select id="header-voice-select" class="voice-select" title="French Voice"></select>
+      <button type="button" id="auto-audio-btn" class="auto-btn" onclick="toggleAutoAudio()">🔊 Auto ON</button>
+    </div>
+  </div>
+  <nav class="hdr-row2">
+    <button type="button" class="nav-pill active" data-tab="rules" onclick="switchTab('rules')">📜 Golden Rules</button>
+    <button type="button" class="nav-pill" data-tab="geo" onclick="switchTab('geo')">⚡ Flash Game: à/en/au/aux</button>
+    <button type="button" class="nav-pill" data-tab="adj" onclick="switchTab('adj')">🧱 Order: New &amp; Color</button>
+    <button type="button" class="nav-pill" data-tab="cards" onclick="switchTab('cards')">🃏 Flashcards</button>
+    <button type="button" class="nav-pill" data-tab="missed" onclick="switchTab('missed')">📌 Missed (<span id="missed-count">0</span>)</button>
+    <button type="button" class="nav-pill" data-tab="summary" onclick="switchTab('summary')">📊 Parent Summary</button>
+  </nav>
+</header>
+
+<main>
+  <!-- TAB 1: GOLDEN RULES -->
+  <section id="tab-rules">
+    <div class="card">
+      <h2>Part 1 · Golden Rules: <code>à / en / au / aux</code></h2>
+      <p class="sub">Ask yourself in this exact order: <strong>1. Is it a city?</strong> → <strong>2. Plural?</strong> → <strong>3. Vowel or ends in <code>-e</code>?</strong> → <strong>4. Otherwise masculine!</strong> Tap any example to hear it.</p>
+      <div id="tts-status"></div>
+
+      <div class="flow-strip">
+        <div class="rule-box rule-a">
+          <div class="rule-pill">à</div>
+          <div><strong>Cities &amp; Towns</strong><br><span style="font-size:12px;color:#6c645a;">No gender needed!</span></div>
+          <div>
+            <button type="button" class="tap-chip" onclick="speakFR('à Paris')">🔊 à Paris</button>
+            <button type="button" class="tap-chip" onclick="speakFR('à Hong Kong')">🔊 à Hong Kong</button>
+            <button type="button" class="tap-chip" onclick="speakFR('à Tokyo')">🔊 à Tokyo</button>
+            <button type="button" class="tap-chip" onclick="speakFR('à Singapour')">🔊 à Singapour</button>
+          </div>
+        </div>
+
+        <div class="rule-box rule-en">
+          <div class="rule-pill">en</div>
+          <div><strong>Feminine (ends in <code>-e</code>)</strong><br><span style="font-size:12px;color:#6c645a;">+ masc. starting with a vowel!</span></div>
+          <div>
+            <button type="button" class="tap-chip" onclick="speakFR('en France')">🔊 en France</button>
+            <button type="button" class="tap-chip" onclick="speakFR('en Chine')">🔊 en Chine</button>
+            <button type="button" class="tap-chip" onclick="speakFR('en Italie')">🔊 en Italie</button>
+            <button type="button" class="tap-chip" onclick="speakFR('en Iran')">🔊 en Iran</button>
+          </div>
+        </div>
+
+        <div class="rule-box rule-au">
+          <div class="rule-pill">au</div>
+          <div><strong>Masculine Countries</strong><br><span style="font-size:12px;color:#6c645a;">Don't end in <code>-e</code> (+ 2 traps!)</span></div>
+          <div>
+            <button type="button" class="tap-chip" onclick="speakFR('au Japon')">🔊 au Japon</button>
+            <button type="button" class="tap-chip" onclick="speakFR('au Canada')">🔊 au Canada</button>
+            <button type="button" class="tap-chip" onclick="speakFR('au Mexique')">⭐ au Mexique</button>
+            <button type="button" class="tap-chip" onclick="speakFR('au Cambodge')">⭐ au Cambodge</button>
+          </div>
+        </div>
+
+        <div class="rule-box rule-aux">
+          <div class="rule-pill">aux</div>
+          <div><strong>Plural Countries</strong><br><span style="font-size:12px;color:#6c645a;">Usually ends in <code>-s</code>!</span></div>
+          <div>
+            <button type="button" class="tap-chip" onclick="speakFR('aux États-Unis')">🔊 aux États-Unis</button>
+            <button type="button" class="tap-chip" onclick="speakFR('aux Pays-Bas')">🔊 aux Pays-Bas</button>
+            <button type="button" class="tap-chip" onclick="speakFR('aux Philippines')">🔊 aux Philippines</button>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top:14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+        <button type="button" class="btn-primary" onclick="switchTab('geo')">⚡ Play à/en/au/aux Flash Game →</button>
+        <span style="font-size:12px;color:#6c645a;">⭐ Trap reminder: <strong>Mexique</strong> &amp; <strong>Cambodge</strong> end in <code>-e</code>, but are masculine (<strong>au</strong>)!</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Part 2 · Where do <em>New / Old / Color / Hair / Eyes</em> go?</h2>
+      <p class="sub"><strong>The French Sandwich Rule:</strong> Only <strong>BAGS</strong> adjectives go <span class="part p-before" style="font-size:12px;padding:1px 6px;">BEFORE</span> the noun. <strong>Colors, hairstyles &amp; almost everything else</strong> go <span class="part p-after" style="font-size:12px;padding:1px 6px;">AFTER</span>!</p>
+
+      <div style="overflow-x:auto;">
+        <table>
+          <thead><tr><th>Letter</th><th>Meaning</th><th>Key Words (Tap to Listen)</th><th>Where?</th></tr></thead>
+          <tbody>
+            <tr><td><strong>B</strong></td><td>Beauty</td><td><button type="button" class="tap-chip" onclick="speakFR('beau, belle, joli, jolie')">🔊 beau/belle, joli/jolie</button></td><td><span class="part p-before" style="font-size:11px;">BEFORE</span></td></tr>
+            <tr><td><strong>A</strong></td><td>Age</td><td><button type="button" class="tap-chip" onclick="speakFR('nouveau, nouvelle, vieux, vieille, jeune')">🔊 nouveau, vieux, jeune</button></td><td><span class="part p-before" style="font-size:11px;">BEFORE</span></td></tr>
+            <tr><td><strong>G</strong></td><td>Goodness</td><td><button type="button" class="tap-chip" onclick="speakFR('bon, bonne, mauvais, gentil, gentille')">🔊 bon, mauvais, gentil</button></td><td><span class="part p-before" style="font-size:11px;">BEFORE</span></td></tr>
+            <tr><td><strong>S</strong></td><td>Size</td><td><button type="button" class="tap-chip" onclick="speakFR('grand, grande, petit, petite, gros')">🔊 grand, petit, gros</button></td><td><span class="part p-before" style="font-size:11px;">BEFORE</span></td></tr>
+            <tr><td>🎨</td><td>Colors</td><td><button type="button" class="tap-chip" onclick="speakFR('noir, blanc, bleu, vert, rouge, marron')">🔊 noir, blanc, bleu, marron</button></td><td><span class="part p-after" style="font-size:11px;">AFTER</span></td></tr>
+            <tr><td>💇</td><td>Hairstyle</td><td><button type="button" class="tap-chip" onclick="speakFR('longs, courts, bouclés, raides')">🔊 longs, courts, bouclés</button></td><td><span class="part p-after" style="font-size:11px;">AFTER</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 style="margin-top:16px;">Hazel's Sandwich Examples (Tap 🔊 to Listen)</h3>
+      <div class="sandwich-grid">
+        <div class="sandwich-row">
+          <div>
+            <div class="parts">
+              <span class="part p-det">de</span>
+              <span class="part p-before">nouvelles</span>
+              <span class="part p-noun">chaussures</span>
+              <span class="part p-after">noires</span>
+            </div>
+            <div class="sub">new black shoes &nbsp;·&nbsp; <em>(Note: <code>des → de</code> before a plural adjective!)</em></div>
+          </div>
+          <button type="button" class="btn-secondary" onclick="speakFR('de nouvelles chaussures noires')">🔊</button>
+        </div>
+
+        <div class="sandwich-row">
+          <div>
+            <div class="parts">
+              <span class="part p-det">de</span>
+              <span class="part p-before">vieilles</span>
+              <span class="part p-noun">personnes</span>
+            </div>
+            <div class="sub">old people &nbsp;·&nbsp; <em>(Age → BEFORE)</em></div>
+          </div>
+          <button type="button" class="btn-secondary" onclick="speakFR('de vieilles personnes')">🔊</button>
+        </div>
+
+        <div class="sandwich-row">
+          <div>
+            <div class="parts">
+              <span class="part p-det">un</span>
+              <span class="part p-before">vieux</span>
+              <span class="part p-noun">jouet</span>
+            </div>
+            <div class="sub">an old toy &nbsp;·&nbsp; <em>(Age → BEFORE)</em></div>
+          </div>
+          <button type="button" class="btn-secondary" onclick="speakFR('un vieux jouet')">🔊</button>
+        </div>
+
+        <div class="sandwich-row">
+          <div>
+            <div class="parts">
+              <span class="part p-det">un</span>
+              <span class="part p-before">vieux</span>
+              <span class="part p-noun">chien</span>
+              <span class="part p-after">marron</span>
+            </div>
+            <div class="sub">an old brown dog &nbsp;·&nbsp; <em>(<code>marron</code> never adds an -s!)</em></div>
+          </div>
+          <button type="button" class="btn-secondary" onclick="speakFR('un vieux chien marron')">🔊</button>
+        </div>
+
+        <div class="sandwich-row">
+          <div>
+            <div class="parts">
+              <span class="part p-det">les</span>
+              <span class="part p-noun">cheveux</span>
+              <span class="part p-after">courts et bouclés</span>
+            </div>
+            <div class="sub">short curly hair &nbsp;·&nbsp; <em>(Style &amp; color go AFTER cheveux)</em></div>
+          </div>
+          <button type="button" class="btn-secondary" onclick="speakFR('les cheveux courts et bouclés')">🔊</button>
+        </div>
+
+        <div class="sandwich-row">
+          <div>
+            <div class="parts">
+              <span class="part p-det">les</span>
+              <span class="part p-before">grands</span>
+              <span class="part p-noun">yeux</span>
+              <span class="part p-after">verts</span>
+            </div>
+            <div class="sub">big green eyes &nbsp;·&nbsp; <em>(Size BEFORE + Color AFTER!)</em></div>
+          </div>
+          <button type="button" class="btn-secondary" onclick="speakFR('les grands yeux verts')">🔊</button>
+        </div>
+      </div>
+
+      <p class="sub" style="margin-top:12px;">⭐ <strong>Vowel Bonus:</strong> Before a masculine noun starting with a vowel or silent <em>h</em>: <code>nouveau → nouvel</code> (<button type="button" class="tap-chip" onclick="speakFR('un nouvel appartement')">🔊 un nouvel appartement</button>) and <code>vieux → vieil</code> (<button type="button" class="tap-chip" onclick="speakFR('un vieil homme')">🔊 un vieil homme</button>).</p>
+
+      <div style="margin-top:14px;">
+        <button type="button" class="btn-primary" onclick="switchTab('adj')">🧱 Play New &amp; Color Word Order Game →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: FLASH GAME (à / en / au / aux) -->
+  <section id="tab-geo" class="hidden">
+    <div class="card">
+      <div class="toolbar">
+        <div>
+          <h2>⚡ Flash Game: <code>à / en / au / aux</code></h2>
+          <p class="sub">Pick the right preposition for each city or country!</p>
+        </div>
+        <div class="btn-group">
+          <button type="button" class="btn-sm" id="geo-len-10" onclick="startGeoRound(10)">10 Qs</button>
+          <button type="button" class="btn-sm active" id="geo-len-20" onclick="startGeoRound(20)">20 Qs</button>
+          <button type="button" class="btn-sm" id="geo-len-32" onclick="startGeoRound(32)">All 32</button>
+          <button type="button" class="btn-sm" onclick="startGeoRound(geoLen)">🎲 Shuffle</button>
+        </div>
+      </div>
+
+      <div class="stat-bar">
+        <span class="stat-pill" id="geo-progress">Q 1 / 20</span>
+        <span class="stat-pill" id="geo-score">Score: 0 / 0</span>
+        <span class="stat-pill" id="geo-streak">🔥 Streak: 0</span>
+      </div>
+
+      <div id="geo-play-area">
+        <div class="geo-stage">
+          <div class="geo-flag" id="geo-flag">🇫🇷</div>
+          <div class="geo-phrase"><span class="blank-slot" id="geo-blank">___</span><span id="geo-place">France</span></div>
+          <div class="geo-en" id="geo-en">France (country)</div>
+        </div>
+
+        <div class="prep-grid" id="geo-buttons">
+          <button type="button" class="prep-btn" data-val="à" onclick="checkGeo('à')">à</button>
+          <button type="button" class="prep-btn" data-val="en" onclick="checkGeo('en')">en</button>
+          <button type="button" class="prep-btn" data-val="au" onclick="checkGeo('au')">au</button>
+          <button type="button" class="prep-btn" data-val="aux" onclick="checkGeo('aux')">aux</button>
+        </div>
+
+        <div id="geo-feedback" class="hidden"></div>
+      </div>
+
+      <div id="geo-done-area" class="hidden" style="text-align:center;padding:24px 10px;">
+        <div style="font-size:46px;">🎉</div>
+        <h3 id="geo-done-title">Round Complete!</h3>
+        <p class="sub" id="geo-done-sub"></p>
+        <div style="margin-top:14px;display:flex;justify-content:center;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn-primary" onclick="startGeoRound(geoLen)">🎲 Play Another Shuffled Round</button>
+          <button type="button" class="btn-secondary" onclick="switchTab('adj')">Next: New &amp; Color Order →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: ADJECTIVE ORDER GAME -->
+  <section id="tab-adj" class="hidden">
+    <div class="card">
+      <div class="toolbar">
+        <div>
+          <h2>🧱 Order: New / Old / Color / Hair / Eyes</h2>
+          <p class="sub">Practice the French Sandwich Rule: <strong>BAGS before, colors &amp; style after!</strong></p>
+        </div>
+        <div class="btn-group">
+          <button type="button" class="btn-sm active" id="adj-mode-build" onclick="setAdjMode('build')">🧱 Build It (18)</button>
+          <button type="button" class="btn-sm" id="adj-mode-mc" onclick="setAdjMode('mc')">🎯 Quick Quiz (10)</button>
+        </div>
+      </div>
+
+      <!-- Sub-mode 1: Tile Builder -->
+      <div id="adj-build-area">
+        <div class="stat-bar">
+          <span class="stat-pill" id="build-progress">Q 1 / 18</span>
+          <span class="stat-pill" id="build-score">Score: 0 / 0</span>
+        </div>
+
+        <div class="geo-stage" style="padding:18px 14px;">
+          <div style="font-size:42px;" id="build-emoji">👟</div>
+          <div style="font-size:22px;font-weight:900;margin-top:6px;" id="build-en">new black shoes</div>
+          <div class="sub">Tap the French words in the right order (ignore the extra trap word!)</div>
+        </div>
+
+        <div class="tile-zone" id="build-zone"></div>
+        <div class="tile-bank" id="build-bank"></div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <button type="button" class="btn-primary" id="build-check-btn" onclick="checkBuild()">Check Answer</button>
+          <button type="button" class="btn-secondary" onclick="clearBuild()">Clear</button>
+          <button type="button" class="btn-secondary" onclick="replayBuildFrench()">🔊 Listen (After Check)</button>
+        </div>
+
+        <div id="build-feedback" class="hidden"></div>
+      </div>
+
+      <!-- Sub-mode 2: Quick MC -->
+      <div id="adj-mc-area" class="hidden">
+        <div class="stat-bar">
+          <span class="stat-pill" id="mc-progress">Q 1 / 10</span>
+          <span class="stat-pill" id="mc-score">Score: 0 / 0</span>
+        </div>
+
+        <div class="geo-stage" style="padding:18px 14px;">
+          <div style="font-size:42px;" id="mc-emoji">👟</div>
+          <div style="font-size:20px;font-weight:900;margin-top:6px;" id="mc-prompt">How do you say 'new black shoes'?</div>
+        </div>
+
+        <div class="mc-grid" id="mc-options"></div>
+        <div id="mc-feedback" class="hidden"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 4: FLASHCARDS -->
+  <section id="tab-cards" class="hidden">
+    <div class="card">
+      <div class="toolbar">
+        <div>
+          <h2>🃏 Flashcards</h2>
+          <p class="sub">Tap the card to flip between French and English/Chinese + tip.</p>
+        </div>
+        <div class="btn-group" style="align-items:center;">
+          <span style="font-size:12px;font-weight:700;color:#6c645a;">Audio:</span>
+          <select id="fc-audio-mode" class="voice-select" onchange="saveFcAudioMode()">
+            <option value="normal" selected>Normal (0.9x)</option>
+            <option value="slow">Slow (0.5x)</option>
+            <option value="off">Off / Manual</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="fc-wrap">
+        <div class="fc-card" id="fc-card" onclick="flipCard()">
+          <div class="fc-face">
+            <span class="fc-type" id="fc-type">City</span>
+            <div class="fc-word" id="fc-fr">à Paris</div>
+            <div class="fc-ipa" id="fc-ipa">/a pa.ʁi/</div>
+            <div class="sub" style="margin-top:10px;">Tap to flip</div>
+          </div>
+          <div class="fc-face fc-back">
+            <div style="font-size:20px;font-weight:900;" id="fc-en">in / to Paris</div>
+            <div style="font-size:16px;font-weight:700;color:#3b4cca;margin:4px 0 8px;" id="fc-zh">在／去巴黎</div>
+            <div style="font-size:14px;font-weight:700;" id="fc-ex">J'habite à Paris.</div>
+            <div class="sub" style="margin-top:6px;" id="fc-tip">All cities use à!</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:12px;">
+        <button type="button" class="btn-secondary" onclick="moveCard(-1)">← Prev</button>
+        <button type="button" class="btn-secondary" onclick="speakCard(0.9)">🔊 Normal</button>
+        <button type="button" class="btn-secondary" onclick="speakCard(0.5)">🐢 Slow</button>
+        <button type="button" class="btn-secondary" onclick="moveCard(1)">Next →</button>
+      </div>
+      <p class="sub" style="text-align:center;margin-top:8px;" id="fc-counter">Card 1 / 22</p>
+    </div>
+  </section>
+
+  <!-- TAB 5: MISSED TRACKER -->
+  <section id="tab-missed" class="hidden">
+    <div class="card">
+      <div class="toolbar">
+        <div>
+          <h2>📌 Missed Review Tracker</h2>
+          <p class="sub">Every wrong answer from the games is saved here so Hazel can review them later.</p>
+        </div>
+        <button type="button" class="btn-secondary" onclick="clearMissed()">Clear All</button>
+      </div>
+      <div id="missed-list"></div>
+    </div>
+  </section>
+
+  <!-- TAB 6: PARENT SUMMARY -->
+  <section id="tab-summary" class="hidden">
+    <div class="card">
+      <h2>📊 Parent Summary</h2>
+      <p class="sub">Hazel's practice progress saved automatically on this device.</p>
+
+      <div class="summary-grid" id="summary-kpis"></div>
+
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;">
+        <button type="button" class="btn-primary" onclick="shareSummary()">📤 Share Summary</button>
+        <button type="button" class="btn-secondary" onclick="resetAllStats()">Reset Practice Stats</button>
+      </div>
+      <p class="sub" id="share-msg" style="margin-top:8px;"></p>
+    </div>
+  </section>
+</main>
+
+<script>
+// =========================================================================
+// DATA ARRAYS
+// =========================================================================
+const GEO_DATA = [{"place": "Paris", "en": "Paris (city)", "flag": "🇫🇷", "ans": "à", "kind": "city", "rule": "Cities & towns always take à (no gender needed)."}, {"place": "Hong Kong", "en": "Hong Kong (city)", "flag": "🇭🇰", "ans": "à", "kind": "city", "rule": "Cities & towns always take à."}, {"place": "Tokyo", "en": "Tokyo (city)", "flag": "🇯🇵", "ans": "à", "kind": "city", "rule": "Cities always take à (even though Japan is a country: au Japon!)."}, {"place": "Londres", "en": "London (city)", "flag": "🇬🇧", "ans": "à", "kind": "city", "rule": "Cities always take à."}, {"place": "Singapour", "en": "Singapore (city-state)", "flag": "🇸🇬", "ans": "à", "kind": "city", "rule": "Singapore is a city-state, so it takes à!"}, {"place": "New York", "en": "New York (city)", "flag": "🇺🇸", "ans": "à", "kind": "city", "rule": "Cities always take à (even though the USA is plural: aux États-Unis!)."}, {"place": "Sydney", "en": "Sydney (city)", "flag": "🇦🇺", "ans": "à", "kind": "city", "rule": "Cities always take à."}, {"place": "Rome", "en": "Rome (city)", "flag": "🇮🇹", "ans": "à", "kind": "city", "rule": "Cities always take à (even though Italy is en Italie!)."}, {"place": "France", "en": "France (country, f.)", "flag": "🇫🇷", "ans": "en", "kind": "fem", "rule": "France ends in -e → feminine country → en."}, {"place": "Chine", "en": "China (country, f.)", "flag": "🇨🇳", "ans": "en", "kind": "fem", "rule": "Chine ends in -e → feminine country → en."}, {"place": "Espagne", "en": "Spain (country, f.)", "flag": "🇪🇸", "ans": "en", "kind": "fem", "rule": "Espagne ends in -e (and starts with a vowel!) → en."}, {"place": "Italie", "en": "Italy (country, f.)", "flag": "🇮🇹", "ans": "en", "kind": "fem", "rule": "Italie ends in -e (and starts with a vowel!) → en."}, {"place": "Angleterre", "en": "England (country, f.)", "flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿", "ans": "en", "kind": "fem", "rule": "Angleterre ends in -e → feminine → en."}, {"place": "Allemagne", "en": "Germany (country, f.)", "flag": "🇩🇪", "ans": "en", "kind": "fem", "rule": "Allemagne ends in -e → feminine → en."}, {"place": "Suisse", "en": "Switzerland (country, f.)", "flag": "🇨🇭", "ans": "en", "kind": "fem", "rule": "Suisse ends in -e → feminine → en."}, {"place": "Australie", "en": "Australia (country, f.)", "flag": "🇦🇺", "ans": "en", "kind": "fem", "rule": "Australie ends in -e (and starts with a vowel!) → en."}, {"place": "Thaïlande", "en": "Thailand (country, f.)", "flag": "🇹🇭", "ans": "en", "kind": "fem", "rule": "Thaïlande ends in -e → feminine → en."}, {"place": "Corée du Sud", "en": "South Korea (country, f.)", "flag": "🇰🇷", "ans": "en", "kind": "fem", "rule": "Corée ends in -e → feminine → en."}, {"place": "Iran", "en": "Iran (country, m. vowel)", "flag": "🇮🇷", "ans": "en", "kind": "vowel", "rule": "Masculine country, BUT starts with a vowel (I) → always en!"}, {"place": "Irak", "en": "Iraq (country, m. vowel)", "flag": "🇮🇶", "ans": "en", "kind": "vowel", "rule": "Masculine country, BUT starts with a vowel (I) → always en!"}, {"place": "Japon", "en": "Japan (country, m.)", "flag": "🇯🇵", "ans": "au", "kind": "masc", "rule": "Japon does NOT end in -e → masculine → au."}, {"place": "Canada", "en": "Canada (country, m.)", "flag": "🇨🇦", "ans": "au", "kind": "masc", "rule": "Canada does NOT end in -e → masculine → au."}, {"place": "Portugal", "en": "Portugal (country, m.)", "flag": "🇵🇹", "ans": "au", "kind": "masc", "rule": "Portugal does NOT end in -e → masculine → au."}, {"place": "Brésil", "en": "Brazil (country, m.)", "flag": "🇧🇷", "ans": "au", "kind": "masc", "rule": "Brésil does NOT end in -e → masculine → au."}, {"place": "Vietnam", "en": "Vietnam (country, m.)", "flag": "🇻🇳", "ans": "au", "kind": "masc", "rule": "Vietnam does NOT end in -e → masculine → au."}, {"place": "Maroc", "en": "Morocco (country, m.)", "flag": "🇲🇦", "ans": "au", "kind": "masc", "rule": "Maroc does NOT end in -e → masculine → au."}, {"place": "Mexique", "en": "Mexico (EXCEPTION! m.)", "flag": "🇲🇽", "ans": "au", "kind": "exception", "rule": "⭐ Famous exception! Mexique ends in -e, BUT it is masculine → au Mexique!"}, {"place": "Cambodge", "en": "Cambodia (EXCEPTION! m.)", "flag": "🇰🇭", "ans": "au", "kind": "exception", "rule": "⭐ Famous exception! Cambodge ends in -e, BUT it is masculine → au Cambodge!"}, {"place": "États-Unis", "en": "United States (plural)", "flag": "🇺🇸", "ans": "aux", "kind": "plural", "rule": "États-Unis is plural → aux États-Unis!"}, {"place": "Pays-Bas", "en": "Netherlands (plural)", "flag": "🇳🇱", "ans": "aux", "kind": "plural", "rule": "Pays-Bas is plural → aux Pays-Bas!"}, {"place": "Philippines", "en": "Philippines (plural)", "flag": "🇵🇭", "ans": "aux", "kind": "plural", "rule": "Philippines is plural → aux Philippines!"}, {"place": "Maldives", "en": "Maldives (plural)", "flag": "🇲🇻", "ans": "aux", "kind": "plural", "rule": "Maldives is plural → aux Maldives!"}];
+const ADJ_BUILD = [{"en": "new black shoes", "emoji": "👟", "answer": ["de", "nouvelles", "chaussures", "noires"], "distractors": ["des", "noir"], "pattern": "Sandwich (BEFORE + NOUN + AFTER)", "explain": "nouvelles (Age → BAGS) goes BEFORE; noires (Color) goes AFTER! Bonus: des → de before a plural adjective."}, {"en": "old people", "emoji": "👵👴", "answer": ["de", "vieilles", "personnes"], "distractors": ["vieux", "des"], "pattern": "BEFORE the noun (BAGS: Age)", "explain": "vieilles (Age → BAGS) goes BEFORE the feminine plural noun personnes (and des → de)."}, {"en": "an old toy", "emoji": "🧸", "answer": ["un", "vieux", "jouet"], "distractors": ["vieille", "jouets"], "pattern": "BEFORE the noun (BAGS: Age)", "explain": "vieux (Age → BAGS) goes BEFORE the masculine noun jouet."}, {"en": "a brown dog", "emoji": "🐕", "answer": ["un", "chien", "marron"], "distractors": ["marrons", "marronne"], "pattern": "AFTER the noun (Color)", "explain": "All colors go AFTER the noun! Special rule: marron never changes spelling."}, {"en": "an old brown dog", "emoji": "🐶", "answer": ["un", "vieux", "chien", "marron"], "distractors": ["nouveau", "marrons"], "pattern": "Sandwich (BEFORE + NOUN + AFTER)", "explain": "vieux (Age → BAGS) goes BEFORE chien; marron (Color) goes AFTER chien!"}, {"en": "long black hair", "emoji": "💇‍♀️", "answer": ["les", "cheveux", "longs", "et", "noirs"], "distractors": ["longues", "noir"], "pattern": "AFTER the noun (Hair style + Color)", "explain": "cheveux is masculine plural! Both longs (style) and noirs (color) go AFTER it."}, {"en": "short curly hair", "emoji": "🦱", "answer": ["les", "cheveux", "courts", "et", "bouclés"], "distractors": ["court", "bouclées"], "pattern": "AFTER the noun (Hair style)", "explain": "Both hairstyle adjectives (courts, bouclés) go AFTER cheveux and take masculine plural -s."}, {"en": "big green eyes", "emoji": "👀", "answer": ["les", "grands", "yeux", "verts"], "distractors": ["grandes", "vert"], "pattern": "Sandwich (BEFORE + NOUN + AFTER)", "explain": "grands (Size → BAGS) goes BEFORE yeux; verts (Color) goes AFTER yeux! (yeux is masc. plural)"}, {"en": "blue eyes", "emoji": "👁️", "answer": ["les", "yeux", "bleus"], "distractors": ["bleu", "bleues"], "pattern": "AFTER the noun (Color)", "explain": "bleus (Color) goes AFTER les yeux (masc. plural → add -s)."}, {"en": "a small red house", "emoji": "🏠", "answer": ["une", "petite", "maison", "rouge"], "distractors": ["petit", "rouges"], "pattern": "Sandwich (BEFORE + NOUN + AFTER)", "explain": "petite (Size → BAGS) goes BEFORE maison (fem.); rouge (Color) goes AFTER maison."}, {"en": "a pretty yellow dress", "emoji": "👗", "answer": ["une", "jolie", "robe", "jaune"], "distractors": ["joli", "jaunes"], "pattern": "Sandwich (BEFORE + NOUN + AFTER)", "explain": "jolie (Beauty → BAGS) goes BEFORE robe (fem.); jaune (Color) goes AFTER robe."}, {"en": "a new blue bike", "emoji": "🚲", "answer": ["un", "nouveau", "vélo", "bleu"], "distractors": ["nouvelle", "bleue"], "pattern": "Sandwich (BEFORE + NOUN + AFTER)", "explain": "nouveau (Age → BAGS) goes BEFORE vélo (masc.); bleu (Color) goes AFTER vélo."}, {"en": "a big white cat", "emoji": "🐈", "answer": ["un", "grand", "chat", "blanc"], "distractors": ["grande", "blanche"], "pattern": "Sandwich (BEFORE + NOUN + AFTER)", "explain": "grand (Size → BAGS) goes BEFORE chat (masc.); blanc (Color) goes AFTER chat."}, {"en": "an old man (vowel trap!)", "emoji": "👴", "answer": ["un", "vieil", "homme"], "distractors": ["vieux", "vieille"], "pattern": "BEFORE the noun (Vowel form!)", "explain": "homme starts with a silent h! So vieux changes to vieil before a masculine vowel/silent-h noun."}, {"en": "a nice young girl", "emoji": "👧", "answer": ["une", "gentille", "jeune", "fille"], "distractors": ["gentil", "petit"], "pattern": "Both BEFORE (BAGS: Goodness + Age)", "explain": "gentille (Goodness) and jeune (Age) are both BAGS adjectives, so both go BEFORE fille!"}, {"en": "short blond hair", "emoji": "👱‍♀️", "answer": ["les", "cheveux", "courts", "et", "blonds"], "distractors": ["blonde", "longs"], "pattern": "AFTER the noun (Hair style + Color)", "explain": "cheveux is masculine plural, so courts and blonds go AFTER and end in -s."}, {"en": "new brown shoes", "emoji": "👞", "answer": ["de", "nouvelles", "chaussures", "marron"], "distractors": ["marrons", "nouveaux"], "pattern": "Sandwich (BEFORE + NOUN + AFTER)", "explain": "nouvelles (Age → BAGS) goes BEFORE; marron (Color) goes AFTER and NEVER adds an -s!"}, {"en": "a beautiful pink flower", "emoji": "🌸", "answer": ["une", "belle", "fleur", "rose"], "distractors": ["beau", "roses"], "pattern": "Sandwich (BEFORE + NOUN + AFTER)", "explain": "belle (Beauty → BAGS) goes BEFORE fleur (fem.); rose (Color) goes AFTER fleur."}];
+const ADJ_MC = [{"prompt": "How do you say 'new black shoes'?", "emoji": "👟", "options": ["de nouvelles chaussures noires", "des chaussures nouvelles noires", "des noires chaussures nouvelles", "de noires nouvelles chaussures"], "ans": 0, "explain": "nouvelles (BAGS: Age) goes BEFORE, noires (Color) goes AFTER, and des → de before a plural adjective."}, {"prompt": "How do you say 'a brown dog'?", "emoji": "🐕", "options": ["un chien marron", "un marron chien", "un chien marronne", "des chien marron"], "ans": 0, "explain": "Colors always go AFTER the noun, and marron never changes."}, {"prompt": "How do you say 'an old brown dog'?", "emoji": "🐶", "options": ["un vieux chien marron", "un chien vieux marron", "un marron vieux chien", "un vieille chien marron"], "ans": 0, "explain": "Sandwich rule: vieux (Age → BAGS) BEFORE + marron (Color) AFTER!"}, {"prompt": "How do you say 'blue eyes'?", "emoji": "👁️", "options": ["les yeux bleus", "les bleus yeux", "les yeux bleues", "les oeil bleus"], "ans": 0, "explain": "Colors go AFTER les yeux (masc. plural → bleus)."}, {"prompt": "How do you say 'big green eyes'?", "emoji": "👀", "options": ["les grands yeux verts", "les yeux grands verts", "les verts yeux grands", "les grandes yeux vertes"], "ans": 0, "explain": "grands (Size → BAGS) BEFORE, verts (Color) AFTER."}, {"prompt": "How do you say 'old people'?", "emoji": "👵👴", "options": ["de vieilles personnes", "des personnes vieilles", "de vieux personnes", "des vieille personnes"], "ans": 0, "explain": "vieilles (Age → BAGS) BEFORE feminine plural personnes, and des → de!"}, {"prompt": "How do you say 'an old toy'?", "emoji": "🧸", "options": ["un vieux jouet", "un jouet vieux", "une vieille jouet", "un vieil jouet"], "ans": 0, "explain": "vieux (Age → BAGS) goes BEFORE masculine jouet."}, {"prompt": "How do you say 'long curly hair'?", "emoji": "💇‍♀️", "options": ["les cheveux longs et bouclés", "les longs cheveux bouclés", "les cheveux longues et bouclées", "le cheveux long et bouclé"], "ans": 0, "explain": "Hair styles go AFTER cheveux (masc. plural → longs, bouclés)."}, {"prompt": "Which group of adjectives goes BEFORE the noun?", "emoji": "🥪", "options": ["BAGS (Beauty, Age, Goodness, Size)", "Colors (noir, bleu, rouge)", "Nationalities (français, chinois)", "Hairstyles (bouclé, raide)"], "ans": 0, "explain": "Remember BAGS — Beauty, Age, Goodness, Size go BEFORE; almost everything else goes AFTER!"}, {"prompt": "Which sentence uses 'new' BEFORE a vowel/silent-h noun?", "emoji": "🏢", "options": ["un nouvel appartement", "un nouveau appartement", "une nouvelle appartement", "un nouveaus appartement"], "ans": 0, "explain": "Before a masculine noun starting with a vowel, nouveau becomes nouvel!"}];
+const FLASHCARDS = [{"fr": "à Paris", "ipa": "/a pa.ʁi/", "type": "City", "en": "in / to Paris", "zh": "在／去巴黎", "ex": "J'habite à Paris.", "tip": "All cities use à!"}, {"fr": "à Hong Kong", "ipa": "/a ɔŋ kɔŋ/", "type": "City", "en": "in / to Hong Kong", "zh": "在／去香港", "ex": "Je vais à Hong Kong.", "tip": "All cities use à!"}, {"fr": "à Tokyo", "ipa": "/a tɔ.kjo/", "type": "City", "en": "in / to Tokyo", "zh": "在／去東京", "ex": "Mon ami est à Tokyo.", "tip": "City → à (country → au Japon)."}, {"fr": "en France", "ipa": "/ɑ̃ fʁɑ̃s/", "type": "Fem. Country", "en": "in / to France", "zh": "在／去法國", "ex": "Elle habite en France.", "tip": "Ends in -e → feminine → en."}, {"fr": "en Chine", "ipa": "/ɑ̃ ʃin/", "type": "Fem. Country", "en": "in / to China", "zh": "在／去中國", "ex": "Nous allons en Chine.", "tip": "Ends in -e → feminine → en."}, {"fr": "en Italie", "ipa": "/ɑ̃.n i.ta.li/", "type": "Fem. + Vowel", "en": "in / to Italy", "zh": "在／去義大利", "ex": "Il voyage en Italie.", "tip": "Starts with a vowel & ends in -e → en."}, {"fr": "au Japon", "ipa": "/o ʒa.pɔ̃/", "type": "Masc. Country", "en": "in / to Japan", "zh": "在／去日本", "ex": "Je vais au Japon.", "tip": "Does not end in -e → masculine → au."}, {"fr": "au Canada", "ipa": "/o ka.na.da/", "type": "Masc. Country", "en": "in / to Canada", "zh": "在／去加拿大", "ex": "Il habite au Canada.", "tip": "Does not end in -e → masculine → au."}, {"fr": "au Mexique", "ipa": "/o mɛk.sik/", "type": "Exception!", "en": "in / to Mexico", "zh": "在／去墨西哥", "ex": "On part au Mexique.", "tip": "Ends in -e BUT masculine → au!"}, {"fr": "aux États-Unis", "ipa": "/o.z e.ta.z y.ni/", "type": "Plural Country", "en": "in / to the USA", "zh": "在／去美國", "ex": "Ils vont aux États-Unis.", "tip": "Plural country → aux!"}, {"fr": "aux Pays-Bas", "ipa": "/o pe.i ba/", "type": "Plural Country", "en": "in / to the Netherlands", "zh": "在／去荷蘭", "ex": "J'habite aux Pays-Bas.", "tip": "Plural country → aux!"}, {"fr": "en Iran", "ipa": "/ɑ̃.n i.ʁɑ̃/", "type": "Masc. + Vowel", "en": "in / to Iran", "zh": "在／去伊朗", "ex": "Il vient en Iran.", "tip": "Masculine country starting with vowel → en!"}, {"fr": "de nouvelles chaussures noires", "ipa": "/də nu.vɛl ʃo.syʁ nwaʁ/", "type": "Sandwich", "en": "new black shoes", "zh": "新的黑色鞋子", "ex": "J'ai de nouvelles chaussures noires.", "tip": "nouvelles BEFORE + noires AFTER (des → de)."}, {"fr": "de vieilles personnes", "ipa": "/də vjɛj pɛʁ.sɔn/", "type": "BAGS (Age)", "en": "old people", "zh": "老人", "ex": "J'aide de vieilles personnes.", "tip": "vieilles BEFORE feminine plural personnes."}, {"fr": "un vieux jouet", "ipa": "/œ̃ vjø ʒwɛ/", "type": "BAGS (Age)", "en": "an old toy", "zh": "一個舊玩具", "ex": "C'est un vieux jouet.", "tip": "vieux BEFORE masculine noun jouet."}, {"fr": "un chien marron", "ipa": "/œ̃ ʃjɛ̃ ma.ʁɔ̃/", "type": "Color", "en": "a brown dog", "zh": "一隻棕色的狗", "ex": "J'aime un chien marron.", "tip": "Color AFTER noun; marron never changes!"}, {"fr": "un vieux chien marron", "ipa": "/œ̃ vjø ʃjɛ̃ ma.ʁɔ̃/", "type": "Sandwich", "en": "an old brown dog", "zh": "一隻老的棕色狗", "ex": "Voilà un vieux chien marron.", "tip": "vieux BEFORE + marron AFTER!"}, {"fr": "les cheveux longs et noirs", "ipa": "/le ʃə.vø lɔ̃ e nwaʁ/", "type": "Hair", "en": "long black hair", "zh": "又長又黑的頭髮", "ex": "Elle a les cheveux longs et noirs.", "tip": "Hair style & color go AFTER cheveux."}, {"fr": "les cheveux courts et bouclés", "ipa": "/le ʃə.vø kuʁ e bu.kle/", "type": "Hair", "en": "short curly hair", "zh": "短捲髮", "ex": "Il a les cheveux courts et bouclés.", "tip": "Both go AFTER cheveux (masc. plural)."}, {"fr": "les grands yeux verts", "ipa": "/le ɡʁɑ̃.z jø vɛʁ/", "type": "Sandwich", "en": "big green eyes", "zh": "大大的綠眼睛", "ex": "Elle a les grands yeux verts.", "tip": "grands (Size) BEFORE + verts (Color) AFTER."}, {"fr": "un vieil homme", "ipa": "/œ̃ vjɛ.j ɔm/", "type": "Vowel Form", "en": "an old man", "zh": "一位老先生", "ex": "Un vieil homme lit.", "tip": "vieux → vieil before silent h / vowel."}, {"fr": "un nouvel appartement", "ipa": "/œ̃ nu.vɛ.l a.paʁ.tə.mɑ̃/", "type": "Vowel Form", "en": "a new apartment", "zh": "一間新公寓", "ex": "On a un nouvel appartement.", "tip": "nouveau → nouvel before a vowel."}];
+
+// =========================================================================
+// STATE & LOCALSTORAGE
+// =========================================================================
+const STORE_KEY = 'hazel_fr_20261224_state';
+let state = {
+  autoAudio: true,
+  selectedVoiceURI: '',
+  fcAudioMode: 'normal',
+  geoRight: 0, geoTotal: 0, bestStreak: 0,
+  buildRight: 0, buildTotal: 0,
+  mcRight: 0, mcTotal: 0,
+  missed: []
+};
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORE_KEY);
+    if (raw) state = Object.assign(state, JSON.parse(raw));
+  } catch (e) {}
+}
+function saveState() {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+  updateMissedCount();
+}
+
+// =========================================================================
+// SELECTABLE FRENCH TTS ENGINE
+// =========================================================================
+let frVoices = [];
+function sanitizeFrenchSpeech(txt) {
+  return String(txt || '')
+    .replace(/\/[^/]+\//g, '')
+    .replace(/\([^)]*\)/g, '')
+    .replace(/→/g, ', ')
+    .trim();
+}
+function populateVoices() {
+  const sel = document.getElementById('header-voice-select');
+  if (!sel || !('speechSynthesis' in window)) return;
+  const all = window.speechSynthesis.getVoices() || [];
+  const filtered = all.filter(v => v.lang && v.lang.toLowerCase().startsWith('fr'));
+  const badRe = /compact|espeak|festival|eloquence/i;
+  const goodRe = /thomas|audrey|am[eé]lie|aur[eé]lie|google fran[cç]ais|denise|henri|eloise|remy|enhanced|premium|natural|neural/i;
+  frVoices = filtered.slice().sort((a, b) => {
+    const aScore = (goodRe.test(a.name) ? 2 : 0) + (a.lang === 'fr-FR' ? 1 : 0) - (badRe.test(a.name) ? 3 : 0);
+    const bScore = (goodRe.test(b.name) ? 2 : 0) + (b.lang === 'fr-FR' ? 1 : 0) - (badRe.test(b.name) ? 3 : 0);
+    return bScore - aScore;
+  });
+  sel.innerHTML = frVoices.length
+    ? frVoices.map(v => `<option value="${v.voiceURI}">${v.name} (${v.lang})</option>`).join('')
+    : '<option value="">Default French</option>';
+  if (state.selectedVoiceURI && frVoices.some(v => v.voiceURI === state.selectedVoiceURI)) {
+    sel.value = state.selectedVoiceURI;
+  } else if (frVoices.length) {
+    state.selectedVoiceURI = frVoices[0].voiceURI;
+    sel.value = state.selectedVoiceURI;
+  }
+  sel.onchange = () => {
+    state.selectedVoiceURI = sel.value;
+    saveState();
+    updateTtsStatus();
+  };
+  updateTtsStatus();
+}
+function updateTtsStatus(rate = 0.9) {
+  const el = document.getElementById('tts-status');
+  if (!el) return;
+  const v = frVoices.find(x => x.voiceURI === state.selectedVoiceURI);
+  el.textContent = v ? `Voice: ${v.name} · Rate: ${rate}x` : `Voice: Browser default fr-FR · Rate: ${rate}x`;
+}
+function speakFR(text, rate = 0.9) {
+  if (!('speechSynthesis' in window)) return;
+  const clean = sanitizeFrenchSpeech(text);
+  if (!clean) return;
+  try {
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(clean);
+    u.lang = 'fr-FR';
+    u.rate = Math.max(0.45, Math.min(1.5, rate));
+    u.pitch = 1.02;
+    const v = frVoices.find(x => x.voiceURI === state.selectedVoiceURI);
+    if (v) u.voice = v;
+    updateTtsStatus(u.rate);
+    window.speechSynthesis.speak(u);
+  } catch (e) {}
+}
+function toggleAutoAudio() {
+  state.autoAudio = !state.autoAudio;
+  saveState();
+  renderAutoBtn();
+}
+function renderAutoBtn() {
+  const btn = document.getElementById('auto-audio-btn');
+  if (!btn) return;
+  btn.textContent = state.autoAudio ? '🔊 Auto ON' : '🔇 Auto OFF';
+  btn.classList.toggle('off', !state.autoAudio);
+}
+
+// =========================================================================
+// HELPERS & TABS
+// =========================================================================
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+function switchTab(tab) {
+  ['rules', 'geo', 'adj', 'cards', 'missed', 'summary'].forEach(t => {
+    document.getElementById('tab-' + t).classList.toggle('hidden', t !== tab);
+  });
+  document.querySelectorAll('.nav-pill').forEach(p => {
+    p.classList.toggle('active', p.dataset.tab === tab);
+  });
+  if (tab === 'missed') renderMissed();
+  if (tab === 'summary') renderSummary();
+  if (tab === 'cards') renderCard(false);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function recordMissed(mode, prompt, userAns, correctAns, explain, speakTxt) {
+  state.missed.unshift({ mode, prompt, userAns, correctAns, explain, speakTxt, ts: Date.now() });
+  if (state.missed.length > 60) state.missed = state.missed.slice(0, 60);
+  saveState();
+}
+function updateMissedCount() {
+  const el = document.getElementById('missed-count');
+  if (el) el.textContent = state.missed.length;
+}
+
+// =========================================================================
+// TAB 2: FLASH GAME (à / en / au / aux)
+// =========================================================================
+let geoLen = 20;
+let geoDeck = [];
+let geoIdx = 0;
+let geoRoundRight = 0;
+let geoRoundTotal = 0;
+let geoStreak = 0;
+let geoLocked = false;
+
+function startGeoRound(len) {
+  geoLen = Math.min(len, GEO_DATA.length);
+  [10, 20, 32].forEach(n => {
+    const b = document.getElementById('geo-len-' + n);
+    if (b) b.classList.toggle('active', n === len);
+  });
+  geoDeck = shuffle(GEO_DATA).slice(0, geoLen);
+  geoIdx = 0;
+  geoRoundRight = 0;
+  geoRoundTotal = 0;
+  geoStreak = 0;
+  document.getElementById('geo-play-area').classList.remove('hidden');
+  document.getElementById('geo-done-area').classList.add('hidden');
+  renderGeoQ();
+}
+function renderGeoQ() {
+  geoLocked = false;
+  const q = geoDeck[geoIdx];
+  document.getElementById('geo-progress').textContent = `Q ${geoIdx + 1} / ${geoDeck.length}`;
+  document.getElementById('geo-score').textContent = `Score: ${geoRoundRight} / ${geoRoundTotal}`;
+  document.getElementById('geo-streak').textContent = `🔥 Streak: ${geoStreak}`;
+  document.getElementById('geo-flag').textContent = q.flag;
+  document.getElementById('geo-blank').textContent = '___';
+  document.getElementById('geo-place').textContent = q.place;
+  document.getElementById('geo-en').textContent = q.en;
+  document.getElementById('geo-feedback').className = 'hidden';
+  document.getElementById('geo-feedback').innerHTML = '';
+  document.querySelectorAll('#geo-buttons .prep-btn').forEach(b => {
+    b.disabled = false;
+    b.classList.remove('correct', 'wrong');
+  });
+}
+function checkGeo(choice) {
+  if (geoLocked) return;
+  geoLocked = true;
+  const q = geoDeck[geoIdx];
+  const ok = choice === q.ans;
+  geoRoundTotal++;
+  state.geoTotal++;
+  if (ok) {
+    geoRoundRight++;
+    state.geoRight++;
+    geoStreak++;
+    if (geoStreak > state.bestStreak) state.bestStreak = geoStreak;
+  } else {
+    geoStreak = 0;
+    recordMissed('à/en/au/aux', `${q.flag} ___ ${q.place}`, choice, q.ans, q.rule, `${q.ans} ${q.place}`);
+  }
+  saveState();
+
+  document.getElementById('geo-blank').textContent = q.ans;
+  document.getElementById('geo-score').textContent = `Score: ${geoRoundRight} / ${geoRoundTotal}`;
+  document.getElementById('geo-streak').textContent = `🔥 Streak: ${geoStreak}`;
+  document.querySelectorAll('#geo-buttons .prep-btn').forEach(b => {
+    b.disabled = true;
+    if (b.dataset.val === q.ans) b.classList.add('correct');
+    else if (b.dataset.val === choice && !ok) b.classList.add('wrong');
+  });
+
+  const fullPhrase = `${q.ans} ${q.place}`;
+  if (state.autoAudio) speakFR(fullPhrase, 0.9);
+
+  const fb = document.getElementById('geo-feedback');
+  fb.className = 'feedback ' + (ok ? 'ok' : 'no');
+  fb.innerHTML = `
+    <strong>${ok ? '✅ Bravo!' : `❌ Not quite — it's <u>${q.ans} ${q.place}</u>`}</strong>
+    <div style="font-size:13px;margin-top:4px;">${q.rule}</div>
+    <div class="fb-actions">
+      <button type="button" class="btn-secondary" onclick="speakFR('${fullPhrase.replace(/'/g, "\\'")}', 0.9)">🔊 Listen</button>
+      <button type="button" class="btn-secondary" onclick="speakFR('${fullPhrase.replace(/'/g, "\\'")}', 0.55)">🐢 Slow</button>
+      <button type="button" class="btn-primary" onclick="nextGeo()">${geoIdx + 1 < geoDeck.length ? 'Next Question →' : 'See Results 🎉'}</button>
+    </div>
+  `;
+}
+function nextGeo() {
+  if (geoIdx + 1 < geoDeck.length) {
+    geoIdx++;
+    renderGeoQ();
+  } else {
+    document.getElementById('geo-play-area').classList.add('hidden');
+    document.getElementById('geo-done-area').classList.remove('hidden');
+    const pct = Math.round((geoRoundRight / geoDeck.length) * 100);
+    document.getElementById('geo-done-title').textContent = `You scored ${geoRoundRight} / ${geoDeck.length} (${pct}%)!`;
+    document.getElementById('geo-done-sub').textContent = pct === 100 ? 'Perfect score! Super champion!' : 'Check the Missed tab to review any tricky ones.';
+  }
+}
+
+// =========================================================================
+// TAB 3: ADJECTIVE ORDER (BUILD IT + QUICK MC)
+// =========================================================================
+let buildDeck = shuffle(ADJ_BUILD);
+let buildIdx = 0;
+let buildPicked = [];
+let buildBank = [];
+let buildChecked = false;
+let buildRoundRight = 0;
+let buildRoundTotal = 0;
+
+let mcDeck = shuffle(ADJ_MC);
+let mcIdx = 0;
+let mcLocked = false;
+let mcRoundRight = 0;
+let mcRoundTotal = 0;
+
+function setAdjMode(mode) {
+  document.getElementById('adj-mode-build').classList.toggle('active', mode === 'build');
+  document.getElementById('adj-mode-mc').classList.toggle('active', mode === 'mc');
+  document.getElementById('adj-build-area').classList.toggle('hidden', mode !== 'build');
+  document.getElementById('adj-mc-area').classList.toggle('hidden', mode !== 'mc');
+}
+function renderBuild() {
+  const item = buildDeck[buildIdx];
+  buildPicked = [];
+  buildChecked = false;
+  buildBank = shuffle(item.answer.concat(item.distractors)).map((w, i) => ({ id: i, word: w, used: false }));
+  document.getElementById('build-progress').textContent = `Q ${buildIdx + 1} / ${buildDeck.length}`;
+  document.getElementById('build-score').textContent = `Score: ${buildRoundRight} / ${buildRoundTotal}`;
+  document.getElementById('build-emoji').textContent = item.emoji;
+  document.getElementById('build-en').textContent = item.en;
+  document.getElementById('build-check-btn').disabled = false;
+  document.getElementById('build-feedback').className = 'hidden';
+  document.getElementById('build-feedback').innerHTML = '';
+  drawBuildTiles();
+}
+function drawBuildTiles() {
+  const zone = document.getElementById('build-zone');
+  const bank = document.getElementById('build-bank');
+  zone.innerHTML = buildPicked.length
+    ? buildPicked.map((t, pos) => `<button type="button" class="word-tile picked" onclick="unpickTile(${pos})">${t.word}</button>`).join('')
+    : '<span style="font-size:13px;color:#6c645a;">Tap words below to build the French phrase…</span>';
+  bank.innerHTML = buildBank.map(t => `<button type="button" class="word-tile ${t.used ? 'used' : ''}" onclick="pickTile(${t.id})">${t.word}</button>`).join('');
+}
+function pickTile(id) {
+  if (buildChecked) return;
+  const t = buildBank.find(x => x.id === id);
+  if (!t || t.used) return;
+  t.used = true;
+  buildPicked.push(t);
+  drawBuildTiles();
+}
+function unpickTile(pos) {
+  if (buildChecked) return;
+  const t = buildPicked.splice(pos, 1)[0];
+  if (t) t.used = false;
+  drawBuildTiles();
+}
+function clearBuild() {
+  if (buildChecked) return;
+  buildPicked = [];
+  buildBank.forEach(t => t.used = false);
+  drawBuildTiles();
+}
+function replayBuildFrench() {
+  if (!buildChecked) return;
+  speakFR(buildDeck[buildIdx].answer.join(' '), 0.9);
+}
+function checkBuild() {
+  if (buildChecked) return;
+  const item = buildDeck[buildIdx];
+  const userStr = buildPicked.map(t => t.word).join(' ').trim();
+  if (!userStr) return;
+  buildChecked = true;
+  document.getElementById('build-check-btn').disabled = true;
+  const correctStr = item.answer.join(' ');
+  const ok = userStr === correctStr;
+  buildRoundTotal++;
+  state.buildTotal++;
+  if (ok) {
+    buildRoundRight++;
+    state.buildRight++;
+  } else {
+    recordMissed('Word Order', item.en, userStr, correctStr, item.explain, correctStr);
+  }
+  saveState();
+  document.getElementById('build-score').textContent = `Score: ${buildRoundRight} / ${buildRoundTotal}`;
+  if (state.autoAudio) speakFR(correctStr, 0.9);
+
+  const fb = document.getElementById('build-feedback');
+  fb.className = 'feedback ' + (ok ? 'ok' : 'no');
+  fb.innerHTML = `
+    <strong>${ok ? '✅ Perfect!' : `❌ Correct order: <u>${correctStr}</u>`}</strong>
+    <div style="font-size:12px;font-weight:700;margin-top:4px;">Pattern: ${item.pattern}</div>
+    <div style="font-size:13px;margin-top:2px;">${item.explain}</div>
+    <div class="fb-actions">
+      <button type="button" class="btn-secondary" onclick="speakFR('${correctStr.replace(/'/g, "\\'")}', 0.9)">🔊 Listen</button>
+      <button type="button" class="btn-secondary" onclick="speakFR('${correctStr.replace(/'/g, "\\'")}', 0.55)">🐢 Slow</button>
+      <button type="button" class="btn-primary" onclick="nextBuild()">Next Phrase →</button>
+    </div>
+  `;
+}
+function nextBuild() {
+  if (buildIdx + 1 < buildDeck.length) buildIdx++;
+  else { buildDeck = shuffle(ADJ_BUILD); buildIdx = 0; buildRoundRight = 0; buildRoundTotal = 0; }
+  renderBuild();
+}
+
+function renderMc() {
+  mcLocked = false;
+  const q = mcDeck[mcIdx];
+  document.getElementById('mc-progress').textContent = `Q ${mcIdx + 1} / ${mcDeck.length}`;
+  document.getElementById('mc-score').textContent = `Score: ${mcRoundRight} / ${mcRoundTotal}`;
+  document.getElementById('mc-emoji').textContent = q.emoji;
+  document.getElementById('mc-prompt').textContent = q.prompt;
+  document.getElementById('mc-feedback').className = 'hidden';
+  document.getElementById('mc-feedback').innerHTML = '';
+
+  const opts = q.options.map((text, idx) => ({ text, correct: idx === q.ans }));
+  const shuffled = shuffle(opts);
+  const box = document.getElementById('mc-options');
+  box.innerHTML = shuffled.map((o, i) => `<button type="button" class="mc-opt" data-ok="${o.correct ? 1 : 0}" onclick="checkMc(this)">${String.fromCharCode(65 + i)}. ${o.text}</button>`).join('');
+}
+function checkMc(btn) {
+  if (mcLocked) return;
+  mcLocked = true;
+  const q = mcDeck[mcIdx];
+  const ok = btn.dataset.ok === '1';
+  const correctTxt = q.options[q.ans];
+  mcRoundTotal++;
+  state.mcTotal++;
+  if (ok) {
+    mcRoundRight++;
+    state.mcRight++;
+  } else {
+    recordMissed('Order Quiz', q.prompt, btn.textContent, correctTxt, q.explain, correctTxt);
+  }
+  saveState();
+  document.getElementById('mc-score').textContent = `Score: ${mcRoundRight} / ${mcRoundTotal}`;
+  document.querySelectorAll('#mc-options .mc-opt').forEach(b => {
+    b.disabled = true;
+    if (b.dataset.ok === '1') b.classList.add('correct');
+    else if (b === btn && !ok) b.classList.add('wrong');
+  });
+  if (state.autoAudio && !correctTxt.startsWith('BAGS')) speakFR(correctTxt, 0.9);
+  const fb = document.getElementById('mc-feedback');
+  fb.className = 'feedback ' + (ok ? 'ok' : 'no');
+  fb.innerHTML = `
+    <strong>${ok ? '✅ Bravo!' : `❌ Answer: <u>${correctTxt}</u>`}</strong>
+    <div style="font-size:13px;margin-top:4px;">${q.explain}</div>
+    <div class="fb-actions">
+      <button type="button" class="btn-primary" onclick="nextMc()">Next Question →</button>
+    </div>
+  `;
+}
+function nextMc() {
+  if (mcIdx + 1 < mcDeck.length) mcIdx++;
+  else { mcDeck = shuffle(ADJ_MC); mcIdx = 0; mcRoundRight = 0; mcRoundTotal = 0; }
+  renderMc();
+}
+
+// =========================================================================
+// TAB 4: FLASHCARDS
+// =========================================================================
+let fcIdx = 0;
+function saveFcAudioMode() {
+  state.fcAudioMode = document.getElementById('fc-audio-mode').value;
+  saveState();
+}
+function renderCard(autoPlay = true) {
+  const c = FLASHCARDS[fcIdx];
+  document.getElementById('fc-card').classList.remove('flipped');
+  document.getElementById('fc-type').textContent = c.type;
+  document.getElementById('fc-fr').textContent = c.fr;
+  document.getElementById('fc-ipa').textContent = c.ipa;
+  document.getElementById('fc-en').textContent = c.en;
+  document.getElementById('fc-zh').textContent = c.zh;
+  document.getElementById('fc-ex').textContent = c.ex;
+  document.getElementById('fc-tip').textContent = c.tip;
+  document.getElementById('fc-counter').textContent = `Card ${fcIdx + 1} / ${FLASHCARDS.length}`;
+  if (autoPlay && state.autoAudio && state.fcAudioMode !== 'off') {
+    speakCard(state.fcAudioMode === 'slow' ? 0.5 : 0.9);
+  }
+}
+function flipCard() {
+  document.getElementById('fc-card').classList.toggle('flipped');
+}
+function moveCard(delta) {
+  fcIdx = (fcIdx + delta + FLASHCARDS.length) % FLASHCARDS.length;
+  renderCard(true);
+}
+function speakCard(rate) {
+  const c = FLASHCARDS[fcIdx];
+  speakFR(`${c.fr}. ${c.ex}`, rate);
+}
+
+// =========================================================================
+// TAB 5: MISSED REVIEW TRACKER
+// =========================================================================
+function renderMissed() {
+  const box = document.getElementById('missed-list');
+  if (!state.missed.length) {
+    box.innerHTML = '<div style="text-align:center;padding:24px;color:#6c645a;">🎉 No missed questions right now! Keep going Hazel!</div>';
+    return;
+  }
+  box.innerHTML = state.missed.map((m, i) => `
+    <div class="missed-item">
+      <div style="min-width:220px;flex:1;">
+        <div style="font-size:11px;font-weight:800;color:#3b4cca;text-transform:uppercase;">${m.mode}</div>
+        <div style="font-weight:800;font-size:15px;">${m.prompt}</div>
+        <div style="font-size:12px;color:#b91c1c;">You picked: <strong>${m.userAns}</strong></div>
+        <div style="font-size:12px;color:#15803d;">Correct: <strong>${m.correctAns}</strong></div>
+        <div style="font-size:12px;color:#6c645a;margin-top:2px;">${m.explain}</div>
+      </div>
+      <div style="display:flex;gap:6px;">
+        <button type="button" class="btn-secondary" onclick="speakFR('${String(m.speakTxt || m.correctAns).replace(/'/g, "\\'")}', 0.9)">🔊</button>
+        <button type="button" class="btn-secondary" onclick="masterMissed(${i})">✓ Mastered</button>
+      </div>
+    </div>
+  `).join('');
+}
+function masterMissed(i) {
+  state.missed.splice(i, 1);
+  saveState();
+  renderMissed();
+}
+function clearMissed() {
+  state.missed = [];
+  saveState();
+  renderMissed();
+}
+
+// =========================================================================
+// TAB 6: PARENT SUMMARY
+// =========================================================================
+function pct(r, t) { return t ? Math.round((r / t) * 100) + '%' : '—'; }
+function renderSummary() {
+  const totalR = state.geoRight + state.buildRight + state.mcRight;
+  const totalT = state.geoTotal + state.buildTotal + state.mcTotal;
+  document.getElementById('summary-kpis').innerHTML = `
+    <div class="kpi"><div class="kpi-num">${pct(totalR, totalT)}</div><div class="kpi-lbl">Overall (${totalR}/${totalT})</div></div>
+    <div class="kpi"><div class="kpi-num">${pct(state.geoRight, state.geoTotal)}</div><div class="kpi-lbl">à/en/au/aux (${state.geoRight}/${state.geoTotal})</div></div>
+    <div class="kpi"><div class="kpi-num">${pct(state.buildRight, state.buildTotal)}</div><div class="kpi-lbl">Word Order (${state.buildRight}/${state.buildTotal})</div></div>
+    <div class="kpi"><div class="kpi-num">${pct(state.mcRight, state.mcTotal)}</div><div class="kpi-lbl">Order Quiz (${state.mcRight}/${state.mcTotal})</div></div>
+    <div class="kpi"><div class="kpi-num">🔥 ${state.bestStreak}</div><div class="kpi-lbl">Best Streak</div></div>
+  `;
+}
+function shareSummary() {
+  const totalR = state.geoRight + state.buildRight + state.mcRight;
+  const totalT = state.geoTotal + state.buildTotal + state.mcTotal;
+  const text = [
+    "Hazel French Practice Summary",
+    `• Overall: ${totalR}/${totalT} (${pct(totalR, totalT)})`,
+    `• à/en/au/aux Flash Game: ${state.geoRight}/${state.geoTotal} (${pct(state.geoRight, state.geoTotal)})`,
+    `• Adjective Word Order: ${state.buildRight}/${state.buildTotal} (${pct(state.buildRight, state.buildTotal)})`,
+    `• Adjective Quick Quiz: ${state.mcRight}/${state.mcTotal} (${pct(state.mcRight, state.mcTotal)})`,
+    `• Best Streak: ${state.bestStreak}`,
+    `• Missed items to review: ${state.missed.length}`
+  ].join('\n');
+  const msg = document.getElementById('share-msg');
+  if (navigator.share) {
+    navigator.share({ title: 'Hazel French Summary', text }).then(() => {
+      msg.textContent = 'Shared!';
+    }).catch(() => {});
+  } else if (navigator.clipboard) {
+    navigator.clipboard.writeText(text).then(() => {
+      msg.textContent = 'Copied summary to clipboard!';
+    }).catch(() => {
+      msg.textContent = text;
+    });
+  } else {
+    msg.textContent = text;
+  }
+}
+function resetAllStats() {
+  state.geoRight = 0; state.geoTotal = 0; state.bestStreak = 0;
+  state.buildRight = 0; state.buildTotal = 0;
+  state.mcRight = 0; state.mcTotal = 0;
+  state.missed = [];
+  saveState();
+  renderSummary();
+}
+
+// =========================================================================
+// INIT
+// =========================================================================
+loadState();
+document.getElementById('fc-audio-mode').value = state.fcAudioMode || 'normal';
+renderAutoBtn();
+updateMissedCount();
+populateVoices();
+if ('speechSynthesis' in window) window.speechSynthesis.onvoiceschanged = populateVoices;
+startGeoRound(20);
+renderBuild();
+renderMc();
+renderCard(false);
+</script>
+</body>
+</html>
