@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Hugo / Hazel 雙語學習總覽與互動課程中心</title>
+  <title>Hugo 周凱進 / Hazel 周凱潼 雙語學習總覽與互動課程中心</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -21,7 +21,16 @@
   </script>
   <!-- Google Fonts -->
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700;900&family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;700&display=swap" rel="stylesheet">
+  <!-- Daily videos data file (edit videos.js to add new videos without touching index.html) -->
+  <script src="videos.js"></script>
   <style>
+    .hidden {
+      display: none !important;
+    }
+    button, a {
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
     .backface-hidden {
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
@@ -35,15 +44,6 @@
     .transform-style-3d {
       transform-style: preserve-3d;
     }
-    .keyword-tooltip {
-      visibility: hidden;
-      opacity: 0;
-      transition: opacity 0.2s ease-in-out;
-    }
-    .has-tooltip:hover .keyword-tooltip {
-      visibility: visible;
-      opacity: 1;
-    }
     .pinyin-font {
       font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
       letter-spacing: 0.025em;
@@ -52,15 +52,16 @@
 </head>
 <body class="bg-stone-100 text-stone-800 font-sans min-h-screen flex flex-col selection:bg-amber-200 selection:text-amber-900">
 
-  <!-- Toast Notification -->
-  <div id="toastNotification" class="fixed top-5 right-5 z-50 transform translate-y-[-200%] transition-transform duration-300 bg-stone-900 text-white px-6 py-3 rounded-2xl shadow-xl flex items-center space-x-3 text-sm font-medium">
+  <!-- Toast Notification (with optional Undo button) -->
+  <div id="toastNotification" class="fixed top-5 right-5 z-50 transform translate-y-[-200%] transition-transform duration-300 bg-stone-900 text-white px-5 py-3 rounded-2xl shadow-xl flex items-center space-x-3 text-sm font-medium">
     <span id="toastIcon">✨</span>
     <span id="toastMessage">提示訊息</span>
+    <button type="button" id="toastUndoBtn" class="hidden bg-amber-500 hover:bg-amber-400 text-stone-950 font-bold text-xs px-3 py-1 rounded-lg transition-colors">Undo 復原</button>
   </div>
 
   <!-- Master Header -->
   <header class="bg-white border-b border-stone-200 sticky top-0 z-40 shadow-sm">
-    <div class="max-w-6xl mx-auto px-4 py-2 flex items-center justify-between gap-2">
+    <div class="max-w-5xl mx-auto px-4 py-2 flex items-center justify-between gap-2">
       <!-- Brand / Back to Master Directory -->
       <div class="flex items-center space-x-2.5 cursor-pointer" onclick="showMasterDirectory()">
         <div class="w-8 h-8 rounded-xl bg-amber-800 text-white flex items-center justify-center font-serif font-bold text-base shadow-sm">
@@ -68,13 +69,13 @@
         </div>
         <div>
           <h1 class="font-serif font-bold text-sm md:text-base text-stone-900 tracking-wide leading-tight">學習中心 Learning Portal</h1>
-          <p class="text-[10px] text-stone-500 font-medium">Hugo · Hazel 雙語課程目錄</p>
+          <p class="text-[10px] text-stone-500 font-medium">Hugo 周凱進 · Hazel 周凱潼</p>
         </div>
       </div>
 
-      <!-- Active Lesson Breadcrumb & Quick Return -->
+      <!-- Quick Return -->
       <div class="flex items-center space-x-2">
-        <button onclick="showMasterDirectory()" id="backToMasterBtn" class="bg-stone-800 hover:bg-stone-900 text-white px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center space-x-1 transition-colors shadow-sm">
+        <button type="button" onclick="showMasterDirectory()" id="backToMasterBtn" class="bg-stone-800 hover:bg-stone-900 text-white px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center space-x-1 transition-colors shadow-sm">
           <span>🏠</span>
           <span>返回目錄 Directory</span>
         </button>
@@ -93,54 +94,66 @@
   </header>
 
   <!-- =====================================================================
-       VIEW 1: 3-STEP DRILL-DOWN DIRECTORY (PAGE 1: LEARNER -> PAGE 2: SUBJECT -> PAGE 3: CONTENT)
+       MAIN PORTAL VIEW
        ===================================================================== -->
-  <main id="masterDirectoryView" class="flex-1 max-w-4xl w-full mx-auto p-4 md:p-8 space-y-8">
+  <main id="masterDirectoryView" class="flex-1 max-w-5xl w-full mx-auto p-4 md:p-8 space-y-8">
     <!-- Breadcrumb Bar -->
     <div id="directoryBreadcrumb" class="flex items-center justify-center space-x-2 text-xs md:text-sm font-semibold text-stone-600 bg-white px-4 py-2.5 rounded-2xl border border-stone-200 shadow-sm w-fit mx-auto">
-      <button onclick="goToStep1Learner()" class="hover:text-amber-800 transition-colors">🏠 選擇學習者 Learner</button>
+      <button type="button" onclick="goToStep1Learner()" class="hover:text-amber-800 transition-colors">🏠 主頁 Home</button>
       <span id="bcSep1" class="hidden text-stone-300">/</span>
-      <button id="bcLearnerBtn" onclick="goToStep2Subject(selectedLearner)" class="hidden hover:text-amber-800 transition-colors"></button>
+      <button type="button" id="bcLearnerBtn" onclick="goToStep2Subject(selectedLearner)" class="hidden hover:text-amber-800 transition-colors"></button>
       <span id="bcSep2" class="hidden text-stone-300">/</span>
       <span id="bcSubjectLabel" class="hidden text-amber-800 font-bold"></span>
     </div>
 
-    <!-- PAGE 1: CHOOSE HUGO OR HAZEL -->
+    <!-- PAGE 1: 4-CARD TOP PAGE -->
     <section id="dirPage1Learner" class="space-y-6">
       <div class="text-center space-y-2">
-        <span class="inline-block bg-amber-100 text-amber-900 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Step 1 · 選擇學習者</span>
-        <h2 class="font-serif font-bold text-2xl md:text-3xl text-stone-900">請選擇學習者 Select Learner</h2>
+        <span class="inline-block bg-amber-100 text-amber-900 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Learning Portal · 雙語學習中心</span>
+        <h2 class="font-serif font-bold text-2xl md:text-3xl text-stone-900">請選擇項目 Select Section</h2>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto">
-        <!-- Hugo Card -->
-        <button onclick="goToStep2Subject('hugo')" class="group bg-white hover:bg-amber-50/70 rounded-3xl p-8 shadow-md border-2 border-stone-200 hover:border-amber-500 transition-all text-center space-y-4 cursor-pointer">
-          <div class="w-20 h-20 rounded-3xl bg-amber-100 text-4xl flex items-center justify-center mx-auto group-hover:scale-105 transition-transform">👦</div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-3xl mx-auto">
+        <!-- 1. Hugo 周凱進 -->
+        <button type="button" onclick="goToStep2Subject('hugo')" class="group bg-white hover:bg-amber-50/70 rounded-3xl p-7 shadow-md border-2 border-stone-200 hover:border-amber-500 transition-all text-center space-y-3 cursor-pointer">
+          <div class="w-16 h-16 rounded-2xl bg-amber-100 text-3xl flex items-center justify-center mx-auto group-hover:scale-105 transition-transform">👦</div>
           <div>
-            <h3 class="font-serif font-bold text-3xl text-stone-900">Hugo</h3>
+            <h3 class="font-serif font-bold text-2xl text-stone-900">Hugo 周凱進</h3>
             <p class="text-xs text-stone-500 font-medium mt-1">French · 普通話 Mandarin</p>
           </div>
-          <span class="inline-block bg-stone-900 group-hover:bg-amber-700 text-white text-xs font-bold px-5 py-2.5 rounded-xl transition-colors">進入課程 Enter →</span>
+          <span class="inline-block bg-stone-900 group-hover:bg-amber-700 text-white text-xs font-bold px-5 py-2 rounded-xl transition-colors">進入課程 Enter →</span>
         </button>
 
-        <!-- Hazel Card -->
-        <button onclick="goToStep2Subject('hazel')" class="group bg-white hover:bg-rose-50/70 rounded-3xl p-8 shadow-md border-2 border-stone-200 hover:border-rose-500 transition-all text-center space-y-4 cursor-pointer">
-          <div class="w-20 h-20 rounded-3xl bg-rose-100 text-4xl flex items-center justify-center mx-auto group-hover:scale-105 transition-transform">👧</div>
+        <!-- 2. Hazel 周凱潼 -->
+        <button type="button" onclick="goToStep2Subject('hazel')" class="group bg-white hover:bg-rose-50/70 rounded-3xl p-7 shadow-md border-2 border-stone-200 hover:border-rose-500 transition-all text-center space-y-3 cursor-pointer">
+          <div class="w-16 h-16 rounded-2xl bg-rose-100 text-3xl flex items-center justify-center mx-auto group-hover:scale-105 transition-transform">👧</div>
           <div>
-            <h3 class="font-serif font-bold text-3xl text-stone-900">Hazel</h3>
+            <h3 class="font-serif font-bold text-2xl text-stone-900">Hazel 周凱潼</h3>
             <p class="text-xs text-stone-500 font-medium mt-1">French · 普通話 Mandarin</p>
           </div>
-          <span class="inline-block bg-stone-900 group-hover:bg-rose-700 text-white text-xs font-bold px-5 py-2.5 rounded-xl transition-colors">進入課程 Enter →</span>
+          <span class="inline-block bg-stone-900 group-hover:bg-rose-700 text-white text-xs font-bold px-5 py-2 rounded-xl transition-colors">進入課程 Enter →</span>
         </button>
-        <!-- Flag Challenge Card -->
-     <a href="HugoHazel_FlagChallenge.html" class="group block bg-white hover:bg-indigo-50/70 rounded-3xl p-8 shadow-md border-2 border-stone-200 hover:border-indigo-600 transition-all text-center space-y-4">
-       <div class="w-20 h-20 rounded-3xl bg-indigo-100 text-4xl flex items-center justify-center mx-auto group-hover:scale-105 transition-transform">🚩</div>
-       <div>
-         <h3 class="font-serif font-bold text-3xl text-stone-900">Flag Quiz</h3>
-         <p class="text-xs text-stone-500 font-medium mt-1">雙人挑戰 · 50 World Flags</p>
-       </div>
-       <span class="inline-block bg-indigo-700 group-hover:bg-indigo-800 text-white text-xs font-bold px-5 py-2.5 rounded-xl transition-colors">開始挑戰 Play →</span>
-     </a>
+
+        <!-- 3. Challenge / Game -->
+        <button type="button" onclick="goToStep2Challenge()" class="group bg-white hover:bg-indigo-50/70 rounded-3xl p-7 shadow-md border-2 border-stone-200 hover:border-indigo-500 transition-all text-center space-y-3 cursor-pointer">
+          <div class="w-16 h-16 rounded-2xl bg-indigo-100 text-3xl flex items-center justify-center mx-auto group-hover:scale-105 transition-transform">🏆</div>
+          <div>
+            <h3 class="font-serif font-bold text-2xl text-stone-900">Challenge / Game</h3>
+            <p class="text-xs text-stone-500 font-medium mt-1">雙人挑戰 · Flag Challenge & Games</p>
+          </div>
+          <span class="inline-block bg-indigo-700 group-hover:bg-indigo-800 text-white text-xs font-bold px-5 py-2 rounded-xl transition-colors">開始挑戰 Play →</span>
+        </button>
+
+        <!-- 4. Videos -->
+        <button type="button" onclick="goToStep2Videos()" class="relative group bg-white hover:bg-emerald-50/70 rounded-3xl p-7 shadow-md border-2 border-stone-200 hover:border-emerald-500 transition-all text-center space-y-3 cursor-pointer">
+          <span id="homeVideosBadge" class="hidden absolute top-4 right-4 bg-emerald-600 text-white text-[11px] font-bold px-2.5 py-1 rounded-full shadow-sm"></span>
+          <div class="w-16 h-16 rounded-2xl bg-emerald-100 text-3xl flex items-center justify-center mx-auto group-hover:scale-105 transition-transform">🎬</div>
+          <div>
+            <h3 class="font-serif font-bold text-2xl text-stone-900">Videos</h3>
+            <p class="text-xs text-stone-500 font-medium mt-1">每日短片 · Watch & Star</p>
+          </div>
+          <span class="inline-block bg-emerald-700 group-hover:bg-emerald-800 text-white text-xs font-bold px-5 py-2 rounded-xl transition-colors">觀看影片 Watch →</span>
+        </button>
       </div>
     </section>
 
@@ -153,7 +166,7 @@
 
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-2xl mx-auto">
         <!-- French Subject Card -->
-        <button onclick="goToStep3Content('french')" class="group bg-white hover:bg-indigo-50/70 rounded-3xl p-8 shadow-md border-2 border-stone-200 hover:border-indigo-500 transition-all text-center space-y-4">
+        <button type="button" onclick="goToStep3Content('french')" class="group bg-white hover:bg-indigo-50/70 rounded-3xl p-8 shadow-md border-2 border-stone-200 hover:border-indigo-500 transition-all text-center space-y-4">
           <div class="w-20 h-20 rounded-3xl bg-indigo-100 text-4xl flex items-center justify-center mx-auto group-hover:scale-105 transition-transform">🇫🇷</div>
           <div>
             <h3 class="font-serif font-bold text-2xl text-stone-900">French</h3>
@@ -163,7 +176,7 @@
         </button>
 
         <!-- Mandarin Subject Card -->
-        <button onclick="goToStep3Content('mandarin')" class="group bg-white hover:bg-amber-50/70 rounded-3xl p-8 shadow-md border-2 border-stone-200 hover:border-amber-500 transition-all text-center space-y-4">
+        <button type="button" onclick="goToStep3Content('mandarin')" class="group bg-white hover:bg-amber-50/70 rounded-3xl p-8 shadow-md border-2 border-stone-200 hover:border-amber-500 transition-all text-center space-y-4">
           <div class="w-20 h-20 rounded-3xl bg-amber-100 text-4xl flex items-center justify-center mx-auto group-hover:scale-105 transition-transform">🏮</div>
           <div>
             <h3 class="font-serif font-bold text-2xl text-stone-900">普通話</h3>
@@ -174,8 +187,72 @@
       </div>
 
       <div class="text-center pt-2">
-        <button onclick="goToStep1Learner()" class="bg-white hover:bg-stone-50 text-stone-700 border border-stone-300 px-5 py-2.5 rounded-xl text-xs font-semibold shadow-sm">
-          ← 返回選擇學習者 Back to Learners
+        <button type="button" onclick="goToStep1Learner()" class="bg-white hover:bg-stone-50 text-stone-700 border border-stone-300 px-5 py-2.5 rounded-xl text-xs font-semibold shadow-sm">
+          ← 返回主頁 Back to Home
+        </button>
+      </div>
+    </section>
+
+    <!-- PAGE 2 (CHALLENGE / GAME) -->
+    <section id="dirPage2Challenge" class="hidden space-y-6">
+      <div class="text-center space-y-2">
+        <span class="inline-block bg-indigo-100 text-indigo-900 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">🏆 Challenge / Game</span>
+        <h2 class="font-serif font-bold text-2xl md:text-3xl text-stone-900">選擇挑戰與遊戲 Select Challenge</h2>
+      </div>
+
+      <div id="challengeUnitsContainer" class="max-w-2xl mx-auto space-y-4"></div>
+
+      <div class="text-center pt-2">
+        <button type="button" onclick="goToStep1Learner()" class="bg-white hover:bg-stone-50 text-stone-700 border border-stone-300 px-5 py-2.5 rounded-xl text-xs font-semibold shadow-sm">
+          ← 返回主頁 Back to Home
+        </button>
+      </div>
+    </section>
+
+    <!-- PAGE 2 (VIDEOS) -->
+    <section id="dirPage2Videos" class="hidden space-y-6">
+      <div class="text-center space-y-2">
+        <span class="inline-block bg-emerald-100 text-emerald-900 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">🎬 Videos · 每日影片庫</span>
+        <h2 class="font-serif font-bold text-2xl md:text-3xl text-stone-900">每日短片 Daily Videos</h2>
+        <p class="text-xs text-stone-500">Opening a video automatically marks it watched (tap <strong>Undo</strong> in the top-right banner if needed). Saved per child on this device.</p>
+      </div>
+
+      <!-- Profile Switcher + Filter Pills -->
+      <div class="max-w-3xl mx-auto bg-white rounded-3xl p-4 border border-stone-200 shadow-sm space-y-3">
+        <!-- Child Profile Switcher -->
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center space-x-2">
+            <span class="text-xs font-bold text-stone-500 uppercase tracking-wider">Viewer:</span>
+            <button type="button" id="videoProfileHugo" onclick="setVideoProfile('hugo')" class="px-3.5 py-1.5 rounded-xl text-xs font-bold border transition-all">👦 Hugo</button>
+            <button type="button" id="videoProfileHazel" onclick="setVideoProfile('hazel')" class="px-3.5 py-1.5 rounded-xl text-xs font-bold border transition-all">👧 Hazel</button>
+          </div>
+          <span id="videoProgressSummary" class="text-xs font-semibold text-stone-600 bg-stone-100 px-3 py-1 rounded-full"></span>
+        </div>
+
+        <!-- Filter Pills -->
+        <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-stone-100">
+          <button type="button" id="filterAll" onclick="setVideoFilter('all')" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition-all">All</button>
+          <button type="button" id="filterUnwatched" onclick="setVideoFilter('unwatched')" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition-all">Unwatched</button>
+          <button type="button" id="filterStarred" onclick="setVideoFilter('starred')" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition-all">⭐ Starred</button>
+          <button type="button" id="filterWatched" onclick="setVideoFilter('watched')" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition-all">✓ Watched</button>
+        </div>
+      </div>
+
+      <!-- Primary Videos Queue -->
+      <div id="videosQueueContainer" class="max-w-3xl mx-auto space-y-3"></div>
+
+      <!-- Collapsible Watched Section (shown in 'all' view when watched items exist) -->
+      <div id="videosWatchedWrapper" class="hidden max-w-3xl mx-auto pt-2">
+        <button type="button" onclick="toggleWatchedSection()" class="w-full flex items-center justify-between px-4 py-3 rounded-2xl bg-stone-200/70 hover:bg-stone-200 text-stone-700 text-xs font-bold transition-colors">
+          <span id="videosWatchedHeader">✓ Watched (0)</span>
+          <span id="videosWatchedChevron">Show ▾</span>
+        </button>
+        <div id="videosWatchedContainer" class="hidden space-y-3 pt-3"></div>
+      </div>
+
+      <div class="text-center pt-2">
+        <button type="button" onclick="goToStep1Learner()" class="bg-white hover:bg-stone-50 text-stone-700 border border-stone-300 px-5 py-2.5 rounded-xl text-xs font-semibold shadow-sm">
+          ← 返回主頁 Back to Home
         </button>
       </div>
     </section>
@@ -190,7 +267,7 @@
       <div id="page3UnitsContainer" class="max-w-2xl mx-auto space-y-4"></div>
 
       <div class="text-center pt-2">
-        <button onclick="goToStep2Subject(selectedLearner)" class="bg-white hover:bg-stone-50 text-stone-700 border border-stone-300 px-5 py-2.5 rounded-xl text-xs font-semibold shadow-sm">
+        <button type="button" onclick="goToStep2Subject(selectedLearner)" class="bg-white hover:bg-stone-50 text-stone-700 border border-stone-300 px-5 py-2.5 rounded-xl text-xs font-semibold shadow-sm">
           ← 返回選擇科目 Back to Subjects
         </button>
       </div>
@@ -199,7 +276,7 @@
 
   <!-- Footer -->
   <footer class="bg-white border-t border-stone-200 py-6 text-center text-xs text-stone-500 space-y-1">
-    <p>Hugo · Hazel 雙語學習總覽中心 (French & 普通話)</p>
+    <p>Hugo 周凱進 · Hazel 周凱潼 雙語學習總覽中心 · Challenge / Game · Videos</p>
     <p class="text-stone-400">GitHub Pages 互動學習目錄</p>
   </footer>
 
@@ -207,13 +284,31 @@
     let selectedLearner = 'hugo';
     let selectedSubject = 'mandarin';
 
-    // Exact GitHub repository filenames matching user's repo screenshot
-const CURRICULUM_TREE = {
+    // Videos state
+    let videoProfile = 'hugo';
+    let videoFilter = 'all';
+    let showWatchedDrawer = false;
+    let toastTimer = null;
+    let lastUndoAction = null;
+
+    const CHALLENGES = [
+      {
+        date: 'Challenge #1',
+        title: '🚩 World Flag Challenge (50 Flags)',
+        subtitle: '20 張洗牌國旗雙人對戰 · 50 國旗圖鑑與世界地圖定位',
+        badge: '🔥 雙人對戰 2-Player',
+        url: 'HugoHazel_FlagChallenge.html'
+      }
+    ];
+
+    // Exact GitHub repository filenames matching user's repo
+    const CURRICULUM_TREE = {
       hugo: {
-        name: 'Hugo',
+        name: 'Hugo 周凱進',
+        shortName: 'Hugo',
         emoji: '👦',
         french: [
-           {
+          {
             date: '2026.12.11',
             title: '✨ Future Simple Tense',
             subtitle: 'Work on -ai, -as, -a, -ons, -ez, -ont',
@@ -249,47 +344,47 @@ const CURRICULUM_TREE = {
             url: 'Hugo_FIS_2026.11.14.html'
           }
         ],
-        mandarin: [          
-           {
+        mandarin: [
+          {
             date: '2026.12.20',
             title: '👶 米小圈 不想長大 (Don\'t want to grow up)',
             subtitle: 'Do you want to grow up?',
-            badge: '✨ 最新 New' ,
+            badge: '✨ 最新 New',
             url: 'Hugo/Hugo_LA_20261220_MiXiaoQuanGrowUp.html'
           },
           {
             date: '2026.12.13',
             title: '👨‍🎨 東郭先生 與 狼 (Mr Dong Guo and Wolf)',
             subtitle: 'Will the Wolf eat 東郭先生?',
-            badge: '✅ 開啟 Open' ,
+            badge: '✅ 開啟 Open',
             url: 'Hugo/Hugo_LA_20261213_DongGuoWolf.html'
-          },   
+          },
           {
             date: '2026.12.13',
             title: '👨‍🎨 米小圈 (Artist Little Circle Mi)',
             subtitle: '米小圈:大畫家',
-            badge: '✨ 最新 New' ,
+            badge: '✨ 最新 New',
             url: 'Hugo/Hugo_LA_20261213_MiXiaoQuanArtist.html'
-          },           
+          },
           {
             date: '2026.12.06',
             title: '😂 米小圈 (Funny Name Little Circle Mi)',
             subtitle: '米小圈:名字的由來',
-            badge: '✅ 開啟 Open' ,
+            badge: '✅ 開啟 Open',
             url: 'Hugo/Hugo_LA_20261206_MiXiaoQuan.html'
-          },          
+          },
           {
             date: '2026.11.30',
             title: '🟢 完璧歸趙 (Perfect Jade)',
             subtitle: '藺相如與和氏璧',
-            badge: '✅ 開啟 Open' ,
+            badge: '✅ 開啟 Open',
             url: 'Hugo_LA_20261130_WanBiGuiZhao.html'
           },
           {
             date: '2026.11.21',
             title: '📜 詞語接龍與成語故事《不恥下問》',
             subtitle: '互動詞語接龍遊戲 · 7段成語故事 · 18個核心詞彙與聽力測驗',
-            badge:'✅ 開啟 Open',
+            badge: '✅ 開啟 Open',
             url: 'Hugo_LA_20261121.html'
           },
           {
@@ -309,7 +404,8 @@ const CURRICULUM_TREE = {
         ]
       },
       hazel: {
-        name: 'Hazel',
+        name: 'Hazel 周凱潼',
+        shortName: 'Hazel',
         emoji: '👧',
         french: [
           {
@@ -355,19 +451,19 @@ const CURRICULUM_TREE = {
             subtitle: 'Do you want a happy bottle at Parkview?',
             badge: '✨ 最新 New',
             url: 'Hazel/Hazel_LA_20261220_HappyBottle.html'
-          },  
+          },
           {
             date: '2026.12.13',
             title: '難過 (Feeling Sad)',
             badge: '✨ 最新 New',
             url: 'Hazel/Hazel_LA_20261213_FeelingSad.html'
-          },  
+          },
           {
             date: '2026.12.06',
             title: '⛅心情和天氣 (Mood and Weather)',
             badge: '✅ 開啟 Open',
             url: 'Hazel/Hazel_LA_20261206_Mood.html'
-          },          
+          },
           {
             date: '2026.11.30',
             title: '🐶動物有情緒 (Animals Emotion)',
@@ -385,19 +481,327 @@ const CURRICULUM_TREE = {
       }
     };
 
+    // =====================================================================
+    // TOAST NOTIFICATION (WITH UNDO)
+    // =====================================================================
+    function showToast(message, icon = '✨', undoFn = null) {
+      const toast = document.getElementById('toastNotification');
+      const undoBtn = document.getElementById('toastUndoBtn');
+      document.getElementById('toastIcon').textContent = icon;
+      document.getElementById('toastMessage').textContent = message;
+
+      lastUndoAction = undoFn;
+      if (undoFn) {
+        undoBtn.classList.remove('hidden');
+        undoBtn.onclick = () => {
+          if (lastUndoAction) {
+            const fn = lastUndoAction;
+            lastUndoAction = null;
+            fn();
+          }
+          hideToast();
+        };
+      } else {
+        undoBtn.classList.add('hidden');
+        undoBtn.onclick = null;
+      }
+
+      toast.classList.remove('translate-y-[-200%]');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(hideToast, undoFn ? 6000 : 2800);
+    }
+
+    function hideToast() {
+      document.getElementById('toastNotification').classList.add('translate-y-[-200%]');
+    }
+
+    function changeAudioSpeed(val) {
+      try {
+        localStorage.setItem('learningPortalAudioSpeed', String(val));
+      } catch (e) {}
+    }
+
+    // =====================================================================
+    // VIDEOS STORAGE (PER-CHILD IN LOCALSTORAGE)
+    // =====================================================================
+    function getVideosList() {
+      return Array.isArray(window.PORTAL_VIDEOS) ? window.PORTAL_VIDEOS : [];
+    }
+
+    function getVideoStateKey(profile) {
+      return `learningPortalVideos_${profile}`;
+    }
+
+    function loadVideoState(profile) {
+      try {
+        const raw = localStorage.getItem(getVideoStateKey(profile));
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            watched: Array.isArray(parsed.watched) ? parsed.watched : [],
+            starred: Array.isArray(parsed.starred) ? parsed.starred : []
+          };
+        }
+      } catch (e) {}
+      return { watched: [], starred: [] };
+    }
+
+    function saveVideoState(profile, state) {
+      try {
+        localStorage.setItem(getVideoStateKey(profile), JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function isRecentDate(dateStr) {
+      const parsed = Date.parse(dateStr + 'T00:00:00');
+      if (Number.isNaN(parsed)) return false;
+      const now = new Date();
+      const todayMs = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+      const diffDays = (todayMs - parsed) / (1000 * 60 * 60 * 24);
+      return diffDays >= -1 && diffDays <= 2;
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function updateHomeVideosBadge() {
+      const badge = document.getElementById('homeVideosBadge');
+      if (!badge) return;
+      const videos = getVideosList();
+      const state = loadVideoState(videoProfile);
+      const unwatchedCount = videos.filter(v => !state.watched.includes(v.id)).length;
+      if (unwatchedCount > 0) {
+        badge.textContent = `${unwatchedCount} new`;
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+    }
+
+    function setVideoProfile(profile) {
+      videoProfile = profile;
+      try {
+        localStorage.setItem('learningPortalVideoProfile', profile);
+      } catch (e) {}
+      updateHomeVideosBadge();
+      renderVideosPage();
+    }
+
+    function setVideoFilter(filter) {
+      videoFilter = filter;
+      renderVideosPage();
+    }
+
+    function toggleWatchedSection() {
+      showWatchedDrawer = !showWatchedDrawer;
+      renderVideosPage();
+    }
+
+    function toggleVideoWatched(id) {
+      const state = loadVideoState(videoProfile);
+      const idx = state.watched.indexOf(id);
+      if (idx >= 0) {
+        state.watched.splice(idx, 1);
+      } else {
+        state.watched.push(id);
+      }
+      saveVideoState(videoProfile, state);
+      updateHomeVideosBadge();
+      renderVideosPage();
+    }
+
+    function toggleVideoStar(id) {
+      const state = loadVideoState(videoProfile);
+      const idx = state.starred.indexOf(id);
+      if (idx >= 0) {
+        state.starred.splice(idx, 1);
+      } else {
+        state.starred.push(id);
+      }
+      saveVideoState(videoProfile, state);
+      renderVideosPage();
+    }
+
+    function handleVideoOpen(id) {
+      const state = loadVideoState(videoProfile);
+      const wasAlreadyWatched = state.watched.includes(id);
+      if (!wasAlreadyWatched) {
+        state.watched.push(id);
+        saveVideoState(videoProfile, state);
+        updateHomeVideosBadge();
+        renderVideosPage();
+        showToast('Marked as watched', '✓', () => {
+          const s = loadVideoState(videoProfile);
+          const i = s.watched.indexOf(id);
+          if (i >= 0) {
+            s.watched.splice(i, 1);
+            saveVideoState(videoProfile, s);
+            updateHomeVideosBadge();
+            renderVideosPage();
+          }
+        });
+      }
+    }
+
+    function renderVideoCard(v, isWatched, isStarred) {
+      const showNew = !isWatched && isRecentDate(v.date);
+      const safeId = escapeHtml(v.id);
+      const safeTitle = escapeHtml(v.title);
+      const safeDate = escapeHtml(v.date);
+      const safeTag = escapeHtml(v.tag);
+      const safeUrl = escapeHtml(v.url);
+
+      return `
+        <div class="bg-white rounded-2xl p-4 border-2 ${isWatched ? 'border-stone-200 opacity-75' : 'border-emerald-200 shadow-sm'} flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition-all">
+          <div class="space-y-1.5 min-w-0">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="text-[11px] font-mono font-bold bg-stone-800 text-white px-2 py-0.5 rounded-md">${safeDate}</span>
+              ${showNew ? '<span class="text-[10px] font-bold bg-emerald-600 text-white px-2 py-0.5 rounded-full uppercase">NEW</span>' : ''}
+              ${safeTag ? `<span class="text-[11px] font-semibold bg-stone-100 text-stone-600 px-2 py-0.5 rounded-full">${safeTag}</span>` : ''}
+              ${isWatched ? '<span class="text-[11px] font-semibold bg-stone-200 text-stone-600 px-2 py-0.5 rounded-full">✓ Watched</span>' : ''}
+            </div>
+            <h4 class="font-serif font-bold text-base text-stone-900 truncate">${safeTitle}</h4>
+          </div>
+
+          <div class="flex items-center gap-2 shrink-0">
+            <button type="button" onclick="toggleVideoStar('${safeId}')" title="Star video" class="px-3 py-2 rounded-xl text-xs font-bold border transition-colors ${isStarred ? 'bg-amber-100 border-amber-400 text-amber-800' : 'bg-stone-50 border-stone-200 text-stone-600 hover:bg-stone-100'}">
+              ${isStarred ? '⭐ Starred' : '☆ Star'}
+            </button>
+            <button type="button" onclick="toggleVideoWatched('${safeId}')" class="px-3 py-2 rounded-xl text-xs font-bold border transition-colors ${isWatched ? 'bg-stone-200 border-stone-300 text-stone-700 hover:bg-stone-300' : 'bg-stone-50 border-stone-200 text-stone-600 hover:bg-stone-100'}">
+              ${isWatched ? '↩ Unwatch' : '✓ Watched'}
+            </button>
+            <a href="${safeUrl}" target="_blank" rel="noopener noreferrer" onclick="handleVideoOpen('${safeId}')" class="px-4 py-2 rounded-xl text-xs font-bold bg-emerald-700 hover:bg-emerald-800 text-white transition-colors">
+              Open ↗
+            </a>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderVideosPage() {
+      const videos = getVideosList().slice().sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+      const state = loadVideoState(videoProfile);
+
+      // Profile buttons active styling
+      const hugoBtn = document.getElementById('videoProfileHugo');
+      const hazelBtn = document.getElementById('videoProfileHazel');
+      if (hugoBtn && hazelBtn) {
+        hugoBtn.className = `px-3.5 py-1.5 rounded-xl text-xs font-bold border transition-all ${videoProfile === 'hugo' ? 'bg-amber-700 border-amber-700 text-white shadow-sm' : 'bg-stone-50 border-stone-200 text-stone-700 hover:bg-stone-100'}`;
+        hazelBtn.className = `px-3.5 py-1.5 rounded-xl text-xs font-bold border transition-all ${videoProfile === 'hazel' ? 'bg-rose-700 border-rose-700 text-white shadow-sm' : 'bg-stone-50 border-stone-200 text-stone-700 hover:bg-stone-100'}`;
+      }
+
+      const unwatched = videos.filter(v => !state.watched.includes(v.id));
+      const watched = videos.filter(v => state.watched.includes(v.id));
+      const starred = videos.filter(v => state.starred.includes(v.id));
+
+      document.getElementById('videoProgressSummary').textContent =
+        `${unwatched.length} unwatched · ${starred.length} starred · ${watched.length} watched`;
+
+      // Filter pill styling & counts
+      const pillDefs = [
+        { id: 'filterAll', key: 'all', label: `All (${videos.length})` },
+        { id: 'filterUnwatched', key: 'unwatched', label: `Unwatched (${unwatched.length})` },
+        { id: 'filterStarred', key: 'starred', label: `⭐ Starred (${starred.length})` },
+        { id: 'filterWatched', key: 'watched', label: `✓ Watched (${watched.length})` }
+      ];
+      pillDefs.forEach(p => {
+        const el = document.getElementById(p.id);
+        if (!el) return;
+        el.textContent = p.label;
+        el.className = `px-3 py-1.5 rounded-xl text-xs font-bold border transition-all ${videoFilter === p.key ? 'bg-emerald-700 border-emerald-700 text-white shadow-sm' : 'bg-stone-50 border-stone-200 text-stone-700 hover:bg-stone-100'}`;
+      });
+
+      const queueEl = document.getElementById('videosQueueContainer');
+      const watchedWrapper = document.getElementById('videosWatchedWrapper');
+      const watchedHeader = document.getElementById('videosWatchedHeader');
+      const watchedChevron = document.getElementById('videosWatchedChevron');
+      const watchedEl = document.getElementById('videosWatchedContainer');
+
+      if (videos.length === 0) {
+        queueEl.innerHTML = `
+          <div class="bg-white rounded-3xl p-8 border border-stone-200 text-center space-y-2 shadow-sm">
+            <div class="text-4xl">🎬</div>
+            <h3 class="font-serif font-bold text-lg text-stone-800">No videos yet</h3>
+            <p class="text-xs text-stone-500">Add video links to <code>videos.js</code> and upload it alongside <code>index.html</code>.</p>
+          </div>
+        `;
+        watchedWrapper.classList.add('hidden');
+        return;
+      }
+
+      if (videoFilter === 'all') {
+        if (unwatched.length > 0) {
+          queueEl.innerHTML = unwatched.map(v => renderVideoCard(v, false, state.starred.includes(v.id))).join('');
+        } else {
+          queueEl.innerHTML = `
+            <div class="bg-emerald-50 rounded-3xl p-6 border border-emerald-200 text-center space-y-1">
+              <div class="text-3xl">🎉</div>
+              <p class="font-serif font-bold text-base text-emerald-900">All caught up!</p>
+              <p class="text-xs text-emerald-700">Check the Watched list below or switch to Starred to replay favourites.</p>
+            </div>
+          `;
+        }
+
+        if (watched.length > 0) {
+          watchedWrapper.classList.remove('hidden');
+          watchedHeader.textContent = `✓ Watched (${watched.length})`;
+          watchedChevron.textContent = showWatchedDrawer ? 'Hide ▴' : 'Show ▾';
+          watchedEl.classList.toggle('hidden', !showWatchedDrawer);
+          watchedEl.innerHTML = watched.map(v => renderVideoCard(v, true, state.starred.includes(v.id))).join('');
+        } else {
+          watchedWrapper.classList.add('hidden');
+        }
+        return;
+      }
+
+      watchedWrapper.classList.add('hidden');
+      let list = [];
+      if (videoFilter === 'unwatched') list = unwatched;
+      else if (videoFilter === 'starred') list = starred;
+      else if (videoFilter === 'watched') list = watched;
+
+      if (list.length === 0) {
+        queueEl.innerHTML = `
+          <div class="bg-white rounded-3xl p-8 border border-stone-200 text-center space-y-2 shadow-sm">
+            <div class="text-3xl">📭</div>
+            <p class="text-sm font-semibold text-stone-700">No videos in this view yet.</p>
+          </div>
+        `;
+      } else {
+        queueEl.innerHTML = list.map(v => renderVideoCard(v, state.watched.includes(v.id), state.starred.includes(v.id))).join('');
+      }
+    }
+
+    // =====================================================================
+    // NAVIGATION
+    // =====================================================================
+    function hideAllPages() {
+      document.getElementById('dirPage1Learner').classList.add('hidden');
+      document.getElementById('dirPage2Subject').classList.add('hidden');
+      document.getElementById('dirPage2Challenge').classList.add('hidden');
+      document.getElementById('dirPage2Videos').classList.add('hidden');
+      document.getElementById('dirPage3Content').classList.add('hidden');
+    }
+
     function showMasterDirectory() {
       goToStep1Learner();
     }
 
     function goToStep1Learner() {
+      hideAllPages();
       document.getElementById('dirPage1Learner').classList.remove('hidden');
-      document.getElementById('dirPage2Subject').classList.add('hidden');
-      document.getElementById('dirPage3Content').classList.add('hidden');
 
       document.getElementById('bcSep1').classList.add('hidden');
       document.getElementById('bcLearnerBtn').classList.add('hidden');
       document.getElementById('bcSep2').classList.add('hidden');
       document.getElementById('bcSubjectLabel').classList.add('hidden');
+      updateHomeVideosBadge();
     }
 
     function goToStep2Subject(learnerKey) {
@@ -405,19 +809,64 @@ const CURRICULUM_TREE = {
       const learner = CURRICULUM_TREE[learnerKey];
       if (!learner) return;
 
-      document.getElementById('dirPage1Learner').classList.add('hidden');
+      hideAllPages();
       document.getElementById('dirPage2Subject').classList.remove('hidden');
-      document.getElementById('dirPage3Content').classList.add('hidden');
 
       document.getElementById('bcSep1').classList.remove('hidden');
       const bcLearnerBtn = document.getElementById('bcLearnerBtn');
       bcLearnerBtn.classList.remove('hidden');
+      bcLearnerBtn.onclick = () => goToStep2Subject(selectedLearner);
       bcLearnerBtn.textContent = `${learner.emoji} ${learner.name}`;
       document.getElementById('bcSep2').classList.add('hidden');
       document.getElementById('bcSubjectLabel').classList.add('hidden');
 
       document.getElementById('page2LearnerBadge').textContent = `${learner.emoji} ${learner.name} · Step 2 選擇科目`;
       document.getElementById('page2Heading').textContent = `${learner.name} 的學習科目 Select Subject`;
+    }
+
+    function goToStep2Challenge() {
+      hideAllPages();
+      document.getElementById('dirPage2Challenge').classList.remove('hidden');
+
+      document.getElementById('bcSep1').classList.remove('hidden');
+      const bcLearnerBtn = document.getElementById('bcLearnerBtn');
+      bcLearnerBtn.classList.remove('hidden');
+      bcLearnerBtn.onclick = () => goToStep2Challenge();
+      bcLearnerBtn.textContent = '🏆 Challenge / Game';
+      document.getElementById('bcSep2').classList.add('hidden');
+      document.getElementById('bcSubjectLabel').classList.add('hidden');
+
+      const container = document.getElementById('challengeUnitsContainer');
+      container.innerHTML = CHALLENGES.map(c => `
+        <a href="${c.url}" class="block group p-5 rounded-3xl bg-white hover:bg-indigo-50/60 border-2 border-stone-200 hover:border-indigo-400 transition-all shadow-sm space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-mono font-bold bg-indigo-900 text-white px-3 py-1 rounded-lg">${c.date}</span>
+            <span class="text-xs font-semibold text-indigo-900 bg-indigo-100 px-3 py-1 rounded-full">${c.badge}</span>
+          </div>
+          <div class="flex items-center justify-between pt-1">
+            <div>
+              <h4 class="font-serif font-bold text-lg text-stone-900 group-hover:text-indigo-900">${c.title}</h4>
+              <p class="text-xs text-stone-600 mt-0.5">${c.subtitle}</p>
+            </div>
+            <span class="text-indigo-800 font-bold text-xl group-hover:translate-x-1 transition-transform">↗</span>
+          </div>
+        </a>
+      `).join('');
+    }
+
+    function goToStep2Videos() {
+      hideAllPages();
+      document.getElementById('dirPage2Videos').classList.remove('hidden');
+
+      document.getElementById('bcSep1').classList.remove('hidden');
+      const bcLearnerBtn = document.getElementById('bcLearnerBtn');
+      bcLearnerBtn.classList.remove('hidden');
+      bcLearnerBtn.onclick = () => goToStep2Videos();
+      bcLearnerBtn.textContent = '🎬 Videos';
+      document.getElementById('bcSep2').classList.add('hidden');
+      document.getElementById('bcSubjectLabel').classList.add('hidden');
+
+      renderVideosPage();
     }
 
     function goToStep3Content(subjectKey) {
@@ -427,8 +876,7 @@ const CURRICULUM_TREE = {
       const units = learner[subjectKey] || [];
       const subjectLabel = subjectKey === 'french' ? '🇫🇷 French' : '🏮 普通話 Mandarin';
 
-      document.getElementById('dirPage1Learner').classList.add('hidden');
-      document.getElementById('dirPage2Subject').classList.add('hidden');
+      hideAllPages();
       document.getElementById('dirPage3Content').classList.remove('hidden');
 
       document.getElementById('bcSep2').classList.remove('hidden');
@@ -460,7 +908,7 @@ const CURRICULUM_TREE = {
           <div class="flex items-center justify-between pt-1">
             <div>
               <h4 class="font-serif font-bold text-lg text-stone-900 group-hover:text-amber-900">${u.title}</h4>
-              <p class="text-xs text-stone-600 mt-0.5">${u.subtitle}</p>
+              <p class="text-xs text-stone-600 mt-0.5">${u.subtitle || ''}</p>
             </div>
             <span class="text-amber-800 font-bold text-xl group-hover:translate-x-1 transition-transform">↗</span>
           </div>
@@ -468,29 +916,17 @@ const CURRICULUM_TREE = {
       `).join('');
     }
 
-    function bindLearnerButtons() {
-      const hugoBtn = document.querySelector('button[onclick*="goToStep2Subject(\'hugo\')"]');
-      const hazelBtn = document.querySelector('button[onclick*="goToStep2Subject(\'hazel\')"]');
-      if (hugoBtn) {
-        hugoBtn.style.touchAction = 'manipulation';
-        hugoBtn.addEventListener('touchend', (e) => {
-          e.preventDefault();
-          goToStep2Subject('hugo');
-        }, { passive: false });
-      }
-      if (hazelBtn) {
-        hazelBtn.style.touchAction = 'manipulation';
-        hazelBtn.addEventListener('touchend', (e) => {
-          e.preventDefault();
-          goToStep2Subject('hazel');
-        }, { passive: false });
-      }
-    }
-
-    window.onload = function() {
-      bindLearnerButtons();
+    // Restore saved preferences and render initial view immediately
+    (function initPortal() {
+      try {
+        const savedProfile = localStorage.getItem('learningPortalVideoProfile');
+        if (savedProfile === 'hugo' || savedProfile === 'hazel') videoProfile = savedProfile;
+        const savedSpeed = localStorage.getItem('learningPortalAudioSpeed');
+        const sel = document.getElementById('audioSpeedSelect');
+        if (savedSpeed && sel) sel.value = savedSpeed;
+      } catch (e) {}
       goToStep1Learner();
-    };
+    })();
   </script>
 </body>
 </html>
