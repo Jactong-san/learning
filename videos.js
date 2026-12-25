@@ -19,6 +19,7 @@
 // =========================================================================
 
 window.PORTAL_VIDEOS = [
+  { id: 'v20261225142630', date: '2026-12-25', title: 'Baby lion', tag: 'Fun', thumb: '', url: 'https://youtube.com/shorts/8Z-le529iXI?si=xjJjyFiMebuHsU7I'},
   { id: 'v20261225000020', date: '2026-12-25', title: 'Why is Snow White and ice is clear?', tag: 'Physics', thumb: '', url: 'https://www.facebook.com/share/r/1FATPWx8RN/?mibextid=wwXIfr'},
   { id: 'v20261224234921', date: '2026-12-24', title: 'Hong Kong Singapore Housing', tag: 'History', thumb: '', url: 'https://www.facebook.com/share/r/1JeKKCYnnY/?mibextid=wwXIfr'},
   { id: 'v20261224234123', date: '2026-12-24', title: 'Real life - Rottendam’s Cube House at Netherlands', tag: 'Architect', thumb: '', url: 'https://www.facebook.com/share/r/1KZxFuGAf4/?mibextid=wwXIfr'},
