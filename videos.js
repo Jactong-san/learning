@@ -19,6 +19,7 @@
 // =========================================================================
 
 window.PORTAL_VIDEOS = [
+  { id: 'v20261226073951', date: '2026-12-26', title: 'How to read your chip name', tag: 'Technology', thumb: '', url: 'https://www.facebook.com/share/v/1DohjY1d2n/?mibextid=wwXIfr'},
   { id: 'v20261226073728', date: '2026-12-26', title: 'Now you have designed a Church!', tag: 'Architect', thumb: '', url: 'https://www.facebook.com/share/r/1DqmaQ3Qag/?mibextid=wwXIfr'},
   { id: 'v20261225142630', date: '2026-12-25', title: 'Baby lion', tag: 'Fun', thumb: '', url: 'https://youtube.com/shorts/8Z-le529iXI?si=xjJjyFiMebuHsU7I'},
   { id: 'v20261225000020', date: '2026-12-25', title: 'Why is Snow White and ice is clear?', tag: 'Physics', thumb: '', url: 'https://www.facebook.com/share/r/1FATPWx8RN/?mibextid=wwXIfr'},
