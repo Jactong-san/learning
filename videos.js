@@ -19,6 +19,7 @@
 // =========================================================================
 
 window.PORTAL_VIDEOS = [
+  { id: 'v20261226074922', date: '2026-12-26', title: 'Many uses of sugar cane', tag: 'Food', thumb: '', url: 'https://www.facebook.com/share/v/1GHaLXCno1/?mibextid=wwXIfr'},
   { id: 'v20261226074441', date: '2026-12-26', title: 'Air conditioning out of mud and wind', tag: 'Architect', thumb: '', url: 'https://www.facebook.com/share/r/1ARcVwa2zG/?mibextid=wwXIfr'},
   { id: 'v20261226074255', date: '2026-12-26', title: '3 level traffic without traffic light ', tag: 'Engineering', thumb: '', url: 'https://www.facebook.com/share/r/1DF2WrUVDA/?mibextid=wwXIfr'},
   { id: 'v20261226073951', date: '2026-12-26', title: 'How to read your chip name', tag: 'Technology', thumb: '', url: 'https://www.facebook.com/share/v/1DohjY1d2n/?mibextid=wwXIfr'},
