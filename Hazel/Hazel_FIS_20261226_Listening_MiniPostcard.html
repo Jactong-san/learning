@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hazel French · Listening &amp; Mini-Postcard</title>
+<style>
+  :root {
+    --bg: #f6f3ee;
+    --card: #ffffff;
+    --ink: #22201d;
+    --muted: #6c645a;
+    --line: #e4ddd0;
+    --brand: #be185d;
+    --brand-soft: #fdf2f8;
+    --blue: #0284c7;
+    --blue-bg: #e0f2fe;
+    --good: #15803d;
+    --good-bg: #dcfce7;
+    --bad: #b91c1c;
+    --bad-bg: #fee2e2;
+    --paper: #fffdf5;
+    --radius: 18px;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.5;
+    -webkit-tap-highlight-color: transparent;
+  }
+  button, select, textarea { font-family: inherit; cursor: pointer; touch-action: manipulation; }
+  textarea { cursor: text; }
+  .hidden { display: none !important; }
+
+  header {
+    position: sticky; top: 0; z-index: 50; background: #fff;
+    border-bottom: 1px solid var(--line); box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+  }
+  .hdr-row1 {
+    max-width: 960px; margin: 0 auto; padding: 8px 12px; min-height: 44px;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  .brand { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .badge-fr {
+    background: var(--brand); color: #fff; font-weight: 800; font-size: 12px;
+    padding: 5px 8px; border-radius: 9px; flex-shrink: 0;
+  }
+  .hdr-title {
+    font-weight: 800; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .dir-link {
+    text-decoration: none; background: #22201d; color: #fff; font-size: 11px;
+    font-weight: 700; padding: 5px 9px; border-radius: 9px; white-space: nowrap; flex-shrink: 0;
+  }
+  .hdr-controls { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+  .voice-select {
+    max-width: 128px; font-size: 11px; font-weight: 600; padding: 4px 6px;
+    border-radius: 8px; border: 1px solid var(--line); background: #faf9f6;
+  }
+  .auto-btn {
+    font-size: 11px; font-weight: 700; padding: 5px 9px; border-radius: 8px;
+    border: 1px solid #fbcfe8; background: var(--brand-soft); color: var(--brand); white-space: nowrap;
+  }
+  .auto-btn.off { background: #f3f2ef; color: var(--muted); border-color: var(--line); }
+
+  .hdr-row2 {
+    max-width: 960px; margin: 0 auto; padding: 6px 12px 8px;
+    display: flex; gap: 6px; overflow-x: auto; white-space: nowrap; border-top: 1px solid #f0ece4; scrollbar-width: none;
+  }
+  .hdr-row2::-webkit-scrollbar { display: none; }
+  .nav-pill {
+    flex-shrink: 0; border: 1px solid var(--line); background: #faf9f6; color: var(--ink);
+    font-size: 12px; font-weight: 700; padding: 6px 12px; border-radius: 999px;
+  }
+  .nav-pill.active { background: var(--brand); border-color: var(--brand); color: #fff; }
+
+  main { max-width: 900px; margin: 0 auto; padding: 16px 12px 48px; }
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 18px; box-shadow: 0 3px 12px rgba(0,0,0,0.03); margin-bottom: 14px;
+  }
+  h2 { margin: 0 0 6px; font-size: 20px; }
+  h3 { margin: 0 0 8px; font-size: 16px; }
+  .sub { margin: 0; color: var(--muted); font-size: 13px; }
+  #tts-status { font-size: 11px; color: var(--muted); margin-top: 6px; }
+
+  .toolbar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px;
+  }
+  .stat-bar { display: flex; flex-wrap: wrap; gap: 8px; font-size: 12px; font-weight: 700; }
+  .stat-pill {
+    background: #faf9f6; border: 1px solid var(--line); padding: 5px 10px; border-radius: 999px;
+  }
+
+  .listen-stage {
+    text-align: center; padding: 24px 14px; border-radius: 16px;
+    background: #f0f9ff; border: 2px dashed #7dd3fc; margin: 12px 0;
+  }
+  .listen-big { font-size: 46px; line-height: 1.1; }
+  .btn-play {
+    background: var(--blue); color: #fff; border: none; font-weight: 800; font-size: 15px;
+    padding: 12px 22px; border-radius: 14px; margin: 6px 4px 0;
+  }
+  .btn-slow {
+    background: #fff; color: var(--blue); border: 2px solid #7dd3fc; font-weight: 800; font-size: 14px;
+    padding: 10px 18px; border-radius: 14px; margin: 6px 4px 0;
+  }
+
+  .mc-grid { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 12px; }
+  @media (min-width: 600px) { .mc-grid { grid-template-columns: 1fr 1fr; } }
+  .mc-opt {
+    padding: 14px 16px; border-radius: 14px; border: 2px solid var(--line); background: #fff;
+    font-size: 17px; font-weight: 800; text-align: center; font-variant-numeric: tabular-nums;
+  }
+  .mc-opt.correct { background: var(--good-bg); border-color: #16a34a; color: #14532d; }
+  .mc-opt.wrong { background: var(--bad-bg); border-color: #dc2626; color: #7f1d1d; }
+  .mc-opt:disabled { cursor: default; opacity: 0.78; }
+  .mc-opt.correct:disabled, .mc-opt.wrong:disabled { opacity: 1; }
+
+  .feedback { margin-top: 14px; padding: 14px; border-radius: 14px; border: 2px solid var(--line); }
+  .feedback.ok { background: var(--good-bg); border-color: #86efac; color: #14532d; }
+  .feedback.no { background: var(--bad-bg); border-color: #fca5a5; color: #7f1d1d; }
+  .fb-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+
+  .btn-primary {
+    background: var(--brand); color: #fff; border: none; font-weight: 800; font-size: 14px;
+    padding: 10px 18px; border-radius: 12px;
+  }
+  .btn-secondary {
+    background: #fff; color: var(--ink); border: 1px solid var(--line); font-weight: 700; font-size: 13px;
+    padding: 9px 14px; border-radius: 12px;
+  }
+  .btn-sm {
+    border: 1px solid var(--line); background: #fff; padding: 6px 11px; border-radius: 10px;
+    font-size: 12px; font-weight: 700;
+  }
+  .btn-sm.active { background: var(--brand); border-color: var(--brand); color: #fff; }
+
+  /* Numbers Cheat Sheet */
+  .num-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin-top: 12px;
+  }
+  .num-tile {
+    background: #faf9f6; border: 2px solid var(--line); border-radius: 14px; padding: 12px; text-align: center;
+  }
+  .num-tile:active { transform: scale(0.96); }
+  .num-big { font-size: 24px; font-weight: 900; color: var(--brand); }
+  .num-fr { font-size: 14px; font-weight: 800; margin-top: 2px; }
+  .num-note { font-size: 11px; color: var(--muted); }
+
+  /* Fun 4-line Writing Studio */
+  .step-block { margin-bottom: 16px; }
+  .step-title {
+    font-size: 13px; font-weight: 900; color: var(--brand); text-transform: uppercase;
+    letter-spacing: 0.03em; margin-bottom: 8px;
+  }
+  .choice-grid { display: grid; grid-template-columns: 1fr; gap: 8px; }
+  @media (min-width: 600px) { .choice-grid { grid-template-columns: 1fr 1fr; } }
+  .choice-card {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    background: #faf9f6; border: 2px solid var(--line); border-radius: 14px; padding: 11px 12px;
+    text-align: left;
+  }
+  .choice-card.selected {
+    background: var(--brand-soft); border-color: var(--brand);
+  }
+  .choice-fr { font-weight: 800; font-size: 14px; }
+  .choice-en { font-size: 12px; color: var(--muted); }
+
+  /* Notebook Copy Box */
+  .notebook-box {
+    background: var(--paper);
+    border: 2px solid #eab308;
+    border-radius: 16px;
+    padding: 18px;
+    background-image: repeating-linear-gradient(to bottom, transparent 0px, transparent 31px, #e5e0c8 32px);
+    margin-top: 12px;
+  }
+  .notebook-lines {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 19px;
+    line-height: 32px;
+    color: #1e3a8a;
+    font-weight: 600;
+    white-space: pre-line;
+    margin: 0;
+  }
+
+  .sample-card {
+    background: var(--paper); border: 2px solid #fde68a; border-radius: 16px; padding: 16px; margin-bottom: 12px;
+  }
+  .missed-item {
+    background: #faf9f6; border: 1px solid var(--line); border-radius: 14px; padding: 12px;
+    margin-bottom: 8px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; align-items: center;
+  }
+  .summary-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 12px 0;
+  }
+  .kpi { background: #faf9f6; border: 1px solid var(--line); border-radius: 14px; padding: 14px; text-align: center; }
+  .kpi-num { font-size: 28px; font-weight: 900; color: var(--brand); }
+  .kpi-lbl { font-size: 12px; color: var(--muted); font-weight: 700; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hdr-row1">
+    <div class="brand">
+      <span class="badge-fr">FR</span>
+      <span class="hdr-title">Hazel · Listening &amp; Mini-Postcard</span>
+      <a class="dir-link" href="https://jactong-san.github.io/learning/">🏠 Directory</a>
+    </div>
+    <div class="hdr-controls">
+      <select id="header-voice-select" class="voice-select" title="French Voice"></select>
+      <button type="button" id="auto-audio-btn" class="auto-btn" onclick="toggleAutoAudio()">🔊 Auto ON</button>
+    </div>
+  </div>
+  <nav class="hdr-row2">
+    <button type="button" class="nav-pill active" data-tab="phone" onclick="switchTab('phone')">🎧 Phone Numbers</button>
+    <button type="button" class="nav-pill" data-tab="transport" onclick="switchTab('transport')">🚆✈️ Train &amp; Flight</button>
+    <button type="button" class="nav-pill" data-tab="cheat" onclick="switchTab('cheat')">🔢 Number Tips</button>
+    <button type="button" class="nav-pill" data-tab="writing" onclick="switchTab('writing')">✍️ Mini-Postcard (4 Lines)</button>
+    <button type="button" class="nav-pill" data-tab="missed" onclick="switchTab('missed')">📌 Missed (<span id="missed-count">0</span>)</button>
+    <button type="button" class="nav-pill" data-tab="summary" onclick="switchTab('summary')">📊 Parent Summary</button>
+  </nav>
+</header>
+
+<main>
+  <!-- TAB 1: PHONE NUMBERS -->
+  <section id="tab-phone">
+    <div class="card">
+      <div class="toolbar">
+        <div>
+          <h2>🎧 DELF A1 · Phone Number Listening</h2>
+          <p class="sub">French phone numbers are read in <strong>5 pairs</strong> (e.g. <code>06.12.34.56.78</code>). Listen and tap the match!</p>
+          <div id="tts-status"></div>
+        </div>
+        <button type="button" class="btn-sm" onclick="startPhone()">🎲 Reshuffle</button>
+      </div>
+
+      <div class="stat-bar">
+        <span class="stat-pill" id="phone-progress">Q 1 / 10</span>
+        <span class="stat-pill" id="phone-score">Score: 0 / 0</span>
+        <span class="stat-pill" id="phone-streak">🔥 Streak: 0</span>
+      </div>
+
+      <div id="phone-play">
+        <div class="listen-stage">
+          <div class="listen-big">📞</div>
+          <div style="font-weight:800;margin:6px 0 4px;">Tap Play to hear the phone number!</div>
+          <button type="button" class="btn-play" onclick="playPhone(0.9)">🔊 Play (0.9x)</button>
+          <button type="button" class="btn-slow" onclick="playPhone(0.55)">🐢 Slow (0.55x)</button>
+        </div>
+
+        <div class="mc-grid" id="phone-options"></div>
+        <div id="phone-feedback" class="hidden"></div>
+      </div>
+
+      <div id="phone-done" class="hidden" style="text-align:center;padding:20px;">
+        <div style="font-size:44px;">🎉</div>
+        <h3 id="phone-done-title">Great job!</h3>
+        <div style="margin-top:12px;display:flex;justify-content:center;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn-primary" onclick="startPhone()">🎲 Play Again</button>
+          <button type="button" class="btn-secondary" onclick="switchTab('transport')">Next: Train &amp; Flight →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: TRAIN & FLIGHT NUMBERS -->
+  <section id="tab-transport" class="hidden">
+    <div class="card">
+      <div class="toolbar">
+        <div>
+          <h2>🚆✈️ DELF A1 · Train &amp; Flight Numbers</h2>
+          <p class="sub">Listen for the <strong>number</strong> + <strong>quai</strong> (platform), <strong>porte</strong> (gate), or <strong>time</strong>!</p>
+        </div>
+        <button type="button" class="btn-sm" onclick="startTransport()">🎲 Reshuffle</button>
+      </div>
+
+      <div class="stat-bar">
+        <span class="stat-pill" id="tr-progress">Q 1 / 12</span>
+        <span class="stat-pill" id="tr-score">Score: 0 / 0</span>
+        <span class="stat-pill" id="tr-streak">🔥 Streak: 0</span>
+      </div>
+
+      <div id="tr-play">
+        <div class="listen-stage">
+          <div class="listen-big" id="tr-icon">🚆</div>
+          <div style="font-weight:800;margin:6px 0 4px;">Tap Play to hear the station / airport announcement!</div>
+          <button type="button" class="btn-play" onclick="playTransport(0.9)">🔊 Play (0.9x)</button>
+          <button type="button" class="btn-slow" onclick="playTransport(0.55)">🐢 Slow (0.55x)</button>
+        </div>
+
+        <div class="mc-grid" id="tr-options"></div>
+        <div id="tr-feedback" class="hidden"></div>
+      </div>
+
+      <div id="tr-done" class="hidden" style="text-align:center;padding:20px;">
+        <div style="font-size:44px;">🛫</div>
+        <h3 id="tr-done-title">All flights &amp; trains complete!</h3>
+        <div style="margin-top:12px;display:flex;justify-content:center;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn-primary" onclick="startTransport()">🎲 Play Again</button>
+          <button type="button" class="btn-secondary" onclick="switchTab('writing')">Next: Fun Mini-Postcard →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: NUMBER TIPS -->
+  <section id="tab-cheat" class="hidden">
+    <div class="card">
+      <h2>🔢 Quick Number Warm-Up (Tap to Listen!)</h2>
+      <p class="sub">The tricky DELF A1 numbers — especially <strong>60–99</strong> and sound-alikes like <strong>15 vs 50</strong>.</p>
+      <div class="num-grid" id="num-grid"></div>
+    </div>
+  </section>
+
+  <!-- TAB 4: FUN 4-LINE MINI-POSTCARD -->
+  <section id="tab-writing" class="hidden">
+    <div class="card">
+      <div class="toolbar">
+        <div>
+          <h2>✍️ Fun Mini-Postcard (Just 4 Lines!)</h2>
+          <p class="sub">Short &amp; joyful — pick <strong>1 sentence per step</strong>, listen to your postcard, then copy it neatly into your written book! 📓</p>
+        </div>
+        <div class="btn-group">
+          <button type="button" class="btn-sm active" id="wmode-build" onclick="setWMode('build')">🧩 Build Mine</button>
+          <button type="button" class="btn-sm" id="wmode-samples" onclick="setWMode('samples')">💌 3 Short Examples</button>
+        </div>
+      </div>
+
+      <!-- BUILD YOUR OWN -->
+      <div id="w-build-area">
+        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px;">
+          <span class="stat-pill" id="w-count">Selected: 0 / 4 lines</span>
+          <button type="button" class="btn-sm" onclick="autoPickPostcard()">🎲 Surprise Me!</button>
+          <button type="button" class="btn-sm" onclick="clearPostcard()">Clear</button>
+        </div>
+
+        <div id="w-steps"></div>
+
+        <div style="margin-top:16px;">
+          <h3>📓 Copy This Into Your Written Book!</h3>
+          <div class="notebook-box">
+            <p class="notebook-lines" id="w-notebook">Pick 1 line from each step above to build your postcard…</p>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;">
+            <button type="button" class="btn-primary" onclick="speakPostcard(0.9)">🔊 Read My Postcard</button>
+            <button type="button" class="btn-secondary" onclick="speakPostcard(0.55)">🐢 Slow</button>
+            <button type="button" class="btn-secondary" onclick="copyPostcard()">📋 Copy Text</button>
+          </div>
+          <p class="sub" id="copy-msg" style="margin-top:6px;"></p>
+        </div>
+      </div>
+
+      <!-- 3 SHORT EXAMPLES -->
+      <div id="w-samples-area" class="hidden"></div>
+    </div>
+  </section>
+
+  <!-- TAB 5: MISSED -->
+  <section id="tab-missed" class="hidden">
+    <div class="card">
+      <div class="toolbar">
+        <div>
+          <h2>📌 Missed Review Tracker</h2>
+          <p class="sub">Replay any missed phone, train, or flight number right here.</p>
+        </div>
+        <button type="button" class="btn-secondary" onclick="clearMissed()">Clear All</button>
+      </div>
+      <div id="missed-list"></div>
+    </div>
+  </section>
+
+  <!-- TAB 6: PARENT SUMMARY -->
+  <section id="tab-summary" class="hidden">
+    <div class="card">
+      <h2>📊 Parent Summary</h2>
+      <p class="sub">Hazel's listening progress saved on this device.</p>
+      <div class="summary-grid" id="summary-kpis"></div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;">
+        <button type="button" class="btn-primary" onclick="shareSummary()">📤 Share Summary</button>
+        <button type="button" class="btn-secondary" onclick="resetAllStats()">Reset Practice Stats</button>
+      </div>
+      <p class="sub" id="share-msg" style="margin-top:8px;"></p>
+    </div>
+  </section>
+</main>
+
+<script>
+const PHONE_ITEMS = [{"num": "06.12.34.56.78", "say": "zéro six, douze, trente-quatre, cinquante-six, soixante-dix-huit", "options": ["06.12.34.56.78", "06.12.43.56.78", "06.20.34.56.68", "07.12.34.56.78"], "tip": "Trap: 78 is soixante-dix-huit (60 + 18)!"}, {"num": "07.25.61.80.14", "say": "zéro sept, vingt-cinq, soixante et un, quatre-vingts, quatorze", "options": ["07.25.61.80.14", "07.25.71.80.14", "06.25.61.80.40", "07.35.61.80.14"], "tip": "80 is quatre-vingts (4 × 20); 14 is quatorze (not quarante = 40)."}, {"num": "01.48.72.90.05", "say": "zéro un, quarante-huit, soixante-douze, quatre-vingt-dix, zéro cinq", "options": ["01.48.72.90.05", "01.48.62.90.05", "01.48.72.80.05", "01.48.72.90.15"], "tip": "72 = soixante-douze (60 + 12); 90 = quatre-vingt-dix (80 + 10)."}, {"num": "06.33.19.75.42", "say": "zéro six, trente-trois, dix-neuf, soixante-quinze, quarante-deux", "options": ["06.33.19.75.42", "06.33.19.65.42", "06.23.19.75.42", "06.33.19.75.24"], "tip": "75 = soixante-quinze (60 + 15)!"}, {"num": "04.91.16.84.20", "say": "zéro quatre, quatre-vingt-onze, seize, quatre-vingt-quatre, vingt", "options": ["04.91.16.84.20", "04.81.16.84.20", "04.91.60.84.20", "04.91.16.94.20"], "tip": "91 = quatre-vingt-onze (80 + 11); 16 = seize (not 60 = soixante!)."}, {"num": "06.54.09.77.11", "say": "zéro six, cinquante-quatre, zéro neuf, soixante-dix-sept, onze", "options": ["06.54.09.77.11", "06.54.09.67.11", "06.45.09.77.11", "06.54.09.77.12"], "tip": "77 = soixante-dix-sept (60 + 17)!"}, {"num": "07.15.68.93.02", "say": "zéro sept, quinze, soixante-huit, quatre-vingt-treize, zéro deux", "options": ["07.15.68.93.02", "07.50.68.93.02", "07.15.78.93.02", "07.15.68.83.02"], "tip": "93 = quatre-vingt-treize (80 + 13); 15 = quinze (not 50 = cinquante)."}, {"num": "06.82.70.44.18", "say": "zéro six, quatre-vingt-deux, soixante-dix, quarante-quatre, dix-huit", "options": ["06.82.70.44.18", "06.82.60.44.18", "06.92.70.44.18", "06.82.70.44.08"], "tip": "70 = soixante-dix (60 + 10); 18 = dix-huit."}, {"num": "01.30.95.62.13", "say": "zéro un, trente, quatre-vingt-quinze, soixante-deux, treize", "options": ["01.30.95.62.13", "01.13.95.62.13", "01.30.85.62.13", "01.30.95.72.13"], "tip": "95 = quatre-vingt-quinze (80 + 15); 30 = trente vs 13 = treize."}, {"num": "07.40.99.51.08", "say": "zéro sept, quarante, quatre-vingt-dix-neuf, cinquante et un, zéro huit", "options": ["07.40.99.51.08", "07.14.99.51.08", "07.40.89.51.08", "07.40.99.51.18"], "tip": "99 = quatre-vingt-dix-neuf (80 + 19)!"}];
+const TRANSPORT_ITEMS = [{"kind": "Train", "icon": "🚆", "label": "TGV 6108 · Quai 4", "say": "Le TGV soixante et un, zéro huit, part du quai numéro quatre.", "options": ["TGV 6108 · Quai 4", "TGV 6180 · Quai 4", "TGV 7108 · Quai 4", "TGV 6108 · Quai 14"], "tip": "61 = soixante et un, 08 = zéro huit, quai = platform."}, {"kind": "Flight", "icon": "✈️", "label": "Vol AF 402 · Porte 12", "say": "Le vol Air France quatre cent deux embarque porte douze.", "options": ["Vol AF 402 · Porte 12", "Vol AF 412 · Porte 12", "Vol AF 402 · Porte 2", "Vol AF 420 · Porte 12"], "tip": "quatre cent deux = 402; porte douze = gate 12."}, {"kind": "Flight", "icon": "✈️", "label": "Vol CX 260 · 14 h 30", "say": "Le vol Cathay Pacific deux cent soixante part à quatorze heures trente.", "options": ["Vol CX 260 · 14 h 30", "Vol CX 270 · 14 h 30", "Vol CX 260 · 4 h 30", "Vol CX 216 · 14 h 30"], "tip": "deux cent soixante = 260; quatorze heures trente = 14:30 (2:30 PM)."}, {"kind": "Train", "icon": "🚆", "label": "Train 852 · Quai 9", "say": "Le train huit cent cinquante-deux arrive au quai neuf.", "options": ["Train 852 · Quai 9", "Train 815 · Quai 9", "Train 852 · Quai 19", "Train 842 · Quai 9"], "tip": "huit cent cinquante-deux = 852; quai neuf = platform 9."}, {"kind": "Flight", "icon": "✈️", "label": "Vol BA 308 · Porte 17", "say": "Le vol B A trois cent huit part de la porte dix-sept.", "options": ["Vol BA 308 · Porte 17", "Vol BA 318 · Porte 17", "Vol BA 308 · Porte 7", "Vol BA 380 · Porte 17"], "tip": "trois cent huit = 308; dix-sept = 17."}, {"kind": "Train", "icon": "🚆", "label": "TGV 974 · Quai 11", "say": "Le TGV neuf cent soixante-quatorze part du quai onze.", "options": ["TGV 974 · Quai 11", "TGV 964 · Quai 11", "TGV 974 · Quai 12", "TGV 970 · Quai 11"], "tip": "soixante-quatorze = 74 (60 + 14)!"}, {"kind": "Flight", "icon": "✈️", "label": "Vol LH 796 · Porte 24", "say": "Le vol L H sept cent quatre-vingt-seize embarque porte vingt-quatre.", "options": ["Vol LH 796 · Porte 24", "Vol LH 786 · Porte 24", "Vol LH 796 · Porte 14", "Vol LH 766 · Porte 24"], "tip": "quatre-vingt-seize = 96 (80 + 16)!"}, {"kind": "Train", "icon": "🚆", "label": "Train 519 · 8 h 15", "say": "Le train cinq cent dix-neuf part à huit heures quinze.", "options": ["Train 519 · 8 h 15", "Train 519 · 8 h 50", "Train 590 · 8 h 15", "Train 516 · 8 h 15"], "tip": "cinq cent dix-neuf = 519; quinze = 15 (not 50 = cinquante)."}, {"kind": "Flight", "icon": "✈️", "label": "Vol AF 184 · Porte 3", "say": "Le vol Air France cent quatre-vingt-quatre part porte trois.", "options": ["Vol AF 184 · Porte 3", "Vol AF 194 · Porte 3", "Vol AF 184 · Porte 13", "Vol AF 148 · Porte 3"], "tip": "cent quatre-vingt-quatre = 184; porte trois = gate 3."}, {"kind": "Train", "icon": "🚆", "label": "TGV 205 · Quai 16", "say": "Le TGV deux cent cinq arrive au quai seize.", "options": ["TGV 205 · Quai 16", "TGV 215 · Quai 16", "TGV 205 · Quai 6", "TGV 250 · Quai 16"], "tip": "deux cent cinq = 205; seize = 16."}, {"kind": "Flight", "icon": "✈️", "label": "Vol CX 715 · 19 h 45", "say": "Le vol Cathay Pacific sept cent quinze décolle à dix-neuf heures quarante-cinq.", "options": ["Vol CX 715 · 19 h 45", "Vol CX 750 · 19 h 45", "Vol CX 715 · 9 h 45", "Vol CX 715 · 19 h 15"], "tip": "dix-neuf heures quarante-cinq = 19:45 (7:45 PM)."}, {"kind": "Train", "icon": "🚆", "label": "Train 392 · Quai 7", "say": "Le train trois cent quatre-vingt-douze part du quai sept.", "options": ["Train 392 · Quai 7", "Train 382 · Quai 7", "Train 392 · Quai 17", "Train 372 · Quai 7"], "tip": "quatre-vingt-douze = 92 (80 + 12)!"}];
+const NUMBER_CARDS = [{"fr": "60", "words": "soixante", "say": "soixante", "note": "Base 60"}, {"fr": "70", "words": "soixante-dix", "say": "soixante-dix", "note": "60 + 10"}, {"fr": "75", "words": "soixante-quinze", "say": "soixante-quinze", "note": "60 + 15"}, {"fr": "80", "words": "quatre-vingts", "say": "quatre-vingts", "note": "4 × 20"}, {"fr": "90", "words": "quatre-vingt-dix", "say": "quatre-vingt-dix", "note": "80 + 10"}, {"fr": "95", "words": "quatre-vingt-quinze", "say": "quatre-vingt-quinze", "note": "80 + 15"}, {"fr": "100", "words": "cent", "say": "cent", "note": "Hundred"}, {"fr": "0", "words": "zéro", "say": "zéro", "note": "In phone numbers!"}, {"fr": "🚆", "words": "le quai", "say": "le quai", "note": "Train platform"}, {"fr": "✈️", "words": "la porte / le vol", "say": "la porte, le vol", "note": "Gate / Flight"}, {"fr": "13 vs 30", "words": "treize / trente", "say": "treize, trente", "note": "Sound trap!"}, {"fr": "15 vs 50", "words": "quinze / cinquante", "say": "quinze, cinquante", "note": "Sound trap!"}];
+const WRITING_SAMPLES = [{"title": "Sample A · Paris 🇫🇷", "lines": ["Salut mon ami !", "Je suis à Paris, en France.", "J'ai de nouvelles chaussures noires et un petit sac rouge.", "À bientôt ! Hazel"], "en": "Hi my friend! I am in Paris, in France. I have new black shoes and a small red bag. See you soon! Hazel"}, {"title": "Sample B · Tokyo 🇯🇵", "lines": ["Bonjour !", "Je vais à Tokyo, au Japon.", "Je vois un vieux chien marron dans le parc.", "Gros bisous ! Hazel"], "en": "Hello! I am going to Tokyo, in Japan. I see an old brown dog in the park. Big kisses! Hazel"}, {"title": "Sample C · USA 🇺🇸", "lines": ["Coucou !", "Nous sommes aux États-Unis !", "Ma copine a les cheveux longs et les grands yeux verts.", "Merci et au revoir ! Hazel"], "en": "Hey there! We are in the United States! My friend has long hair and big green eyes. Thanks and goodbye! Hazel"}];
+const WRITING_STEPS = [{"step": "Step 1 · Say Hello 👋", "choices": [{"fr": "Salut mon ami !", "en": "Hi my friend!"}, {"fr": "Bonjour !", "en": "Hello!"}, {"fr": "Coucou !", "en": "Hey there!"}]}, {"step": "Step 2 · Where are you? (à / en / au / aux) 🌍", "choices": [{"fr": "Je suis à Paris, en France.", "en": "I am in Paris, in France."}, {"fr": "Je vais à Tokyo, au Japon.", "en": "I am going to Tokyo, in Japan."}, {"fr": "Nous sommes aux États-Unis !", "en": "We are in the United States!"}, {"fr": "J'habite à Hong Kong.", "en": "I live in Hong Kong."}]}, {"step": "Step 3 · What do you see / wear? (New & Color!) 🥪", "choices": [{"fr": "J'ai de nouvelles chaussures noires.", "en": "I have new black shoes."}, {"fr": "Je vois un vieux chien marron.", "en": "I see an old brown dog."}, {"fr": "Elle a les grands yeux verts.", "en": "She has big green eyes."}, {"fr": "Il a les cheveux courts et bouclés.", "en": "He has short curly hair."}]}, {"step": "Step 4 · Say Bye! 💌", "choices": [{"fr": "À bientôt ! Hazel", "en": "See you soon! Hazel"}, {"fr": "Gros bisous ! Hazel", "en": "Big kisses! Hazel"}, {"fr": "Bonne journée ! Hazel", "en": "Have a great day! Hazel"}]}];
+
+const STORE_KEY = 'hazel_fr_20261226_state';
+let state = {
+  autoAudio: true,
+  selectedVoiceURI: '',
+  phoneRight: 0, phoneTotal: 0, phoneBest: 0,
+  trRight: 0, trTotal: 0, trBest: 0,
+  missed: []
+};
+function loadState() {
+  try { const r = localStorage.getItem(STORE_KEY); if (r) state = Object.assign(state, JSON.parse(r)); } catch (e) {}
+}
+function saveState() {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+  updateMissedCount();
+}
+
+// Selectable French TTS Engine
+let frVoices = [];
+function sanitizeFR(t) {
+  return String(t || '').replace(/\/[^/]+\//g, '').replace(/\([^)]*\)/g, '').replace(/→/g, ', ').trim();
+}
+function populateVoices() {
+  const sel = document.getElementById('header-voice-select');
+  if (!sel || !('speechSynthesis' in window)) return;
+  const all = window.speechSynthesis.getVoices() || [];
+  const filtered = all.filter(v => v.lang && v.lang.toLowerCase().startsWith('fr'));
+  const badRe = /compact|espeak|festival|eloquence/i;
+  const goodRe = /thomas|audrey|am[eé]lie|aur[eé]lie|google fran[cç]ais|denise|henri|eloise|remy|enhanced|premium|natural|neural/i;
+  frVoices = filtered.slice().sort((a, b) => {
+    const aS = (goodRe.test(a.name) ? 2 : 0) + (a.lang === 'fr-FR' ? 1 : 0) - (badRe.test(a.name) ? 3 : 0);
+    const bS = (goodRe.test(b.name) ? 2 : 0) + (b.lang === 'fr-FR' ? 1 : 0) - (badRe.test(b.name) ? 3 : 0);
+    return bS - aS;
+  });
+  sel.innerHTML = frVoices.length
+    ? frVoices.map(v => `<option value="${v.voiceURI}">${v.name} (${v.lang})</option>`).join('')
+    : '<option value="">Default French</option>';
+  if (state.selectedVoiceURI && frVoices.some(v => v.voiceURI === state.selectedVoiceURI)) sel.value = state.selectedVoiceURI;
+  else if (frVoices.length) { state.selectedVoiceURI = frVoices[0].voiceURI; sel.value = state.selectedVoiceURI; }
+  sel.onchange = () => { state.selectedVoiceURI = sel.value; saveState(); updateTtsStatus(); };
+  updateTtsStatus();
+}
+function updateTtsStatus(rate = 0.9) {
+  const el = document.getElementById('tts-status');
+  if (!el) return;
+  const v = frVoices.find(x => x.voiceURI === state.selectedVoiceURI);
+  el.textContent = v ? `Voice: ${v.name} · Rate: ${rate}x` : `Voice: Browser default fr-FR · Rate: ${rate}x`;
+}
+function speakFR(text, rate = 0.9) {
+  if (!('speechSynthesis' in window)) return;
+  const clean = sanitizeFR(text);
+  if (!clean) return;
+  try {
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(clean);
+    u.lang = 'fr-FR';
+    u.rate = Math.max(0.45, Math.min(1.5, rate));
+    u.pitch = 1.02;
+    const v = frVoices.find(x => x.voiceURI === state.selectedVoiceURI);
+    if (v) u.voice = v;
+    updateTtsStatus(u.rate);
+    window.speechSynthesis.speak(u);
+  } catch (e) {}
+}
+function toggleAutoAudio() {
+  state.autoAudio = !state.autoAudio;
+  saveState();
+  renderAutoBtn();
+}
+function renderAutoBtn() {
+  const b = document.getElementById('auto-audio-btn');
+  if (!b) return;
+  b.textContent = state.autoAudio ? '🔊 Auto ON' : '🔇 Auto OFF';
+  b.classList.toggle('off', !state.autoAudio);
+}
+
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+function switchTab(tab) {
+  ['phone', 'transport', 'cheat', 'writing', 'missed', 'summary'].forEach(t => {
+    document.getElementById('tab-' + t).classList.toggle('hidden', t !== tab);
+  });
+  document.querySelectorAll('.nav-pill').forEach(p => p.classList.toggle('active', p.dataset.tab === tab));
+  if (tab === 'missed') renderMissed();
+  if (tab === 'summary') renderSummary();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function recordMissed(mode, prompt, userAns, correctAns, tip, say) {
+  state.missed.unshift({ mode, prompt, userAns, correctAns, tip, say });
+  if (state.missed.length > 50) state.missed = state.missed.slice(0, 50);
+  saveState();
+}
+function updateMissedCount() {
+  const el = document.getElementById('missed-count');
+  if (el) el.textContent = state.missed.length;
+}
+
+// TAB 1: PHONE NUMBERS
+let phoneDeck = [], phoneIdx = 0, phoneR = 0, phoneT = 0, phoneStreak = 0, phoneLocked = false;
+function startPhone() {
+  phoneDeck = shuffle(PHONE_ITEMS);
+  phoneIdx = 0; phoneR = 0; phoneT = 0; phoneStreak = 0;
+  document.getElementById('phone-play').classList.remove('hidden');
+  document.getElementById('phone-done').classList.add('hidden');
+  renderPhone();
+}
+function renderPhone() {
+  phoneLocked = false;
+  const q = phoneDeck[phoneIdx];
+  document.getElementById('phone-progress').textContent = `Q ${phoneIdx + 1} / ${phoneDeck.length}`;
+  document.getElementById('phone-score').textContent = `Score: ${phoneR} / ${phoneT}`;
+  document.getElementById('phone-streak').textContent = `🔥 Streak: ${phoneStreak}`;
+  document.getElementById('phone-feedback').className = 'hidden';
+  document.getElementById('phone-feedback').innerHTML = '';
+  const opts = shuffle(q.options.map(val => ({ val, ok: val === q.num })));
+  document.getElementById('phone-options').innerHTML = opts.map(o =>
+    `<button type="button" class="mc-opt" data-ok="${o.ok ? 1 : 0}" onclick="checkPhone(this)">${o.val}</button>`
+  ).join('');
+  if (state.autoAudio) playPhone(0.9);
+}
+function playPhone(rate) {
+  const q = phoneDeck[phoneIdx];
+  if (q) speakFR(q.say, rate);
+}
+function checkPhone(btn) {
+  if (phoneLocked) return;
+  phoneLocked = true;
+  const q = phoneDeck[phoneIdx];
+  const ok = btn.dataset.ok === '1';
+  phoneT++; state.phoneTotal++;
+  if (ok) {
+    phoneR++; state.phoneRight++; phoneStreak++;
+    if (phoneStreak > state.phoneBest) state.phoneBest = phoneStreak;
+  } else {
+    phoneStreak = 0;
+    recordMissed('Phone Number', q.say, btn.textContent, q.num, q.tip, q.say);
+  }
+  saveState();
+  document.getElementById('phone-score').textContent = `Score: ${phoneR} / ${phoneT}`;
+  document.getElementById('phone-streak').textContent = `🔥 Streak: ${phoneStreak}`;
+  document.querySelectorAll('#phone-options .mc-opt').forEach(b => {
+    b.disabled = true;
+    if (b.dataset.ok === '1') b.classList.add('correct');
+    else if (b === btn && !ok) b.classList.add('wrong');
+  });
+  const fb = document.getElementById('phone-feedback');
+  fb.className = 'feedback ' + (ok ? 'ok' : 'no');
+  fb.innerHTML = `
+    <strong>${ok ? '✅ Super ears!' : `❌ It was <u>${q.num}</u>`}</strong>
+    <div style="font-size:13px;margin-top:4px;"><em>${q.say}</em></div>
+    <div style="font-size:12px;margin-top:2px;">${q.tip}</div>
+    <div class="fb-actions">
+      <button type="button" class="btn-secondary" onclick="playPhone(0.9)">🔊 Replay</button>
+      <button type="button" class="btn-secondary" onclick="playPhone(0.55)">🐢 Slow</button>
+      <button type="button" class="btn-primary" onclick="nextPhone()">${phoneIdx + 1 < phoneDeck.length ? 'Next Number →' : 'See Results 🎉'}</button>
+    </div>
+  `;
+}
+function nextPhone() {
+  if (phoneIdx + 1 < phoneDeck.length) { phoneIdx++; renderPhone(); }
+  else {
+    document.getElementById('phone-play').classList.add('hidden');
+    document.getElementById('phone-done').classList.remove('hidden');
+    document.getElementById('phone-done-title').textContent = `You scored ${phoneR} / ${phoneDeck.length}!`;
+  }
+}
+
+// TAB 2: TRAIN & FLIGHT NUMBERS
+let trDeck = [], trIdx = 0, trR = 0, trT = 0, trStreak = 0, trLocked = false;
+function startTransport() {
+  trDeck = shuffle(TRANSPORT_ITEMS);
+  trIdx = 0; trR = 0; trT = 0; trStreak = 0;
+  document.getElementById('tr-play').classList.remove('hidden');
+  document.getElementById('tr-done').classList.add('hidden');
+  renderTransport();
+}
+function renderTransport() {
+  trLocked = false;
+  const q = trDeck[trIdx];
+  document.getElementById('tr-icon').textContent = q.icon;
+  document.getElementById('tr-progress').textContent = `Q ${trIdx + 1} / ${trDeck.length}`;
+  document.getElementById('tr-score').textContent = `Score: ${trR} / ${trT}`;
+  document.getElementById('tr-streak').textContent = `🔥 Streak: ${trStreak}`;
+  document.getElementById('tr-feedback').className = 'hidden';
+  document.getElementById('tr-feedback').innerHTML = '';
+  const opts = shuffle(q.options.map(val => ({ val, ok: val === q.label })));
+  document.getElementById('tr-options').innerHTML = opts.map(o =>
+    `<button type="button" class="mc-opt" data-ok="${o.ok ? 1 : 0}" onclick="checkTransport(this)">${o.val}</button>`
+  ).join('');
+  if (state.autoAudio) playTransport(0.9);
+}
+function playTransport(rate) {
+  const q = trDeck[trIdx];
+  if (q) speakFR(q.say, rate);
+}
+function checkTransport(btn) {
+  if (trLocked) return;
+  trLocked = true;
+  const q = trDeck[trIdx];
+  const ok = btn.dataset.ok === '1';
+  trT++; state.trTotal++;
+  if (ok) {
+    trR++; state.trRight++; trStreak++;
+    if (trStreak > state.trBest) state.trBest = trStreak;
+  } else {
+    trStreak = 0;
+    recordMissed(q.kind, q.say, btn.textContent, q.label, q.tip, q.say);
+  }
+  saveState();
+  document.getElementById('tr-score').textContent = `Score: ${trR} / ${trT}`;
+  document.getElementById('tr-streak').textContent = `🔥 Streak: ${trStreak}`;
+  document.querySelectorAll('#tr-options .mc-opt').forEach(b => {
+    b.disabled = true;
+    if (b.dataset.ok === '1') b.classList.add('correct');
+    else if (b === btn && !ok) b.classList.add('wrong');
+  });
+  const fb = document.getElementById('tr-feedback');
+  fb.className = 'feedback ' + (ok ? 'ok' : 'no');
+  fb.innerHTML = `
+    <strong>${ok ? '✅ Boarding pass unlocked!' : `❌ It was <u>${q.label}</u>`}</strong>
+    <div style="font-size:13px;margin-top:4px;"><em>${q.say}</em></div>
+    <div style="font-size:12px;margin-top:2px;">${q.tip}</div>
+    <div class="fb-actions">
+      <button type="button" class="btn-secondary" onclick="playTransport(0.9)">🔊 Replay</button>
+      <button type="button" class="btn-secondary" onclick="playTransport(0.55)">🐢 Slow</button>
+      <button type="button" class="btn-primary" onclick="nextTransport()">${trIdx + 1 < trDeck.length ? 'Next →' : 'See Results 🎉'}</button>
+    </div>
+  `;
+}
+function nextTransport() {
+  if (trIdx + 1 < trDeck.length) { trIdx++; renderTransport(); }
+  else {
+    document.getElementById('tr-play').classList.add('hidden');
+    document.getElementById('tr-done').classList.remove('hidden');
+    document.getElementById('tr-done-title').textContent = `You scored ${trR} / ${trDeck.length}!`;
+  }
+}
+
+// TAB 3: NUMBER CHEAT SHEET
+function renderCheat() {
+  document.getElementById('num-grid').innerHTML = NUMBER_CARDS.map(n => `
+    <button type="button" class="num-tile" onclick="speakFR('${n.say.replace(/'/g, "\\'")}', 0.85)">
+      <div class="num-big">${n.fr}</div>
+      <div class="num-fr">${n.words}</div>
+      <div class="num-note">${n.note}</div>
+    </button>
+  `).join('');
+}
+
+// TAB 4: FUN 4-LINE MINI-POSTCARD
+let pickedLines = [null, null, null, null];
+function setWMode(m) {
+  document.getElementById('wmode-build').classList.toggle('active', m === 'build');
+  document.getElementById('wmode-samples').classList.toggle('active', m === 'samples');
+  document.getElementById('w-build-area').classList.toggle('hidden', m !== 'build');
+  document.getElementById('w-samples-area').classList.toggle('hidden', m !== 'samples');
+}
+function renderWritingSteps() {
+  document.getElementById('w-steps').innerHTML = WRITING_STEPS.map((st, si) => `
+    <div class="step-block">
+      <div class="step-title">${st.step}</div>
+      <div class="choice-grid">
+        ${st.choices.map((c, ci) => {
+          const sel = pickedLines[si] === ci;
+          return `
+            <div class="choice-card ${sel ? 'selected' : ''}">
+              <button type="button" style="flex:1;background:none;border:none;text-align:left;padding:0;" onclick="pickPostcard(${si}, ${ci})">
+                <div class="choice-fr">${sel ? '✓ ' : '+ '}${c.fr}</div>
+                <div class="choice-en">${c.en}</div>
+              </button>
+              <button type="button" class="btn-sm" onclick="speakFR('${c.fr.replace(/'/g, "\\'")}', 0.9)">🔊</button>
+            </div>
+          `;
+        }).join('')}
+      </div>
+    </div>
+  `).join('');
+  updateNotebook();
+}
+function pickPostcard(si, ci) {
+  pickedLines[si] = (pickedLines[si] === ci) ? null : ci;
+  renderWritingSteps();
+  if (pickedLines[si] !== null && state.autoAudio) speakFR(WRITING_STEPS[si].choices[ci].fr, 0.9);
+}
+function autoPickPostcard() {
+  pickedLines = WRITING_STEPS.map(st => Math.floor(Math.random() * st.choices.length));
+  renderWritingSteps();
+}
+function clearPostcard() {
+  pickedLines = [null, null, null, null];
+  renderWritingSteps();
+}
+function getPostcardText() {
+  return pickedLines
+    .map((ci, si) => ci !== null ? WRITING_STEPS[si].choices[ci].fr : null)
+    .filter(Boolean)
+    .join('\n');
+}
+function updateNotebook() {
+  const count = pickedLines.filter(x => x !== null).length;
+  document.getElementById('w-count').textContent = `Selected: ${count} / 4 lines`;
+  const txt = getPostcardText();
+  document.getElementById('w-notebook').textContent = txt || 'Pick 1 line from each step above to build your postcard…';
+}
+function speakPostcard(rate) {
+  const txt = getPostcardText();
+  if (txt) speakFR(txt.replace(/\n/g, ' '), rate);
+}
+function copyPostcard() {
+  const txt = getPostcardText();
+  const msg = document.getElementById('copy-msg');
+  if (!txt) { msg.textContent = 'Pick at least one line first!'; return; }
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(txt).then(() => { msg.textContent = 'Copied! Now copy it neatly into your notebook.'; });
+  } else {
+    msg.textContent = 'Select the blue text above to copy.';
+  }
+}
+function renderSamples() {
+  document.getElementById('w-samples-area').innerHTML = WRITING_SAMPLES.map(s => {
+    const full = s.lines.join(' ');
+    return `
+      <div class="sample-card">
+        <h3>${s.title}</h3>
+        <p class="notebook-lines" style="font-size:17px;">${s.lines.join('\n')}</p>
+        <p class="sub" style="margin-top:8px;"><em>${s.en}</em></p>
+        <div style="display:flex;gap:8px;margin-top:10px;">
+          <button type="button" class="btn-secondary" onclick="speakFR('${full.replace(/'/g, "\\'")}', 0.9)">🔊 Read (0.9x)</button>
+          <button type="button" class="btn-secondary" onclick="speakFR('${full.replace(/'/g, "\\'")}', 0.55)">🐢 Slow</button>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+// TAB 5: MISSED
+function renderMissed() {
+  const box = document.getElementById('missed-list');
+  if (!state.missed.length) {
+    box.innerHTML = '<div style="text-align:center;padding:24px;color:#6c645a;">🎉 Zero missed items! Great listening Hazel!</div>';
+    return;
+  }
+  box.innerHTML = state.missed.map((m, i) => `
+    <div class="missed-item">
+      <div style="flex:1;min-width:200px;">
+        <div style="font-size:11px;font-weight:800;color:#be185d;text-transform:uppercase;">${m.mode}</div>
+        <div style="font-size:12px;color:#b91c1c;">You picked: <strong>${m.userAns}</strong></div>
+        <div style="font-size:13px;color:#15803d;">Correct: <strong>${m.correctAns}</strong></div>
+        <div style="font-size:12px;color:#6c645a;">${m.tip}</div>
+      </div>
+      <div style="display:flex;gap:6px;">
+        <button type="button" class="btn-secondary" onclick="speakFR('${String(m.say).replace(/'/g, "\\'")}', 0.8)">🔊</button>
+        <button type="button" class="btn-secondary" onclick="masterMissed(${i})">✓ Mastered</button>
+      </div>
+    </div>
+  `).join('');
+}
+function masterMissed(i) { state.missed.splice(i, 1); saveState(); renderMissed(); }
+function clearMissed() { state.missed = []; saveState(); renderMissed(); }
+
+// TAB 6: SUMMARY
+function pct(r, t) { return t ? Math.round((r / t) * 100) + '%' : '—'; }
+function renderSummary() {
+  const totalR = state.phoneRight + state.trRight;
+  const totalT = state.phoneTotal + state.trTotal;
+  document.getElementById('summary-kpis').innerHTML = `
+    <div class="kpi"><div class="kpi-num">${pct(totalR, totalT)}</div><div class="kpi-lbl">Overall (${totalR}/${totalT})</div></div>
+    <div class="kpi"><div class="kpi-num">${pct(state.phoneRight, state.phoneTotal)}</div><div class="kpi-lbl">Phone (${state.phoneRight}/${state.phoneTotal})</div></div>
+    <div class="kpi"><div class="kpi-num">${pct(state.trRight, state.trTotal)}</div><div class="kpi-lbl">Train/Flight (${state.trRight}/${state.trTotal})</div></div>
+    <div class="kpi"><div class="kpi-num">🔥 ${Math.max(state.phoneBest, state.trBest)}</div><div class="kpi-lbl">Best Streak</div></div>
+  `;
+}
+function shareSummary() {
+  const totalR = state.phoneRight + state.trRight;
+  const totalT = state.phoneTotal + state.trTotal;
+  const text = [
+    "Hazel DELF A1 Listening Summary",
+    `• Overall: ${totalR}/${totalT} (${pct(totalR, totalT)})`,
+    `• Phone Numbers: ${state.phoneRight}/${state.phoneTotal}`,
+    `• Train & Flight Numbers: ${state.trRight}/${state.trTotal}`,
+    `• Missed to review: ${state.missed.length}`
+  ].join('\n');
+  const msg = document.getElementById('share-msg');
+  if (navigator.share) navigator.share({ title: 'Hazel French Summary', text }).then(() => { msg.textContent = 'Shared!'; }).catch(() => {});
+  else if (navigator.clipboard) navigator.clipboard.writeText(text).then(() => { msg.textContent = 'Copied summary!'; });
+  else msg.textContent = text;
+}
+function resetAllStats() {
+  state.phoneRight = 0; state.phoneTotal = 0; state.phoneBest = 0;
+  state.trRight = 0; state.trTotal = 0; state.trBest = 0;
+  state.missed = [];
+  saveState();
+  renderSummary();
+}
+
+loadState();
+renderAutoBtn();
+updateMissedCount();
+populateVoices();
+if ('speechSynthesis' in window) window.speechSynthesis.onvoiceschanged = populateVoices;
+renderCheat();
+renderWritingSteps();
+renderSamples();
+startPhone();
+startTransport();
+</script>
+</body>
+</html>
