@@ -14,10 +14,17 @@ window.CURRICULUM_TREE = {
     emoji: '👦',
     french: [
       {
+        date: '2026.12.26',
+        title: '✨ Past Tense Future Simple Tense',
+        subtitle: 'Matrix',
+        badge: '✨ 最新 New',
+        url: 'Hugo/Hugo_FIS_20261226_DELFA2_PasseCompose_FuturSimple.html'
+      },      
+      {
         date: '2026.12.11',
         title: '✨ Future Simple Tense',
         subtitle: 'Work on -ai, -as, -a, -ons, -ez, -ont',
-        badge: '✨ 最新 New',
+        badge: '✅ 開啟 Open',
         url: 'Hugo/Hugo_FIS_20261211_Futur_simple.html'
       },
       {
@@ -114,6 +121,13 @@ window.CURRICULUM_TREE = {
     emoji: '👧',
     french: [
       {
+        date: '2026.12.26',
+        title: 'Listening Phone number and Flight Number',
+        subtitle: 'Write your mini postcard',
+        badge: '✨ 最新 New',
+        url: 'Hazel/Hazel_FIS_20261226_Listening_MiniPostcard.html'
+      },  
+      {
         date: '2026.12.24',
         title: '🇭🇰 City Countries and More',
         subtitle: 'When to use a en au aux',
@@ -124,7 +138,7 @@ window.CURRICULUM_TREE = {
         date: '2026.12.11',
         title: '🛏️ Mock Delf A1',
         subtitle: 'Revision with Open Writing Samples',
-        badge: '✨ 最新 New',
+        badge: '✅ 開啟 Open',
         url: 'Hazel/Hazel_FIS_20261211_MockDelf.html'
       },
       {
