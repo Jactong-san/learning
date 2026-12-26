@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hugo French · DELF A2 Passé Composé &amp; Futur Simple</title>
+<style>
+  :root {
+    --bg: #f4f6f9;
+    --card: #ffffff;
+    --ink: #1e2430;
+    --muted: #616b7c;
+    --line: #dde3ec;
+    --brand: #1d4ed8;
+    --brand-soft: #eff6ff;
+    --past: #b45309; --past-bg: #fef3c7;
+    --fut: #0f766e; --fut-bg: #ccfbf1;
+    --good: #15803d; --good-bg: #dcfce7;
+    --bad: #b91c1c; --bad-bg: #fee2e2;
+    --paper: #fffdf5;
+    --radius: 18px;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg); color: var(--ink); line-height: 1.5; -webkit-tap-highlight-color: transparent;
+  }
+  button, select { font-family: inherit; cursor: pointer; touch-action: manipulation; }
+  .hidden { display: none !important; }
+
+  header {
+    position: sticky; top: 0; z-index: 50; background: #fff;
+    border-bottom: 1px solid var(--line); box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+  }
+  .hdr-row1 {
+    max-width: 980px; margin: 0 auto; padding: 8px 12px; min-height: 44px;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  .brand { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .badge-fr {
+    background: var(--brand); color: #fff; font-weight: 800; font-size: 12px;
+    padding: 5px 8px; border-radius: 9px; flex-shrink: 0;
+  }
+  .hdr-title {
+    font-weight: 800; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .dir-link {
+    text-decoration: none; background: #1e2430; color: #fff; font-size: 11px;
+    font-weight: 700; padding: 5px 9px; border-radius: 9px; white-space: nowrap; flex-shrink: 0;
+  }
+  .hdr-controls { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+  .voice-select {
+    max-width: 128px; font-size: 11px; font-weight: 600; padding: 4px 6px;
+    border-radius: 8px; border: 1px solid var(--line); background: #f8fafc;
+  }
+  .auto-btn {
+    font-size: 11px; font-weight: 700; padding: 5px 9px; border-radius: 8px;
+    border: 1px solid #bfdbfe; background: var(--brand-soft); color: var(--brand); white-space: nowrap;
+  }
+  .auto-btn.off { background: #f1f5f9; color: var(--muted); border-color: var(--line); }
+
+  .hdr-row2 {
+    max-width: 980px; margin: 0 auto; padding: 6px 12px 8px;
+    display: flex; gap: 6px; overflow-x: auto; white-space: nowrap; border-top: 1px solid #eef2f7; scrollbar-width: none;
+  }
+  .hdr-row2::-webkit-scrollbar { display: none; }
+  .nav-pill {
+    flex-shrink: 0; border: 1px solid var(--line); background: #f8fafc; color: var(--ink);
+    font-size: 12px; font-weight: 700; padding: 6px 12px; border-radius: 999px;
+  }
+  .nav-pill.active { background: var(--brand); border-color: var(--brand); color: #fff; }
+
+  main { max-width: 900px; margin: 0 auto; padding: 16px 12px 48px; }
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 18px; box-shadow: 0 3px 12px rgba(0,0,0,0.03); margin-bottom: 14px;
+  }
+  h2 { margin: 0 0 6px; font-size: 20px; }
+  h3 { margin: 0 0 8px; font-size: 16px; }
+  .sub { margin: 0; color: var(--muted); font-size: 13px; }
+  #tts-status { font-size: 11px; color: var(--muted); margin-top: 6px; }
+
+  /* Verb Matrix single-column cards */
+  .matrix-card {
+    border: 1px solid var(--line); border-radius: 14px; padding: 14px; margin-top: 12px; background: #fbfcfe;
+  }
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 13px; min-width: 460px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+  th { font-size: 11px; text-transform: uppercase; color: var(--muted); background: #f1f5f9; }
+  .t-past { background: var(--past-bg); color: var(--past); font-weight: 800; padding: 2px 8px; border-radius: 999px; font-size: 11px; }
+  .t-fut { background: var(--fut-bg); color: var(--fut); font-weight: 800; padding: 2px 8px; border-radius: 999px; font-size: 11px; }
+  .tap-pill {
+    background: #fff; border: 1px solid var(--line); border-radius: 999px;
+    padding: 4px 10px; font-weight: 800; font-size: 13px; color: var(--ink);
+  }
+  .rule-note { font-size: 12px; color: var(--muted); margin-top: 8px; }
+  .ex-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 8px; margin: 8px 0 10px; }
+  .ex-box { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; display: flex; flex-direction: column; gap: 5px; }
+  .ex-box.past { border-left: 4px solid var(--past); }
+  .ex-box.fut { border-left: 4px solid var(--fut); }
+  .ex-fr { font-size: 14px; font-weight: 800; color: var(--ink); line-height: 1.35; }
+  .ex-en { font-size: 12px; color: var(--muted); }
+  .ex-actions { display: flex; gap: 6px; margin-top: 2px; align-items: center; }
+  .cell-pair { display: flex; align-items: center; gap: 4px; flex-wrap: nowrap; }
+  .subj-cell { font-weight: 800; color: var(--ink); white-space: nowrap; }
+  .matrix-table { min-width: 580px; }
+  .matrix-table th, .matrix-table td { vertical-align: middle; }
+
+  .conn-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; margin-top: 10px; }
+  .conn-box {
+    background: #f8fafc; border: 1px solid var(--line); border-radius: 12px; padding: 12px;
+  }
+
+  /* Practice Drill */
+  .toolbar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px;
+  }
+  .btn-group { display: flex; flex-wrap: wrap; gap: 6px; }
+  .btn-sm {
+    border: 1px solid var(--line); background: #fff; padding: 6px 11px; border-radius: 10px;
+    font-size: 12px; font-weight: 700;
+  }
+  .btn-sm.active { background: var(--brand); border-color: var(--brand); color: #fff; }
+  .stat-bar { display: flex; flex-wrap: wrap; gap: 8px; font-size: 12px; font-weight: 700; }
+  .stat-pill { background: #f8fafc; border: 1px solid var(--line); padding: 5px 10px; border-radius: 999px; }
+
+  .stage {
+    text-align: center; padding: 20px 14px; border-radius: 16px;
+    background: #f8fafc; border: 2px dashed var(--line); margin: 12px 0;
+  }
+  .q-text { font-size: 21px; font-weight: 900; }
+  .mc-grid { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 10px; }
+  @media (min-width: 600px) { .mc-grid { grid-template-columns: 1fr 1fr; } }
+  .mc-opt {
+    text-align: left; padding: 13px 15px; border-radius: 14px; border: 2px solid var(--line);
+    background: #fff; font-weight: 700; font-size: 15px;
+  }
+  .mc-opt.correct { background: var(--good-bg); border-color: #16a34a; color: #14532d; }
+  .mc-opt.wrong { background: var(--bad-bg); border-color: #dc2626; color: #7f1d1d; }
+  .mc-opt:disabled { cursor: default; opacity: 0.78; }
+  .mc-opt.correct:disabled, .mc-opt.wrong:disabled { opacity: 1; }
+
+  .feedback { margin-top: 14px; padding: 14px; border-radius: 14px; border: 2px solid var(--line); }
+  .feedback.ok { background: var(--good-bg); border-color: #86efac; color: #14532d; }
+  .feedback.no { background: var(--bad-bg); border-color: #fca5a5; color: #7f1d1d; }
+  .fb-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .btn-primary {
+    background: var(--brand); color: #fff; border: none; font-weight: 800; font-size: 14px;
+    padding: 10px 18px; border-radius: 12px;
+  }
+  .btn-secondary {
+    background: #fff; color: var(--ink); border: 1px solid var(--line); font-weight: 700; font-size: 13px;
+    padding: 9px 14px; border-radius: 12px;
+  }
+
+  /* Builder */
+  .tile-zone {
+    min-height: 60px; border: 2px dashed var(--brand); background: var(--brand-soft);
+    border-radius: 14px; padding: 10px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 10px 0;
+  }
+  .tile-bank { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 14px; }
+  .word-tile {
+    background: #fff; border: 2px solid var(--line); border-radius: 12px;
+    padding: 8px 13px; font-size: 15px; font-weight: 800; box-shadow: 0 2px 0 rgba(0,0,0,0.05);
+  }
+  .word-tile.used { opacity: 0.35; pointer-events: none; }
+  .word-tile.picked { background: var(--brand); color: #fff; border-color: var(--brand); }
+
+  /* Email Writing */
+  .step-block { margin-bottom: 14px; }
+  .step-title { font-size: 12px; font-weight: 900; color: var(--brand); text-transform: uppercase; margin-bottom: 6px; }
+  .choice-grid { display: grid; grid-template-columns: 1fr; gap: 8px; }
+  .choice-card {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    background: #f8fafc; border: 2px solid var(--line); border-radius: 12px; padding: 10px 12px;
+  }
+  .choice-card.selected { background: var(--brand-soft); border-color: var(--brand); }
+  .notebook-box {
+    background: var(--paper); border: 2px solid #eab308; border-radius: 16px; padding: 16px;
+    background-image: repeating-linear-gradient(to bottom, transparent 0px, transparent 31px, #e5e0c8 32px);
+    margin-top: 10px;
+  }
+  .notebook-lines {
+    font-family: Georgia, serif; font-size: 18px; line-height: 32px; color: #1e3a8a;
+    font-weight: 600; white-space: pre-line; margin: 0;
+  }
+  .sample-card { background: var(--paper); border: 2px solid #fde68a; border-radius: 16px; padding: 16px; margin-bottom: 12px; }
+
+  .missed-item {
+    background: #f8fafc; border: 1px solid var(--line); border-radius: 14px; padding: 12px;
+    margin-bottom: 8px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; align-items: center;
+  }
+  .summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 12px 0; }
+  .kpi { background: #f8fafc; border: 1px solid var(--line); border-radius: 14px; padding: 14px; text-align: center; }
+  .kpi-num { font-size: 28px; font-weight: 900; color: var(--brand); }
+  .kpi-lbl { font-size: 12px; color: var(--muted); font-weight: 700; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hdr-row1">
+    <div class="brand">
+      <span class="badge-fr">FR</span>
+      <span class="hdr-title">Hugo · DELF A2 Passé &amp; Futur</span>
+      <a class="dir-link" href="https://jactong-san.github.io/learning/">🏠 Directory</a>
+    </div>
+    <div class="hdr-controls">
+      <select id="header-voice-select" class="voice-select" title="French Voice"></select>
+      <button type="button" id="auto-audio-btn" class="auto-btn" onclick="toggleAutoAudio()">🔊 Auto ON</button>
+    </div>
+  </div>
+  <nav class="hdr-row2">
+    <button type="button" class="nav-pill active" data-tab="matrix" onclick="switchTab('matrix')">⚡ Verb Matrix</button>
+    <button type="button" class="nav-pill" data-tab="drill" onclick="switchTab('drill')">🎯 A2 Drill (30)</button>
+    <button type="button" class="nav-pill" data-tab="build" onclick="switchTab('build')">🧱 Build It (12)</button>
+    <button type="button" class="nav-pill" data-tab="writing" onclick="switchTab('writing')">✉️ Invitation Email</button>
+    <button type="button" class="nav-pill" data-tab="missed" onclick="switchTab('missed')">📌 Missed (<span id="missed-count">0</span>)</button>
+    <button type="button" class="nav-pill" data-tab="summary" onclick="switchTab('summary')">📊 Parent Summary</button>
+  </nav>
+</header>
+
+<main>
+  <!-- TAB 1: VERB MATRIX & CONNECTORS -->
+  <section id="tab-matrix">
+    <div class="card">
+      <h2>⚡ DELF A2 · Passé Composé vs. Futur Simple</h2>
+      <p class="sub">Switch smoothly between <strong>yesterday</strong> (<span class="t-past">hier · passé composé</span>) and <strong>tomorrow</strong> (<span class="t-fut">demain · futur simple</span>). Tap any French pill to listen!</p>
+      <div id="tts-status"></div>
+      <div id="matrix-list"></div>
+    </div>
+
+    <div class="card">
+      <h3>🔗 A2 Connector Boosters (Tap to Listen)</h3>
+      <p class="sub">DELF Prim A2 rewards linking ideas instead of short isolated sentences.</p>
+      <div class="conn-grid" id="conn-grid"></div>
+    </div>
+  </section>
+
+  <!-- TAB 2: 30-Q DRILL -->
+  <section id="tab-drill" class="hidden">
+    <div class="card">
+      <div class="toolbar">
+        <div>
+          <h2>🎯 A2 Grammar &amp; Connector Drill</h2>
+          <p class="sub">Past vs. Future, <code>avoir</code> vs. <code>être</code>, environment &amp; sports vocabulary, and connectors.</p>
+        </div>
+        <div class="btn-group">
+          <button type="button" class="btn-sm active" id="d-r1" onclick="startDrill(1)">Round 1 (15)</button>
+          <button type="button" class="btn-sm" id="d-r2" onclick="startDrill(2)">Round 2 (15)</button>
+          <button type="button" class="btn-sm" id="d-all" onclick="startDrill(0)">All 30</button>
+          <button type="button" class="btn-sm" onclick="reshuffleDrill()">🎲 Reshuffle</button>
+        </div>
+      </div>
+
+      <div class="stat-bar">
+        <span class="stat-pill" id="d-progress">Q 1 / 15</span>
+        <span class="stat-pill" id="d-score">Score: 0 / 0</span>
+        <span class="stat-pill" id="d-streak">🔥 Streak: 0</span>
+      </div>
+
+      <div id="d-play">
+        <div class="stage">
+          <div class="q-text" id="d-question"></div>
+        </div>
+        <div class="mc-grid" id="d-options"></div>
+        <div id="d-feedback" class="hidden"></div>
+      </div>
+
+      <div id="d-done" class="hidden" style="text-align:center;padding:24px 10px;">
+        <div style="font-size:44px;">🏆</div>
+        <h3 id="d-done-title">Round complete!</h3>
+        <div style="margin-top:12px;display:flex;justify-content:center;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn-primary" onclick="startDrill(drillRound === 1 ? 2 : 1)">Play Next Round →</button>
+          <button type="button" class="btn-secondary" onclick="switchTab('build')">Try Build It →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: WORD REARRANGEMENT -->
+  <section id="tab-build" class="hidden">
+    <div class="card">
+      <div class="toolbar">
+        <div>
+          <h2>🧱 EN → FR Sentence Builder</h2>
+          <p class="sub">Tap the tiles in order and ignore the 2 trap words!</p>
+        </div>
+        <button type="button" class="btn-sm" onclick="restartBuild()">🎲 Reshuffle</button>
+      </div>
+
+      <div class="stat-bar">
+        <span class="stat-pill" id="b-progress">Q 1 / 12</span>
+        <span class="stat-pill" id="b-score">Score: 0 / 0</span>
+      </div>
+
+      <div class="stage">
+        <div class="q-text" id="b-en"></div>
+      </div>
+
+      <div class="tile-zone" id="b-zone"></div>
+      <div class="tile-bank" id="b-bank"></div>
+
+      <div style="display:flex;flex-wrap:wrap;gap:8px;">
+        <button type="button" class="btn-primary" id="b-check-btn" onclick="checkBuild()">Check Answer</button>
+        <button type="button" class="btn-secondary" onclick="clearBuild()">Clear</button>
+      </div>
+      <div id="b-feedback" class="hidden"></div>
+    </div>
+  </section>
+
+  <!-- TAB 4: INVITATION EMAIL WRITING -->
+  <section id="tab-writing" class="hidden">
+    <div class="card">
+      <div class="toolbar">
+        <div>
+          <h2>✉️ DELF A2 · Short Invitation Reply</h2>
+          <p class="sub">Accept or refuse politely + 1 past sentence + 1 future sentence with a connector!</p>
+        </div>
+        <div class="btn-group">
+          <button type="button" class="btn-sm active" id="wm-build" onclick="setWMode('build')">🧩 Build Mine</button>
+          <button type="button" class="btn-sm" id="wm-samples" onclick="setWMode('samples')">📧 3 Model Emails</button>
+        </div>
+      </div>
+
+      <div id="w-build-area">
+        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px;">
+          <span class="stat-pill" id="w-count">Selected: 0 / 5 lines</span>
+          <button type="button" class="btn-sm" onclick="autoPickEmail()">🎲 Auto-Pick</button>
+          <button type="button" class="btn-sm" onclick="clearEmail()">Clear</button>
+        </div>
+        <div id="w-steps"></div>
+        <h3 style="margin-top:14px;">📓 Final Email (Ready to Copy to Notebook)</h3>
+        <div class="notebook-box">
+          <p class="notebook-lines" id="w-notebook">Choose 1 line from each step above…</p>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;">
+          <button type="button" class="btn-primary" onclick="speakEmail(0.9)">🔊 Read Email</button>
+          <button type="button" class="btn-secondary" onclick="speakEmail(0.55)">🐢 Slow</button>
+          <button type="button" class="btn-secondary" onclick="copyEmail()">📋 Copy Text</button>
+        </div>
+        <p class="sub" id="copy-msg" style="margin-top:6px;"></p>
+      </div>
+
+      <div id="w-samples-area" class="hidden"></div>
+    </div>
+  </section>
+
+  <!-- TAB 5: MISSED -->
+  <section id="tab-missed" class="hidden">
+    <div class="card">
+      <div class="toolbar">
+        <div>
+          <h2>📌 Missed Review Tracker</h2>
+          <p class="sub">Review any missed tense, auxiliary, or connector questions here.</p>
+        </div>
+        <button type="button" class="btn-secondary" onclick="clearMissed()">Clear All</button>
+      </div>
+      <div id="missed-list"></div>
+    </div>
+  </section>
+
+  <!-- TAB 6: SUMMARY -->
+  <section id="tab-summary" class="hidden">
+    <div class="card">
+      <h2>📊 Parent Summary</h2>
+      <p class="sub">Hugo's DELF A2 session stats saved on this device.</p>
+      <div class="summary-grid" id="summary-kpis"></div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;">
+        <button type="button" class="btn-primary" onclick="shareSummary()">📤 Share Summary</button>
+        <button type="button" class="btn-secondary" onclick="resetAllStats()">Reset Practice Stats</button>
+      </div>
+      <p class="sub" id="share-msg" style="margin-top:8px;"></p>
+    </div>
+  </section>
+</main>
+
+<script>
+const VERB_MATRIX = [{"verb": "aller (to go) — ⭐ être verb!", "rule": "Uses être in passé composé (add -e if feminine, -s if plural)! Irregular futur stem: ir-.", "examples": [["Passé (hier)", "Hier, je suis allé au stade avec mon père.", "Yesterday, I went to the stadium with my dad."], ["Futur (demain)", "Demain, nous irons à la plage ensemble.", "Tomorrow, we will go to the beach together."]], "rows": [["je", "je suis allé", "je suis allé", "j'irai", "j'irai", "I went / will go"], ["tu", "tu es allé", "tu es allé", "tu iras", "tu iras", "you went / will go"], ["on / il / elle", "on / il / elle est allé(e)", "il est allé", "on / il / elle ira", "il ira", "we / he / she went / will go"], ["nous", "nous sommes allés", "nous sommes allés", "nous irons", "nous irons", "we went / will go"], ["vous", "vous êtes allé(s)", "vous êtes allé", "vous irez", "vous irez", "you went / will go"], ["ils / elles", "ils / elles sont allé(e)s", "ils sont allés", "ils / elles iront", "ils iront", "they went / will go"]]}, {"verb": "faire (to do / play)", "rule": "Uses avoir + fait in passé composé. Irregular futur stem: fer-.", "examples": [["Passé (hier)", "Hier, j'ai fait du sport au parc.", "Yesterday, I did sports at the park."], ["Futur (demain)", "Demain, nous ferons un match de foot.", "Tomorrow, we will play a football match."]], "rows": [["je", "j'ai fait", "j'ai fait", "je ferai", "je ferai", "I did / will do"], ["tu", "tu as fait", "tu as fait", "tu feras", "tu feras", "you did / will do"], ["on / il / elle", "on / il / elle a fait", "il a fait", "on / il / elle fera", "il fera", "we / he / she did / will do"], ["nous", "nous avons fait", "nous avons fait", "nous ferons", "nous ferons", "we did / will do"], ["vous", "vous avez fait", "vous avez fait", "vous ferez", "vous ferez", "you did / will do"], ["ils / elles", "ils / elles ont fait", "ils ont fait", "ils / elles feront", "ils feront", "they did / will do"]]}, {"verb": "voir (to see)", "rule": "Uses avoir + vu in passé composé. Irregular futur stem: verr- (double r!).", "examples": [["Passé (hier)", "Hier, j'ai vu le match à la télé.", "Yesterday, I saw the match on TV."], ["Futur (demain)", "Demain, nous verrons notre équipe préférée.", "Tomorrow, we will see our favorite team."]], "rows": [["je", "j'ai vu", "j'ai vu", "je verrai", "je verrai", "I saw / will see"], ["tu", "tu as vu", "tu as vu", "tu verras", "tu verras", "you saw / will see"], ["on / il / elle", "on / il / elle a vu", "il a vu", "on / il / elle verra", "il verra", "we / he / she saw / will see"], ["nous", "nous avons vu", "nous avons vu", "nous verrons", "nous verrons", "we saw / will see"], ["vous", "vous avez vu", "vous avez vu", "vous verrez", "vous verrez", "you saw / will see"], ["ils / elles", "ils / elles ont vu", "ils ont vu", "ils / elles verront", "ils verront", "they saw / will see"]]}, {"verb": "manger (to eat)", "rule": "Regular -er verb: avoir + mangé in passé composé; infinitive + endings in futur simple.", "examples": [["Passé (hier)", "Hier, nous avons mangé une pizza après le match.", "Yesterday, we ate a pizza after the match."], ["Futur (demain)", "Demain, ils mangeront ensemble au stade.", "Tomorrow, they will eat together at the stadium."]], "rows": [["je", "j'ai mangé", "j'ai mangé", "je mangerai", "je mangerai", "I ate / will eat"], ["tu", "tu as mangé", "tu as mangé", "tu mangeras", "tu mangeras", "you ate / will eat"], ["on / il / elle", "on / il / elle a mangé", "il a mangé", "on / il / elle mangera", "il mangera", "we / he / she ate / will eat"], ["nous", "nous avons mangé", "nous avons mangé", "nous mangerons", "nous mangerons", "we ate / will eat"], ["vous", "vous avez mangé", "vous avez mangé", "vous mangerez", "vous mangerez", "you ate / will eat"], ["ils / elles", "ils / elles ont mangé", "ils ont mangé", "ils / elles mangeront", "ils mangeront", "they ate / will eat"]]}, {"verb": "jouer (to play)", "rule": "Regular -er verb: avoir + joué. Always use jouer au + sport!", "examples": [["Passé (hier)", "Hier, elle a joué au tennis avec ses amis.", "Yesterday, she played tennis with her friends."], ["Futur (demain)", "Demain, vous jouerez au foot avec Hugo.", "Tomorrow, you will play football with Hugo."]], "rows": [["je", "j'ai joué", "j'ai joué", "je jouerai", "je jouerai", "I played / will play"], ["tu", "tu as joué", "tu as joué", "tu joueras", "tu joueras", "you played / will play"], ["on / il / elle", "on / il / elle a joué", "il a joué", "on / il / elle jouera", "il jouera", "we / he / she played / will play"], ["nous", "nous avons joué", "nous avons joué", "nous jouerons", "nous jouerons", "we played / will play"], ["vous", "vous avez joué", "vous avez joué", "vous jouerez", "vous jouerez", "you played / will play"], ["ils / elles", "ils / elles ont joué", "ils ont joué", "ils / elles joueront", "ils joueront", "they played / will play"]]}, {"verb": "prendre (to take)", "rule": "Uses avoir + pris in passé composé. Futur stem drops the final -e: prendr-.", "examples": [["Passé (hier)", "Hier, on a pris le bus pour aller au stade.", "Yesterday, we took the bus to go to the stadium."], ["Futur (demain)", "Demain, je prendrai de l'eau dans mon sac.", "Tomorrow, I will bring water in my bag."]], "rows": [["je", "j'ai pris", "j'ai pris", "je prendrai", "je prendrai", "I took / will take"], ["tu", "tu as pris", "tu as pris", "tu prendras", "tu prendras", "you took / will take"], ["on / il / elle", "on / il / elle a pris", "il a pris", "on / il / elle prendra", "il prendra", "we / he / she took / will take"], ["nous", "nous avons pris", "nous avons pris", "nous prendrons", "nous prendrons", "we took / will take"], ["vous", "vous avez pris", "vous avez pris", "vous prendrez", "vous prendrez", "you took / will take"], ["ils / elles", "ils / elles ont pris", "ils ont pris", "ils / elles prendront", "ils prendront", "they took / will take"]]}];
+const CONNECTORS = [["parce que", "because", "J'aime le stade parce qu'il est grand."], ["mais", "but", "Il pleut, mais je jouerai quand même."], ["alors", "so / therefore", "On protège la planète, alors il faut recycler."], ["d'abord", "first", "D'abord, nous ramasserons les déchets."], ["ensuite", "then / next", "Ensuite, nous irons au parc."], ["enfin", "finally", "Enfin, nous mangerons une glace."]];
+const QUIZ_DATA = [{"q": "Hier, je ___ au stade avec mon père. (past tense)", "options": ["suis allé", "irai", "vais", "ai allé"], "ans": 0, "rule": "Hier = past tense (passé composé). Aller uses être: je suis allé!"}, {"q": "Demain, nous ___ un match de foot. (future tense)", "options": ["ferons", "avons fait", "faisons", "ferez"], "ans": 0, "rule": "Demain = future tense (futur simple). Faire stem = fer- + -ons → ferons."}, {"q": "L'année dernière, j'___ du vélo au parc. (past tense)", "options": ["ai fait", "ferai", "suis fait", "faisais"], "ans": 0, "rule": "Faire uses avoir in passé composé: j'ai fait."}, {"q": "La semaine prochaine, je ___ mon équipe préférée. (future tense)", "options": ["verrai", "ai vu", "vois", "verons"], "ans": 0, "rule": "Voir in futur simple has a double r: je verrai!"}, {"q": "Hier soir, nous ___ au tennis pendant une heure. (past tense)", "options": ["avons joué", "jouerons", "sommes joué", "jouez"], "ans": 0, "rule": "Jouer uses avoir in passé composé: nous avons joué."}, {"q": "Samedi prochain, tu ___ le métro pour aller au stade. (future tense)", "options": ["prendras", "as pris", "prends", "prendra"], "ans": 0, "rule": "Prendre drops -e in futur simple: tu prendras."}, {"q": "Pour protéger la planète, ___ recycler le papier.", "options": ["il faut", "il a fallu", "je suis", "j'ai"], "ans": 0, "rule": "Giving advice for the environment uses il faut + infinitive!"}, {"q": "Il ne faut ___ jeter de plastique par terre.", "options": ["jamais", "toujours", "déjà", "souvent"], "ans": 0, "rule": "ne ... jamais = never (protecting the environment)."}, {"q": "J'aime le stade ___ il y a une grande pelouse.", "options": ["parce qu'", "mais", "ensuite", "enfin"], "ans": 0, "rule": "parce que / parce qu' = because (explaining a reason!)."}, {"q": "Hier, ils ___ le train à huit heures. (past tense)", "options": ["ont pris", "prendront", "sont pris", "avez pris"], "ans": 0, "rule": "Prendre uses avoir + pris: ils ont pris."}, {"q": "Demain, elle ___ à la plage avec ses amis. (future tense)", "options": ["ira", "est allée", "va", "irai"], "ans": 0, "rule": "Aller futur stem = ir-; with elle → ira."}, {"q": "___, nous nettoierons la plage. Ensuite, nous jouerons.", "options": ["D'abord", "Mais", "Parce que", "Rien"], "ans": 0, "rule": "D'abord (first) pairs with ensuite (then) and enfin (finally)!"}, {"q": "Hier, j'___ un très bon match à la télé. (past tense)", "options": ["ai vu", "verrai", "suis vu", "vois"], "ans": 0, "rule": "Voir in passé composé uses avoir + vu: j'ai vu."}, {"q": "Ce week-end, nous ___ beaucoup d'eau. (future tense)", "options": ["boirons", "avons bu", "buvons", "boiront"], "ans": 0, "rule": "Boire in futur simple drops -e: nous boirons."}, {"q": "Il fait beau, ___ je vais jouer dehors !", "options": ["alors", "mais", "jamais", "rien"], "ans": 0, "rule": "alors = so / therefore (result of nice weather!)."}, {"q": "Hier, nous ___ une pizza après le match. (past tense)", "options": ["avons mangé", "mangerons", "sommes mangé", "mangerai"], "ans": 0, "rule": "Manger uses avoir + mangé in passé composé."}, {"q": "Demain matin, ils ___ tôt pour le tournoi. (future tense)", "options": ["partiront", "sont partis", "partent", "partirons"], "ans": 0, "rule": "Partir in futur simple: infinitive + -ont → partiront."}, {"q": "Je voulais sortir, ___ il pleut beaucoup.", "options": ["mais", "parce que", "alors", "d'abord"], "ans": 0, "rule": "mais = but (showing contrast!)."}, {"q": "Hier, mes amis ___ à la maison. (past tense)", "options": ["sont venus", "viendront", "ont venu", "est venu"], "ans": 0, "rule": "Venir uses être in passé composé! Plural masculine → sont venus."}, {"q": "L'été prochain, je ___ en France. (future tense)", "options": ["voyagerai", "ai voyagé", "voyage", "voyageras"], "ans": 0, "rule": "Voyager (je) in futur simple: infinitive + -ai → voyagerai."}, {"q": "Il ne reste ___ dans le sac : il est vide.", "options": ["rien", "toujours", "encore", "beaucoup"], "ans": 0, "rule": "ne ... rien = nothing!"}, {"q": "Hier, tu ___ tes devoirs avant de jouer ? (past tense)", "options": ["as fini", "finiras", "es fini", "finis"], "ans": 0, "rule": "Finir uses avoir + fini: tu as fini."}, {"q": "Dimanche, nous ___ des arbres dans le parc. (future tense)", "options": ["planterons", "avons planté", "plantons", "planterez"], "ans": 0, "rule": "Planter (nous) in futur simple: infinitive + -ons → planterons."}, {"q": "Hier, il ___ une bouteille d'eau réutilisable. (past tense)", "options": ["a apporté", "apportera", "est apporté", "apporte"], "ans": 0, "rule": "Apporter uses avoir + apporté: il a apporté."}, {"q": "Demain, vous ___ à l'heure au rendez-vous ! (future tense)", "options": ["serez", "avez été", "êtes", "serons"], "ans": 0, "rule": "Être irregular futur stem = ser- → vous serez."}, {"q": "Dans mon sac, j'___ toujours une gourde. (future tense)", "options": ["aurai", "ai eu", "suis", "auras"], "ans": 0, "rule": "Avoir irregular futur stem = aur- → j'aurai."}, {"q": "Hier, nous ___ tôt de l'école. (past tense)", "options": ["sommes sortis", "sortirons", "avons sorti", "est sorti"], "ans": 0, "rule": "Sortir uses être in passé composé: nous sommes sortis."}, {"q": "___, nous rentrerons à la maison pour le dîner.", "options": ["Enfin", "Mais", "Jamais", "Rien"], "ans": 0, "rule": "Enfin = finally (ending a sequence of events!)."}, {"q": "Demain, tu ___ un maillot bleu pour le match. (future tense)", "options": ["porteras", "as porté", "portes", "porterai"], "ans": 0, "rule": "Porter (tu) in futur simple: infinitive + -as → porteras."}, {"q": "Il faut ___ éteindre la lumière en sortant.", "options": ["toujours", "jamais", "rien", "mais"], "ans": 0, "rule": "toujours = always (good habit for the planet!)."}];
+const BUILD_DATA = [{"en": "Yesterday, I went to the stadium.", "ans": ["Hier,", "je", "suis", "allé", "au", "stade."], "dist": ["ai", "irai"]}, {"en": "Tomorrow, we will play a match.", "ans": ["Demain,", "nous", "jouerons", "un", "match."], "dist": ["avons", "joué"]}, {"en": "We must always recycle plastic.", "ans": ["Il", "faut", "toujours", "recycler", "le", "plastique."], "dist": ["jamais", "rien"]}, {"en": "Yesterday, I saw my friends.", "ans": ["Hier,", "j'ai", "vu", "mes", "amis."], "dist": ["verrai", "suis"]}, {"en": "Next week, I will take the metro.", "ans": ["La", "semaine", "prochaine,", "je", "prendrai", "le", "métro."], "dist": ["pris", "ai"]}, {"en": "Never throw trash on the ground.", "ans": ["Il", "ne", "faut", "jamais", "jeter", "par", "terre."], "dist": ["toujours", "avec"]}, {"en": "Tomorrow, we will go to the beach.", "ans": ["Demain,", "nous", "irons", "à", "la", "plage."], "dist": ["sommes", "allés"]}, {"en": "Yesterday, we ate a pizza.", "ans": ["Hier,", "nous", "avons", "mangé", "une", "pizza."], "dist": ["mangerons", "sommes"]}, {"en": "I like football because it is fun.", "ans": ["J'aime", "le", "foot", "parce", "qu'il", "est", "amusant."], "dist": ["mais", "alors"]}, {"en": "Tomorrow, I will bring water.", "ans": ["Demain,", "j'apporterai", "de", "l'eau."], "dist": ["apporté", "suis"]}, {"en": "Yesterday, I did sports with Hugo.", "ans": ["Hier,", "j'ai", "fait", "du", "sport", "avec", "Hugo."], "dist": ["ferai", "suis"]}, {"en": "First, we will clean the park.", "ans": ["D'abord,", "nous", "nettoierons", "le", "parc."], "dist": ["Enfin,", "nettoyé"]}];
+const EMAIL_SAMPLES = [{"title": "Sample A · Accept Stadium Match ⚽", "lines": ["Salut Lucas !", "Merci pour ton invitation ! Oui, je viens avec plaisir !", "Hier, j'ai joué au foot au parc avec mon père.", "Demain, j'irai au stade et j'apporterai de l'eau et des fruits.", "À demain ! Hugo"], "en": "Hi Lucas! Thanks for your invitation! Yes, I'm coming gladly! Yesterday, I played football at the park with my dad. Tomorrow, I will go to the stadium and I will bring water and fruit. See you tomorrow! Hugo"}, {"title": "Sample B · Accept Beach Clean-Up 🌱", "lines": ["Bonjour Clara !", "Quelle bonne idée ! Je suis libre samedi matin.", "La semaine dernière, j'ai ramassé des déchets à la plage.", "Samedi, je prendrai des gants et un grand sac parce qu'il faut protéger la planète.", "À samedi ! Hugo"], "en": "Hello Clara! What a great idea! I'm free Saturday morning. Last week, I picked up trash at the beach. Saturday, I will take gloves and a big bag because we must protect the planet. See you Saturday! Hugo"}, {"title": "Sample C · Polite Refusal + New Day 📩", "lines": ["Salut Tom !", "Désolé, mais je ne peux pas venir samedi.", "Hier, j'ai vu mon entraîneur et j'ai un match.", "Alors, nous jouerons ensemble dimanche prochain !", "À bientôt ! Hugo"], "en": "Hi Tom! Sorry, but I can't come Saturday. Yesterday, I saw my coach and I have a match. So we will play together next Sunday! See you soon! Hugo"}];
+const EMAIL_STEPS = [{"step": "Step 1 · Greeting 👋", "choices": [{"fr": "Salut Lucas !", "en": "Hi Lucas!"}, {"fr": "Bonjour Clara !", "en": "Hello Clara!"}, {"fr": "Coucou Tom !", "en": "Hey Tom!"}]}, {"step": "Step 2 · Accept or Politely Refuse 📩", "choices": [{"fr": "Merci pour ton invitation ! Oui, je viens avec plaisir !", "en": "Thanks for the invite! Yes, I'll come!"}, {"fr": "Quelle bonne idée ! Je suis libre demain.", "en": "Great idea! I'm free tomorrow."}, {"fr": "Désolé, mais je ne peux pas venir samedi.", "en": "Sorry, I can't come Saturday."}]}, {"step": "Step 3 · What happened yesterday (Passé composé) ⏪", "choices": [{"fr": "Hier, j'ai joué au foot avec mes amis.", "en": "Yesterday, I played football with friends."}, {"fr": "Hier, je suis allé au stade avec mon père.", "en": "Yesterday, I went to the stadium with dad."}, {"fr": "La semaine dernière, j'ai ramassé des déchets.", "en": "Last week, I picked up trash."}]}, {"step": "Step 4 · What you will do / bring (Futur simple + connector) ⏩", "choices": [{"fr": "Demain, j'irai au stade et j'apporterai de l'eau.", "en": "Tomorrow, I'll go to the stadium & bring water."}, {"fr": "Alors, nous ferons un super match ensemble !", "en": "So we will play a great match together!"}, {"fr": "Je prendrai un sac parce qu'il faut protéger la planète.", "en": "I'll take a bag because we must protect the planet."}]}, {"step": "Step 5 · Closing ✍️", "choices": [{"fr": "À demain ! Hugo", "en": "See you tomorrow! Hugo"}, {"fr": "À bientôt ! Hugo", "en": "See you soon! Hugo"}, {"fr": "Bon week-end ! Hugo", "en": "Have a nice weekend! Hugo"}]}];
+
+const STORE_KEY = 'hugo_fr_a2_20261226_state';
+let state = {
+  autoAudio: true, selectedVoiceURI: '',
+  dRight: 0, dTotal: 0, bestStreak: 0,
+  bRight: 0, bTotal: 0, missed: []
+};
+function loadState() {
+  try { const r = localStorage.getItem(STORE_KEY); if (r) state = Object.assign(state, JSON.parse(r)); } catch (e) {}
+}
+function saveState() {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+  updateMissedCount();
+}
+
+// Selectable French TTS
+let frVoices = [];
+function sanitizeFR(t) { return String(t || '').replace(/\/[^/]+\//g, '').replace(/\([^)]*\)/g, '').replace(/→/g, ', ').trim(); }
+function populateVoices() {
+  const sel = document.getElementById('header-voice-select');
+  if (!sel || !('speechSynthesis' in window)) return;
+  const filtered = (window.speechSynthesis.getVoices() || []).filter(v => v.lang && v.lang.toLowerCase().startsWith('fr'));
+  const badRe = /compact|espeak|festival|eloquence/i;
+  const goodRe = /thomas|audrey|am[eé]lie|aur[eé]lie|google fran[cç]ais|denise|henri|eloise|remy|enhanced|premium|natural|neural/i;
+  frVoices = filtered.slice().sort((a, b) => ((goodRe.test(b.name)?2:0)+(b.lang==='fr-FR'?1:0)-(badRe.test(b.name)?3:0)) - ((goodRe.test(a.name)?2:0)+(a.lang==='fr-FR'?1:0)-(badRe.test(a.name)?3:0)));
+  sel.innerHTML = frVoices.length ? frVoices.map(v => `<option value="${v.voiceURI}">${v.name} (${v.lang})</option>`).join('') : '<option value="">Default French</option>';
+  if (state.selectedVoiceURI && frVoices.some(v => v.voiceURI === state.selectedVoiceURI)) sel.value = state.selectedVoiceURI;
+  else if (frVoices.length) { state.selectedVoiceURI = frVoices[0].voiceURI; sel.value = state.selectedVoiceURI; }
+  sel.onchange = () => { state.selectedVoiceURI = sel.value; saveState(); updateTtsStatus(); };
+  updateTtsStatus();
+}
+function updateTtsStatus(rate = 0.9) {
+  const el = document.getElementById('tts-status');
+  if (!el) return;
+  const v = frVoices.find(x => x.voiceURI === state.selectedVoiceURI);
+  el.textContent = v ? `Voice: ${v.name} · Rate: ${rate}x` : `Voice: Browser default fr-FR · Rate: ${rate}x`;
+}
+function speakFR(text, rate = 0.9) {
+  if (!('speechSynthesis' in window)) return;
+  const clean = sanitizeFR(text);
+  if (!clean) return;
+  try {
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(clean);
+    u.lang = 'fr-FR'; u.rate = Math.max(0.45, Math.min(1.5, rate)); u.pitch = 1.02;
+    const v = frVoices.find(x => x.voiceURI === state.selectedVoiceURI);
+    if (v) u.voice = v;
+    updateTtsStatus(u.rate);
+    window.speechSynthesis.speak(u);
+  } catch (e) {}
+}
+function toggleAutoAudio() { state.autoAudio = !state.autoAudio; saveState(); renderAutoBtn(); }
+function renderAutoBtn() {
+  const b = document.getElementById('auto-audio-btn');
+  if (!b) return;
+  b.textContent = state.autoAudio ? '🔊 Auto ON' : '🔇 Auto OFF';
+  b.classList.toggle('off', !state.autoAudio);
+}
+
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+function switchTab(tab) {
+  ['matrix', 'drill', 'build', 'writing', 'missed', 'summary'].forEach(t => {
+    document.getElementById('tab-' + t).classList.toggle('hidden', t !== tab);
+  });
+  document.querySelectorAll('.nav-pill').forEach(p => p.classList.toggle('active', p.dataset.tab === tab));
+  if (tab === 'missed') renderMissed();
+  if (tab === 'summary') renderSummary();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function recordMissed(mode, prompt, userAns, correctAns, rule, say) {
+  state.missed.unshift({ mode, prompt, userAns, correctAns, rule, say });
+  if (state.missed.length > 60) state.missed = state.missed.slice(0, 60);
+  saveState();
+}
+function updateMissedCount() { const el = document.getElementById('missed-count'); if (el) el.textContent = state.missed.length; }
+
+// TAB 1: MATRIX
+function renderMatrix() {
+  document.getElementById('matrix-list').innerHTML = VERB_MATRIX.map(m => `
+    <div class="matrix-card">
+      <h3>${m.verb}</h3>
+      <div class="ex-grid">
+        ${m.examples.map(ex => {
+          const isPast = ex[0].startsWith('Passé');
+          const safe = ex[1].replace(/'/g, "\'");
+          return `<div class="ex-box ${isPast ? 'past' : 'fut'}">
+            <div><span class="${isPast ? 't-past' : 't-fut'}">${ex[0]}</span></div>
+            <div class="ex-fr">${ex[1]}</div>
+            <div class="ex-en">${ex[2]}</div>
+            <div class="ex-actions">
+              <button type="button" class="btn-sm" onclick="speakFR('${safe}', 0.9)">🔊 0.9x</button>
+              <button type="button" class="btn-sm" onclick="speakFR('${safe}', 0.55)">🐢 0.55x</button>
+            </div>
+          </div>`;
+        }).join('')}
+      </div>
+      <div class="table-wrap">
+        <table class="matrix-table">
+          <thead>
+            <tr>
+              <th>Subject</th>
+              <th>Passé composé (hier)</th>
+              <th>Futur simple (demain)</th>
+              <th>English</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${m.rows.map(r => {
+              const safePast = r[2].replace(/'/g, "\'");
+              const safeFut = r[4].replace(/'/g, "\'");
+              return `<tr>
+                <td class="subj-cell">${r[0]}</td>
+                <td>
+                  <div class="cell-pair">
+                    <button type="button" class="tap-pill" onclick="speakFR('${safePast}', 0.9)">🔊 ${r[1]}</button>
+                    <button type="button" class="btn-sm" title="Slow" onclick="speakFR('${safePast}', 0.55)">🐢</button>
+                  </div>
+                </td>
+                <td>
+                  <div class="cell-pair">
+                    <button type="button" class="tap-pill" onclick="speakFR('${safeFut}', 0.9)">🔊 ${r[3]}</button>
+                    <button type="button" class="btn-sm" title="Slow" onclick="speakFR('${safeFut}', 0.55)">🐢</button>
+                  </div>
+                </td>
+                <td>${r[5]}</td>
+              </tr>`;
+            }).join('')}
+          </tbody>
+        </table>
+      </div>
+      <div class="rule-note"><strong>Rule:</strong> ${m.rule}</div>
+    </div>
+  `).join('');
+
+  document.getElementById('conn-grid').innerHTML = CONNECTORS.map(c => `
+    <div class="conn-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <strong style="color:#1d4ed8;font-size:15px;">${c[0]}</strong>
+        <button type="button" class="btn-sm" onclick="speakFR('${c[2].replace(/'/g, "\\'")}', 0.9)">🔊</button>
+      </div>
+      <div style="font-size:12px;color:#616b7c;font-weight:700;">${c[1]}</div>
+      <div style="font-size:13px;margin-top:4px;">${c[2]}</div>
+    </div>
+  `).join('');
+}
+
+// TAB 2: 30-Q DRILL
+let masterQuiz = shuffle(QUIZ_DATA);
+let drillRound = 1, drillDeck = [], drillIdx = 0, dR = 0, dT = 0, dStreak = 0, dLocked = false;
+function reshuffleDrill() { masterQuiz = shuffle(QUIZ_DATA); startDrill(drillRound); }
+function startDrill(round) {
+  drillRound = round;
+  document.getElementById('d-r1').classList.toggle('active', round === 1);
+  document.getElementById('d-r2').classList.toggle('active', round === 2);
+  document.getElementById('d-all').classList.toggle('active', round === 0);
+  if (round === 1) drillDeck = masterQuiz.slice(0, 15);
+  else if (round === 2) drillDeck = masterQuiz.slice(15, 30);
+  else drillDeck = masterQuiz.slice();
+  drillIdx = 0; dR = 0; dT = 0; dStreak = 0;
+  document.getElementById('d-play').classList.remove('hidden');
+  document.getElementById('d-done').classList.add('hidden');
+  renderDrillQ();
+}
+function renderDrillQ() {
+  dLocked = false;
+  const q = drillDeck[drillIdx];
+  document.getElementById('d-progress').textContent = `Q ${drillIdx + 1} / ${drillDeck.length}`;
+  document.getElementById('d-score').textContent = `Score: ${dR} / ${dT}`;
+  document.getElementById('d-streak').textContent = `🔥 Streak: ${dStreak}`;
+  document.getElementById('d-question').textContent = q.q;
+  document.getElementById('d-feedback').className = 'hidden';
+  document.getElementById('d-feedback').innerHTML = '';
+  const opts = shuffle(q.options.map((txt, idx) => ({ txt, ok: idx === q.ans })));
+  document.getElementById('d-options').innerHTML = opts.map((o, i) =>
+    `<button type="button" class="mc-opt" data-ok="${o.ok ? 1 : 0}" onclick="checkDrill(this)">${String.fromCharCode(65 + i)}. ${o.txt}</button>`
+  ).join('');
+}
+function checkDrill(btn) {
+  if (dLocked) return;
+  dLocked = true;
+  const q = drillDeck[drillIdx];
+  const ok = btn.dataset.ok === '1';
+  const correctTxt = q.options[q.ans];
+  const fullSent = q.q.replace('___', correctTxt).replace(/\([^)]*\)/g, '').trim();
+  dT++; state.dTotal++;
+  if (ok) { dR++; state.dRight++; dStreak++; if (dStreak > state.bestStreak) state.bestStreak = dStreak; }
+  else { dStreak = 0; recordMissed('A2 Drill', q.q, btn.textContent, correctTxt, q.rule, fullSent); }
+  saveState();
+  document.getElementById('d-score').textContent = `Score: ${dR} / ${dT}`;
+  document.getElementById('d-streak').textContent = `🔥 Streak: ${dStreak}`;
+  document.querySelectorAll('#d-options .mc-opt').forEach(b => {
+    b.disabled = true;
+    if (b.dataset.ok === '1') b.classList.add('correct');
+    else if (b === btn && !ok) b.classList.add('wrong');
+  });
+  if (state.autoAudio) speakFR(fullSent, 0.9);
+  const fb = document.getElementById('d-feedback');
+  fb.className = 'feedback ' + (ok ? 'ok' : 'no');
+  fb.innerHTML = `
+    <strong>${ok ? '✅ Bravo!' : `❌ Answer: <u>${correctTxt}</u>`}</strong>
+    <div style="font-size:13px;margin-top:4px;">${q.rule}</div>
+    <div class="fb-actions">
+      <button type="button" class="btn-secondary" onclick="speakFR('${fullSent.replace(/'/g, "\\'")}', 0.9)">🔊 Listen</button>
+      <button type="button" class="btn-secondary" onclick="speakFR('${fullSent.replace(/'/g, "\\'")}', 0.55)">🐢 Slow</button>
+      <button type="button" class="btn-primary" onclick="nextDrill()">${drillIdx + 1 < drillDeck.length ? 'Next Question →' : 'See Results 🏆'}</button>
+    </div>
+  `;
+}
+function nextDrill() {
+  if (drillIdx + 1 < drillDeck.length) { drillIdx++; renderDrillQ(); }
+  else {
+    document.getElementById('d-play').classList.add('hidden');
+    document.getElementById('d-done').classList.remove('hidden');
+    document.getElementById('d-done-title').textContent = `Round Complete: ${dR} / ${drillDeck.length}!`;
+  }
+}
+
+// TAB 3: WORD BUILDER
+let bDeck = [], bIdx = 0, bPicked = [], bBank = [], bChecked = false, bR = 0, bT = 0;
+function restartBuild() { bDeck = shuffle(BUILD_DATA); bIdx = 0; bR = 0; bT = 0; renderBuild(); }
+function renderBuild() {
+  const item = bDeck[bIdx];
+  bPicked = []; bChecked = false;
+  bBank = shuffle(item.ans.concat(item.dist)).map((w, i) => ({ id: i, word: w, used: false }));
+  document.getElementById('b-progress').textContent = `Q ${bIdx + 1} / ${bDeck.length}`;
+  document.getElementById('b-score').textContent = `Score: ${bR} / ${bT}`;
+  document.getElementById('b-en').textContent = item.en;
+  document.getElementById('b-check-btn').disabled = false;
+  document.getElementById('b-feedback').className = 'hidden';
+  document.getElementById('b-feedback').innerHTML = '';
+  drawBuild();
+}
+function drawBuild() {
+  document.getElementById('b-zone').innerHTML = bPicked.length
+    ? bPicked.map((t, pos) => `<button type="button" class="word-tile picked" onclick="unpick(${pos})">${t.word}</button>`).join('')
+    : '<span style="font-size:13px;color:#616b7c;">Tap French words below in order…</span>';
+  document.getElementById('b-bank').innerHTML = bBank.map(t => `<button type="button" class="word-tile ${t.used ? 'used' : ''}" onclick="pick(${t.id})">${t.word}</button>`).join('');
+}
+function pick(id) { if (bChecked) return; const t = bBank.find(x => x.id === id); if (!t || t.used) return; t.used = true; bPicked.push(t); drawBuild(); }
+function unpick(pos) { if (bChecked) return; const t = bPicked.splice(pos, 1)[0]; if (t) t.used = false; drawBuild(); }
+function clearBuild() { if (bChecked) return; bPicked = []; bBank.forEach(t => t.used = false); drawBuild(); }
+function checkBuild() {
+  if (bChecked || !bPicked.length) return;
+  bChecked = true;
+  document.getElementById('b-check-btn').disabled = true;
+  const item = bDeck[bIdx];
+  const userStr = bPicked.map(t => t.word).join(' ').trim();
+  const ansStr = item.ans.join(' ');
+  const ok = userStr === ansStr;
+  bT++; state.bTotal++;
+  if (ok) { bR++; state.bRight++; }
+  else recordMissed('Build It', item.en, userStr, ansStr, 'Check tense (hier vs demain) & word order.', ansStr);
+  saveState();
+  document.getElementById('b-score').textContent = `Score: ${bR} / ${bT}`;
+  if (state.autoAudio) speakFR(ansStr, 0.9);
+  const fb = document.getElementById('b-feedback');
+  fb.className = 'feedback ' + (ok ? 'ok' : 'no');
+  fb.innerHTML = `
+    <strong>${ok ? '✅ Exact!' : `❌ Correct: <u>${ansStr}</u>`}</strong>
+    <div class="fb-actions">
+      <button type="button" class="btn-secondary" onclick="speakFR('${ansStr.replace(/'/g, "\\'")}', 0.9)">🔊 Listen</button>
+      <button type="button" class="btn-primary" onclick="nextBuild()">Next Sentence →</button>
+    </div>
+  `;
+}
+function nextBuild() {
+  if (bIdx + 1 < bDeck.length) bIdx++;
+  else { bDeck = shuffle(BUILD_DATA); bIdx = 0; bR = 0; bT = 0; }
+  renderBuild();
+}
+
+// TAB 4: INVITATION EMAIL WRITING
+let pickedEmail = [null, null, null, null, null];
+function setWMode(m) {
+  document.getElementById('wm-build').classList.toggle('active', m === 'build');
+  document.getElementById('wm-samples').classList.toggle('active', m === 'samples');
+  document.getElementById('w-build-area').classList.toggle('hidden', m !== 'build');
+  document.getElementById('w-samples-area').classList.toggle('hidden', m !== 'samples');
+}
+function renderEmailSteps() {
+  document.getElementById('w-steps').innerHTML = EMAIL_STEPS.map((st, si) => `
+    <div class="step-block">
+      <div class="step-title">${st.step}</div>
+      <div class="choice-grid">
+        ${st.choices.map((c, ci) => {
+          const sel = pickedEmail[si] === ci;
+          return `<div class="choice-card ${sel ? 'selected' : ''}">
+            <button type="button" style="flex:1;background:none;border:none;text-align:left;padding:0;" onclick="pickEmail(${si}, ${ci})">
+              <div style="font-weight:800;font-size:14px;">${sel ? '✓ ' : '+ '}${c.fr}</div>
+              <div style="font-size:12px;color:#616b7c;">${c.en}</div>
+            </button>
+            <button type="button" class="btn-sm" onclick="speakFR('${c.fr.replace(/'/g, "\\'")}', 0.9)">🔊</button>
+          </div>`;
+        }).join('')}
+      </div>
+    </div>
+  `).join('');
+  updateNotebook();
+}
+function pickEmail(si, ci) {
+  pickedEmail[si] = (pickedEmail[si] === ci) ? null : ci;
+  renderEmailSteps();
+  if (pickedEmail[si] !== null && state.autoAudio) speakFR(EMAIL_STEPS[si].choices[ci].fr, 0.9);
+}
+function autoPickEmail() { pickedEmail = EMAIL_STEPS.map(s => Math.floor(Math.random() * s.choices.length)); renderEmailSteps(); }
+function clearEmail() { pickedEmail = [null, null, null, null, null]; renderEmailSteps(); }
+function getEmailText() { return pickedEmail.map((ci, si) => ci !== null ? EMAIL_STEPS[si].choices[ci].fr : null).filter(Boolean).join('\n'); }
+function updateNotebook() {
+  document.getElementById('w-count').textContent = `Selected: ${pickedEmail.filter(x => x !== null).length} / 5 lines`;
+  document.getElementById('w-notebook').textContent = getEmailText() || 'Choose 1 line from each step above…';
+}
+function speakEmail(rate) { const t = getEmailText(); if (t) speakFR(t.replace(/\n/g, ' '), rate); }
+function copyEmail() {
+  const t = getEmailText();
+  const msg = document.getElementById('copy-msg');
+  if (!t) { msg.textContent = 'Pick at least one line first!'; return; }
+  if (navigator.clipboard) navigator.clipboard.writeText(t).then(() => { msg.textContent = 'Copied! Ready to paste or copy into Hugo\'s notebook.'; });
+  else msg.textContent = 'Select the blue text above to copy.';
+}
+function renderEmailSamples() {
+  document.getElementById('w-samples-area').innerHTML = EMAIL_SAMPLES.map(s => {
+    const full = s.lines.join(' ');
+    return `<div class="sample-card">
+      <h3>${s.title}</h3>
+      <p class="notebook-lines" style="font-size:17px;">${s.lines.join('\n')}</p>
+      <p class="sub" style="margin-top:8px;"><em>${s.en}</em></p>
+      <div style="display:flex;gap:8px;margin-top:10px;">
+        <button type="button" class="btn-secondary" onclick="speakFR('${full.replace(/'/g, "\\'")}', 0.9)">🔊 Read (0.9x)</button>
+        <button type="button" class="btn-secondary" onclick="speakFR('${full.replace(/'/g, "\\'")}', 0.55)">🐢 Slow</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// TAB 5 & 6: MISSED & SUMMARY
+function renderMissed() {
+  const box = document.getElementById('missed-list');
+  if (!state.missed.length) { box.innerHTML = '<div style="text-align:center;padding:24px;color:#616b7c;">🎉 Zero missed items! Great work Hugo!</div>'; return; }
+  box.innerHTML = state.missed.map((m, i) => `
+    <div class="missed-item">
+      <div style="flex:1;min-width:200px;">
+        <div style="font-size:11px;font-weight:800;color:#1d4ed8;text-transform:uppercase;">${m.mode}</div>
+        <div style="font-weight:800;font-size:14px;">${m.prompt}</div>
+        <div style="font-size:12px;color:#b91c1c;">You picked: <strong>${m.userAns}</strong></div>
+        <div style="font-size:12px;color:#15803d;">Correct: <strong>${m.correctAns}</strong></div>
+        <div style="font-size:12px;color:#616b7c;">${m.rule}</div>
+      </div>
+      <div style="display:flex;gap:6px;">
+        <button type="button" class="btn-secondary" onclick="speakFR('${String(m.say).replace(/'/g, "\\'")}', 0.9)">🔊</button>
+        <button type="button" class="btn-secondary" onclick="masterMissed(${i})">✓ Mastered</button>
+      </div>
+    </div>
+  `).join('');
+}
+function masterMissed(i) { state.missed.splice(i, 1); saveState(); renderMissed(); }
+function clearMissed() { state.missed = []; saveState(); renderMissed(); }
+function pct(r, t) { return t ? Math.round((r / t) * 100) + '%' : '—'; }
+function renderSummary() {
+  const totalR = state.dRight + state.bRight;
+  const totalT = state.dTotal + state.bTotal;
+  document.getElementById('summary-kpis').innerHTML = `
+    <div class="kpi"><div class="kpi-num">${pct(totalR, totalT)}</div><div class="kpi-lbl">Overall (${totalR}/${totalT})</div></div>
+    <div class="kpi"><div class="kpi-num">${pct(state.dRight, state.dTotal)}</div><div class="kpi-lbl">A2 Drill (${state.dRight}/${state.dTotal})</div></div>
+    <div class="kpi"><div class="kpi-num">${pct(state.bRight, state.bTotal)}</div><div class="kpi-lbl">Build It (${state.bRight}/${state.bTotal})</div></div>
+    <div class="kpi"><div class="kpi-num">🔥 ${state.bestStreak}</div><div class="kpi-lbl">Best Streak</div></div>
+  `;
+}
+function shareSummary() {
+  const totalR = state.dRight + state.bRight;
+  const totalT = state.dTotal + state.bTotal;
+  const text = [
+    "Hugo DELF A2 French Summary",
+    `• Overall: ${totalR}/${totalT} (${pct(totalR, totalT)})`,
+    `• Passé vs. Futur Drill: ${state.dRight}/${state.dTotal}`,
+    `• Sentence Builder: ${state.bRight}/${state.bTotal}`,
+    `• Missed to review: ${state.missed.length}`
+  ].join('\n');
+  const msg = document.getElementById('share-msg');
+  if (navigator.share) navigator.share({ title: 'Hugo French A2 Summary', text }).then(() => { msg.textContent = 'Shared!'; }).catch(() => {});
+  else if (navigator.clipboard) navigator.clipboard.writeText(text).then(() => { msg.textContent = 'Copied summary!'; });
+  else msg.textContent = text;
+}
+function resetAllStats() { state.dRight=0; state.dTotal=0; state.bRight=0; state.bTotal=0; state.bestStreak=0; state.missed=[]; saveState(); renderSummary(); }
+
+loadState();
+renderAutoBtn();
+updateMissedCount();
+populateVoices();
+if ('speechSynthesis' in window) window.speechSynthesis.onvoiceschanged = populateVoices;
+renderMatrix();
+renderEmailSteps();
+renderEmailSamples();
+startDrill(1);
+restartBuild();
+</script>
+</body>
+</html>
