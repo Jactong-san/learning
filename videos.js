@@ -19,6 +19,7 @@
 // =========================================================================
 
 window.PORTAL_VIDEOS = [
+  { id: 'v20261227200846', date: '2026-12-27', title: 'The Sphere in Las Vegas ', tag: 'Architect', thumb: '', url: 'https://www.facebook.com/share/r/1FjzsaGddq/?mibextid=wwXIfr'},
   { id: 'v20261227094557', date: '2026-12-27', title: 'Interesting Light Photography ', tag: 'Physics', thumb: '', url: 'https://youtube.com/shorts/Ejfipro_oYU?si=yYAWkZz2VJ1ZUhFf'},
   { id: 'v20261227093840', date: '2026-12-27', title: 'Evolution of Double Decker Bus', tag: 'Engineering', thumb: '', url: 'https://www.facebook.com/share/v/1E8uAFLRSU/?mibextid=wwXIfr'},
   { id: 'v20261227093610', date: '2026-12-27', title: 'How the Stadium works?', tag: 'Architect', thumb: '', url: 'https://www.facebook.com/share/r/1FmPr6UafU/?mibextid=wwXIfr'},
