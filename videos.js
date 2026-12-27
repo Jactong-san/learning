@@ -19,6 +19,7 @@
 // =========================================================================
 
 window.PORTAL_VIDEOS = [
+  { id: 'v20261227233320', date: '2026-12-27', title: 'Banana Tree?', tag: 'Biology', thumb: '', url: 'https://www.facebook.com/share/r/1AaqfGRsvK/?mibextid=wwXIfr'},
   { id: 'v20261227225118', date: '2026-12-27', title: 'Real life Quarry Hotel Shanghai', tag: 'Architect', thumb: '', url: 'https://youtube.com/shorts/tdqqeN0K5AE?si=EAftX1O7qSztku7b'},
   { id: 'v20261227224947', date: '2026-12-27', title: 'College Campus Design', tag: 'Architect', thumb: '', url: 'https://www.facebook.com/share/r/1CzWr1msti/?mibextid=wwXIfr'},
   { id: 'v20261227224757', date: '2026-12-27', title: 'Quarry Hotel Shanghai China 上海', tag: 'Architect', thumb: '', url: 'https://www.facebook.com/share/r/1EKx76f3iQ/?mibextid=wwXIfr'},
