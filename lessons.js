@@ -57,11 +57,18 @@ window.CURRICULUM_TREE = {
       }
     ],
     mandarin: [
+       {
+        date: '2026.12.27',
+        title: '👶 奧特曼老師 (Teacher Ultraman)',
+        subtitle: 'First day of Primary SChool',
+        badge: '✨ 最新 New',
+        url: 'Hugo/Hugo_LA_20261227_TeacherUltraman.html'
+      },
       {
         date: '2026.12.20',
         title: '👶 米小圈 不想長大 (Don\'t want to grow up)',
         subtitle: 'Do you want to grow up?',
-        badge: '✨ 最新 New',
+        badge: '✅ 開啟 Open',
         url: 'Hugo/Hugo_LA_20261220_MiXiaoQuanGrowUp.html'
       },
       {
