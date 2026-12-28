@@ -82,7 +82,7 @@ window.CURRICULUM_TREE = {
         date: '2026.12.13',
         title: '👨‍🎨 米小圈 (Artist Little Circle Mi)',
         subtitle: '米小圈:大畫家',
-        badge: '✨ 最新 New',
+        badge: '✅ 開啟 Open',
         url: 'Hugo/Hugo_LA_20261213_MiXiaoQuanArtist.html'
       },
       {
