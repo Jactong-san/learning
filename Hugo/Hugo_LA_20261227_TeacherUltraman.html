@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>奧特曼老師 — Hugo 中文學習</title>
+<style>
+  :root {
+    --bg: #f4f7fb; --card: #ffffff; --ink: #0f172a; --muted: #64748b;
+    --border: #e2e8f0; --primary: #2563eb; --primary-dark: #1d4ed8;
+    --accent: #f59e0b; --accent-bg: #fef3c7; --green: #16a34a; --green-bg: #dcfce7;
+    --red: #dc2626; --red-bg: #fee2e2; --shadow: 0 10px 26px rgba(15,23,42,0.08);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; color: var(--ink); background: var(--bg); line-height: 1.5;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", "Segoe UI", sans-serif;
+  }
+  header {
+    position: sticky; top: 0; z-index: 50;
+    background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+    color: #fff; box-shadow: 0 4px 14px rgba(15,23,42,0.16);
+  }
+  .h-row1 {
+    max-width: 980px; margin: 0 auto; min-height: 44px; padding: 6px 12px;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+  }
+  .h-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .badge-xue {
+    width: 28px; height: 28px; border-radius: 8px; background: #fbbf24; color: #1e3a8a;
+    font-weight: 900; font-size: 16px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .h-title { font-weight: 800; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .dir-link {
+    color: #fff; text-decoration: none; font-size: 12px; font-weight: 700;
+    background: rgba(255,255,255,0.18); padding: 4px 9px; border-radius: 999px; white-space: nowrap;
+  }
+  .h-right { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .learner-pill {
+    font-size: 11px; font-weight: 800; background: #dbeafe; color: #1e3a8a;
+    padding: 3px 9px; border-radius: 999px; white-space: nowrap;
+  }
+  .h-select {
+    font-size: 12px; border-radius: 999px; border: 0; padding: 4px 8px;
+    background: rgba(255,255,255,0.95); color: #0f172a; font-weight: 700; max-width: 145px;
+  }
+  .h-row2 {
+    max-width: 980px; margin: 0 auto; padding: 0 10px 8px;
+    display: flex; gap: 6px; overflow-x: auto; white-space: nowrap;
+  }
+  .tab-btn {
+    flex-shrink: 0; border: 0; cursor: pointer; border-radius: 999px;
+    padding: 6px 12px; font-size: 13px; font-weight: 800;
+    background: rgba(255,255,255,0.16); color: #fff; transition: 0.15s;
+  }
+  .tab-btn.active { background: #fff; color: #1e3a8a; }
+
+  main { max-width: 940px; margin: 16px auto 52px; padding: 0 14px; }
+  .panel { display: none; }
+  .panel.active { display: block; }
+  .card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 18px;
+    padding: 18px; box-shadow: var(--shadow); margin-bottom: 14px;
+  }
+  .toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+  .btn {
+    border: 1px solid var(--border); background: #fff; color: var(--ink);
+    border-radius: 999px; padding: 7px 14px; font-size: 13px; font-weight: 800; cursor: pointer;
+  }
+  .btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .btn-amber { background: var(--accent-bg); color: #92400e; border-color: #fcd34d; }
+  .btn-green { background: var(--green); color: #fff; border-color: var(--green); }
+  .btn-sm { padding: 4px 10px; font-size: 12px; border-radius: 999px; border: 1px solid var(--border); background: #fff; font-weight: 700; cursor: pointer; }
+  .audio-badge { font-size: 11px; color: var(--muted); font-weight: 700; }
+
+  /* Story Reader */
+  .scene-box {
+    width: 100%; height: 150px; border-radius: 14px; margin-bottom: 14px;
+    display: flex; align-items: center; justify-content: center;
+    background: linear-gradient(135deg, #eff6ff, #fefce8); border: 1px solid var(--border);
+  }
+  .story-text {
+    font-size: 30px; line-height: 2.55; letter-spacing: 0.04em;
+    padding: 10px 6px; text-align: left;
+  }
+  @media (max-width: 600px) { .story-text { font-size: 24px; line-height: 2.4; } }
+  ruby { ruby-position: over; }
+  rt { font-size: 12px; color: #2563eb; font-weight: 600; letter-spacing: 0; }
+  .kw {
+    border-bottom: 3px dashed var(--accent); background: #fffbeb;
+    border-radius: 6px; padding: 0 2px; cursor: pointer;
+  }
+  .kw:hover { background: #fef3c7; }
+  .story-en {
+    background: #f8fafc; border-left: 4px solid var(--primary); border-radius: 10px;
+    padding: 10px 14px; font-size: 14px; color: #334155; margin-top: 10px;
+  }
+  .nav-bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 16px; flex-wrap: wrap; }
+  .full-item { border-bottom: 1px solid var(--border); padding: 10px 0; }
+  .popup-backdrop {
+    position: fixed; inset: 0; background: rgba(15,23,42,0.45); display: none;
+    align-items: center; justify-content: center; z-index: 100; padding: 16px;
+  }
+  .popup-backdrop.show { display: flex; }
+  .popup-card {
+    background: #fff; border-radius: 18px; padding: 20px; max-width: 380px; width: 100%;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+  }
+
+  /* Vocab */
+  .subtabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+  .sub-btn {
+    border: 1px solid var(--border); background: #fff; color: var(--ink);
+    border-radius: 999px; padding: 6px 14px; font-size: 13px; font-weight: 800; cursor: pointer;
+  }
+  .sub-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .fc-wrap { perspective: 1000px; max-width: 460px; margin: 0 auto 14px; }
+  .fc {
+    position: relative; width: 100%; min-height: 240px; cursor: pointer;
+    transform-style: preserve-3d; transition: transform 0.45s;
+  }
+  .fc.flipped { transform: rotateY(180deg); }
+  .fc-face {
+    position: absolute; inset: 0; backface-visibility: hidden; border-radius: 18px;
+    border: 1px solid var(--border); background: #fff; box-shadow: var(--shadow);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px; text-align: center;
+  }
+  .fc-back { transform: rotateY(180deg); background: #f8fafc; }
+  .fc-word { font-size: 42px; font-weight: 900; }
+  .fc-py { font-size: 18px; color: var(--primary); font-weight: 700; margin-top: 6px; }
+  .vocab-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(185px, 1fr)); gap: 10px; }
+  .v-card {
+    border: 1px solid var(--border); border-radius: 14px; padding: 12px; background: #fbfcfe; cursor: pointer;
+  }
+  .v-card:hover { border-color: var(--primary); background: #eff6ff; }
+
+  /* Reorder */
+  .tray, .bank {
+    min-height: 56px; border: 2px dashed var(--border); border-radius: 14px; padding: 10px;
+    display: flex; flex-wrap: wrap; gap: 8px; align-items: center; background: #f8fafc; margin: 10px 0;
+  }
+  .tile {
+    background: #fff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 8px 14px;
+    font-size: 19px; font-weight: 800; cursor: pointer; box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+  }
+  .tile.placed { background: #dbeafe; border-color: #60a5fa; color: #1e3a8a; }
+
+  /* Quiz 2x2 */
+  .opts-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 14px; }
+  @media (max-width: 520px) { .opts-grid { grid-template-columns: 1fr; } }
+  .opt-btn {
+    border: 2px solid var(--border); border-radius: 14px; background: #fff; color: var(--ink);
+    padding: 14px 12px; text-align: center; cursor: pointer; font-weight: 800; font-size: 17px;
+    min-height: 68px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+  }
+  .opt-btn.big-chars { font-size: 28px; }
+  .opt-btn.ok { border-color: var(--green); background: var(--green-bg); color: #14532d; }
+  .opt-btn.bad { border-color: var(--red); background: var(--red-bg); color: #7f1d1d; }
+  .opt-py { font-size: 12px; color: var(--primary); font-weight: 700; }
+  .opt-en { font-size: 12px; color: var(--muted); font-weight: 600; }
+  .feedback {
+    margin-top: 14px; border-radius: 14px; padding: 14px; border: 1px solid var(--border); background: #f8fafc;
+  }
+  .feedback.ok { background: var(--green-bg); border-color: #86efac; }
+  .feedback.bad { background: var(--red-bg); border-color: #fca5a5; }
+  .missed-item {
+    border: 1px solid var(--border); border-left: 5px solid var(--red); border-radius: 12px;
+    padding: 12px; margin-bottom: 10px; background: #fff;
+  }
+  .muted { color: var(--muted); font-size: 13px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="h-row1">
+    <div class="h-left">
+      <span class="badge-xue">學</span>
+      <span class="h-title">奧特曼老師 · 學習中心</span>
+      <a class="dir-link" href="https://jactong-san.github.io/learning/">🏠 Directory</a>
+    </div>
+    <div class="h-right">
+      <span class="learner-pill">Hugo · Mandarin</span>
+      <select id="voice-select" class="h-select" title="Mandarin Voice"></select>
+      <select id="rate-select" class="h-select" title="Audio Speed">
+        <option value="0.7">🐢 0.7x</option>
+        <option value="0.9" selected>🔊 0.9x</option>
+        <option value="1.2">⚡ 1.2x</option>
+      </select>
+    </div>
+  </div>
+  <nav class="h-row2">
+    <button type="button" class="tab-btn active" onclick="showTab('story', this)">📖 課文 Story</button>
+    <button type="button" class="tab-btn" onclick="showTab('vocab', this)">🧠 詞彙 Vocab (52)</button>
+    <button type="button" class="tab-btn" onclick="showTab('reorder', this)">🧩 重組句子 Reorder (15)</button>
+    <button type="button" class="tab-btn" onclick="showTab('quiz', this)">🎯 測驗 Quiz (30題)</button>
+    <button type="button" class="tab-btn" onclick="showTab('missed', this)">📌 錯題 Missed (<span id="missed-count">0</span>)</button>
+  </nav>
+</header>
+
+<main>
+  <!-- TAB 1: STORY -->
+  <section id="tab-story" class="panel active">
+    <div class="card">
+      <div class="toolbar">
+        <div>
+          <strong style="font-size:17px;">《米小圈上學記：奧特曼老師》</strong>
+          <div class="audio-badge" id="audio-status">Audio: WaveNet MP3 (cmn-CN-Wavenet-C) with browser fallback</div>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button type="button" class="btn-sm" id="btn-full" onclick="toggleFullText()">📜 全文總覽</button>
+          <button type="button" class="btn-sm" id="btn-en" onclick="toggleStoryEn()">顯示英文</button>
+          <button type="button" class="btn-sm" id="btn-auto" onclick="toggleAutoPlay()">▶ 連續朗讀</button>
+        </div>
+      </div>
+
+      <div id="story-single">
+        <div class="toolbar" style="margin-bottom:6px;">
+          <span class="muted" id="story-meta">第 1 / 33 頁</span>
+          <span class="muted">點擊黃色底線詞彙可看解釋與發音</span>
+        </div>
+        <div class="scene-box" id="story-scene"></div>
+        <div class="story-text" id="story-ruby"></div>
+        <div class="story-en" id="story-en" style="display:none;"></div>
+        <div class="nav-bar">
+          <button type="button" class="btn" onclick="moveStory(-1)">← 上一頁 Prev</button>
+          <button type="button" class="btn btn-primary" onclick="speakCurrentStory()">🔊 朗讀本頁 Listen</button>
+          <button type="button" class="btn" onclick="moveStory(1)">下一頁 Next →</button>
+        </div>
+      </div>
+
+      <div id="story-full" style="display:none;"></div>
+    </div>
+  </section>
+
+  <!-- TAB 2: VOCAB -->
+  <section id="tab-vocab" class="panel">
+    <div class="card">
+      <div class="subtabs">
+        <button type="button" class="sub-btn active" onclick="showVocabSub('fc', this)">🃏 互動字卡</button>
+        <button type="button" class="sub-btn" onclick="showVocabSub('list', this)">📚 詞彙總覽</button>
+        <button type="button" class="sub-btn" onclick="showVocabSub('vq', this)">⚡ 快速測驗 (60題)</button>
+      </div>
+
+      <div id="vsub-fc">
+        <div class="toolbar">
+          <span class="muted" id="fc-counter">1 / 52</span>
+          <button type="button" class="btn-sm" onclick="shuffleCards()">🔀 洗牌字卡</button>
+        </div>
+        <div class="fc-wrap">
+          <div class="fc" id="fc-card" onclick="this.classList.toggle('flipped')">
+            <div class="fc-face">
+              <div style="font-size:38px;" id="fc-emoji"></div>
+              <div class="fc-word" id="fc-word"></div>
+              <div class="fc-py" id="fc-py"></div>
+              <div class="muted" style="margin-top:10px;">點擊翻面</div>
+            </div>
+            <div class="fc-face fc-back">
+              <div style="font-size:18px;font-weight:800;" id="fc-def"></div>
+              <div style="font-size:15px;color:var(--primary);font-weight:700;margin-top:6px;" id="fc-en"></div>
+              <div class="muted" style="margin-top:12px;font-size:14px;" id="fc-ex"></div>
+              <button type="button" class="btn btn-primary" style="margin-top:12px;" onclick="event.stopPropagation(); speakCardFull();">🔊 完整朗讀</button>
+            </div>
+          </div>
+        </div>
+        <div class="nav-bar" style="max-width:460px;margin:0 auto;">
+          <button type="button" class="btn" onclick="moveCard(-1)">← 上一張</button>
+          <button type="button" class="btn btn-amber" onclick="speakText(cardOrder[fcIdx].word)">🔊 唸單字</button>
+          <button type="button" class="btn" onclick="moveCard(1)">下一張 →</button>
+        </div>
+      </div>
+
+      <div id="vsub-list" style="display:none;">
+        <div class="vocab-grid" id="vocab-grid"></div>
+      </div>
+
+      <div id="vsub-vq" style="display:none;">
+        <div class="toolbar">
+          <div style="display:flex;gap:6px;flex-wrap:wrap;" id="vq-rounds"></div>
+          <button type="button" class="btn-sm" onclick="initVocabQuiz(true)">🔀 洗牌新題 Shuffle</button>
+        </div>
+        <div class="muted" id="vq-progress"></div>
+        <div id="vq-prompt" style="margin:14px 0 8px;font-size:22px;font-weight:900;text-align:center;"></div>
+        <div style="text-align:center;margin-bottom:8px;">
+          <button type="button" class="btn-sm" id="vq-listen-btn" onclick="playVqAudio()">🔊 播放語音</button>
+        </div>
+        <div class="opts-grid" id="vq-opts"></div>
+        <div id="vq-feedback"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: REORDER -->
+  <section id="tab-reorder" class="panel">
+    <div class="card">
+      <div class="toolbar">
+        <strong id="ro-meta">第 1 / 15 題</strong>
+        <button type="button" class="btn-sm" onclick="speakText(REORDER_SENTENCES[roIdx].chunks.join(''))">🔊 聽句子提示</button>
+      </div>
+      <div style="font-size:15px;font-weight:700;color:#334155;" id="ro-en"></div>
+      <div class="tray" id="ro-tray"></div>
+      <div class="bank" id="ro-bank"></div>
+      <div class="nav-bar">
+        <button type="button" class="btn" onclick="resetReorder()">↺ 重排 Reset</button>
+        <button type="button" class="btn btn-primary" onclick="checkReorder()">✓ 檢查答案 Check</button>
+        <button type="button" class="btn btn-green" id="ro-next-btn" style="display:none;" onclick="nextReorder()">下一題 Next →</button>
+      </div>
+      <div id="ro-feedback"></div>
+    </div>
+  </section>
+
+  <!-- TAB 4: QUIZ -->
+  <section id="tab-quiz" class="panel">
+    <div class="card">
+      <div class="toolbar">
+        <div style="display:flex;gap:6px;flex-wrap:wrap;" id="q-rounds"></div>
+        <button type="button" class="btn-sm" id="q-reshuffle" onclick="reshuffleQuiz()" style="display:none;">🔀 洗牌重測 Shuffle</button>
+      </div>
+      <div class="toolbar" style="margin-bottom:6px;">
+        <span class="muted" id="q-progress">總進度: 0 / 30 題</span>
+        <span class="muted" id="q-score">得分: 0</span>
+      </div>
+      <div style="font-size:22px;font-weight:900;margin-top:8px;" id="q-text"></div>
+      <div class="muted" id="q-en" style="display:none;margin-top:4px;font-weight:700;"></div>
+      <div style="margin-top:10px;">
+        <button type="button" class="btn-sm" onclick="speakQuizFull()">🔊 朗讀題目與選項</button>
+      </div>
+      <div class="opts-grid" id="q-opts"></div>
+      <div id="q-feedback"></div>
+    </div>
+  </section>
+
+  <!-- TAB 5: MISSED -->
+  <section id="tab-missed" class="panel">
+    <div class="card">
+      <div class="toolbar">
+        <strong style="font-size:18px;">📌 錯題複習 Missed Tracker</strong>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary" onclick="shareMissed()">📤 Share with Mommy</button>
+          <button type="button" class="btn" onclick="copyMissed()">📋 Copy as Text</button>
+          <button type="button" class="btn-sm" onclick="clearAllMissed()">清空</button>
+        </div>
+      </div>
+      <div id="missed-list"></div>
+    </div>
+  </section>
+</main>
+
+<div class="popup-backdrop" id="vocab-popup" onclick="this.classList.remove('show')">
+  <div class="popup-card" onclick="event.stopPropagation()">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <strong style="font-size:28px;" id="pop-word"></strong>
+      <button type="button" class="btn-sm" onclick="document.getElementById('vocab-popup').classList.remove('show')">✕</button>
+    </div>
+    <div style="color:var(--primary);font-weight:700;margin:4px 0;" id="pop-py"></div>
+    <div style="font-weight:700;margin:6px 0;" id="pop-def"></div>
+    <div class="muted" id="pop-en"></div>
+    <div style="margin-top:10px;background:#f8fafc;padding:10px;border-radius:10px;font-size:14px;" id="pop-ex"></div>
+    <div style="margin-top:12px;display:flex;gap:8px;">
+      <button type="button" class="btn btn-primary" onclick="speakText(document.getElementById('pop-word').textContent)">🔊 唸單字</button>
+      <button type="button" class="btn" onclick="speakText(document.getElementById('pop-ex').textContent)">🔊 唸例句</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const APP_KEY = "hugo_la_20261228_ultraman";
+const AUDIO_BASE = "audio/la_20261228/";
+const AUDIO_MAP = {"九月一日星期一。上學的日子到了，我真的真的不想去！": "story_01.mp3", "聽說小學是要寫作業和考試的，如果考不好還會被降級呢。": "story_02.mp3", "對了，我是一年級的，如果降級是不是就可以回到幼兒園呢？但那是不可能的，我已經老了，不能永遠待在幼兒園了。": "story_03.mp3", "就這樣，我被老媽拽去了秋實小學。": "story_04.mp3", "一路上，老媽不停地囑咐我：上學要聽老師的話，不許和同學打架，課上要注意聽講，": "story_05.mp3", "老師提問的時候要主動舉手回答問題，同學有困難要幫助他們，": "story_06.mp3", "可是老媽，我還只是個小孩子呢，你說那麼多，我一下子怎麼記得住啊。": "story_07.mp3", "老媽連拉帶拽了一路，我們終於到達了秋實小學。": "story_08.mp3", "哇！好漂亮的學校，好大的操場啊，還有雙槓和秋千呀，的確比幼兒園好多了。": "story_09.mp3", "「怎麼樣？米小圈，是不是很漂亮呀？」老媽這樣問道。「嗯，是啊，比幼兒園氣派多啦。」": "story_10.mp3", "「那你是喜歡在這樣氣派的學校裏上學，還是在幼兒園上學呢？」": "story_11.mp3", "「這還用問嗎？當然是幼兒園啊。」老媽聽完差點氣吐血。": "story_12.mp3", "我和老媽來到了三樓的一年五班門前，裏面鬧哄哄的，像炸開了鍋。": "story_13.mp3", "我前腳剛邁進教室，後腳就後悔了，沒有一個同學是我認識的，還是幼兒園好。我回頭再看老媽，她早就跑沒影了。": "story_14.mp3", "我只好一個人找個座位坐了下來。這時，巧克力的香味飄進了我的鼻子裏。哇！好香啊。": "story_15.mp3", "我轉頭一看，原來是我旁邊的小孩兒在吃巧克力。": "story_16.mp3", "老媽說過嘴饞的小孩兒肯定沒出息，為了幫助這位沒出息的同學，我問他：「嘻嘻，這個巧克力好吃嗎？」": "story_17.mp3", "「好吃呀，給你一塊。」「這個，這個，不太好吧。」我接過巧克力。": "story_18.mp3", "他打開書包說：「沒事，吃吧吃吧，你看，我這還有薯片、彩虹糖、雪餅呢。」哇！這麼多好吃的呀。": "story_19.mp3", "我決定，我要和吃巧克力的小孩兒成為好朋友。我可不是因為他書包裏有好吃的才和他做朋友的。": "story_20.mp3", "我發現，我的這個好朋友，他的牙好大啊。既然是好朋友嘛，我是不會嫌棄他牙大的。": "story_21.mp3", "他告訴我，他的名字叫薑小牙，可是，可是我覺得他的名字應該叫薑大牙才對啊。": "story_22.mp3", "他說，他爸爸才叫薑大牙。好吧，我說過了，我們是好朋友，所以我不能笑他，可是，哈哈哈哈！": "story_23.mp3", "過了一會兒，一個女老師來到了教室。「哇！薑小牙，快看，奧特曼。」我指著女老師說道。「哇！果然像奧特曼。」我和薑小牙都快笑暈過去了。": "story_24.mp3", "「誰在笑？是誰在笑？」女老師很威嚴地喊道。我和薑小牙趕快捂住嘴，儘量不發出聲音。": "story_25.mp3", "這位女老師讓同學們都坐好，然後告訴大家她叫魏大紅，既是我們的班主任，又是我們班的數學老師。": "story_26.mp3", "「現在大家都站起來，到走廊去，我們要分座位啦。」魏老師這樣說。": "story_27.mp3", "同學們來到走廊，按大小個兒排隊。這時薑小牙開始祈禱，他希望能和一個年輕漂亮的女孩兒做同桌。": "story_28.mp3", "我被分到了第二排靠近窗戶的位置，和一個漂亮女孩兒李黎一桌。": "story_29.mp3", "薑小牙分到了我的後排，和一個叫郝靜的女孩兒一桌，郝靜臉上有好多小雀斑，並不漂亮，但至少她很年輕呀！": "story_30.mp3", "郝靜是個既安靜又愛學習的女孩兒，而薑小牙卻非常喜歡聊天，整天唧唧喳喳的。嘻嘻，看來薑小牙的願望落空了。": "story_31.mp3", "一天過去了，我發現李黎真是個野蠻的傢伙，她喜歡批評別人、打擊別人、管別人、諷刺別人。": "story_32.mp3", "第一天她只跟我說了一句話。她在我眼裏就像一隻驕傲的花公雞。哦！不是，是花母雞。我不喜歡她。": "story_33.mp3", "作業": "vocab_01.mp3", "小學是要寫作業和考試的。": "vex_01.mp3", "考試": "vocab_02.mp3", "如果考不好還會被降級呢。": "vex_02.mp3", "降級": "vocab_03.mp3", "幼兒園": "vocab_04.mp3", "我不能永遠待在幼兒園了。": "vex_04.mp3", "永遠": "vocab_05.mp3", "囑咐": "vocab_06.mp3", "老媽不停地囑咐我。": "vex_06.mp3", "打架": "vocab_07.mp3", "上學不許和同學打架。": "vex_07.mp3", "聽講": "vocab_08.mp3", "課上要注意聽講。": "vex_08.mp3", "主動": "vocab_09.mp3", "要主動舉手回答問題。": "vex_09.mp3", "困難": "vocab_10.mp3", "同學有困難要幫助他們。": "vex_10.mp3", "連拉帶拽": "vocab_11.mp3", "老媽連拉帶拽了一路。": "vex_11.mp3", "到達": "vocab_12.mp3", "我們終於到達了秋實小學。": "vex_12.mp3", "操場": "vocab_13.mp3", "好大的操場啊！": "vex_13.mp3", "雙槓": "vocab_14.mp3", "操場上有雙槓和秋千。": "vex_14.mp3", "氣派": "vocab_15.mp3", "比幼兒園氣派多啦。": "vex_15.mp3", "當然": "vocab_16.mp3", "當然是幼兒園啊！": "vex_16.mp3", "差點": "vocab_17.mp3", "老媽聽完差點氣吐血。": "vex_17.mp3", "鬧哄哄": "vocab_18.mp3", "教室裏面鬧哄哄的。": "vex_18.mp3", "炸開了鍋": "vocab_19.mp3", "裏面鬧哄哄的，像炸開了鍋。": "vex_19.mp3", "後悔": "vocab_20.mp3", "我前腳剛邁進教室，後腳就後悔了。": "vex_20.mp3", "座位": "vocab_21.mp3", "我只好一個人找個座位坐下來。": "vex_21.mp3", "巧克力": "vocab_22.mp3", "巧克力的香味飄進了我的鼻子裏。": "vex_22.mp3", "香味": "vocab_23.mp3", "巧克力的香味飄進鼻子裏。": "vex_23.mp3", "嘴饞": "vocab_24.mp3", "嘴饞的小孩兒肯定沒出息。": "vex_24.mp3", "沒出息": "vocab_25.mp3", "為了幫助這位沒出息的同學。": "vex_25.mp3", "薯片": "vocab_26.mp3", "我這還有薯片、彩虹糖。": "vex_26.mp3", "彩虹糖": "vocab_27.mp3", "他書包裏有彩虹糖。": "vex_27.mp3", "雪餅": "vocab_28.mp3", "他還有雪餅呢。": "vex_28.mp3", "決定": "vocab_29.mp3", "我決定要和他成為好朋友。": "vex_29.mp3", "發現": "vocab_30.mp3", "我發現他的牙好大啊。": "vex_30.mp3", "既然": "vocab_31.mp3", "既然是好朋友嘛。": "vex_31.mp3", "嫌棄": "vocab_32.mp3", "我是不會嫌棄他牙大的。": "vex_32.mp3", "奧特曼": "vocab_33.mp3", "快看，奧特曼！": "vex_33.mp3", "果然": "vocab_34.mp3", "哇！果然像奧特曼。": "vex_34.mp3", "笑暈": "vocab_35.mp3", "我和薑小牙都快笑暈過去了。": "vex_35.mp3", "威嚴": "vocab_36.mp3", "女老師很威嚴地喊道。": "vex_36.mp3", "捂住嘴": "vocab_37.mp3", "趕快捂住嘴不發出聲音。": "vex_37.mp3", "儘量": "vocab_38.mp3", "儘量不發出聲音。": "vex_38.mp3", "班主任": "vocab_39.mp3", "魏大紅既是班主任又是數學老師。": "vex_39.mp3", "走廊": "vocab_40.mp3", "現在大家都到走廊去。": "vex_40.mp3", "祈禱": "vocab_41.mp3", "薑小牙開始祈禱。": "vex_41.mp3", "同桌": "vocab_42.mp3", "希望和漂亮的女孩兒做同桌。": "vex_42.mp3", "雀斑": "vocab_43.mp3", "郝靜臉上有好多小雀斑。": "vex_43.mp3", "至少": "vocab_44.mp3", "但至少她很年輕呀！": "vex_44.mp3", "願望落空": "vocab_45.mp3", "看來薑小牙的願望落空了。": "vex_45.mp3", "野蠻": "vocab_46.mp3", "李黎真是個野蠻的傢伙。": "vex_46.mp3", "批評": "vocab_47.mp3", "她喜歡批評別人。": "vex_47.mp3", "驕傲": "vocab_48.mp3", "她像一隻驕傲的花公雞。": "vex_48.mp3", "上學": "vocab_49.mp3", "上學的日子到了，我不想去！": "vex_49.mp3", "小學": "vocab_50.mp3", "記得住": "vocab_51.mp3", "你說那麼多，我怎麼記得住啊。": "vex_51.mp3", "告訴": "vocab_52.mp3", "他告訴我，他的名字叫薑小牙。": "vex_52.mp3", "上學的日子到了，我真的真的不想去！": "reorder_01.mp3", "一路上，老媽不停地囑咐我。": "reorder_03.mp3", "這時，巧克力的香味飄進了我的鼻子裏。": "reorder_06.mp3", "我決定，我要和吃巧克力的小孩兒成為好朋友。": "reorder_07.mp3", "既然是好朋友嘛，我是不會嫌棄他牙大的。": "reorder_08.mp3", "我和薑小牙趕快捂住嘴，儘量不發出聲音。": "reorder_10.mp3", "魏大紅既是我們的班主任，又是我們班的數學老師。": "reorder_11.mp3", "同學們來到走廊，按大小個兒排隊。": "reorder_12.mp3", "我被分到了第二排靠近窗戶的位置。": "reorder_13.mp3", "郝靜是個既安靜又愛學習的女孩兒。": "reorder_14.mp3", "她在我眼裏就像一隻驕傲的花母雞。": "reorder_15.mp3", "米小圈一開始為什麼不想去上學？": "quiz_q_01.mp3", "課文第23頁說：聽說小學是要寫作業和考試的，如果考不好還會被降級呢。": "quiz_exp_01.mp3", "米小圈上的是幾年級？": "quiz_q_02.mp3", "他說：「對了，我是一年級的，如果降級是不是就可以回到幼兒園呢？」": "quiz_exp_02.mp3", "米小圈去的學校叫什麼名字？": "quiz_q_03.mp3", "老媽連拉帶拽帶他到達了「秋實小學」。": "quiz_exp_03.mp3", "下面哪一項不是老媽在路上囑咐他的話？": "quiz_q_04.mp3", "老媽沒有叫他買巧克力！其他三項都是老媽一路上不停囑咐他的話。": "quiz_exp_04.mp3", "秋實小學的操場上有什麼？": "quiz_q_05.mp3", "米小圈看到操場好大，還有「雙槓和秋千」。": "quiz_exp_05.mp3", "米小圈的教室在哪裏？": "quiz_q_06.mp3", "他和老媽來到了「三樓的一年（5）班」門前。": "quiz_exp_06.mp3", "米小圈剛進教室時，裏面像什麼一樣？": "quiz_q_07.mp3", "課文用比喻說：裏面鬧哄哄的，像「炸開了鍋」。": "quiz_exp_07.mp3", "米小圈回頭再看老媽時，發生了什麼事？": "quiz_q_08.mp3", "他回頭再看老媽，發現「她早就跑沒影了」。": "quiz_exp_08.mp3", "旁邊的小孩兒正在吃什麼？": "quiz_q_09.mp3", "巧克力的香味飄進了米小圈的鼻子裏。": "quiz_exp_09.mp3", "薑小牙的書包裏還有哪些零食？": "quiz_q_10.mp3", "薑小牙打開書包說還有「薯片、彩虹糖、雪餅」。": "quiz_exp_10.mp3", "米小圈發現新好朋友有什麼特別的地方？": "quiz_q_11.mp3", "他發現好朋友「他的牙好大啊」，但他說不會嫌棄他。": "quiz_exp_11.mp3", "薑小牙說誰的名字才叫「薑大牙」？": "quiz_q_12.mp3", "薑小牙說：「他爸爸才叫薑大牙。」": "quiz_exp_12.mp3", "米小圈把女老師比喻成哪個角色？": "quiz_q_13.mp3", "米小圈指著女老師喊：「哇！薑小牙，快看，奧特曼。」": "quiz_exp_13.mp3", "女老師的真正名字是什麼？": "quiz_q_14.mp3", "她告訴大家她叫「魏大紅」，是班主任也是數學老師。": "quiz_exp_14.mp3", "魏老師既是什麼老師，又是什麼老師？": "quiz_q_15.mp3", "課文說她「既是我們的班主任，又是我們班的數學老師」。": "quiz_exp_15.mp3", "魏老師讓大家怎麼排隊分座位？": "quiz_q_16.mp3", "同學們來到走廊，「按大小個兒排隊」。": "quiz_exp_16.mp3", "米小圈被分到哪個位置？": "quiz_q_17.mp3", "他被分到了「第二排靠近窗戶的位置」，和李黎一桌。": "quiz_exp_17.mp3", "薑小牙的同桌郝靜是什麼樣的女孩？": "quiz_q_18.mp3", "課文說：「郝靜是個既安靜又愛學習的女孩兒。」": "quiz_exp_18.mp3", "米小圈為什麼不喜歡他的同桌李黎？": "quiz_q_19.mp3", "他說李黎是個野蠻的傢伙，喜歡「批評別人、打擊別人、管別人、諷刺別人」。": "quiz_exp_19.mp3", "米小圈覺得李黎像什麼動物？": "quiz_q_20.mp3", "他說她像一隻驕傲的花公雞，「哦！不是，是花母雞。」": "quiz_exp_20.mp3", "「囑咐」是什麼意思？": "quiz_q_21.mp3", "「囑咐」是指長輩一再叮嚀、提醒要注意的事。": "quiz_exp_21.mp3", "「後悔」的近義詞是什麼意思？": "quiz_q_22.mp3", "米小圈一進教室覺得沒有認識的同學，就「後悔」了。": "quiz_exp_22.mp3", "「嘴饞」形容什麼樣的人？": "quiz_q_23.mp3", "「嘴饞」就是特別愛吃、看到好吃的就想吃。": "quiz_exp_23.mp3", "「嫌棄」的意思是什麼？": "quiz_q_24.mp3", "他說既然是好朋友，就不會「嫌棄」薑小牙牙大。": "quiz_exp_24.mp3", "「威嚴」形容女老師的哪種樣子？": "quiz_q_25.mp3", "女老師問「誰在笑？」時很「威嚴」地喊道。": "quiz_exp_25.mp3", "「願望落空」是什麼意思？": "quiz_q_26.mp3", "薑小牙希望和漂亮女孩做同桌，結果卻沒有實現，叫「願望落空」。": "quiz_exp_26.mp3", "「班主任」是做什麼的老師？": "quiz_q_27.mp3", "魏老師是他們班的「班主任」，負責管理整個班級。": "quiz_exp_27.mp3", "「氣派」用來形容什麼？": "quiz_q_28.mp3", "米小圈說秋實小學「比幼兒園氣派多啦」。": "quiz_exp_28.mp3", "「批評」是指什麼行為？": "quiz_q_29.mp3", "李黎喜歡「批評別人」，就是挑別人的毛病和缺點。": "quiz_exp_29.mp3", "「至少」在句子裏的意思是什麼？": "quiz_q_30.mp3", "「但至少她很年輕呀」意思是起碼、最少她還很年輕。": "quiz_exp_30.mp3"};
+const STORY_PAGES = [{"page": "023", "text": "九月一日星期一。上學的日子到了，我真的真的不想去！", "ruby": "<ruby>九<rt>jiǔ</rt></ruby><ruby>月<rt>yuè</rt></ruby><ruby>一<rt>yī</rt></ruby><ruby>日<rt>rì</rt></ruby><ruby>星<rt>xīng</rt></ruby><ruby>期<rt>qī</rt></ruby><ruby>一<rt>yī</rt></ruby>。<span class=\"kw\" onclick=\"showVocabPopup('上學')\"><ruby>上<rt>shàng</rt></ruby><ruby>學<rt>xué</rt></ruby></span><ruby>的<rt>de</rt></ruby><ruby>日<rt>rì</rt></ruby><ruby>子<rt>zi</rt></ruby><ruby>到<rt>dào</rt></ruby><ruby>了<rt>le</rt></ruby>，<ruby>我<rt>wǒ</rt></ruby><ruby>真<rt>zhēn</rt></ruby><ruby>的<rt>de</rt></ruby><ruby>真<rt>zhēn</rt></ruby><ruby>的<rt>de</rt></ruby><ruby>不<rt>bù</rt></ruby><ruby>想<rt>xiǎng</rt></ruby><ruby>去<rt>qù</rt></ruby>！", "en": "September 1, Monday. The day to start school has arrived, and I really, really don't want to go!", "scene": "calendar"}, {"page": "023", "text": "聽說小學是要寫作業和考試的，如果考不好還會被降級呢。", "ruby": "<ruby>聽<rt>tīng</rt></ruby><ruby>說<rt>shuō</rt></ruby><span class=\"kw\" onclick=\"showVocabPopup('小學')\"><ruby>小<rt>xiǎo</rt></ruby><ruby>學<rt>xué</rt></ruby></span><ruby>是<rt>shì</rt></ruby><ruby>要<rt>yào</rt></ruby><ruby>寫<rt>xiě</rt></ruby><span class=\"kw\" onclick=\"showVocabPopup('作業')\"><ruby>作<rt>zuò</rt></ruby><ruby>業<rt>yè</rt></ruby></span><ruby>和<rt>hé</rt></ruby><span class=\"kw\" onclick=\"showVocabPopup('考試')\"><ruby>考<rt>kǎo</rt></ruby><ruby>試<rt>shì</rt></ruby></span><ruby>的<rt>de</rt></ruby>，<ruby>如<rt>rú</rt></ruby><ruby>果<rt>guǒ</rt></ruby><ruby>考<rt>kǎo</rt></ruby><ruby>不<rt>bù</rt></ruby><ruby>好<rt>hǎo</rt></ruby><ruby>還<rt>hái</rt></ruby><ruby>會<rt>huì</rt></ruby><ruby>被<rt>bèi</rt></ruby><span class=\"kw\" onclick=\"showVocabPopup('降級')\"><ruby>降<rt>jiàng</rt></ruby><ruby>級<rt>jí</rt></ruby></span><ruby>呢<rt>ne</rt></ruby>。", "en": "I heard primary school has homework and exams, and if you do badly you can even get held back a grade.", "scene": "exam"}, {"page": "023", "text": "對了，我是一年級的，如果降級是不是就可以回到幼兒園呢？但那是不可能的，我已經老了，不能永遠待在幼兒園了。", "ruby": "<ruby>對<rt>duì</rt></ruby><ruby>了<rt>le</rt></ruby>，<ruby>我<rt>wǒ</rt></ruby><ruby>是<rt>shì</rt></ruby><ruby>一<rt>yī</rt></ruby><ruby>年<rt>nián</rt></ruby><ruby>級<rt>jí</rt></ruby><ruby>的<rt>de</rt></ruby>，<ruby>如<rt>rú</rt></ruby><ruby>果<rt>guǒ</rt></ruby><span class=\"kw\" onclick=\"showVocabPopup('降級')\"><ruby>降<rt>jiàng</rt></ruby><ruby>級<rt>jí</rt></ruby></span><ruby>是<rt>shì</rt></ruby><ruby>不<rt>bu</rt></ruby><ruby>是<rt>shì</rt></ruby><ruby>就<rt>jiù</rt></ruby><ruby>可<rt>kě</rt></ruby><ruby>以<rt>yǐ</rt></ruby><ruby>回<rt>huí</rt></ruby><ruby>到<rt>dào</rt></ruby><span class=\"kw\" onclick=\"showVocabPopup('幼兒園')\"><ruby>幼<rt>yòu</rt></ruby><ruby>兒<rt>ér</rt></ruby><ruby>園<rt>yuán</rt></ruby></span><ruby>呢<rt>ne</rt></ruby>？<ruby>但<rt>dàn</rt></ruby><ruby>那<rt>nà</rt></ruby><ruby>是<rt>shì</rt></ruby><ruby>不<rt>bù</rt></ruby><ruby>可<rt>kě</rt></ruby><ruby>能<rt>néng</rt></ruby><ruby>的<rt>de</rt></ruby>，<ruby>我<rt>wǒ</rt></ruby><ruby>已<rt>yǐ</rt></ruby><ruby>經<rt>jīng</rt></ruby><ruby>老<rt>lǎo</rt></ruby><ruby>了<rt>le</rt></ruby>，<ruby>不<rt>bù</rt></ruby><ruby>能<rt>néng</rt></ruby><span class=\"kw\" onclick=\"showVocabPopup('永遠')\"><ruby>永<rt>yǒng</rt></ruby><ruby>遠<rt>yuǎn</rt></ruby></span><ruby>待<rt>dāi</rt></ruby><ruby>在<rt>zài</rt></ruby><span class=\"kw\" onclick=\"showVocabPopup('幼兒園')\"><ruby>幼<rt>yòu</rt></ruby><ruby>兒<rt>ér</rt></ruby><ruby>園<rt>yuán</rt></ruby></span><ruby>了<rt>le</rt></ruby>。", "en": "Oh right, I'm in Grade 1—if I get held back, can I go back to kindergarten? But that's impossible; I'm already too old and can't stay in kindergarten forever.", "scene": "think"}, {"page": "023-24", "text": "就這樣，我被老媽拽去了秋實小學。", "ruby": "<ruby>就<rt>jiù</rt></ruby><ruby>這<rt>zhè</rt></ruby><ruby>樣<rt>yàng</rt></ruby>，<ruby>我<rt>wǒ</rt></ruby><ruby>被<rt>bèi</rt></ruby><ruby>老<rt>lǎo</rt></ruby><ruby>媽<rt>mā</rt></ruby><ruby>拽<rt>zhuài</rt></ruby><ruby>去<rt>qù</rt></ruby><ruby>了<rt>le</rt></ruby><ruby>秋<rt>qiū</rt></ruby><ruby>實<rt>shí</rt></ruby><span class=\"kw\" onclick=\"showVocabPopup('小學')\"><ruby>小<rt>xiǎo</rt></ruby><ruby>學<rt>xué</rt></ruby></span>。", "en": "Just like that, I got dragged off to Qiushi Primary School by my mom.", "scene": "drag"}, {"page": "024", "text": "一路上，老媽不停地囑咐我：上學要聽老師的話，不許和同學打架，課上要注意聽講，", "ruby": "<ruby>一<rt>yī</rt></ruby><ruby>路<rt>lù</rt></ruby><ruby>上<rt>shang</rt></ruby>，<ruby>老<rt>lǎo</rt></ruby><ruby>媽<rt>mā</rt></ruby><ruby>不<rt>bù</rt></ruby><ruby>停<rt>tíng</rt></ruby><ruby>地<rt>de</rt></ruby><span class=\"kw\" onclick=\"showVocabPopup('囑咐')\"><ruby>囑<rt>zhǔ</rt></ruby><ruby>咐<rt>fù</rt></ruby></span><ruby>我<rt>wǒ</rt></ruby>：<span class=\"kw\" onclick=\"showVocabPopup('上學')\"><ruby>上<rt>shàng</rt></ruby><ruby>學<rt>xué</rt></ruby></span><ruby>要<rt>yào</rt></ruby><ruby>聽<rt>tīng</rt></ruby><ruby>老<rt>lǎo</rt></ruby><ruby>師<rt>shī</rt></ruby><ruby>的<rt>de</rt></ruby><ruby>話<rt>huà</rt></ruby>，<ruby>不<rt>bù</rt></ruby><ruby>許<rt>xǔ</rt></ruby><ruby>和<rt>hé</rt></ruby><ruby>同<rt>tóng</rt></ruby><ruby>學<rt>xué</rt></ruby><span class=\"kw\" onclick=\"showVocabPopup('打架')\"><ruby>打<rt>dǎ</rt></ruby><ruby>架<rt>jià</rt></ruby></span>，<ruby>課<rt>kè</rt></ruby><ruby>上<rt>shang</rt></ruby><ruby>要<rt>yào</rt></ruby><ruby>注<rt>zhù</rt></ruby><ruby>意<rt>yì</rt></ruby><span class=\"kw\" onclick=\"showVocabPopup('聽講')\"><ruby>聽<rt>tīng</rt></ruby><ruby>講<rt>jiǎng</rt></ruby></span>，", "en": "Along the way, Mom kept reminding me: listen to the teacher, don't fight with classmates, and pay attention in class,", "scene": "momtalk"}, {"page": "024", "text": "老師提問的時候要主動舉手回答問題，同學有困難要幫助他們……", "ruby": "<ruby>老<rt>lǎo</rt></ruby><ruby>師<rt>shī</rt></ruby><ruby>提<rt>tí</rt></ruby><ruby>問<rt>wèn</rt></ruby><ruby>的<rt>de</rt></ruby><ruby>時<rt>shí</rt></ruby><ruby>候<rt>hou</rt></ruby><ruby>要<rt>yào</rt></ruby><span class=\"kw\" onclick=\"showVocabPopup('主動')\"><ruby>主<rt>zhǔ</rt></ruby><ruby>動<rt>dòng</rt></ruby></span><ruby>舉<rt>jǔ</rt></ruby><ruby>手<rt>shǒu</rt></ruby><ruby>回<rt>huí</rt></ruby><ruby>答<rt>dá</rt></ruby><ruby>問<rt>wèn</rt></ruby><ruby>題<rt>tí</rt></ruby>，<ruby>同<rt>tóng</rt></ruby><ruby>學<rt>xué</rt></ruby><ruby>有<rt>yǒu</rt></ruby><span class=\"kw\" onclick=\"showVocabPopup('困難')\"><ruby>困<rt>kùn</rt></ruby><ruby>難<rt>nan</rt></ruby></span><ruby>要<rt>yào</rt></ruby><ruby>幫<rt>bāng</rt></ruby><ruby>助<rt>zhù</rt></ruby><ruby>他<rt>tā</rt></ruby><ruby>們<rt>men</rt></ruby>……", "en": "raise your hand actively when the teacher asks questions, and help classmates when they're in trouble...", "scene": "momtalk"}, {"page": "024", "text": "可是老媽，我還只是個小孩子呢，你說那麼多，我一下子怎麼記得住啊。", "ruby": "<ruby>可<rt>kě</rt></ruby><ruby>是<rt>shì</rt></ruby><ruby>老<rt>lǎo</rt></ruby><ruby>媽<rt>mā</rt></ruby>，<ruby>我<rt>wǒ</rt></ruby><ruby>還<rt>hái</rt></ruby><ruby>只<rt>zhǐ</rt></ruby><ruby>是<rt>shì</rt></ruby><ruby>個<rt>gè</rt></ruby><ruby>小<rt>xiǎo</rt></ruby><ruby>孩<rt>hái</rt></ruby><ruby>子<rt>zi</rt></ruby><ruby>呢<rt>ne</rt></ruby>，<ruby>你<rt>nǐ</rt></ruby><ruby>說<rt>shuō</rt></ruby><ruby>那<rt>nà</rt></ruby><ruby>麼<rt>me</rt></ruby><ruby>多<rt>duō</rt></ruby>，<ruby>我<rt>wǒ</rt></ruby><ruby>一<rt>yī</rt></ruby><ruby>下<rt>xià</rt></ruby><ruby>子<rt>zi</rt></ruby><ruby>怎<rt>zěn</rt></ruby><ruby>麼<rt>me</rt></ruby><span class=\"kw\" onclick=\"showVocabPopup('記得住')\"><ruby>記<rt>jì</rt></ruby><ruby>得<rt>de</rt></ruby><ruby>住<rt>zhù</rt></ruby></span><ruby>啊<rt>a</rt></ruby>。", "en": "But Mom, I'm still just a little kid! You said so much—how can I remember it all at once?", "scene": "dizzy"}, {"page": "024", "text": "老媽連拉帶拽了一路，我們終於到達了秋實小學。", "ruby": "<ruby>老<rt>lǎo</rt></ruby><ruby>媽<rt>mā</rt></ruby><span class=\"kw\" onclick=\"showVocabPopup('連拉帶拽')\"><ruby>連<rt>lián</rt></ruby><ruby>拉<rt>lā</rt></ruby><ruby>帶<rt>dài</rt></ruby><ruby>拽<rt>zhuài</rt></ruby></span><ruby>了<rt>le</rt></ruby><ruby>一<rt>yī</rt></ruby><ruby>路<rt>lù</rt></ruby>，<ruby>我<rt>wǒ</rt></ruby><ruby>們<rt>men</rt></ruby><ruby>終<rt>zhōng</rt></ruby><ruby>於<rt>yú</rt></ruby><span class=\"kw\" onclick=\"showVocabPopup('到達')\"><ruby>到<rt>dào</rt></ruby><ruby>達<rt>dá</rt></ruby></span><ruby>了<rt>le</rt></ruby><ruby>秋<rt>qiū</rt></ruby><ruby>實<rt>shí</rt></ruby><span class=\"kw\" onclick=\"showVocabPopup('小學')\"><ruby>小<rt>xiǎo</rt></ruby><ruby>學<rt>xué</rt></ruby></span>。", "en": "Mom pulled and dragged me the whole way until we finally reached Qiushi Primary School.", "scene": "school"}, {"page": "024-25", "text": "哇！好漂亮的學校，好大的操場啊，還有雙槓和秋千呀，的確比幼兒園好多了。", "ruby": "<ruby>哇<rt>wā</rt></ruby>！<ruby>好<rt>hǎo</rt></ruby><ruby>漂<rt>piào</rt></ruby><ruby>亮<rt>liang</rt></ruby><ruby>的<rt>de</rt></ruby><ruby>學<rt>xué</rt></ruby><ruby>校<rt>xiào</rt></ruby>，<ruby>好<rt>hǎo</rt></ruby><ruby>大<rt>dà</rt></ruby><ruby>的<rt>de</rt></ruby><span class=\"kw\" onclick=\"showVocabPopup('操場')\"><ruby>操<rt>cāo</rt></ruby><ruby>場<rt>chǎng</rt></ruby></span><ruby>啊<rt>a</rt></ruby>，<ruby>還<rt>hái</rt></ruby><ruby>有<rt>yǒu</rt></ruby><span class=\"kw\" onclick=\"showVocabPopup('雙槓')\"><ruby>雙<rt>shuāng</rt></ruby><ruby>槓<rt>gàng</rt></ruby></span><ruby>和<rt>hé</rt></ruby><ruby>秋<rt>qiū</rt></ruby><ruby>千<rt>qiān</rt></ruby><ruby>呀<rt>ya</rt></ruby>，<ruby>的<rt>dí</rt></ruby><ruby>確<rt>què</rt></ruby><ruby>比<rt>bǐ</rt></ruby><span class=\"kw\" onclick=\"showVocabPopup('幼兒園')\"><ruby>幼<rt>yòu</rt></ruby><ruby>兒<rt>ér</rt></ruby><ruby>園<rt>yuán</rt></ruby></span><ruby>好<rt>hǎo</rt></ruby><ruby>多<rt>duō</rt></ruby><ruby>了<rt>le</rt></ruby>。", "en": "Wow! What a pretty school and huge playground—with parallel bars and swings! It really is much better than kindergarten.", "scene": "school"}, {"page": "025", "text": "「怎麼樣？米小圈，是不是很漂亮呀？」老媽這樣問道。「嗯，是啊，比幼兒園氣派多啦。」", "ruby": "「<ruby>怎<rt>zěn</rt></ruby><ruby>麼<rt>me</rt></ruby><ruby>樣<rt>yàng</rt></ruby>？<ruby>米<rt>mǐ</rt></ruby><ruby>小<rt>xiǎo</rt></ruby><ruby>圈<rt>quān</rt></ruby>，<ruby>是<rt>shì</rt></ruby><ruby>不<rt>bu</rt></ruby><ruby>是<rt>shì</rt></ruby><ruby>很<rt>hěn</rt></ruby><ruby>漂<rt>piào</rt></ruby><ruby>亮<rt>liang</rt></ruby><ruby>呀<rt>ya</rt></ruby>？」<ruby>老<rt>lǎo</rt></ruby><ruby>媽<rt>mā</rt></ruby><ruby>這<rt>zhè</rt></ruby><ruby>樣<rt>yàng</rt></ruby><ruby>問<rt>wèn</rt></ruby><ruby>道<rt>dào</rt></ruby>。「<ruby>嗯<rt>ng</rt></ruby>，<ruby>是<rt>shì</rt></ruby><ruby>啊<rt>a</rt></ruby>，<ruby>比<rt>bǐ</rt></ruby><span class=\"kw\" onclick=\"showVocabPopup('幼兒園')\"><ruby>幼<rt>yòu</rt></ruby><ruby>兒<rt>ér</rt></ruby><ruby>園<rt>yuán</rt></ruby></span><span class=\"kw\" onclick=\"showVocabPopup('氣派')\"><ruby>氣<rt>qì</rt></ruby><ruby>派<rt>pài</rt></ruby></span><ruby>多<rt>duō</rt></ruby><ruby>啦<rt>la</rt></ruby>。」", "en": "\"How about it, Mi Xiaoquan? Isn't it very pretty?\" Mom asked. \"Yeah, it's way grander than kindergarten.\"", "scene": "gate"}, {"page": "025", "text": "「那你是喜歡在這樣氣派的學校裏上學，還是在幼兒園上學呢？」", "ruby": "「<ruby>那<rt>nà</rt></ruby><ruby>你<rt>nǐ</rt></ruby><ruby>是<rt>shì</rt></ruby><ruby>喜<rt>xǐ</rt></ruby><ruby>歡<rt>huan</rt></ruby><ruby>在<rt>zài</rt></ruby><ruby>這<rt>zhè</rt></ruby><ruby>樣<rt>yàng</rt></ruby><span class=\"kw\" onclick=\"showVocabPopup('氣派')\"><ruby>氣<rt>qì</rt></ruby><ruby>派<rt>pài</rt></ruby></span><ruby>的<rt>de</rt></ruby><ruby>學<rt>xué</rt></ruby><ruby>校<rt>xiào</rt></ruby><ruby>裏<rt>lǐ</rt></ruby><span class=\"kw\" onclick=\"showVocabPopup('上學')\"><ruby>上<rt>shàng</rt></ruby><ruby>學<rt>xué</rt></ruby></span>，<ruby>還<rt>hái</rt></ruby><ruby>是<rt>shì</rt></ruby><ruby>在<rt>zài</rt></ruby><span class=\"kw\" onclick=\"showVocabPopup('幼兒園')\"><ruby>幼<rt>yòu</rt></ruby><ruby>兒<rt>ér</rt></ruby><ruby>園<rt>yuán</rt></ruby></span><span class=\"kw\" onclick=\"showVocabPopup('上學')\"><ruby>上<rt>shàng</rt></ruby><ruby>學<rt>xué</rt></ruby></span><ruby>呢<rt>ne</rt></ruby>？」", "en": "\"So do you like going to such a grand school or to kindergarten?\"", "scene": "gate"}, {"page": "025", "text": "「這還用問嗎？當然是幼兒園啊。」老媽聽完差點氣吐血。", "ruby": "「<ruby>這<rt>zhè</rt></ruby><ruby>還<rt>hái</rt></ruby><ruby>用<rt>yòng</rt></ruby><ruby>問<rt>wèn</rt></ruby><ruby>嗎<rt>ma</rt></ruby>？<span class=\"kw\" onclick=\"showVocabPopup('當然')\"><ruby>當<rt>dāng</rt></ruby><ruby>然<rt>rán</rt></ruby></span><ruby>是<rt>shì</rt></ruby><span class=\"kw\" onclick=\"showVocabPopup('幼兒園')\"><ruby>幼<rt>yòu</rt></ruby><ruby>兒<rt>ér</rt></ruby><ruby>園<rt>yuán</rt></ruby></span><ruby>啊<rt>a</rt></ruby>。」<ruby>老<rt>lǎo</rt></ruby><ruby>媽<rt>mā</rt></ruby><ruby>聽<rt>tīng</rt></ruby><ruby>完<rt>wán</rt></ruby><span class=\"kw\" onclick=\"showVocabPopup('差點')\"><ruby>差<rt>chà</rt></ruby><ruby>點<rt>diǎn</rt></ruby></span><ruby>氣<rt>qì</rt></ruby><ruby>吐<rt>tù</rt></ruby><ruby>血<rt>xiě</rt></ruby>。", "en": "\"Need you even ask? Kindergarten, of course!\" Mom almost fainted from anger when she heard that.", "scene": "shock"}, {"page": "025", "text": "我和老媽來到了三樓的一年五班門前，裏面鬧哄哄的，像炸開了鍋。", "ruby": "<ruby>我<rt>wǒ</rt></ruby><ruby>和<rt>hé</rt></ruby><ruby>老<rt>lǎo</rt></ruby><ruby>媽<rt>mā</rt></ruby><ruby>來<rt>lái</rt></ruby><ruby>到<rt>dào</rt></ruby><ruby>了<rt>le</rt></ruby><ruby>三<rt>sān</rt></ruby><ruby>樓<rt>lóu</rt></ruby><ruby>的<rt>de</rt></ruby><ruby>一<rt>yī</rt></ruby><ruby>年<rt>nián</rt></ruby><ruby>五<rt>wǔ</rt></ruby><ruby>班<rt>bān</rt></ruby><ruby>門<rt>mén</rt></ruby><ruby>前<rt>qián</rt></ruby>，<ruby>裏<rt>lǐ</rt></ruby><ruby>面<rt>miàn</rt></ruby><span class=\"kw\" onclick=\"showVocabPopup('鬧哄哄')\"><ruby>鬧<rt>nào</rt></ruby><ruby>哄<rt>hōng</rt></ruby><ruby>哄<rt>hōng</rt></ruby></span><ruby>的<rt>de</rt></ruby>，<ruby>像<rt>xiàng</rt></ruby><span class=\"kw\" onclick=\"showVocabPopup('炸開了鍋')\"><ruby>炸<rt>zhà</rt></ruby><ruby>開<rt>kāi</rt></ruby><ruby>了<rt>le</rt></ruby><ruby>鍋<rt>guō</rt></ruby></span>。", "en": "Mom and I arrived outside Class 1(5) on the third floor. Inside it was super noisy, like a boiling pot exploding!", "scene": "noisy"}, {"page": "025-26", "text": "我前腳剛邁進教室，後腳就後悔了——沒有一個同學是我認識的，還是幼兒園好。我回頭再看老媽，她早就跑沒影了。", "ruby": "<ruby>我<rt>wǒ</rt></ruby><ruby>前<rt>qián</rt></ruby><ruby>腳<rt>jiǎo</rt></ruby><ruby>剛<rt>gāng</rt></ruby><ruby>邁<rt>mài</rt></ruby><ruby>進<rt>jìn</rt></ruby><ruby>教<rt>jiào</rt></ruby><ruby>室<rt>shì</rt></ruby>，<ruby>後<rt>hòu</rt></ruby><ruby>腳<rt>jiǎo</rt></ruby><ruby>就<rt>jiù</rt></ruby><span class=\"kw\" onclick=\"showVocabPopup('後悔')\"><ruby>後<rt>hòu</rt></ruby><ruby>悔<rt>huǐ</rt></ruby></span><ruby>了<rt>le</rt></ruby>——<ruby>沒<rt>méi</rt></ruby><ruby>有<rt>yǒu</rt></ruby><ruby>一<rt>yī</rt></ruby><ruby>個<rt>gè</rt></ruby><ruby>同<rt>tóng</rt></ruby><ruby>學<rt>xué</rt></ruby><ruby>是<rt>shì</rt></ruby><ruby>我<rt>wǒ</rt></ruby><ruby>認<rt>rèn</rt></ruby><ruby>識<rt>shi</rt></ruby><ruby>的<rt>de</rt></ruby>，<ruby>還<rt>hái</rt></ruby><ruby>是<rt>shì</rt></ruby><span class=\"kw\" onclick=\"showVocabPopup('幼兒園')\"><ruby>幼<rt>yòu</rt></ruby><ruby>兒<rt>ér</rt></ruby><ruby>園<rt>yuán</rt></ruby></span><ruby>好<rt>hǎo</rt></ruby>。<ruby>我<rt>wǒ</rt></ruby><ruby>回<rt>huí</rt></ruby><ruby>頭<rt>tóu</rt></ruby><ruby>再<rt>zài</rt></ruby><ruby>看<rt>kàn</rt></ruby><ruby>老<rt>lǎo</rt></ruby><ruby>媽<rt>mā</rt></ruby>，<ruby>她<rt>tā</rt></ruby><ruby>早<rt>zǎo</rt></ruby><ruby>就<rt>jiù</rt></ruby><ruby>跑<rt>pǎo</rt></ruby><ruby>沒<rt>méi</rt></ruby><ruby>影<rt>yǐng</rt></ruby><ruby>了<rt>le</rt></ruby>。", "en": "The moment I stepped into the classroom, I regretted it—I didn't know a single classmate; kindergarten was better. When I looked back for Mom, she had already vanished!", "scene": "vanish"}, {"page": "026", "text": "我只好一個人找個座位坐了下來。這時，巧克力的香味飄進了我的鼻子裏。哇！好香啊。", "ruby": "<ruby>我<rt>wǒ</rt></ruby><ruby>只<rt>zhǐ</rt></ruby><ruby>好<rt>hǎo</rt></ruby><ruby>一<rt>yī</rt></ruby><ruby>個<rt>gè</rt></ruby><ruby>人<rt>rén</rt></ruby><ruby>找<rt>zhǎo</rt></ruby><ruby>個<rt>gè</rt></ruby><span class=\"kw\" onclick=\"showVocabPopup('座位')\"><ruby>座<rt>zuò</rt></ruby><ruby>位<rt>wèi</rt></ruby></span><ruby>坐<rt>zuò</rt></ruby><ruby>了<rt>le</rt></ruby><ruby>下<rt>xià</rt></ruby><ruby>來<rt>lái</rt></ruby>。<ruby>這<rt>zhè</rt></ruby><ruby>時<rt>shí</rt></ruby>，<span class=\"kw\" onclick=\"showVocabPopup('巧克力')\"><ruby>巧<rt>qiǎo</rt></ruby><ruby>克<rt>kè</rt></ruby><ruby>力<rt>lì</rt></ruby></span><ruby>的<rt>de</rt></ruby><span class=\"kw\" onclick=\"showVocabPopup('香味')\"><ruby>香<rt>xiāng</rt></ruby><ruby>味<rt>wèi</rt></ruby></span><ruby>飄<rt>piāo</rt></ruby><ruby>進<rt>jìn</rt></ruby><ruby>了<rt>le</rt></ruby><ruby>我<rt>wǒ</rt></ruby><ruby>的<rt>de</rt></ruby><ruby>鼻<rt>bí</rt></ruby><ruby>子<rt>zi</rt></ruby><ruby>裏<rt>lǐ</rt></ruby>。<ruby>哇<rt>wā</rt></ruby>！<ruby>好<rt>hǎo</rt></ruby><ruby>香<rt>xiāng</rt></ruby><ruby>啊<rt>a</rt></ruby>。", "en": "I had no choice but to find a seat alone and sit down. Just then, the smell of chocolate drifted into my nose. Wow! It smells so good!", "scene": "smell"}, {"page": "026", "text": "我轉頭一看，原來是我旁邊的小孩兒在吃巧克力。", "ruby": "<ruby>我<rt>wǒ</rt></ruby><ruby>轉<rt>zhuǎn</rt></ruby><ruby>頭<rt>tóu</rt></ruby><ruby>一<rt>yī</rt></ruby><ruby>看<rt>kàn</rt></ruby>，<ruby>原<rt>yuán</rt></ruby><ruby>來<rt>lái</rt></ruby><ruby>是<rt>shì</rt></ruby><ruby>我<rt>wǒ</rt></ruby><ruby>旁<rt>páng</rt></ruby><ruby>邊<rt>biān</rt></ruby><ruby>的<rt>de</rt></ruby><ruby>小<rt>xiǎo</rt></ruby><ruby>孩<rt>hái</rt></ruby><ruby>兒<rt>er</rt></ruby><ruby>在<rt>zài</rt></ruby><ruby>吃<rt>chī</rt></ruby><span class=\"kw\" onclick=\"showVocabPopup('巧克力')\"><ruby>巧<rt>qiǎo</rt></ruby><ruby>克<rt>kè</rt></ruby><ruby>力<rt>lì</rt></ruby></span>。", "en": "I turned to look—the kid next to me was eating chocolate!", "scene": "chocolate"}, {"page": "026", "text": "老媽說過嘴饞的小孩兒肯定沒出息，為了幫助這位沒出息的同學，我問他：「嘻嘻，這個巧克力好吃嗎？」", "ruby": "<ruby>老<rt>lǎo</rt></ruby><ruby>媽<rt>mā</rt></ruby><ruby>說<rt>shuō</rt></ruby><ruby>過<rt>guò</rt></ruby><span class=\"kw\" onclick=\"showVocabPopup('嘴饞')\"><ruby>嘴<rt>zuǐ</rt></ruby><ruby>饞<rt>chán</rt></ruby></span><ruby>的<rt>de</rt></ruby><ruby>小<rt>xiǎo</rt></ruby><ruby>孩<rt>hái</rt></ruby><ruby>兒<rt>er</rt></ruby><ruby>肯<rt>kěn</rt></ruby><ruby>定<rt>dìng</rt></ruby><span class=\"kw\" onclick=\"showVocabPopup('沒出息')\"><ruby>沒<rt>méi</rt></ruby><ruby>出<rt>chū</rt></ruby><ruby>息<rt>xi</rt></ruby></span>，<ruby>為<rt>wèi</rt></ruby><ruby>了<rt>le</rt></ruby><ruby>幫<rt>bāng</rt></ruby><ruby>助<rt>zhù</rt></ruby><ruby>這<rt>zhè</rt></ruby><ruby>位<rt>wèi</rt></ruby><span class=\"kw\" onclick=\"showVocabPopup('沒出息')\"><ruby>沒<rt>méi</rt></ruby><ruby>出<rt>chū</rt></ruby><ruby>息<rt>xi</rt></ruby></span><ruby>的<rt>de</rt></ruby><ruby>同<rt>tóng</rt></ruby><ruby>學<rt>xué</rt></ruby>，<ruby>我<rt>wǒ</rt></ruby><ruby>問<rt>wèn</rt></ruby><ruby>他<rt>tā</rt></ruby>：「<ruby>嘻<rt>xī</rt></ruby><ruby>嘻<rt>xī</rt></ruby>，<ruby>這<rt>zhè</rt></ruby><ruby>個<rt>gè</rt></ruby><span class=\"kw\" onclick=\"showVocabPopup('巧克力')\"><ruby>巧<rt>qiǎo</rt></ruby><ruby>克<rt>kè</rt></ruby><ruby>力<rt>lì</rt></ruby></span><ruby>好<rt>hǎo</rt></ruby><ruby>吃<rt>chī</rt></ruby><ruby>嗎<rt>ma</rt></ruby>？」", "en": "Mom said greedy kids never amount to much. To 'help' this classmate, I asked him: \"Heehee, is that chocolate tasty?\"", "scene": "chocolate"}, {"page": "026-27", "text": "「好吃呀，給你一塊。」「這個……這個……不太好吧。」我接過巧克力。", "ruby": "「<ruby>好<rt>hǎo</rt></ruby><ruby>吃<rt>chī</rt></ruby><ruby>呀<rt>ya</rt></ruby>，<ruby>給<rt>gěi</rt></ruby><ruby>你<rt>nǐ</rt></ruby><ruby>一<rt>yī</rt></ruby><ruby>塊<rt>kuài</rt></ruby>。」「<ruby>這<rt>zhè</rt></ruby><ruby>個<rt>gè</rt></ruby>……<ruby>這<rt>zhè</rt></ruby><ruby>個<rt>gè</rt></ruby>……<ruby>不<rt>bú</rt></ruby><ruby>太<rt>tài</rt></ruby><ruby>好<rt>hǎo</rt></ruby><ruby>吧<rt>ba</rt></ruby>。」<ruby>我<rt>wǒ</rt></ruby><ruby>接<rt>jiē</rt></ruby><ruby>過<rt>guò</rt></ruby><span class=\"kw\" onclick=\"showVocabPopup('巧克力')\"><ruby>巧<rt>qiǎo</rt></ruby><ruby>克<rt>kè</rt></ruby><ruby>力<rt>lì</rt></ruby></span>。", "en": "\"Yes, it's yummy! Here's a piece for you.\" \"Oh... well... maybe that's not too polite...\" I took the chocolate anyway.", "scene": "share"}, {"page": "027", "text": "他打開書包說：「沒事，吃吧吃吧，你看，我這還有薯片、彩虹糖、雪餅呢。」哇！這麼多好吃的呀。", "ruby": "<ruby>他<rt>tā</rt></ruby><ruby>打<rt>dǎ</rt></ruby><ruby>開<rt>kāi</rt></ruby><ruby>書<rt>shū</rt></ruby><ruby>包<rt>bāo</rt></ruby><ruby>說<rt>shuō</rt></ruby>：「<ruby>沒<rt>méi</rt></ruby><ruby>事<rt>shì</rt></ruby>，<ruby>吃<rt>chī</rt></ruby><ruby>吧<rt>ba</rt></ruby><ruby>吃<rt>chī</rt></ruby><ruby>吧<rt>ba</rt></ruby>，<ruby>你<rt>nǐ</rt></ruby><ruby>看<rt>kàn</rt></ruby>，<ruby>我<rt>wǒ</rt></ruby><ruby>這<rt>zhè</rt></ruby><ruby>還<rt>hái</rt></ruby><ruby>有<rt>yǒu</rt></ruby><span class=\"kw\" onclick=\"showVocabPopup('薯片')\"><ruby>薯<rt>shǔ</rt></ruby><ruby>片<rt>piàn</rt></ruby></span>、<span class=\"kw\" onclick=\"showVocabPopup('彩虹糖')\"><ruby>彩<rt>cǎi</rt></ruby><ruby>虹<rt>hóng</rt></ruby><ruby>糖<rt>táng</rt></ruby></span>、<span class=\"kw\" onclick=\"showVocabPopup('雪餅')\"><ruby>雪<rt>xuě</rt></ruby><ruby>餅<rt>bǐng</rt></ruby></span><ruby>呢<rt>ne</rt></ruby>。」<ruby>哇<rt>wā</rt></ruby>！<ruby>這<rt>zhè</rt></ruby><ruby>麼<rt>me</rt></ruby><ruby>多<rt>duō</rt></ruby><ruby>好<rt>hǎo</rt></ruby><ruby>吃<rt>chī</rt></ruby><ruby>的<rt>de</rt></ruby><ruby>呀<rt>ya</rt></ruby>。", "en": "He opened his schoolbag and said: \"No worries, go ahead and eat! Look, I also have potato chips, Skittles, and rice crackers.\" Wow! So many yummy snacks!", "scene": "snacks"}, {"page": "027", "text": "我決定，我要和吃巧克力的小孩兒成為好朋友。我可不是因為他書包裏有好吃的才和他做朋友的。", "ruby": "<ruby>我<rt>wǒ</rt></ruby><span class=\"kw\" onclick=\"showVocabPopup('決定')\"><ruby>決<rt>jué</rt></ruby><ruby>定<rt>dìng</rt></ruby></span>，<ruby>我<rt>wǒ</rt></ruby><ruby>要<rt>yào</rt></ruby><ruby>和<rt>hé</rt></ruby><ruby>吃<rt>chī</rt></ruby><span class=\"kw\" onclick=\"showVocabPopup('巧克力')\"><ruby>巧<rt>qiǎo</rt></ruby><ruby>克<rt>kè</rt></ruby><ruby>力<rt>lì</rt></ruby></span><ruby>的<rt>de</rt></ruby><ruby>小<rt>xiǎo</rt></ruby><ruby>孩<rt>hái</rt></ruby><ruby>兒<rt>er</rt></ruby><ruby>成<rt>chéng</rt></ruby><ruby>為<rt>wéi</rt></ruby><ruby>好<rt>hǎo</rt></ruby><ruby>朋<rt>péng</rt></ruby><ruby>友<rt>you</rt></ruby>。<ruby>我<rt>wǒ</rt></ruby><ruby>可<rt>kě</rt></ruby><ruby>不<rt>bú</rt></ruby><ruby>是<rt>shì</rt></ruby><ruby>因<rt>yīn</rt></ruby><ruby>為<rt>wèi</rt></ruby><ruby>他<rt>tā</rt></ruby><ruby>書<rt>shū</rt></ruby><ruby>包<rt>bāo</rt></ruby><ruby>裏<rt>lǐ</rt></ruby><ruby>有<rt>yǒu</rt></ruby><ruby>好<rt>hǎo</rt></ruby><ruby>吃<rt>chī</rt></ruby><ruby>的<rt>de</rt></ruby><ruby>才<rt>cái</rt></ruby><ruby>和<rt>hé</rt></ruby><ruby>他<rt>tā</rt></ruby><ruby>做<rt>zuò</rt></ruby><ruby>朋<rt>péng</rt></ruby><ruby>友<rt>you</rt></ruby><ruby>的<rt>de</rt></ruby>。", "en": "I decided to become good friends with the chocolate-eating kid. Definitely NOT because his bag was full of tasty snacks!", "scene": "friends"}, {"page": "027", "text": "我發現，我的這個好朋友，他的牙好大啊。既然是好朋友嘛，我是不會嫌棄他牙大的。", "ruby": "<ruby>我<rt>wǒ</rt></ruby><span class=\"kw\" onclick=\"showVocabPopup('發現')\"><ruby>發<rt>fā</rt></ruby><ruby>現<rt>xiàn</rt></ruby></span>，<ruby>我<rt>wǒ</rt></ruby><ruby>的<rt>de</rt></ruby><ruby>這<rt>zhè</rt></ruby><ruby>個<rt>gè</rt></ruby><ruby>好<rt>hǎo</rt></ruby><ruby>朋<rt>péng</rt></ruby><ruby>友<rt>you</rt></ruby>，<ruby>他<rt>tā</rt></ruby><ruby>的<rt>de</rt></ruby><ruby>牙<rt>yá</rt></ruby><ruby>好<rt>hǎo</rt></ruby><ruby>大<rt>dà</rt></ruby><ruby>啊<rt>a</rt></ruby>。<span class=\"kw\" onclick=\"showVocabPopup('既然')\"><ruby>既<rt>jì</rt></ruby><ruby>然<rt>rán</rt></ruby></span><ruby>是<rt>shì</rt></ruby><ruby>好<rt>hǎo</rt></ruby><ruby>朋<rt>péng</rt></ruby><ruby>友<rt>you</rt></ruby><ruby>嘛<rt>ma</rt></ruby>，<ruby>我<rt>wǒ</rt></ruby><ruby>是<rt>shì</rt></ruby><ruby>不<rt>bú</rt></ruby><ruby>會<rt>huì</rt></ruby><span class=\"kw\" onclick=\"showVocabPopup('嫌棄')\"><ruby>嫌<rt>xián</rt></ruby><ruby>棄<rt>qì</rt></ruby></span><ruby>他<rt>tā</rt></ruby><ruby>牙<rt>yá</rt></ruby><ruby>大<rt>dà</rt></ruby><ruby>的<rt>de</rt></ruby>。", "en": "I noticed that my new best friend has really big teeth! Since we're good friends, of course I won't mind his big teeth.", "scene": "teeth"}, {"page": "028", "text": "他告訴我，他的名字叫薑小牙，可是……可是我覺得他的名字應該叫薑大牙才對啊。", "ruby": "<ruby>他<rt>tā</rt></ruby><span class=\"kw\" onclick=\"showVocabPopup('告訴')\"><ruby>告<rt>gào</rt></ruby><ruby>訴<rt>su</rt></ruby></span><ruby>我<rt>wǒ</rt></ruby>，<ruby>他<rt>tā</rt></ruby><ruby>的<rt>de</rt></ruby><ruby>名<rt>míng</rt></ruby><ruby>字<rt>zi</rt></ruby><ruby>叫<rt>jiào</rt></ruby><ruby>薑<rt>jiāng</rt></ruby><ruby>小<rt>xiǎo</rt></ruby><ruby>牙<rt>yá</rt></ruby>，<ruby>可<rt>kě</rt></ruby><ruby>是<rt>shì</rt></ruby>……<ruby>可<rt>kě</rt></ruby><ruby>是<rt>shì</rt></ruby><ruby>我<rt>wǒ</rt></ruby><ruby>覺<rt>jué</rt></ruby><ruby>得<rt>de</rt></ruby><ruby>他<rt>tā</rt></ruby><ruby>的<rt>de</rt></ruby><ruby>名<rt>míng</rt></ruby><ruby>字<rt>zi</rt></ruby><ruby>應<rt>yīng</rt></ruby><ruby>該<rt>gāi</rt></ruby><ruby>叫<rt>jiào</rt></ruby><ruby>薑<rt>jiāng</rt></ruby><ruby>大<rt>dà</rt></ruby><ruby>牙<rt>yá</rt></ruby><ruby>才<rt>cái</rt></ruby><ruby>對<rt>duì</rt></ruby><ruby>啊<rt>a</rt></ruby>。", "en": "He told me his name is Jiang Xiaoya (Little Tooth), though I felt it should be Jiang Daya (Big Tooth).", "scene": "laugh"}, {"page": "028", "text": "他說，他爸爸才叫薑大牙。好吧，我說過了，我們是好朋友，所以我不能笑他，可是，哈哈哈哈！", "ruby": "<ruby>他<rt>tā</rt></ruby><ruby>說<rt>shuō</rt></ruby>，<ruby>他<rt>tā</rt></ruby><ruby>爸<rt>bà</rt></ruby><ruby>爸<rt>ba</rt></ruby><ruby>才<rt>cái</rt></ruby><ruby>叫<rt>jiào</rt></ruby><ruby>薑<rt>jiāng</rt></ruby><ruby>大<rt>dà</rt></ruby><ruby>牙<rt>yá</rt></ruby>。<ruby>好<rt>hǎo</rt></ruby><ruby>吧<rt>ba</rt></ruby>，<ruby>我<rt>wǒ</rt></ruby><ruby>說<rt>shuō</rt></ruby><ruby>過<rt>guò</rt></ruby><ruby>了<rt>le</rt></ruby>，<ruby>我<rt>wǒ</rt></ruby><ruby>們<rt>men</rt></ruby><ruby>是<rt>shì</rt></ruby><ruby>好<rt>hǎo</rt></ruby><ruby>朋<rt>péng</rt></ruby><ruby>友<rt>you</rt></ruby>，<ruby>所<rt>suǒ</rt></ruby><ruby>以<rt>yǐ</rt></ruby><ruby>我<rt>wǒ</rt></ruby><ruby>不<rt>bù</rt></ruby><ruby>能<rt>néng</rt></ruby><ruby>笑<rt>xiào</rt></ruby><ruby>他<rt>tā</rt></ruby>，<ruby>可<rt>kě</rt></ruby><ruby>是<rt>shì</rt></ruby>，<ruby>哈<rt>hā</rt></ruby><ruby>哈<rt>hā</rt></ruby><ruby>哈<rt>hā</rt></ruby><ruby>哈<rt>hā</rt></ruby>！", "en": "He said that's his dad's name! Okay, we're good friends so I shouldn't laugh... but hahaha!", "scene": "laugh"}, {"page": "028-29", "text": "過了一會兒，一個女老師來到了教室。「哇！薑小牙，快看，奧特曼。」我指著女老師說道。「哇！果然像奧特曼。」我和薑小牙都快笑暈過去了。", "ruby": "<ruby>過<rt>guò</rt></ruby><ruby>了<rt>le</rt></ruby><ruby>一<rt>yī</rt></ruby><ruby>會<rt>huì</rt></ruby><ruby>兒<rt>r</rt></ruby>，<ruby>一<rt>yī</rt></ruby><ruby>個<rt>gè</rt></ruby><ruby>女<rt>nǚ</rt></ruby><ruby>老<rt>lǎo</rt></ruby><ruby>師<rt>shī</rt></ruby><ruby>來<rt>lái</rt></ruby><ruby>到<rt>dào</rt></ruby><ruby>了<rt>le</rt></ruby><ruby>教<rt>jiào</rt></ruby><ruby>室<rt>shì</rt></ruby>。「<ruby>哇<rt>wā</rt></ruby>！<ruby>薑<rt>jiāng</rt></ruby><ruby>小<rt>xiǎo</rt></ruby><ruby>牙<rt>yá</rt></ruby>，<ruby>快<rt>kuài</rt></ruby><ruby>看<rt>kàn</rt></ruby>，<span class=\"kw\" onclick=\"showVocabPopup('奧特曼')\"><ruby>奧<rt>ào</rt></ruby><ruby>特<rt>tè</rt></ruby><ruby>曼<rt>màn</rt></ruby></span>。」<ruby>我<rt>wǒ</rt></ruby><ruby>指<rt>zhǐ</rt></ruby><ruby>著<rt>zhe</rt></ruby><ruby>女<rt>nǚ</rt></ruby><ruby>老<rt>lǎo</rt></ruby><ruby>師<rt>shī</rt></ruby><ruby>說<rt>shuō</rt></ruby><ruby>道<rt>dào</rt></ruby>。「<ruby>哇<rt>wā</rt></ruby>！<span class=\"kw\" onclick=\"showVocabPopup('果然')\"><ruby>果<rt>guǒ</rt></ruby><ruby>然<rt>rán</rt></ruby></span><ruby>像<rt>xiàng</rt></ruby><span class=\"kw\" onclick=\"showVocabPopup('奧特曼')\"><ruby>奧<rt>ào</rt></ruby><ruby>特<rt>tè</rt></ruby><ruby>曼<rt>màn</rt></ruby></span>。」<ruby>我<rt>wǒ</rt></ruby><ruby>和<rt>hé</rt></ruby><ruby>薑<rt>jiāng</rt></ruby><ruby>小<rt>xiǎo</rt></ruby><ruby>牙<rt>yá</rt></ruby><ruby>都<rt>dōu</rt></ruby><ruby>快<rt>kuài</rt></ruby><span class=\"kw\" onclick=\"showVocabPopup('笑暈')\"><ruby>笑<rt>xiào</rt></ruby><ruby>暈<rt>yūn</rt></ruby></span><ruby>過<rt>guò</rt></ruby><ruby>去<rt>qù</rt></ruby><ruby>了<rt>le</rt></ruby>。", "en": "After a while, a female teacher entered the classroom. \"Whoa! Jiang Xiaoya, quick, look—Ultraman!\" I said, pointing at her. \"Whoa! She really does look like Ultraman!\" We nearly laughed ourselves dizzy.", "scene": "ultraman"}, {"page": "029", "text": "「誰在笑？是誰在笑？」女老師很威嚴地喊道。我和薑小牙趕快捂住嘴，儘量不發出聲音。", "ruby": "「<ruby>誰<rt>shéi</rt></ruby><ruby>在<rt>zài</rt></ruby><ruby>笑<rt>xiào</rt></ruby>？<ruby>是<rt>shì</rt></ruby><ruby>誰<rt>shéi</rt></ruby><ruby>在<rt>zài</rt></ruby><ruby>笑<rt>xiào</rt></ruby>？」<ruby>女<rt>nǚ</rt></ruby><ruby>老<rt>lǎo</rt></ruby><ruby>師<rt>shī</rt></ruby><ruby>很<rt>hěn</rt></ruby><span class=\"kw\" onclick=\"showVocabPopup('威嚴')\"><ruby>威<rt>wēi</rt></ruby><ruby>嚴<rt>yán</rt></ruby></span><ruby>地<rt>de</rt></ruby><ruby>喊<rt>hǎn</rt></ruby><ruby>道<rt>dào</rt></ruby>。<ruby>我<rt>wǒ</rt></ruby><ruby>和<rt>hé</rt></ruby><ruby>薑<rt>jiāng</rt></ruby><ruby>小<rt>xiǎo</rt></ruby><ruby>牙<rt>yá</rt></ruby><ruby>趕<rt>gǎn</rt></ruby><ruby>快<rt>kuài</rt></ruby><span class=\"kw\" onclick=\"showVocabPopup('捂住嘴')\"><ruby>捂<rt>wǔ</rt></ruby><ruby>住<rt>zhù</rt></ruby><ruby>嘴<rt>zuǐ</rt></ruby></span>，<span class=\"kw\" onclick=\"showVocabPopup('儘量')\"><ruby>儘<rt>jǐn</rt></ruby><ruby>量<rt>liàng</rt></ruby></span><ruby>不<rt>bù</rt></ruby><ruby>發<rt>fā</rt></ruby><ruby>出<rt>chū</rt></ruby><ruby>聲<rt>shēng</rt></ruby><ruby>音<rt>yīn</rt></ruby>。", "en": "\"Who's laughing? Who is laughing?\" the teacher shouted sternly. Jiang Xiaoya and I quickly covered our mouths, trying our best not to make a sound.", "scene": "quiet"}, {"page": "029", "text": "這位女老師讓同學們都坐好，然後告訴大家她叫魏大紅，既是我們的班主任，又是我們班的數學老師。", "ruby": "<ruby>這<rt>zhè</rt></ruby><ruby>位<rt>wèi</rt></ruby><ruby>女<rt>nǚ</rt></ruby><ruby>老<rt>lǎo</rt></ruby><ruby>師<rt>shī</rt></ruby><ruby>讓<rt>ràng</rt></ruby><ruby>同<rt>tóng</rt></ruby><ruby>學<rt>xué</rt></ruby><ruby>們<rt>men</rt></ruby><ruby>都<rt>dōu</rt></ruby><ruby>坐<rt>zuò</rt></ruby><ruby>好<rt>hǎo</rt></ruby>，<ruby>然<rt>rán</rt></ruby><ruby>後<rt>hòu</rt></ruby><span class=\"kw\" onclick=\"showVocabPopup('告訴')\"><ruby>告<rt>gào</rt></ruby><ruby>訴<rt>su</rt></ruby></span><ruby>大<rt>dà</rt></ruby><ruby>家<rt>jiā</rt></ruby><ruby>她<rt>tā</rt></ruby><ruby>叫<rt>jiào</rt></ruby><ruby>魏<rt>wèi</rt></ruby><ruby>大<rt>dà</rt></ruby><ruby>紅<rt>hóng</rt></ruby>，<ruby>既<rt>jì</rt></ruby><ruby>是<rt>shì</rt></ruby><ruby>我<rt>wǒ</rt></ruby><ruby>們<rt>men</rt></ruby><ruby>的<rt>de</rt></ruby><span class=\"kw\" onclick=\"showVocabPopup('班主任')\"><ruby>班<rt>bān</rt></ruby><ruby>主<rt>zhǔ</rt></ruby><ruby>任<rt>rèn</rt></ruby></span>，<ruby>又<rt>yòu</rt></ruby><ruby>是<rt>shì</rt></ruby><ruby>我<rt>wǒ</rt></ruby><ruby>們<rt>men</rt></ruby><ruby>班<rt>bān</rt></ruby><ruby>的<rt>de</rt></ruby><ruby>數<rt>shù</rt></ruby><ruby>學<rt>xué</rt></ruby><ruby>老<rt>lǎo</rt></ruby><ruby>師<rt>shī</rt></ruby>。", "en": "She had everyone sit neatly, then told us her name is Wei Dahong—both our homeroom teacher and math teacher.", "scene": "teacher"}, {"page": "029", "text": "「現在大家都站起來，到走廊去，我們要分座位啦。」魏老師這樣說。", "ruby": "「<ruby>現<rt>xiàn</rt></ruby><ruby>在<rt>zài</rt></ruby><ruby>大<rt>dà</rt></ruby><ruby>家<rt>jiā</rt></ruby><ruby>都<rt>dōu</rt></ruby><ruby>站<rt>zhàn</rt></ruby><ruby>起<rt>qǐ</rt></ruby><ruby>來<rt>lái</rt></ruby>，<ruby>到<rt>dào</rt></ruby><span class=\"kw\" onclick=\"showVocabPopup('走廊')\"><ruby>走<rt>zǒu</rt></ruby><ruby>廊<rt>láng</rt></ruby></span><ruby>去<rt>qù</rt></ruby>，<ruby>我<rt>wǒ</rt></ruby><ruby>們<rt>men</rt></ruby><ruby>要<rt>yào</rt></ruby><ruby>分<rt>fēn</rt></ruby><span class=\"kw\" onclick=\"showVocabPopup('座位')\"><ruby>座<rt>zuò</rt></ruby><ruby>位<rt>wèi</rt></ruby></span><ruby>啦<rt>la</rt></ruby>。」<ruby>魏<rt>wèi</rt></ruby><ruby>老<rt>lǎo</rt></ruby><ruby>師<rt>shī</rt></ruby><ruby>這<rt>zhè</rt></ruby><ruby>樣<rt>yàng</rt></ruby><ruby>說<rt>shuō</rt></ruby>。", "en": "\"Now stand up and go to the hallway; we're assigning seats!\" she said.", "scene": "lineup"}, {"page": "029-30", "text": "同學們來到走廊，按大小個兒排隊。這時薑小牙開始祈禱，他希望能和一個年輕漂亮的女孩兒做同桌。", "ruby": "<ruby>同<rt>tóng</rt></ruby><ruby>學<rt>xué</rt></ruby><ruby>們<rt>men</rt></ruby><ruby>來<rt>lái</rt></ruby><ruby>到<rt>dào</rt></ruby><span class=\"kw\" onclick=\"showVocabPopup('走廊')\"><ruby>走<rt>zǒu</rt></ruby><ruby>廊<rt>láng</rt></ruby></span>，<ruby>按<rt>àn</rt></ruby><ruby>大<rt>dà</rt></ruby><ruby>小<rt>xiǎo</rt></ruby><ruby>個<rt>gè</rt></ruby><ruby>兒<rt>er</rt></ruby><ruby>排<rt>pái</rt></ruby><ruby>隊<rt>duì</rt></ruby>。<ruby>這<rt>zhè</rt></ruby><ruby>時<rt>shí</rt></ruby><ruby>薑<rt>jiāng</rt></ruby><ruby>小<rt>xiǎo</rt></ruby><ruby>牙<rt>yá</rt></ruby><ruby>開<rt>kāi</rt></ruby><ruby>始<rt>shǐ</rt></ruby><span class=\"kw\" onclick=\"showVocabPopup('祈禱')\"><ruby>祈<rt>qí</rt></ruby><ruby>禱<rt>dǎo</rt></ruby></span>，<ruby>他<rt>tā</rt></ruby><ruby>希<rt>xī</rt></ruby><ruby>望<rt>wàng</rt></ruby><ruby>能<rt>néng</rt></ruby><ruby>和<rt>hé</rt></ruby><ruby>一<rt>yī</rt></ruby><ruby>個<rt>gè</rt></ruby><ruby>年<rt>nián</rt></ruby><ruby>輕<rt>qīng</rt></ruby><ruby>漂<rt>piào</rt></ruby><ruby>亮<rt>liang</rt></ruby><ruby>的<rt>de</rt></ruby><ruby>女<rt>nǚ</rt></ruby><ruby>孩<rt>hái</rt></ruby><ruby>兒<rt>er</rt></ruby><ruby>做<rt>zuò</rt></ruby><span class=\"kw\" onclick=\"showVocabPopup('同桌')\"><ruby>同<rt>tóng</rt></ruby><ruby>桌<rt>zhuō</rt></ruby></span>。", "en": "The classmates lined up in the hallway by height. Just then Jiang Xiaoya began praying that he'd get paired with a young, pretty girl as his deskmate.", "scene": "lineup"}, {"page": "030", "text": "我被分到了第二排靠近窗戶的位置，和一個漂亮女孩兒李黎一桌。", "ruby": "<ruby>我<rt>wǒ</rt></ruby><ruby>被<rt>bèi</rt></ruby><ruby>分<rt>fēn</rt></ruby><ruby>到<rt>dào</rt></ruby><ruby>了<rt>le</rt></ruby><ruby>第<rt>dì</rt></ruby><ruby>二<rt>èr</rt></ruby><ruby>排<rt>pái</rt></ruby><ruby>靠<rt>kào</rt></ruby><ruby>近<rt>jìn</rt></ruby><ruby>窗<rt>chuāng</rt></ruby><ruby>戶<rt>hu</rt></ruby><ruby>的<rt>de</rt></ruby><ruby>位<rt>wèi</rt></ruby><ruby>置<rt>zhi</rt></ruby>，<ruby>和<rt>hé</rt></ruby><ruby>一<rt>yī</rt></ruby><ruby>個<rt>gè</rt></ruby><ruby>漂<rt>piào</rt></ruby><ruby>亮<rt>liang</rt></ruby><ruby>女<rt>nǚ</rt></ruby><ruby>孩<rt>hái</rt></ruby><ruby>兒<rt>er</rt></ruby><ruby>李<rt>lǐ</rt></ruby><ruby>黎<rt>lí</rt></ruby><ruby>一<rt>yī</rt></ruby><ruby>桌<rt>zhuō</rt></ruby>。", "en": "I was assigned to the second row by the window with a pretty girl named Li Li.", "scene": "desks"}, {"page": "030", "text": "薑小牙分到了我的後排，和一個叫郝靜的女孩兒一桌，郝靜臉上有好多小雀斑，並不漂亮，但至少她很年輕呀！", "ruby": "<ruby>薑<rt>jiāng</rt></ruby><ruby>小<rt>xiǎo</rt></ruby><ruby>牙<rt>yá</rt></ruby><ruby>分<rt>fēn</rt></ruby><ruby>到<rt>dào</rt></ruby><ruby>了<rt>le</rt></ruby><ruby>我<rt>wǒ</rt></ruby><ruby>的<rt>de</rt></ruby><ruby>後<rt>hòu</rt></ruby><ruby>排<rt>pái</rt></ruby>，<ruby>和<rt>hé</rt></ruby><ruby>一<rt>yī</rt></ruby><ruby>個<rt>gè</rt></ruby><ruby>叫<rt>jiào</rt></ruby><ruby>郝<rt>hǎo</rt></ruby><ruby>靜<rt>jìng</rt></ruby><ruby>的<rt>de</rt></ruby><ruby>女<rt>nǚ</rt></ruby><ruby>孩<rt>hái</rt></ruby><ruby>兒<rt>er</rt></ruby><ruby>一<rt>yī</rt></ruby><ruby>桌<rt>zhuō</rt></ruby>，<ruby>郝<rt>hǎo</rt></ruby><ruby>靜<rt>jìng</rt></ruby><ruby>臉<rt>liǎn</rt></ruby><ruby>上<rt>shàng</rt></ruby><ruby>有<rt>yǒu</rt></ruby><ruby>好<rt>hǎo</rt></ruby><ruby>多<rt>duō</rt></ruby><ruby>小<rt>xiǎo</rt></ruby><span class=\"kw\" onclick=\"showVocabPopup('雀斑')\"><ruby>雀<rt>què</rt></ruby><ruby>斑<rt>bān</rt></ruby></span>，<ruby>並<rt>bìng</rt></ruby><ruby>不<rt>bú</rt></ruby><ruby>漂<rt>piào</rt></ruby><ruby>亮<rt>liang</rt></ruby>，<ruby>但<rt>dàn</rt></ruby><span class=\"kw\" onclick=\"showVocabPopup('至少')\"><ruby>至<rt>zhì</rt></ruby><ruby>少<rt>shǎo</rt></ruby></span><ruby>她<rt>tā</rt></ruby><ruby>很<rt>hěn</rt></ruby><ruby>年<rt>nián</rt></ruby><ruby>輕<rt>qīng</rt></ruby><ruby>呀<rt>ya</rt></ruby>！", "en": "Jiang Xiaoya sat behind me with Hao Jing, who has lots of little freckles—not pretty, but at least she's young!", "scene": "desks"}, {"page": "031", "text": "郝靜是個既安靜又愛學習的女孩兒，而薑小牙卻非常喜歡聊天，整天唧唧喳喳的。嘻嘻，看來薑小牙的願望落空了。", "ruby": "<ruby>郝<rt>hǎo</rt></ruby><ruby>靜<rt>jìng</rt></ruby><ruby>是<rt>shì</rt></ruby><ruby>個<rt>gè</rt></ruby><ruby>既<rt>jì</rt></ruby><ruby>安<rt>ān</rt></ruby><ruby>靜<rt>jìng</rt></ruby><ruby>又<rt>yòu</rt></ruby><ruby>愛<rt>ài</rt></ruby><ruby>學<rt>xué</rt></ruby><ruby>習<rt>xí</rt></ruby><ruby>的<rt>de</rt></ruby><ruby>女<rt>nǚ</rt></ruby><ruby>孩<rt>hái</rt></ruby><ruby>兒<rt>er</rt></ruby>，<ruby>而<rt>ér</rt></ruby><ruby>薑<rt>jiāng</rt></ruby><ruby>小<rt>xiǎo</rt></ruby><ruby>牙<rt>yá</rt></ruby><ruby>卻<rt>què</rt></ruby><ruby>非<rt>fēi</rt></ruby><ruby>常<rt>cháng</rt></ruby><ruby>喜<rt>xǐ</rt></ruby><ruby>歡<rt>huan</rt></ruby><ruby>聊<rt>liáo</rt></ruby><ruby>天<rt>tiān</rt></ruby>，<ruby>整<rt>zhěng</rt></ruby><ruby>天<rt>tiān</rt></ruby><ruby>唧<rt>jī</rt></ruby><ruby>唧<rt>jī</rt></ruby><ruby>喳<rt>zhā</rt></ruby><ruby>喳<rt>zhā</rt></ruby><ruby>的<rt>de</rt></ruby>。<ruby>嘻<rt>xī</rt></ruby><ruby>嘻<rt>xī</rt></ruby>，<ruby>看<rt>kàn</rt></ruby><ruby>來<rt>lái</rt></ruby><ruby>薑<rt>jiāng</rt></ruby><ruby>小<rt>xiǎo</rt></ruby><ruby>牙<rt>yá</rt></ruby><ruby>的<rt>de</rt></ruby><span class=\"kw\" onclick=\"showVocabPopup('願望落空')\"><ruby>願<rt>yuàn</rt></ruby><ruby>望<rt>wàng</rt></ruby><ruby>落<rt>luò</rt></ruby><ruby>空<rt>kōng</rt></ruby></span><ruby>了<rt>le</rt></ruby>。", "en": "Hao Jing is quiet and loves studying, while Jiang Xiaoya loves chatting nonstop—his wish failed!", "scene": "desks"}, {"page": "031-32", "text": "一天過去了，我發現李黎真是個野蠻的傢伙，她喜歡批評別人、打擊別人、管別人、諷刺別人。", "ruby": "<ruby>一<rt>yī</rt></ruby><ruby>天<rt>tiān</rt></ruby><ruby>過<rt>guò</rt></ruby><ruby>去<rt>qù</rt></ruby><ruby>了<rt>le</rt></ruby>，<ruby>我<rt>wǒ</rt></ruby><span class=\"kw\" onclick=\"showVocabPopup('發現')\"><ruby>發<rt>fā</rt></ruby><ruby>現<rt>xiàn</rt></ruby></span><ruby>李<rt>lǐ</rt></ruby><ruby>黎<rt>lí</rt></ruby><ruby>真<rt>zhēn</rt></ruby><ruby>是<rt>shì</rt></ruby><ruby>個<rt>gè</rt></ruby><span class=\"kw\" onclick=\"showVocabPopup('野蠻')\"><ruby>野<rt>yě</rt></ruby><ruby>蠻<rt>mán</rt></ruby></span><ruby>的<rt>de</rt></ruby><ruby>傢<rt>jiā</rt></ruby><ruby>伙<rt>huo</rt></ruby>，<ruby>她<rt>tā</rt></ruby><ruby>喜<rt>xǐ</rt></ruby><ruby>歡<rt>huan</rt></ruby><span class=\"kw\" onclick=\"showVocabPopup('批評')\"><ruby>批<rt>pī</rt></ruby><ruby>評<rt>píng</rt></ruby></span><ruby>別<rt>bié</rt></ruby><ruby>人<rt>rén</rt></ruby>、<ruby>打<rt>dǎ</rt></ruby><ruby>擊<rt>jī</rt></ruby><ruby>別<rt>bié</rt></ruby><ruby>人<rt>rén</rt></ruby>、<ruby>管<rt>guǎn</rt></ruby><ruby>別<rt>bié</rt></ruby><ruby>人<rt>rén</rt></ruby>、<ruby>諷<rt>fěng</rt></ruby><ruby>刺<rt>cì</rt></ruby><ruby>別<rt>bié</rt></ruby><ruby>人<rt>rén</rt></ruby>。", "en": "After one day, I realized Li Li is bossy and wild: she likes criticizing, putting down, bossing around, and mocking others.", "scene": "shock"}, {"page": "032", "text": "第一天她只跟我說了一句話。她在我眼裏就像一隻驕傲的花公雞。哦！不是，是花母雞。我不喜歡她。", "ruby": "<ruby>第<rt>dì</rt></ruby><ruby>一<rt>yī</rt></ruby><ruby>天<rt>tiān</rt></ruby><ruby>她<rt>tā</rt></ruby><ruby>只<rt>zhǐ</rt></ruby><ruby>跟<rt>gēn</rt></ruby><ruby>我<rt>wǒ</rt></ruby><ruby>說<rt>shuō</rt></ruby><ruby>了<rt>le</rt></ruby><ruby>一<rt>yī</rt></ruby><ruby>句<rt>jù</rt></ruby><ruby>話<rt>huà</rt></ruby>。<ruby>她<rt>tā</rt></ruby><ruby>在<rt>zài</rt></ruby><ruby>我<rt>wǒ</rt></ruby><ruby>眼<rt>yǎn</rt></ruby><ruby>裏<rt>lǐ</rt></ruby><ruby>就<rt>jiù</rt></ruby><ruby>像<rt>xiàng</rt></ruby><ruby>一<rt>yī</rt></ruby><ruby>隻<rt>zhī</rt></ruby><span class=\"kw\" onclick=\"showVocabPopup('驕傲')\"><ruby>驕<rt>jiāo</rt></ruby><ruby>傲<rt>ào</rt></ruby></span><ruby>的<rt>de</rt></ruby><ruby>花<rt>huā</rt></ruby><ruby>公<rt>gōng</rt></ruby><ruby>雞<rt>jī</rt></ruby>。<ruby>哦<rt>ò</rt></ruby>！<ruby>不<rt>bú</rt></ruby><ruby>是<rt>shì</rt></ruby>，<ruby>是<rt>shì</rt></ruby><ruby>花<rt>huā</rt></ruby><ruby>母<rt>mǔ</rt></ruby><ruby>雞<rt>jī</rt></ruby>。<ruby>我<rt>wǒ</rt></ruby><ruby>不<rt>bù</rt></ruby><ruby>喜<rt>xǐ</rt></ruby><ruby>歡<rt>huan</rt></ruby><ruby>她<rt>tā</rt></ruby>。", "en": "She only said one sentence to me all day, looking like a proud rooster—oops, hen! I don't like her.", "scene": "rooster"}];
+const VOCAB_DATA = [{"word": "作業", "pinyin": "zuò yè", "def": "學校指定要寫的練習", "en": "homework", "ex": "小學是要寫作業和考試的。", "emoji": "📝"}, {"word": "考試", "pinyin": "kǎo shì", "def": "測試學習成果的比賽或測驗", "en": "exam / test", "ex": "如果考不好還會被降級呢。", "emoji": "📄"}, {"word": "降級", "pinyin": "jiàng jí", "def": "退到比較低的年級", "en": "be held back a grade", "ex": "如果考不好還會被降級呢。", "emoji": "⬇️"}, {"word": "幼兒園", "pinyin": "yòu ér yuán", "def": "上小學以前的學校", "en": "kindergarten", "ex": "我不能永遠待在幼兒園了。", "emoji": "🧸"}, {"word": "永遠", "pinyin": "yǒng yuǎn", "def": "一直不斷、沒有盡頭", "en": "forever", "ex": "我不能永遠待在幼兒園了。", "emoji": "♾️"}, {"word": "囑咐", "pinyin": "zhǔ fù", "def": "一再叮嚀提醒", "en": "remind / instruct repeatedly", "ex": "老媽不停地囑咐我。", "emoji": "🗣️"}, {"word": "打架", "pinyin": "dǎ jià", "def": "互相動手打人", "en": "fight physically", "ex": "上學不許和同學打架。", "emoji": "🚫"}, {"word": "聽講", "pinyin": "tīng jiǎng", "def": "專心聽老師講課", "en": "listen to the lesson", "ex": "課上要注意聽講。", "emoji": "👂"}, {"word": "主動", "pinyin": "zhǔ dòng", "def": "自己願意去做，不等別人叫", "en": "take initiative / actively", "ex": "要主動舉手回答問題。", "emoji": "🙋"}, {"word": "困難", "pinyin": "kùn nan", "def": "難以解決的事情", "en": "difficulty / trouble", "ex": "同學有困難要幫助他們。", "emoji": "🤝"}, {"word": "連拉帶拽", "pinyin": "lián lā dài zhuài", "def": "一邊拉著一邊拖著走", "en": "pulling and dragging", "ex": "老媽連拉帶拽了一路。", "emoji": "🏃"}, {"word": "到達", "pinyin": "dào dá", "def": "來到目的地", "en": "arrive at", "ex": "我們終於到達了秋實小學。", "emoji": "🏫"}, {"word": "操場", "pinyin": "cāo chǎng", "def": "學校裏做運動的大空地", "en": "playground / sports field", "ex": "好大的操場啊！", "emoji": "⚽"}, {"word": "雙槓", "pinyin": "shuāng gàng", "def": "兩根平行的體操桿", "en": "parallel bars", "ex": "操場上有雙槓和秋千。", "emoji": "🤸"}, {"word": "氣派", "pinyin": "qì pài", "def": "大而漂亮、很有排場", "en": "grand / impressive", "ex": "比幼兒園氣派多啦。", "emoji": "🏛️"}, {"word": "當然", "pinyin": "dāng rán", "def": "理所應當、一定是這樣", "en": "of course", "ex": "當然是幼兒園啊！", "emoji": "✅"}, {"word": "差點", "pinyin": "chà diǎn", "def": "幾乎、只差一點點", "en": "almost / nearly", "ex": "老媽聽完差點氣吐血。", "emoji": "😲"}, {"word": "鬧哄哄", "pinyin": "nào hōng hōng", "def": "非常吵鬧的樣子", "en": "noisy / bustling", "ex": "教室裏面鬧哄哄的。", "emoji": "🔊"}, {"word": "炸開了鍋", "pinyin": "zhà kāi le guō", "def": "形容現場非常吵鬧混亂", "en": "erupted in chaos/noise", "ex": "裏面鬧哄哄的，像炸開了鍋。", "emoji": "💥"}, {"word": "後悔", "pinyin": "hòu huǐ", "def": "做完某事後覺得早知道不該做", "en": "regret", "ex": "我前腳剛邁進教室，後腳就後悔了。", "emoji": "😣"}, {"word": "座位", "pinyin": "zuò wèi", "def": "坐的地方", "en": "seat", "ex": "我只好一個人找個座位坐下來。", "emoji": "🪑"}, {"word": "巧克力", "pinyin": "qiǎo kè lì", "def": "用可可做的甜甜零食", "en": "chocolate", "ex": "巧克力的香味飄進了我的鼻子裏。", "emoji": "🍫"}, {"word": "香味", "pinyin": "xiāng wèi", "def": "很好聞的氣味", "en": "fragrance / delicious smell", "ex": "巧克力的香味飄進鼻子裏。", "emoji": "👃"}, {"word": "嘴饞", "pinyin": "zuǐ chán", "def": "非常貪吃、愛吃零食", "en": "greedy for food / food-craving", "ex": "嘴饞的小孩兒肯定沒出息。", "emoji": "😋"}, {"word": "沒出息", "pinyin": "méi chū xi", "def": "不會有大成就（玩笑話）", "en": "won't amount to much", "ex": "為了幫助這位沒出息的同學。", "emoji": "🤭"}, {"word": "薯片", "pinyin": "shǔ piàn", "def": "用馬鈴薯炸的脆片", "en": "potato chips", "ex": "我這還有薯片、彩虹糖。", "emoji": "🥔"}, {"word": "彩虹糖", "pinyin": "cǎi hóng táng", "def": "彩色甜甜的小糖果", "en": "rainbow candies / Skittles", "ex": "他書包裏有彩虹糖。", "emoji": "🌈"}, {"word": "雪餅", "pinyin": "xuě bǐng", "def": "表面有白色糖霜的米餅", "en": "snow rice crackers", "ex": "他還有雪餅呢。", "emoji": "🍘"}, {"word": "決定", "pinyin": "jué dìng", "def": "下定決心做某事", "en": "decide", "ex": "我決定要和他成為好朋友。", "emoji": "💡"}, {"word": "發現", "pinyin": "fā xiàn", "def": "突然看到或注意到", "en": "discover / notice", "ex": "我發現他的牙好大啊。", "emoji": "🔍"}, {"word": "既然", "pinyin": "jì rán", "def": "已經是這樣的事實（常配「就」）", "en": "since / given that", "ex": "既然是好朋友嘛。", "emoji": "🔗"}, {"word": "嫌棄", "pinyin": "xián qì", "def": "厭惡而不願意接受", "en": "dislike / look down on", "ex": "我是不會嫌棄他牙大的。", "emoji": "🙂"}, {"word": "奧特曼", "pinyin": "Ào tè màn", "def": "有巨大眼睛的日本特攝英雄", "en": "Ultraman", "ex": "快看，奧特曼！", "emoji": "🦸"}, {"word": "果然", "pinyin": "guǒ rán", "def": "真的和說的或想的一樣", "en": "sure enough / really as expected", "ex": "哇！果然像奧特曼。", "emoji": "😮"}, {"word": "笑暈", "pinyin": "xiào yūn", "def": "笑得太厲害像快暈倒一樣", "en": "laugh until dizzy", "ex": "我和薑小牙都快笑暈過去了。", "emoji": "🤣"}, {"word": "威嚴", "pinyin": "wēi yán", "def": "有威望、讓人覺得很嚴肅", "en": "stern / imposing", "ex": "女老師很威嚴地喊道。", "emoji": "👩‍🏫"}, {"word": "捂住嘴", "pinyin": "wǔ zhù zuǐ", "def": "用手把嘴巴遮住", "en": "cover one's mouth", "ex": "趕快捂住嘴不發出聲音。", "emoji": "🤭"}, {"word": "儘量", "pinyin": "jǐn liàng", "def": "盡最大的力量", "en": "try one's best", "ex": "儘量不發出聲音。", "emoji": "💪"}, {"word": "班主任", "pinyin": "bān zhǔ rèn", "def": "負責管理整個班級的老師", "en": "homeroom teacher", "ex": "魏大紅既是班主任又是數學老師。", "emoji": "📋"}, {"word": "走廊", "pinyin": "zǒu láng", "def": "教室外面的長通道", "en": "hallway / corridor", "ex": "現在大家都到走廊去。", "emoji": "🚪"}, {"word": "祈禱", "pinyin": "qí dǎo", "def": "默默許願、希望事情發生", "en": "pray / wish earnestly", "ex": "薑小牙開始祈禱。", "emoji": "🙏"}, {"word": "同桌", "pinyin": "tóng zhuō", "def": "坐在同一張課桌的同學", "en": "deskmate", "ex": "希望和漂亮的女孩兒做同桌。", "emoji": "🧑‍🤝‍🧑"}, {"word": "雀斑", "pinyin": "què bān", "def": "臉上小小的褐色斑點", "en": "freckles", "ex": "郝靜臉上有好多小雀斑。", "emoji": "✨"}, {"word": "至少", "pinyin": "zhì shǎo", "def": "最少、起碼", "en": "at least", "ex": "但至少她很年輕呀！", "emoji": "☝️"}, {"word": "願望落空", "pinyin": "yuàn wàng luò kōng", "def": "希望的事情沒有實現", "en": "wish fell through", "ex": "看來薑小牙的願望落空了。", "emoji": "💨"}, {"word": "野蠻", "pinyin": "yě mán", "def": "兇悍、不講道理", "en": "rough / bossy / unruly", "ex": "李黎真是個野蠻的傢伙。", "emoji": "😤"}, {"word": "批評", "pinyin": "pī píng", "def": "指出別人的缺點或錯誤", "en": "criticize", "ex": "她喜歡批評別人。", "emoji": "⚠️"}, {"word": "驕傲", "pinyin": "jiāo ào", "def": "看不起別人、自以為很厲害", "en": "arrogant / proud", "ex": "她像一隻驕傲的花公雞。", "emoji": "🐓"}, {"word": "上學", "pinyin": "shàng xué", "def": "去學校讀書學習", "en": "go to school", "ex": "上學的日子到了，我不想去！", "emoji": "🎒"}, {"word": "小學", "pinyin": "xiǎo xué", "def": "幼兒園之後的學校階段", "en": "primary school", "ex": "我們終於到達了秋實小學。", "emoji": "🏫"}, {"word": "記得住", "pinyin": "jì de zhù", "def": "能夠牢牢記在心裏", "en": "able to remember", "ex": "你說那麼多，我怎麼記得住啊。", "emoji": "🧠"}, {"word": "告訴", "pinyin": "gào su", "def": "說出來讓別人知道", "en": "tell / let someone know", "ex": "他告訴我，他的名字叫薑小牙。", "emoji": "💬"}];
+const REORDER_SENTENCES = [{"en": "I really, really don't want to go to school!", "chunks": ["上學的日子到了，", "我真的真的", "不想去！"]}, {"en": "If you do badly on exams, you'll be held back a grade.", "chunks": ["如果", "考不好", "還會被", "降級呢。"]}, {"en": "Along the way, Mom kept reminding me.", "chunks": ["一路上，", "老媽", "不停地", "囑咐我。"]}, {"en": "Mom pulled and dragged me until we finally arrived at Qiushi Primary School.", "chunks": ["老媽連拉帶拽了一路，", "我們終於", "到達了", "秋實小學。"]}, {"en": "The moment I stepped into the classroom, I regretted it.", "chunks": ["我前腳", "剛邁進教室，", "後腳就", "後悔了。"]}, {"en": "Just then, the smell of chocolate drifted into my nose.", "chunks": ["這時，", "巧克力的香味", "飄進了", "我的鼻子裏。"]}, {"en": "I decided to become good friends with the kid eating chocolate.", "chunks": ["我決定，", "我要和吃巧克力的小孩兒", "成為", "好朋友。"]}, {"en": "Since we're good friends, I won't mind his big teeth.", "chunks": ["既然是", "好朋友嘛，", "我是不會嫌棄", "他牙大的。"]}, {"en": "Jiang Xiaoya and I nearly laughed ourselves dizzy.", "chunks": ["我和薑小牙", "都快", "笑暈", "過去了。"]}, {"en": "Jiang Xiaoya and I quickly covered our mouths, trying not to make a sound.", "chunks": ["我和薑小牙", "趕快捂住嘴，", "儘量不", "發出聲音。"]}, {"en": "Wei Dahong is both our homeroom teacher and our math teacher.", "chunks": ["魏大紅", "既是我們的班主任，", "又是我們班的", "數學老師。"]}, {"en": "The classmates went to the hallway and lined up by height.", "chunks": ["同學們", "來到走廊，", "按大小個兒", "排隊。"]}, {"en": "I was assigned to the second row near the window.", "chunks": ["我被分到了", "第二排", "靠近窗戶的", "位置。"]}, {"en": "Hao Jing is a girl who is both quiet and loves studying.", "chunks": ["郝靜是個", "既安靜", "又愛學習的", "女孩兒。"]}, {"en": "In my eyes, she looks like a proud rooster—no, hen!", "chunks": ["她在我眼裏", "就像一隻", "驕傲的", "花母雞。"]}];
+const BASE_QUIZ = [{"q": "米小圈一開始為什麼不想去上學？", "qEn": "Why didn't Mi Xiaoquan want to go to school at first?", "options": ["因為天氣下雨了", "因為他沒有書包", "聽說要寫作業和考試", "因為學校離家太遠"], "optionsPinyin": ["yīn wèi tiān qì xià yǔ le", "yīn wèi tā méi yǒu shū bāo", "tīng shuō yào xiě zuò yè hé kǎo shì", "yīn wèi xué xiào lí jiā tài yuǎn"], "optionsEn": ["Because it's raining", "He has no schoolbag", "Heard there's homework & exams", "School is too far from home"], "ans": 2, "exp": "課文第23頁說：聽說小學是要寫作業和考試的，如果考不好還會被降級呢。"}, {"q": "米小圈上的是幾年級？", "qEn": "What grade is Mi Xiaoquan starting?", "options": ["一年級", "幼兒園大班", "二年級", "三年級"], "optionsPinyin": ["yī nián jí", "yòu ér yuán dà bān", "èr nián jí", "sān nián jí"], "optionsEn": ["Grade 1", "Senior kindergarten", "Grade 2", "Grade 3"], "ans": 0, "exp": "他說：「對了，我是一年級的，如果降級是不是就可以回到幼兒園呢？」"}, {"q": "米小圈去的學校叫什麼名字？", "qEn": "What is the name of his primary school?", "options": ["幸福小學", "陽光小學", "春風小學", "秋實小學"], "optionsPinyin": ["xìng fú xiǎo xué", "yáng guāng xiǎo xué", "chūn fēng xiǎo xué", "qiū shí xiǎo xué"], "optionsEn": ["Happy Primary School", "Sunshine Primary School", "Spring Breeze Primary School", "Qiushi Primary School"], "ans": 3, "exp": "老媽連拉帶拽帶他到達了「秋實小學」。"}, {"q": "下面哪一項不是老媽在路上囑咐他的話？", "qEn": "Which of these did Mom NOT remind him on the way?", "options": ["課上要注意聽講", "記得買巧克力", "老師提問要主動舉手", "不許和同學打架"], "optionsPinyin": ["kè shàng yào zhù yì tīng jiǎng", "jì de mǎi qiǎo kè lì", "lǎo shī tí wèn yào zhǔ dòng jǔ shǒu", "bù xǔ hé tóng xué dǎ jià"], "optionsEn": ["Pay attention in class", "Remember to buy chocolate", "Raise hand actively", "No fighting with classmates"], "ans": 1, "exp": "老媽沒有叫他買巧克力！其他三項都是老媽一路上不停囑咐他的話。"}, {"q": "秋實小學的操場上有什麼？", "qEn": "What is on the playground at Qiushi Primary School?", "options": ["足球場和籃球場", "雙槓和秋千", "動物和花園", "游泳池和溜滑梯"], "optionsPinyin": ["zú qiú chǎng hé lán qiú chǎng", "shuāng gàng hé qiū qiān", "dòng wù hé huā yuán", "yóu yǒng chí hé liū huá tī"], "optionsEn": ["Soccer & basketball courts", "Parallel bars & swings", "Animals & garden", "Pool & slide"], "ans": 1, "exp": "米小圈看到操場好大，還有「雙槓和秋千」。"}, {"q": "米小圈的教室在哪裏？", "qEn": "Where is Mi Xiaoquan's classroom?", "options": ["三樓一年五班", "二樓一年五班", "一樓一年三班", "三樓一年二班"], "optionsPinyin": ["sān lóu yī nián wǔ bān", "èr lóu yī nián wǔ bān", "yī lóu yī nián sān bān", "sān lóu yī nián èr bān"], "optionsEn": ["3rd floor, Class 1(5)", "2nd floor, Class 1(5)", "1st floor, Class 1(3)", "3rd floor, Class 1(2)"], "ans": 0, "exp": "他和老媽來到了「三樓的一年（5）班」門前。"}, {"q": "米小圈剛進教室時，裏面像什麼一樣？", "qEn": "What did the noisy classroom sound like?", "options": ["在下大雨", "炸開了鍋", "在開音樂會", "安靜的圖書館"], "optionsPinyin": ["zài xià dà yǔ", "zhà kāi le guō", "zài kāi yīn yuè huì", "ān jìng de tú shū guǎn"], "optionsEn": ["Heavy rain", "A boiling pot exploding", "A concert", "A quiet library"], "ans": 1, "exp": "課文用比喻說：裏面鬧哄哄的，像「炸開了鍋」。"}, {"q": "米小圈回頭再看老媽時，發生了什麼事？", "qEn": "What happened when he looked back at Mom?", "options": ["她進來陪他坐", "她早就跑沒影了", "她在門口哭", "她去買冰淇淋了"], "optionsPinyin": ["tā jìn lái péi tā zuò", "tā zǎo jiù pǎo méi yǐng le", "tā zài mén kǒu kū", "tā qù mǎi bīng qí lín le"], "optionsEn": ["She came to sit with him", "She had already vanished", "She cried at the door", "She bought ice cream"], "ans": 1, "exp": "他回頭再看老媽，發現「她早就跑沒影了」。"}, {"q": "旁邊的小孩兒正在吃什麼？", "qEn": "What was the kid next to him eating?", "options": ["巧克力", "冰淇淋", "蘋果", "包子"], "optionsPinyin": ["qiǎo kè lì", "bīng qí lín", "píng guǒ", "bāo zi"], "optionsEn": ["Chocolate", "Ice cream", "Apple", "Steamed bun"], "ans": 0, "exp": "巧克力的香味飄進了米小圈的鼻子裏。"}, {"q": "薑小牙的書包裏還有哪些零食？", "qEn": "What other snacks did Jiang Xiaoya have in his bag?", "options": ["餅乾、麵包、牛奶", "花生、西瓜、糖果", "薯片、彩虹糖、雪餅", "巧克力、蛋糕、葡萄"], "optionsPinyin": ["bǐng gān, miàn bāo, niú nǎi", "huā shēng, xī guā, táng guǒ", "shǔ piàn, cǎi hóng táng, xuě bǐng", "qiǎo kè lì, dàn gāo, pú táo"], "optionsEn": ["Cookies, bread, milk", "Peanuts, watermelon, candy", "Chips, Skittles, rice crackers", "Chocolate, cake, grapes"], "ans": 2, "exp": "薑小牙打開書包說還有「薯片、彩虹糖、雪餅」。"}, {"q": "米小圈發現新好朋友有什麼特別的地方？", "qEn": "What did Mi Xiaoquan notice about his new friend?", "options": ["他的頭髮很長", "他的眼睛很大", "他的牙好大", "他的個子很高"], "optionsPinyin": ["tā de tóu fà hěn cháng", "tā de yǎn jīng hěn dà", "tā de yá hǎo dà", "tā de gè zi hěn gāo"], "optionsEn": ["His hair is long", "His eyes are big", "His teeth are very big", "He is very tall"], "ans": 2, "exp": "他發現好朋友「他的牙好大啊」，但他說不會嫌棄他。"}, {"q": "薑小牙說誰的名字才叫「薑大牙」？", "qEn": "Who did Jiang Xiaoya say is actually named Jiang Daya?", "options": ["他的爺爺", "他的爸爸", "他的老師", "他的哥哥"], "optionsPinyin": ["tā de yé ye", "tā de bà ba", "tā de lǎo shī", "tā de gē ge"], "optionsEn": ["His grandpa", "His dad", "His teacher", "His older brother"], "ans": 1, "exp": "薑小牙說：「他爸爸才叫薑大牙。」"}, {"q": "米小圈把女老師比喻成哪個角色？", "qEn": "Which character did Mi Xiaoquan say the teacher looked like?", "options": ["鋼鐵俠", "孫悟空", "海綿寶寶", "奧特曼"], "optionsPinyin": ["gāng tiě xiá", "Sūn Wù kōng", "hǎi mián bǎo bǎo", "Ào tè màn"], "optionsEn": ["Iron Man", "Monkey King", "SpongeBob", "Ultraman"], "ans": 3, "exp": "米小圈指著女老師喊：「哇！薑小牙，快看，奧特曼。」"}, {"q": "女老師的真正名字是什麼？", "qEn": "What is the teacher's real name?", "options": ["魏大紅", "李黎", "王小明", "郝靜"], "optionsPinyin": ["Wèi Dà hóng", "Lǐ Lí", "Wáng Xiǎo míng", "Hǎo Jìng"], "optionsEn": ["Wei Dahong", "Li Li", "Wang Xiaoming", "Hao Jing"], "ans": 0, "exp": "她告訴大家她叫「魏大紅」，是班主任也是數學老師。"}, {"q": "魏老師既是什麼老師，又是什麼老師？", "qEn": "What two roles does Teacher Wei have?", "options": ["班主任和數學老師", "中文老師和英文老師", "音樂老師和體育老師", "美術老師和科學老師"], "optionsPinyin": ["bān zhǔ rèn hé shù xué lǎo shī", "zhōng wén lǎo shī hé yīng wén lǎo shī", "yīn yuè lǎo shī hé tǐ yù lǎo shī", "měi shù lǎo shī hé kē xué lǎo shī"], "optionsEn": ["Homeroom & math teacher", "Chinese & English teacher", "Music & PE teacher", "Art & science teacher"], "ans": 0, "exp": "課文說她「既是我們的班主任，又是我們班的數學老師」。"}, {"q": "魏老師讓大家怎麼排隊分座位？", "qEn": "How did Teacher Wei line everyone up in the hallway?", "options": ["按學號排隊", "隨便站成一排", "按年齡排隊", "按大小個兒排隊"], "optionsPinyin": ["àn xué hào pái duì", "suí biàn zhàn chéng yī pái", "àn nián líng pái duì", "àn dà xiǎo gè er pái duì"], "optionsEn": ["By student number", "Randomly", "By age", "By height (tall/short)"], "ans": 3, "exp": "同學們來到走廊，「按大小個兒排隊」。"}, {"q": "米小圈被分到哪個位置？", "qEn": "Where was Mi Xiaoquan assigned to sit?", "options": ["第一排最中間", "第三排最右邊", "第二排靠近窗戶", "最後一排門口"], "optionsPinyin": ["dì yī pái zuì zhōng jiān", "dì sān pái zuì yòu biān", "dì èr pái kào jìn chuāng hù", "zuì hòu yī pái mén kǒu"], "optionsEn": ["1st row center", "3rd row far right", "2nd row near the window", "Last row by door"], "ans": 2, "exp": "他被分到了「第二排靠近窗戶的位置」，和李黎一桌。"}, {"q": "薑小牙的同桌郝靜是什麼樣的女孩？", "qEn": "What is Jiang Xiaoya's deskmate Hao Jing like?", "options": ["既安靜又愛學習", "像驕傲的花母雞", "野蠻又愛批評人", "很喜歡整天聊天"], "optionsPinyin": ["jì ān jìng yòu ài xué xí", "xiàng jiāo ào de huā mǔ jī", "yě mán yòu ài pī píng rén", "hěn xǐ huan zhěng tiān liáo tiān"], "optionsEn": ["Quiet & loves studying", "Like a proud hen", "Bossy & criticizes others", "Loves chatting all day"], "ans": 0, "exp": "課文說：「郝靜是個既安靜又愛學習的女孩兒。」"}, {"q": "米小圈為什麼不喜歡他的同桌李黎？", "qEn": "Why doesn't Mi Xiaoquan like his deskmate Li Li?", "options": ["她常常考不及格", "她一直偷吃巧克力", "她太安靜不說話", "愛批評、打擊和諷刺別人"], "optionsPinyin": ["tā cháng cháng kǎo bù jí gé", "tā yī zhí tōu chī qiǎo kè lì", "tā tài ān jìng bù shuō huà", "ài pī píng, dǎ jī hé fěng cì bié rén"], "optionsEn": ["Fails exams", "Steals chocolate", "Too quiet", "Likes criticizing & mocking"], "ans": 3, "exp": "他說李黎是個野蠻的傢伙，喜歡「批評別人、打擊別人、管別人、諷刺別人」。"}, {"q": "米小圈覺得李黎像什麼動物？", "qEn": "What animal did Mi Xiaoquan compare Li Li to?", "options": ["花母雞", "小兔子", "小貓咪", "大老虎"], "optionsPinyin": ["huā mǔ jī", "xiǎo tù zi", "xiǎo māo mī", "dà lǎo hǔ"], "optionsEn": ["A spotted/proud hen", "A little bunny", "A little kitten", "A big tiger"], "ans": 0, "exp": "他說她像一隻驕傲的花公雞，「哦！不是，是花母雞。」"}, {"q": "「囑咐」是什麼意思？", "qEn": "What does 囑咐 mean?", "options": ["快速地跑開", "大聲笑出來", "安靜地睡覺", "一再叮嚀提醒"], "optionsPinyin": ["kuài sù de pǎo kāi", "dà shēng xiào chū lái", "ān jìng de shuì jiào", "yī zài dīng níng tí xǐng"], "optionsEn": ["Run away fast", "Laugh loudly", "Sleep quietly", "Remind repeatedly"], "ans": 3, "exp": "「囑咐」是指長輩一再叮嚀、提醒要注意的事。"}, {"q": "「後悔」的近義詞是什麼意思？", "qEn": "What does 後悔 mean?", "options": ["覺得很驕傲", "非常開心地笑", "感到很餓", "覺得早知道不該做"], "optionsPinyin": ["jué de hěn jiāo ào", "fēi cháng kāi xīn de xiào", "gǎn dào hěn è", "jué de zǎo zhī dào bù gāi zuò"], "optionsEn": ["Feel proud", "Laugh very happily", "Feel hungry", "Regret doing something"], "ans": 3, "exp": "米小圈一進教室覺得沒有認識的同學，就「後悔」了。"}, {"q": "「嘴饞」形容什麼樣的人？", "qEn": "What kind of person is 嘴饞?", "options": ["走路非常快", "寫字很漂亮", "很喜歡運動", "非常貪吃愛零食"], "optionsPinyin": ["zǒu lù fēi cháng kuài", "xiě zì hěn piào liang", "hěn xǐ huan yùn dòng", "fēi cháng tān chī ài líng shí"], "optionsEn": ["Fast walker", "Neat handwriting", "Loves sports", "Craves snacks / greedy"], "ans": 3, "exp": "「嘴饞」就是特別愛吃、看到好吃的就想吃。"}, {"q": "「嫌棄」的意思是什麼？", "qEn": "What does 嫌棄 mean?", "options": ["開心地分享", "厭惡不願意接受", "熱情地邀請", "主動地幫助"], "optionsPinyin": ["kāi xīn de fēn xiǎng", "yàn wù bù yuàn yì jiē shòu", "rè qíng de yāo qǐng", "zhǔ dòng de bāng zhù"], "optionsEn": ["Happily share", "Dislike / look down on", "Warmly invite", "Actively help"], "ans": 1, "exp": "他說既然是好朋友，就不會「嫌棄」薑小牙牙大。"}, {"q": "「威嚴」形容女老師的哪種樣子？", "qEn": "How does 威嚴 describe the teacher?", "options": ["活潑愛跳舞", "粗心又迷糊", "嚴肅有威望", "溫柔又害羞"], "optionsPinyin": ["huó pō ài tiào wǔ", "cū xīn yòu mí hú", "yán sù yǒu wēi wàng", "wēn róu yòu hài xiū"], "optionsEn": ["Lively & loves dancing", "Careless & confused", "Stern & imposing", "Gentle & shy"], "ans": 2, "exp": "女老師問「誰在笑？」時很「威嚴」地喊道。"}, {"q": "「願望落空」是什麼意思？", "qEn": "What does 願望落空 mean?", "options": ["希望的事情沒實現", "願望馬上實現了", "買到很多零食", "找到最好的朋友"], "optionsPinyin": ["xī wàng de shì qíng méi shí xiàn", "yuàn wàng mǎ shàng shí xiàn le", "mǎi dào hěn duō líng shí", "zhǎo dào zuì hǎo de péng you"], "optionsEn": ["A wish didn't come true", "A wish came true fast", "Bought lots of snacks", "Found a best friend"], "ans": 0, "exp": "薑小牙希望和漂亮女孩做同桌，結果卻沒有實現，叫「願望落空」。"}, {"q": "「班主任」是做什麼的老師？", "qEn": "What is a 班主任?", "options": ["只在圖書館的老師", "校門口的警衛", "負責管理全班的老師", "只教體育的老師"], "optionsPinyin": ["zhǐ zài tú shū guǎn de lǎo shī", "xiào mén kǒu de jǐng wèi", "fù zé guǎn lǐ quán bān de lǎo shī", "zhǐ jiāo tǐ yù de lǎo shī"], "optionsEn": ["Librarian", "School gate guard", "Homeroom teacher", "PE-only teacher"], "ans": 2, "exp": "魏老師是他們班的「班主任」，負責管理整個班級。"}, {"q": "「氣派」用來形容什麼？", "qEn": "What does 氣派 describe in the story?", "options": ["巧克力很好吃", "同學非常小個", "學校又大又漂亮", "教室非常安靜"], "optionsPinyin": ["qiǎo kè lì hěn hǎo chī", "tóng xué fēi cháng xiǎo gè", "xué xiào yòu dà yòu piào liang", "jiào shì fēi cháng ān jìng"], "optionsEn": ["Tasty chocolate", "Very short classmate", "School looks grand & nice", "Quiet classroom"], "ans": 2, "exp": "米小圈說秋實小學「比幼兒園氣派多啦」。"}, {"q": "「批評」是指什麼行為？", "qEn": "What action is 批評?", "options": ["安靜地聽別人說話", "指出別人的缺點錯誤", "稱讚別人很棒", "送別人巧克力吃"], "optionsPinyin": ["ān jìng de tīng bié rén shuō huà", "zhǐ chū bié rén de quē diǎn cuò wù", "chēng zàn bié rén hěn bàng", "sòng bié rén qiǎo kè lì chī"], "optionsEn": ["Listen quietly", "Point out others' flaws", "Praise others", "Give chocolate"], "ans": 1, "exp": "李黎喜歡「批評別人」，就是挑別人的毛病和缺點。"}, {"q": "「至少」在句子裏的意思是什麼？", "qEn": "What does 至少 mean?", "options": ["永遠、一直", "最少、起碼", "立刻、馬上", "全部、所有"], "optionsPinyin": ["yǒng yuǎn, yī zhí", "zuì shǎo, qǐ mǎ", "lì kè, mǎ shàng", "quán bù, suǒ yǒu"], "optionsEn": ["Forever", "At least", "Immediately", "All / every"], "ans": 1, "exp": "「但至少她很年輕呀」意思是起碼、最少她還很年輕。"}];
+
+const SCENES = {
+  calendar: ["📅", "9月1日 星期一", "#dbeafe"],
+  exam: ["📝", "作業和考試", "#fef3c7"],
+  think: ["🤔", "回到幼兒園？", "#ede9fe"],
+  drag: ["🏃", "被老媽拽去學校", "#fee2e2"],
+  momtalk: ["🗣️", "老媽一路囑咐", "#fce7f3"],
+  dizzy: ["😵", "怎麼記得住啊", "#e0f2fe"],
+  school: ["🏫", "秋實小學", "#dcfce7"],
+  gate: ["🏛️", "比幼兒園氣派", "#dbeafe"],
+  shock: ["😲", "差點氣吐血", "#fee2e2"],
+  noisy: ["💥", "像炸開了鍋", "#fef3c7"],
+  vanish: ["💨", "跑沒影了", "#e2e8f0"],
+  smell: ["👃", "巧克力的香味", "#fef3c7"],
+  chocolate: ["🍫", "好吃嗎？", "#fde68a"],
+  share: ["🤝", "給你一塊", "#dcfce7"],
+  snacks: ["🥔", "薯片・彩虹糖・雪餅", "#fce7f3"],
+  friends: ["😄", "成為好朋友", "#dbeafe"],
+  teeth: ["😁", "薑小牙的大牙", "#fef9c3"],
+  laugh: ["🤣", "哈哈哈哈哈", "#fde68a"],
+  ultraman: ["🦸", "奧特曼老師！", "#dbeafe"],
+  quiet: ["🤭", "趕快捂住嘴", "#fee2e2"],
+  teacher: ["👩‍🏫", "班主任魏大紅", "#e0e7ff"],
+  lineup: ["📏", "走廊排隊", "#dcfce7"],
+  desks: ["🪑", "分座位與同桌", "#e0f2fe"],
+  rooster: ["🐓", "驕傲的花母雞", "#ffedd5"],
+};
+
+function sceneSVG(key) {
+  const s = SCENES[key] || ["📖", "奧特曼老師", "#eff6ff"];
+  return `<svg viewBox="0 0 360 120" width="100%" height="100%" style="max-width:420px;">
+    <rect x="8" y="8" width="344" height="104" rx="18" fill="${s[2]}" opacity="0.65"/>
+    <circle cx="84" cy="60" r="34" fill="#fff"/>
+    <text x="84" y="72" font-size="38" text-anchor="middle">${s[0]}</text>
+    <text x="142" y="56" font-size="20" font-weight="800" fill="#1e293b">${s[1]}</text>
+    <text x="142" y="80" font-size="13" fill="#475569">米小圈上學記 · 奧特曼老師</text>
+  </svg>`;
+}
+
+// === AUDIO ENGINE (Option 1: WaveNet MP3 first, SpeechSynthesis fallback) ===
+let currentAudio = null;
+let currentAudioRate = 0.9;
+let selectedVoiceURI = "";
+let autoPlaying = false;
+let storyIdx = 0;
+
+function sanitizeSpeech(text) {
+  return String(text || "")
+    .replace(/[（(][^）)]*[a-zA-Zāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ][^）)]*[）)]/g, "")
+    .replace(/……/g, "，").replace(/——/g, "，").replace(/___+|＿＿+/g, "，")
+    .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, "")
+    .replace(/\s+/g, " ").trim();
+}
+
+function stopAllAudio() {
+  if (currentAudio) { try { currentAudio.pause(); } catch (e) {} currentAudio = null; }
+  if ("speechSynthesis" in window) { try { window.speechSynthesis.cancel(); } catch (e) {} }
+}
+
+function updateAudioStatus(msg) {
+  const el = document.getElementById("audio-status");
+  if (el) el.textContent = msg;
+}
+
+function speakWithBrowser(clean, onDone) {
+  if (!("speechSynthesis" in window)) { if (onDone) onDone(); return; }
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(clean);
+  u.lang = "zh-CN";
+  u.rate = currentAudioRate;
+  const vs = window.speechSynthesis.getVoices();
+  const picked = vs.find(v => v.voiceURI === selectedVoiceURI) || vs.find(v => v.lang.toLowerCase().startsWith("zh"));
+  if (picked) u.voice = picked;
+  let finished = false;
+  const finish = () => { if (!finished) { finished = true; if (onDone) onDone(); } };
+  u.onend = finish; u.onerror = finish;
+  setTimeout(finish, Math.max(2500, clean.length * 420));
+  window.speechSynthesis.speak(u);
+  updateAudioStatus("Audio: Browser voice fallback" + (picked ? " (" + picked.name + ")" : ""));
+}
+
+function speakText(raw, onDone) {
+  stopAllAudio();
+  const clean = sanitizeSpeech(raw);
+  if (!clean) { if (onDone) onDone(); return; }
+  const mp3File = AUDIO_MAP[clean];
+  if (mp3File) {
+    const a = new Audio(AUDIO_BASE + mp3File);
+    a.playbackRate = currentAudioRate;
+    currentAudio = a;
+    let fellBack = false;
+    const fallback = () => {
+      if (fellBack) return;
+      fellBack = true;
+      currentAudio = null;
+      speakWithBrowser(clean, onDone);
+    };
+    a.onplaying = () => updateAudioStatus("Audio: WaveNet MP3 (cmn-CN-Wavenet-C) · " + currentAudioRate + "x");
+    a.onended = () => { if (!fellBack) { currentAudio = null; if (onDone) onDone(); } };
+    a.onerror = fallback;
+    const p = a.play();
+    if (p && typeof p.catch === "function") p.catch(fallback);
+    return;
+  }
+  speakWithBrowser(clean, onDone);
+}
+
+function populateVoices() {
+  const sel = document.getElementById("voice-select");
+  if (!sel || !("speechSynthesis" in window)) return;
+  const zh = window.speechSynthesis.getVoices().filter(v => v.lang.toLowerCase().startsWith("zh"));
+  const saved = localStorage.getItem(APP_KEY + "_voice") || "";
+  sel.innerHTML = zh.length
+    ? zh.slice(0, 8).map(v => `<option value="${v.voiceURI}">${v.name}</option>`).join("")
+    : `<option value="">WaveNet MP3 / Default</option>`;
+  const pref = zh.find(v => v.voiceURI === saved) || zh.find(v => /tingting|meijia|google/i.test(v.name)) || zh[0];
+  if (pref) { selectedVoiceURI = pref.voiceURI; sel.value = pref.voiceURI; }
+}
+document.getElementById("voice-select").addEventListener("change", e => {
+  selectedVoiceURI = e.target.value;
+  localStorage.setItem(APP_KEY + "_voice", selectedVoiceURI);
+});
+document.getElementById("rate-select").addEventListener("change", e => {
+  currentAudioRate = parseFloat(e.target.value) || 0.9;
+  localStorage.setItem(APP_KEY + "_rate", String(currentAudioRate));
+});
+if ("speechSynthesis" in window) {
+  populateVoices();
+  window.speechSynthesis.onvoiceschanged = populateVoices;
+}
+
+// === TABS ===
+function showTab(name, btn) {
+  stopAllAudio(); autoPlaying = false;
+  document.getElementById("btn-auto").textContent = "▶ 連續朗讀";
+  document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+  document.getElementById("tab-" + name).classList.add("active");
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+  if (btn) btn.classList.add("active");
+  if (name === "missed") renderMissed();
+}
+
+// === TAB 1: STORY ===
+let showEn = false;
+let showFull = false;
+function renderStory(autoSpeak) {
+  const sp = STORY_PAGES[storyIdx];
+  document.getElementById("story-meta").textContent = `第 ${storyIdx + 1} / ${STORY_PAGES.length} 頁（書本 p.${sp.page}）`;
+  document.getElementById("story-scene").innerHTML = sceneSVG(sp.scene);
+  document.getElementById("story-ruby").innerHTML = sp.ruby;
+  const enEl = document.getElementById("story-en");
+  enEl.textContent = sp.en;
+  enEl.style.display = showEn ? "block" : "none";
+  if (autoSpeak) speakText(sp.text);
+}
+function moveStory(delta) {
+  const next = storyIdx + delta;
+  if (next < 0 || next >= STORY_PAGES.length) return;
+  storyIdx = next;
+  renderStory(true);
+}
+function speakCurrentStory() { speakText(STORY_PAGES[storyIdx].text); }
+function toggleStoryEn() {
+  showEn = !showEn;
+  document.getElementById("btn-en").textContent = showEn ? "隱藏英文" : "顯示英文";
+  renderStory(false);
+}
+function toggleFullText() {
+  showFull = !showFull;
+  document.getElementById("story-single").style.display = showFull ? "none" : "block";
+  const full = document.getElementById("story-full");
+  full.style.display = showFull ? "block" : "none";
+  document.getElementById("btn-full").textContent = showFull ? "📖 分頁閱讀" : "📜 全文總覽";
+  if (showFull) {
+    full.innerHTML = STORY_PAGES.map((sp, i) => `
+      <div class="full-item">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span class="muted">第 ${i+1} 頁 (p.${sp.page})</span>
+          <button type="button" class="btn-sm" onclick="speakText(STORY_PAGES[${i}].text)">🔊</button>
+        </div>
+        <div style="font-size:20px;line-height:2.2;">${sp.ruby}</div>
+        <div class="muted">${sp.en}</div>
+      </div>`).join("");
+  }
+}
+function toggleAutoPlay() {
+  autoPlaying = !autoPlaying;
+  document.getElementById("btn-auto").textContent = autoPlaying ? "⏹ 停止朗讀" : "▶ 連續朗讀";
+  if (!autoPlaying) { stopAllAudio(); return; }
+  const step = () => {
+    if (!autoPlaying) return;
+    renderStory(false);
+    speakText(STORY_PAGES[storyIdx].text, () => {
+      if (!autoPlaying) return;
+      if (storyIdx < STORY_PAGES.length - 1) { storyIdx++; setTimeout(step, 500); }
+      else { autoPlaying = false; document.getElementById("btn-auto").textContent = "▶ 連續朗讀"; }
+    });
+  };
+  step();
+}
+
+function showVocabPopup(word) {
+  const v = VOCAB_DATA.find(x => x.word === word);
+  if (!v) return;
+  document.getElementById("pop-word").textContent = v.word;
+  document.getElementById("pop-py").textContent = v.pinyin;
+  document.getElementById("pop-def").textContent = v.def;
+  document.getElementById("pop-en").textContent = v.en;
+  document.getElementById("pop-ex").textContent = v.ex;
+  document.getElementById("vocab-popup").classList.add("show");
+  speakText(v.word);
+}
+
+// === TAB 2: VOCAB ===
+let cardOrder = [...VOCAB_DATA];
+let fcIdx = 0;
+function showVocabSub(sub, btn) {
+  document.querySelectorAll(".sub-btn").forEach(b => b.classList.remove("active"));
+  if (btn) btn.classList.add("active");
+  ["fc", "list", "vq"].forEach(k => document.getElementById("vsub-" + k).style.display = k === sub ? "block" : "none");
+  if (sub === "vq" && !vqQuestions.length) initVocabQuiz(false);
+  if (sub === "vq") renderVq();
+}
+function renderCard() {
+  const v = cardOrder[fcIdx];
+  document.getElementById("fc-card").classList.remove("flipped");
+  document.getElementById("fc-counter").textContent = `${fcIdx + 1} / ${cardOrder.length}`;
+  document.getElementById("fc-emoji").textContent = v.emoji;
+  document.getElementById("fc-word").textContent = v.word;
+  document.getElementById("fc-py").textContent = v.pinyin;
+  document.getElementById("fc-def").textContent = v.def;
+  document.getElementById("fc-en").textContent = v.en;
+  document.getElementById("fc-ex").textContent = v.ex;
+}
+function moveCard(d) { fcIdx = (fcIdx + d + cardOrder.length) % cardOrder.length; renderCard(); speakText(cardOrder[fcIdx].word); }
+function shuffleCards() { cardOrder.sort(() => Math.random() - 0.5); fcIdx = 0; renderCard(); }
+function speakCardFull() { const v = cardOrder[fcIdx]; speakText(v.word + "。" + v.ex); }
+function renderVocabList() {
+  document.getElementById("vocab-grid").innerHTML = VOCAB_DATA.map(v => `
+    <div class="v-card" onclick="showVocabPopup('${v.word.replace(/'/g, "\\'")}')">
+      <div style="font-size:22px;font-weight:900;">${v.emoji} ${v.word}</div>
+      <div style="font-size:13px;color:var(--primary);font-weight:700;">${v.pinyin}</div>
+      <div class="muted" style="margin-top:4px;">${v.en}</div>
+    </div>`).join("");
+}
+
+// Vocab Quick Quiz (3 rounds x 20 = 60, dual direction)
+let vqQuestions = [], vqRound = 0, vqIdx = 0, vqAnswered = {};
+function shuffleArr(arr) { const a = [...arr]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function initVocabQuiz(force) {
+  const sampled = shuffleArr(VOCAB_DATA).slice(0, 30);
+  const wayA = [], wayB = [];
+  const typesA = ["sound_to_word", "pinyin_to_word", "meaning_to_word"];
+  const typesB = ["word_to_meaning", "word_to_pinyin"];
+  sampled.forEach((v, i) => {
+    const others = shuffleArr(VOCAB_DATA.filter(x => x.word !== v.word)).slice(0, 3);
+    const pool = shuffleArr([v, ...others]);
+    const ans = pool.indexOf(v);
+    wayA.push({ type: typesA[i % typesA.length], target: v, pool, ans });
+    const pool2 = shuffleArr([v, ...shuffleArr(VOCAB_DATA.filter(x => x.word !== v.word)).slice(0, 3)]);
+    wayB.push({ type: typesB[i % typesB.length], target: v, pool: pool2, ans: pool2.indexOf(v) });
+  });
+  vqQuestions = [...shuffleArr(wayA), ...shuffleArr(wayB)];
+  vqRound = 0; vqIdx = 0; vqAnswered = {};
+  if (force) renderVq();
+}
+function playVqAudio() {
+  const q = vqQuestions[vqRound * 20 + vqIdx];
+  if (q) speakText(q.target.word);
+}
+function renderVq() {
+  const globalIdx = vqRound * 20 + vqIdx;
+  const q = vqQuestions[globalIdx];
+  document.getElementById("vq-rounds").innerHTML = [0,1,2].map(r =>
+    `<button type="button" class="btn-sm ${vqRound===r?'btn-primary':''}" onclick="vqRound=${r};vqIdx=0;renderVq();">第${r+1}輪</button>`
+  ).join("");
+  const doneCount = Object.keys(vqAnswered).length;
+  const rightCount = Object.values(vqAnswered).filter(x => x.ok).length;
+  document.getElementById("vq-progress").textContent = `第 ${vqRound+1} 輪 · 第 ${vqIdx+1} / 20 題 ｜ 總進度 ${doneCount} / 60 · 答對 ${rightCount}`;
+  const pEl = document.getElementById("vq-prompt");
+  if (q.type === "sound_to_word") pEl.textContent = "🔊 聽音選詞 (Sound → Word)";
+  else if (q.type === "pinyin_to_word") pEl.textContent = q.target.pinyin;
+  else if (q.type === "meaning_to_word") pEl.textContent = q.target.en;
+  else pEl.textContent = q.target.word;
+
+  const rec = vqAnswered[globalIdx];
+  document.getElementById("vq-opts").innerHTML = q.pool.map((opt, idx) => {
+    let cls = "opt-btn";
+    let label = q.type === "word_to_meaning" ? `${opt.en} · ${opt.def}`
+      : q.type === "word_to_pinyin" ? opt.pinyin : opt.word;
+    if (rec) {
+      if (idx === q.ans) cls += " ok";
+      else if (idx === rec.pick) cls += " bad";
+    }
+    const extra = rec ? `<div class="opt-py">${opt.pinyin}</div><div class="opt-en">${opt.en}</div>` : "";
+    return `<button type="button" class="${cls}" ${rec ? "disabled" : ""} onclick="pickVq(${idx})"><div>${label}</div>${extra}</button>`;
+  }).join("");
+
+  const fb = document.getElementById("vq-feedback");
+  if (rec) {
+    fb.innerHTML = `<div class="feedback ${rec.ok?'ok':'bad'}">
+      <strong>${rec.ok ? "答對了！✅" : "再加油！❌ 正確答案：" + q.target.word}</strong>
+      <div class="muted" style="margin-top:4px;">${q.target.pinyin} · ${q.target.en} — ${q.target.def}</div>
+      <button type="button" class="btn btn-primary" style="margin-top:8px;" onclick="nextVq()">下一題 Next →</button>
+    </div>`;
+  } else {
+    fb.innerHTML = "";
+    if (q.type === "sound_to_word") speakText(q.target.word);
+  }
+}
+function pickVq(idx) {
+  const g = vqRound * 20 + vqIdx;
+  if (vqAnswered[g]) return;
+  const q = vqQuestions[g];
+  const ok = idx === q.ans;
+  vqAnswered[g] = { pick: idx, ok };
+  if (!ok) addMissed("詞彙快測", q.target.word, q.pool[idx].word, q.target.word, `${q.target.pinyin} — ${q.target.en}`);
+  renderVq();
+  speakText(q.target.word);
+}
+function nextVq() {
+  if (vqIdx < 19) vqIdx++;
+  else if (vqRound < 2) { vqRound++; vqIdx = 0; }
+  renderVq();
+}
+
+// === TAB 3: REORDER ===
+let roIdx = 0, roBank = [], roTray = [];
+function loadReorder() {
+  const item = REORDER_SENTENCES[roIdx];
+  document.getElementById("ro-meta").textContent = `第 ${roIdx + 1} / ${REORDER_SENTENCES.length} 題`;
+  document.getElementById("ro-en").textContent = item.en;
+  roBank = shuffleArr(item.chunks.map((t, i) => ({ id: i, text: t })));
+  roTray = [];
+  document.getElementById("ro-next-btn").style.display = "none";
+  document.getElementById("ro-feedback").innerHTML = "";
+  renderReorder();
+}
+function renderReorder() {
+  document.getElementById("ro-tray").innerHTML = roTray.map((c, i) =>
+    `<button type="button" class="tile placed" onclick="unplaceChunk(${i})">${c.text}</button>`).join("") || `<span class="muted">點擊下方詞塊排成句子…</span>`;
+  document.getElementById("ro-bank").innerHTML = roBank.map((c, i) =>
+    `<button type="button" class="tile" onclick="placeChunk(${i})">${c.text}</button>`).join("");
+}
+function placeChunk(i) { const c = roBank.splice(i, 1)[0]; roTray.push(c); speakText(c.text); renderReorder(); }
+function unplaceChunk(i) { const c = roTray.splice(i, 1)[0]; roBank.push(c); renderReorder(); }
+function resetReorder() { loadReorder(); }
+function checkReorder() {
+  const target = REORDER_SENTENCES[roIdx].chunks.join("");
+  const user = roTray.map(c => c.text).join("");
+  const ok = user === target;
+  document.getElementById("ro-next-btn").style.display = "inline-block";
+  document.getElementById("ro-feedback").innerHTML = `<div class="feedback ${ok?'ok':'bad'}">
+    <strong>${ok ? "完全正確！✅" : "順序不太對喔 ❌"}</strong>
+    <div style="margin-top:6px;">正確句子：<strong>${target}</strong></div>
+  </div>`;
+  if (!ok) addMissed("重組句子", REORDER_SENTENCES[roIdx].en, user || "(空白)", target, "請多聽句子節奏重排一次！");
+  speakText(target);
+}
+function nextReorder() { roIdx = (roIdx + 1) % REORDER_SENTENCES.length; loadReorder(); }
+
+// === TAB 4: QUIZ (30Q = 3 rounds x 10) ===
+let quizList = [...BASE_QUIZ], qRound = 0, qIdx = 0, qAnswered = {};
+function reshuffleQuiz() {
+  quizList = shuffleArr(BASE_QUIZ);
+  qRound = 0; qIdx = 0; qAnswered = {};
+  renderQuiz(true);
+}
+function speakQuizFull() {
+  const q = quizList[qRound * 10 + qIdx];
+  const labels = ["A", "B", "C", "D"];
+  const text = q.q + "。" + q.options.map((o, i) => labels[i] + "，" + o).join("。");
+  speakText(text);
+}
+function renderQuiz(autoSpeak) {
+  const g = qRound * 10 + qIdx;
+  const q = quizList[g];
+  document.getElementById("q-rounds").innerHTML = [0,1,2].map(r =>
+    `<button type="button" class="btn-sm ${qRound===r?'btn-primary':''}" onclick="qRound=${r};qIdx=0;renderQuiz(true);">第${r+1}輪</button>`
+  ).join("");
+  const done = Object.keys(qAnswered).length;
+  const score = Object.values(qAnswered).filter(x => x.ok).length;
+  document.getElementById("q-progress").textContent = `總進度: ${done} / 30 題 ｜ 第 ${qRound+1} 輪 第 ${qIdx+1}/10 題`;
+  document.getElementById("q-score").textContent = `得分: ${score}`;
+  document.getElementById("q-reshuffle").style.display = done >= 30 ? "inline-block" : "none";
+  document.getElementById("q-text").textContent = q.q;
+  const rec = qAnswered[g];
+  const qEn = document.getElementById("q-en");
+  qEn.textContent = q.qEn;
+  qEn.style.display = rec ? "block" : "none";
+
+  const shortAll = q.options.every(o => o.length <= 4);
+  document.getElementById("q-opts").innerHTML = q.options.map((opt, idx) => {
+    let cls = "opt-btn" + (shortAll ? " big-chars" : "");
+    if (rec) {
+      if (idx === q.ans) cls += " ok";
+      else if (idx === rec.pick) cls += " bad";
+    }
+    const rev = rec ? `<div class="opt-py">${q.optionsPinyin[idx]}</div><div class="opt-en">${q.optionsEn[idx]}</div>` : "";
+    return `<button type="button" class="${cls}" ${rec ? "disabled" : ""} onclick="pickQuiz(${idx})"><div>${opt}</div>${rev}</button>`;
+  }).join("");
+
+  const fb = document.getElementById("q-feedback");
+  if (rec) {
+    fb.innerHTML = `<div class="feedback ${rec.ok?'ok':'bad'}">
+      <strong>${rec.ok ? "答對了！✅" : "答錯了 ❌ 正確答案：" + q.options[q.ans]}</strong>
+      <div style="margin-top:6px;">${q.exp}</div>
+      <button type="button" class="btn btn-primary" style="margin-top:10px;" onclick="nextQuiz()">下一題 Next →</button>
+    </div>`;
+  } else {
+    fb.innerHTML = "";
+    if (autoSpeak) speakQuizFull();
+  }
+}
+function pickQuiz(idx) {
+  const g = qRound * 10 + qIdx;
+  if (qAnswered[g]) return;
+  const q = quizList[g];
+  const ok = idx === q.ans;
+  qAnswered[g] = { pick: idx, ok };
+  if (!ok) addMissed("課文測驗", q.q, q.options[idx], q.options[q.ans], q.exp);
+  renderQuiz(false);
+  speakText(q.exp);
+}
+function nextQuiz() {
+  if (qIdx < 9) qIdx++;
+  else if (qRound < 2) { qRound++; qIdx = 0; }
+  renderQuiz(true);
+}
+
+// === TAB 5: MISSED & PARENT SHARING ===
+let missedItems = [];
+try { missedItems = JSON.parse(localStorage.getItem(APP_KEY + "_missed") || "[]"); } catch (e) {}
+function saveMissed() {
+  localStorage.setItem(APP_KEY + "_missed", JSON.stringify(missedItems));
+  document.getElementById("missed-count").textContent = missedItems.length;
+}
+function addMissed(mode, q, yours, right, exp) {
+  missedItems.unshift({ mode, q, yours, right, exp, ts: new Date().toLocaleDateString() });
+  if (missedItems.length > 80) missedItems = missedItems.slice(0, 80);
+  saveMissed();
+}
+function removeMissed(i) { missedItems.splice(i, 1); saveMissed(); renderMissed(); }
+function clearAllMissed() { missedItems = []; saveMissed(); renderMissed(); }
+function renderMissed() {
+  const el = document.getElementById("missed-list");
+  if (!missedItems.length) {
+    el.innerHTML = `<div class="muted" style="padding:18px;text-align:center;">太棒了！目前沒有錯題 🎉</div>`;
+    return;
+  }
+  el.innerHTML = missedItems.map((m, i) => `
+    <div class="missed-item">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+        <strong>[${m.mode}] ${m.q}</strong>
+        <div style="display:flex;gap:4px;">
+          <button type="button" class="btn-sm" onclick="speakText('${m.right.replace(/'/g, "\\'")}')">🔊</button>
+          <button type="button" class="btn-sm" onclick="removeMissed(${i})">✓ 已掌握</button>
+        </div>
+      </div>
+      <div class="muted" style="margin-top:4px;">你的答案：${m.yours} ｜ 正確答案：<strong style="color:var(--green);">${m.right}</strong></div>
+      <div class="muted">${m.exp}</div>
+    </div>`).join("");
+}
+function buildMissedReportText() {
+  const qDone = Object.keys(qAnswered).length;
+  const qOk = Object.values(qAnswered).filter(x => x.ok).length;
+  const vDone = Object.keys(vqAnswered).length;
+  const vOk = Object.values(vqAnswered).filter(x => x.ok).length;
+  let out = `Hugo 中文學習報告 — 《米小圈上學記：奧特曼老師》\n`;
+  out += `課文測驗: ${qOk} / ${qDone} (共30題)\n`;
+  out += `詞彙快測: ${vOk} / ${vDone} (共60題)\n`;
+  out += `錯題數量: ${missedItems.length}\n`;
+  if (missedItems.length) {
+    out += `\n--- 錯題清單 ---\n`;
+    missedItems.slice(0, 20).forEach((m, i) => {
+      out += `${i+1}. [${m.mode}] ${m.q} | 你答:${m.yours} | 正解:${m.right}\n`;
+    });
+  }
+  return out;
+}
+function copyMissed() {
+  const txt = buildMissedReportText();
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(() => alert("已複製報告！")).catch(() => fallbackCopy(txt));
+  } else fallbackCopy(txt);
+}
+function fallbackCopy(txt) {
+  const ta = document.createElement("textarea"); ta.value = txt; document.body.appendChild(ta);
+  ta.select(); try { document.execCommand("copy"); alert("已複製報告！"); } catch (e) { prompt("請複製以下報告：", txt); }
+  ta.remove();
+}
+function shareMissed() {
+  const txt = buildMissedReportText();
+  if (navigator.share) {
+    navigator.share({ title: "Hugo 中文學習報告", text: txt }).catch(() => {});
+  } else copyMissed();
+}
+
+// === INIT ===
+const savedRate = parseFloat(localStorage.getItem(APP_KEY + "_rate"));
+if (savedRate) { currentAudioRate = savedRate; document.getElementById("rate-select").value = String(savedRate); }
+saveMissed();
+renderStory(false);
+renderCard();
+renderVocabList();
+loadReorder();
+renderQuiz(false);
+</script>
+</body>
+</html>
