@@ -19,6 +19,7 @@
 // =========================================================================
 
 window.PORTAL_VIDEOS = [
+  { id: 'v20261229001655', date: '2026-12-29', title: 'Dinner - Scallion Chicken', tag: 'Food', thumb: '', url: 'https://www.facebook.com/share/r/1HJkgZrh18/?mibextid=wwXIfr'},
   { id: 'v20261228145708', date: '2026-12-28', title: 'Taipei 101 - You have been there!', tag: 'Architect', thumb: '', url: 'https://www.facebook.com/share/r/1EJp55D5zu/?mibextid=wwXIfr'},
   { id: 'v20261227233531', date: '2026-12-27', title: 'Clementi - How many do you recognize?', tag: 'Music', thumb: '', url: 'https://www.facebook.com/share/r/1E4ykRvRZL/?mibextid=wwXIfr'},
   { id: 'v20261227233320', date: '2026-12-27', title: 'Banana Tree?', tag: 'Biology', thumb: '', url: 'https://www.facebook.com/share/r/1AaqfGRsvK/?mibextid=wwXIfr'},
