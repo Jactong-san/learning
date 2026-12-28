@@ -178,17 +178,24 @@ window.CURRICULUM_TREE = {
       }
     ],
     mandarin: [
+      Hazel_LA_20261227_Detective
       {
+        date: '2026.12.27',
+        title: '🕵️大偵探',
+        subtitle: 'The Detective',
+        badge: '✨ 最新 New',
+        url: 'Hazel/Hazel_LA_20261227_Detective.html'
+      },      {
         date: '2026.12.20',
         title: '開心瓶',
         subtitle: 'Do you want a happy bottle at Parkview?',
-        badge: '✨ 最新 New',
+        badge: '✅ 開啟 Open',
         url: 'Hazel/Hazel_LA_20261220_HappyBottle.html'
       },
       {
         date: '2026.12.13',
         title: '難過 (Feeling Sad)',
-        badge: '✨ 最新 New',
+        badge: '✅ 開啟 Open',
         url: 'Hazel/Hazel_LA_20261213_FeelingSad.html'
       },
       {
