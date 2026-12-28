@@ -59,7 +59,7 @@ window.CURRICULUM_TREE = {
     mandarin: [
        {
         date: '2026.12.27',
-        title: '👶 奧特曼老師 (Teacher Ultraman)',
+        title: '👩‍🏫 奧特曼老師 (Teacher Ultraman)',
         subtitle: 'First day of Primary SChool',
         badge: '✨ 最新 New',
         url: 'Hugo/Hugo_LA_20261227_TeacherUltraman.html'
