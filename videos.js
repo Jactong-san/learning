@@ -19,6 +19,7 @@
 // =========================================================================
 
 window.PORTAL_VIDEOS = [
+  { id: 'v20261229234251', date: '2026-12-29', title: 'The Glass Pyramid in front of the Lourve', tag: 'French', thumb: '', url: 'https://www.facebook.com/share/v/1MBfwik94w/?mibextid=wwXIfr'},
   { id: 'v20261229233829', date: '2026-12-29', title: 'Rhythm Challenge - 01', tag: 'Sports', thumb: '', url: 'https://www.facebook.com/share/r/1A1wzRBL9G/?mibextid=wwXIfr'},
   { id: 'v20261229233412', date: '2026-12-29', title: 'Reelehy is Rooster one of the symbols of France ', tag: 'French', thumb: '', url: 'https://www.facebook.com/share/r/1JSHaPYCmn/?mibextid=wwXIfr'},
   { id: 'v20261229130947', date: '2026-12-29', title: 'If you are a bacterium, tonight there will be a billion of you, unless…', tag: 'Biology', thumb: '', url: 'https://www.facebook.com/share/r/1J1XByVLUp/?mibextid=wwXIfr'},
