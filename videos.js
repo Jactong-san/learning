@@ -19,6 +19,7 @@
 // =========================================================================
 
 window.PORTAL_VIDEOS = [
+  { id: 'v20261229233412', date: '2026-12-29', title: 'Reelehy is Rooster one of the symbols of France ', tag: 'French', thumb: '', url: 'https://www.facebook.com/share/r/1JSHaPYCmn/?mibextid=wwXIfr'},
   { id: 'v20261229130947', date: '2026-12-29', title: 'If you are a bacterium, tonight there will be a billion of you, unless…', tag: 'Biology', thumb: '', url: 'https://www.facebook.com/share/r/1J1XByVLUp/?mibextid=wwXIfr'},
   { id: 'v20261229130623', date: '2026-12-29', title: 'To fly north from Hong Kong, you have to fly south first. Why?', tag: 'Geography', thumb: '', url: 'https://www.facebook.com/share/r/1ALG8ehtCg/?mibextid=wwXIfr'},
   { id: 'v20261229083948', date: '2026-12-29', title: '4 kinds of autolock and release mechanisms ', tag: 'Engineering', thumb: '', url: 'https://www.facebook.com/share/r/1CuXNoWxxu/?mibextid=wwXIfr'},
