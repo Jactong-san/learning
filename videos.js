@@ -19,6 +19,7 @@
 // =========================================================================
 
 window.PORTAL_VIDEOS = [
+  { id: 'v20261230234031', date: '2026-12-30', title: 'DELF A1 Listening', tag: 'French', thumb: '', url: 'https://www.facebook.com/share/r/1CYqi6A6fM/?mibextid=wwXIfr'},
   { id: 'v20261230225950', date: '2026-12-30', title: 'Do you like to travel by train?', tag: 'French', thumb: '', url: 'https://www.facebook.com/share/r/1EZNioBT8H/?mibextid=wwXIfr'},
   { id: 'v20261230092858', date: '2026-12-30', title: 'Rhythm Challenge - 02', tag: 'Sports', thumb: '', url: 'https://www.facebook.com/share/r/156Jm6yhbha/?mibextid=wwXIfr'},
   { id: 'v20261229234251', date: '2026-12-29', title: 'The Glass Pyramid in front of the Lourve', tag: 'French', thumb: '', url: 'https://www.facebook.com/share/v/1MBfwik94w/?mibextid=wwXIfr'},
