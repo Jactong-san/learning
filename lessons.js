@@ -178,7 +178,6 @@ window.CURRICULUM_TREE = {
       }
     ],
     mandarin: [
-      Hazel_LA_20261227_Detective
       {
         date: '2026.12.27',
         title: '🕵️大偵探',
