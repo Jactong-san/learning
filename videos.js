@@ -19,6 +19,7 @@
 // =========================================================================
 
 window.PORTAL_VIDEOS = [
+  { id: 'v20270101084135', date: '2027-01-01', title: '秦朝兵馬俑', tag: 'History', thumb: '', url: 'https://www.facebook.com/share/v/19BKvwhbPp/?mibextid=wwXIfr'},
   { id: 'v20261231105755', date: '2026-12-31', title: 'DELF A2 - At the Post Office', tag: 'French', thumb: '', url: 'https://www.facebook.com/share/v/1DLc5eDRuz/?mibextid=wwXIfr'},
   { id: 'v20261230234031', date: '2026-12-30', title: 'DELF A1 Listening', tag: 'French', thumb: '', url: 'https://www.facebook.com/share/r/1CYqi6A6fM/?mibextid=wwXIfr'},
   { id: 'v20261230225950', date: '2026-12-30', title: 'Do you like to travel by train?', tag: 'French', thumb: '', url: 'https://www.facebook.com/share/r/1EZNioBT8H/?mibextid=wwXIfr'},
