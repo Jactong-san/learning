@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>丁龍 — Hugo 中文學習</title>
+<style>
+  :root {
+    --bg: #f4f7fb; --card: #ffffff; --ink: #0f172a; --muted: #64748b;
+    --border: #e2e8f0; --primary: #2563eb; --primary-dark: #1d4ed8;
+    --accent: #f59e0b; --accent-bg: #fef3c7; --green: #16a34a; --green-bg: #dcfce7;
+    --red: #dc2626; --red-bg: #fee2e2; --shadow: 0 10px 26px rgba(15,23,42,0.08);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; color: var(--ink); background: var(--bg); line-height: 1.5;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", "Segoe UI", sans-serif;
+  }
+  header {
+    position: sticky; top: 0; z-index: 50;
+    background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+    color: #fff; box-shadow: 0 4px 14px rgba(15,23,42,0.16);
+  }
+  .h-row1 {
+    max-width: 980px; margin: 0 auto; min-height: 44px; padding: 6px 12px;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+  }
+  .h-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .badge-xue {
+    width: 28px; height: 28px; border-radius: 8px; background: #fbbf24; color: #1e3a8a;
+    font-weight: 900; font-size: 16px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .h-title { font-weight: 800; font-size: 14px; white-space: nowrap; }
+  .dir-link {
+    color: #fff; text-decoration: none; font-size: 12px; font-weight: 700;
+    background: rgba(255,255,255,0.18); padding: 4px 9px; border-radius: 999px; white-space: nowrap;
+  }
+  .h-right { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .learner-pill { font-size: 11px; font-weight: 800; background: #dbeafe; color: #1e3a8a; padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
+  .h-select { font-size: 12px; border-radius: 999px; border: 0; padding: 4px 8px; background: rgba(255,255,255,0.95); color: #0f172a; font-weight: 700; max-width: 145px; }
+  .h-row2 { max-width: 980px; margin: 0 auto; padding: 0 10px 8px; display: flex; gap: 6px; overflow-x: auto; white-space: nowrap; }
+  .tab-btn { flex-shrink: 0; border: 0; cursor: pointer; border-radius: 999px; padding: 6px 12px; font-size: 13px; font-weight: 800; background: rgba(255,255,255,0.16); color: #fff; }
+  .tab-btn.active { background: #fff; color: #1e3a8a; }
+
+  main { max-width: 940px; margin: 16px auto 52px; padding: 0 14px; }
+  .panel { display: none; }
+  .panel.active { display: block; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 18px; box-shadow: var(--shadow); margin-bottom: 14px; }
+  .toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+  .btn { border: 1px solid var(--border); background: #fff; color: var(--ink); border-radius: 999px; padding: 7px 14px; font-size: 13px; font-weight: 800; cursor: pointer; }
+  .btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .btn-amber { background: var(--accent-bg); color: #92400e; border-color: #fcd34d; }
+  .btn-green { background: var(--green); color: #fff; border-color: var(--green); }
+  .btn-sm { padding: 4px 10px; font-size: 12px; border-radius: 999px; border: 1px solid var(--border); background: #fff; font-weight: 700; cursor: pointer; }
+  .muted { color: var(--muted); font-size: 13px; }
+  .audio-badge { font-size: 11px; color: var(--muted); font-weight: 700; }
+
+  .scene-box { width: 100%; height: 150px; border-radius: 14px; margin-bottom: 14px; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #eff6ff, #fefce8); border: 1px solid var(--border); }
+  .story-text { font-size: 30px; line-height: 2.55; letter-spacing: 0.04em; padding: 10px 6px; }
+  @media (max-width: 600px) { .story-text { font-size: 24px; line-height: 2.4; } }
+  rt { font-size: 12px; color: #2563eb; font-weight: 600; }
+  .kw { border-bottom: 3px dashed var(--accent); background: #fffbeb; border-radius: 6px; padding: 0 2px; cursor: pointer; }
+  .story-en { background: #f8fafc; border-left: 4px solid var(--primary); border-radius: 10px; padding: 10px 14px; font-size: 14px; color: #334155; margin-top: 10px; }
+  .nav-bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 16px; flex-wrap: wrap; }
+  .popup-backdrop { position: fixed; inset: 0; background: rgba(15,23,42,0.45); display: none; align-items: center; justify-content: center; z-index: 100; padding: 16px; }
+  .popup-backdrop.show { display: flex; }
+  .popup-card { background: #fff; border-radius: 18px; padding: 20px; max-width: 380px; width: 100%; box-shadow: 0 20px 40px rgba(0,0,0,0.2); }
+
+  .subtabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+  .sub-btn { border: 1px solid var(--border); background: #fff; color: var(--ink); border-radius: 999px; padding: 6px 14px; font-size: 13px; font-weight: 800; cursor: pointer; }
+  .sub-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .fc-wrap { perspective: 1000px; max-width: 460px; margin: 0 auto 14px; }
+  .fc { position: relative; width: 100%; min-height: 240px; cursor: pointer; transform-style: preserve-3d; transition: transform 0.45s; }
+  .fc.flipped { transform: rotateY(180deg); }
+  .fc-face { position: absolute; inset: 0; backface-visibility: hidden; border-radius: 18px; border: 1px solid var(--border); background: #fff; box-shadow: var(--shadow); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px; text-align: center; }
+  .fc-back { transform: rotateY(180deg); background: #f8fafc; }
+  .fc-word { font-size: 42px; font-weight: 900; }
+  .vocab-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(185px, 1fr)); gap: 10px; }
+  .v-card { border: 1px solid var(--border); border-radius: 14px; padding: 12px; background: #fbfcfe; cursor: pointer; }
+  .tray, .bank { min-height: 56px; border: 2px dashed var(--border); border-radius: 14px; padding: 10px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; background: #f8fafc; margin: 10px 0; }
+  .tile { background: #fff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 8px 14px; font-size: 19px; font-weight: 800; cursor: pointer; }
+  .tile.placed { background: #dbeafe; border-color: #60a5fa; color: #1e3a8a; }
+  .opts-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 14px; }
+  @media (max-width: 520px) { .opts-grid { grid-template-columns: 1fr; } }
+  .opt-btn { border: 2px solid var(--border); border-radius: 14px; background: #fff; color: var(--ink); padding: 14px 12px; text-align: center; cursor: pointer; font-weight: 800; font-size: 17px; min-height: 68px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; }
+  .opt-btn.big-chars { font-size: 28px; }
+  .opt-btn.ok { border-color: var(--green); background: var(--green-bg); color: #14532d; }
+  .opt-btn.bad { border-color: var(--red); background: var(--red-bg); color: #7f1d1d; }
+  .opt-py { font-size: 12px; color: var(--primary); font-weight: 700; }
+  .opt-en { font-size: 12px; color: var(--muted); font-weight: 600; }
+  .feedback { margin-top: 14px; border-radius: 14px; padding: 14px; border: 1px solid var(--border); background: #f8fafc; }
+  .feedback.ok { background: var(--green-bg); border-color: #86efac; }
+  .feedback.bad { background: var(--red-bg); border-color: #fca5a5; }
+  .missed-item { border: 1px solid var(--border); border-left: 5px solid var(--red); border-radius: 12px; padding: 12px; margin-bottom: 10px; background: #fff; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="h-row1">
+    <div class="h-left">
+      <span class="badge-xue">學</span>
+      <span class="h-title">丁龍 · 學習中心</span>
+      <a class="dir-link" href="https://jactong-san.github.io/learning/">🏠 Directory</a>
+    </div>
+    <div class="h-right">
+      <span class="learner-pill">Hugo · Mandarin</span>
+      <select id="voice-select" class="h-select" title="Mandarin Voice"></select>
+      <select id="rate-select" class="h-select" title="Audio Speed">
+        <option value="0.7">🐢 0.7x</option>
+        <option value="0.9" selected>🔊 0.9x</option>
+        <option value="1.2">⚡ 1.2x</option>
+      </select>
+    </div>
+  </div>
+  <nav class="h-row2">
+    <button type="button" class="tab-btn active" onclick="showTab('story', this)">📖 課文 Story</button>
+    <button type="button" class="tab-btn" onclick="showTab('vocab', this)">🧠 詞彙 Vocab (41)</button>
+    <button type="button" class="tab-btn" onclick="showTab('reorder', this)">🧩 重組句子 Reorder (12)</button>
+    <button type="button" class="tab-btn" onclick="showTab('quiz', this)">🎯 測驗 Quiz (30題)</button>
+    <button type="button" class="tab-btn" onclick="showTab('missed', this)">📌 錯題 Missed (<span id="missed-count">0</span>)</button>
+  </nav>
+</header>
+
+<main>
+  <section id="tab-story" class="panel active">
+    <div class="card">
+      <div class="toolbar">
+        <div>
+          <strong style="font-size:18px;">《丁龍》 Dean Lung & Columbia University</strong>
+          <div class="audio-badge" id="audio-status">Audio: WaveNet MP3 (cmn-CN-Wavenet-C) with browser fallback</div>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button type="button" class="btn-sm" id="btn-full" onclick="toggleFullText()">📜 全文總覽</button>
+          <button type="button" class="btn-sm" id="btn-en" onclick="toggleStoryEn()">顯示英文</button>
+          <button type="button" class="btn-sm" id="btn-auto" onclick="toggleAutoPlay()">▶ 連續朗讀</button>
+        </div>
+      </div>
+      <div id="story-single">
+        <div class="muted" id="story-meta">第 1 / 16 頁</div>
+        <div class="scene-box" id="story-scene"></div>
+        <div class="story-text" id="story-ruby"></div>
+        <div class="story-en" id="story-en" style="display:none;"></div>
+        <div class="nav-bar">
+          <button type="button" class="btn" onclick="moveStory(-1)">← 上一頁 Prev</button>
+          <button type="button" class="btn btn-primary" onclick="speakText(STORY_PAGES[storyIdx].text)">🔊 朗讀本頁 Listen</button>
+          <button type="button" class="btn" onclick="moveStory(1)">下一頁 Next →</button>
+        </div>
+      </div>
+      <div id="story-full" style="display:none;"></div>
+    </div>
+  </section>
+
+  <section id="tab-vocab" class="panel">
+    <div class="card">
+      <div class="subtabs">
+        <button type="button" class="sub-btn active" onclick="showVocabSub('fc', this)">🃏 互動字卡</button>
+        <button type="button" class="sub-btn" onclick="showVocabSub('list', this)">📚 詞彙總覽</button>
+        <button type="button" class="sub-btn" onclick="showVocabSub('vq', this)">⚡ 快速測驗 (60題)</button>
+      </div>
+      <div id="vsub-fc">
+        <div class="toolbar">
+          <span class="muted" id="fc-counter">1 / 41</span>
+          <button type="button" class="btn-sm" onclick="shuffleCards()">🔀 洗牌字卡</button>
+        </div>
+        <div class="fc-wrap">
+          <div class="fc" id="fc-card" onclick="this.classList.toggle('flipped')">
+            <div class="fc-face">
+              <div style="font-size:38px;" id="fc-emoji"></div>
+              <div class="fc-word" id="fc-word"></div>
+              <div style="color:var(--primary);font-weight:700;font-size:18px;" id="fc-py"></div>
+              <div class="muted" style="margin-top:8px;">點擊翻面</div>
+            </div>
+            <div class="fc-face fc-back">
+              <div style="font-size:18px;font-weight:800;" id="fc-def"></div>
+              <div style="font-size:16px;color:var(--primary);font-weight:700;margin-top:6px;" id="fc-en"></div>
+              <div class="muted" style="margin-top:10px;" id="fc-ex"></div>
+              <button type="button" class="btn btn-primary" style="margin-top:10px;" onclick="event.stopPropagation(); speakText(cardOrder[fcIdx].word + '。' + cardOrder[fcIdx].ex);">🔊 完整朗讀</button>
+            </div>
+          </div>
+        </div>
+        <div class="nav-bar" style="max-width:460px;margin:0 auto;">
+          <button type="button" class="btn" onclick="moveCard(-1)">← 上一張</button>
+          <button type="button" class="btn btn-amber" onclick="speakText(cardOrder[fcIdx].word)">🔊 唸單字</button>
+          <button type="button" class="btn" onclick="moveCard(1)">下一張 →</button>
+        </div>
+      </div>
+      <div id="vsub-list" style="display:none;"><div class="vocab-grid" id="vocab-grid"></div></div>
+      <div id="vsub-vq" style="display:none;">
+        <div class="toolbar">
+          <div style="display:flex;gap:6px;flex-wrap:wrap;" id="vq-rounds"></div>
+          <button type="button" class="btn-sm" onclick="initVocabQuiz(true)">🔀 洗牌新題 Shuffle</button>
+        </div>
+        <div class="muted" id="vq-progress"></div>
+        <div id="vq-prompt" style="margin:14px 0 8px;font-size:22px;font-weight:900;text-align:center;"></div>
+        <div style="text-align:center;margin-bottom:8px;"><button type="button" class="btn-sm" onclick="playVqAudio()">🔊 播放語音</button></div>
+        <div class="opts-grid" id="vq-opts"></div>
+        <div id="vq-feedback"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tab-reorder" class="panel">
+    <div class="card">
+      <div class="toolbar">
+        <strong id="ro-meta">第 1 / 12 題</strong>
+        <button type="button" class="btn-sm" onclick="speakText(REORDER_SENTENCES[roIdx].chunks.join(''))">🔊 聽句子提示</button>
+      </div>
+      <div style="font-size:15px;font-weight:700;" id="ro-en"></div>
+      <div class="tray" id="ro-tray"></div>
+      <div class="bank" id="ro-bank"></div>
+      <div class="nav-bar">
+        <button type="button" class="btn" onclick="loadReorder()">↺ 重排 Reset</button>
+        <button type="button" class="btn btn-primary" onclick="checkReorder()">✓ 檢查答案 Check</button>
+        <button type="button" class="btn btn-green" id="ro-next-btn" style="display:none;" onclick="nextReorder()">下一題 Next →</button>
+      </div>
+      <div id="ro-feedback"></div>
+    </div>
+  </section>
+
+  <section id="tab-quiz" class="panel">
+    <div class="card">
+      <div class="toolbar">
+        <div style="display:flex;gap:6px;flex-wrap:wrap;" id="q-rounds"></div>
+        <button type="button" class="btn-sm" id="q-reshuffle" onclick="reshuffleQuiz()" style="display:none;">🔀 洗牌重測 Shuffle</button>
+      </div>
+      <div class="toolbar" style="margin-bottom:6px;">
+        <span class="muted" id="q-progress">總進度: 0 / 30 題</span>
+        <span class="muted" id="q-score">得分: 0</span>
+      </div>
+      <div style="font-size:22px;font-weight:900;margin-top:8px;" id="q-text"></div>
+      <div class="muted" id="q-en" style="display:none;margin-top:4px;font-weight:700;"></div>
+      <div style="margin-top:10px;"><button type="button" class="btn-sm" onclick="speakQuizFull()">🔊 朗讀題目與選項</button></div>
+      <div class="opts-grid" id="q-opts"></div>
+      <div id="q-feedback"></div>
+    </div>
+  </section>
+
+  <section id="tab-missed" class="panel">
+    <div class="card">
+      <div class="toolbar">
+        <strong style="font-size:18px;">📌 錯題複習 Missed Tracker</strong>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary" onclick="shareMissed()">📤 Share with Mommy</button>
+          <button type="button" class="btn" onclick="copyMissed()">📋 Copy as Text</button>
+          <button type="button" class="btn-sm" onclick="clearAllMissed()">清空</button>
+        </div>
+      </div>
+      <div id="missed-list"></div>
+    </div>
+  </section>
+</main>
+
+<div class="popup-backdrop" id="vocab-popup" onclick="this.classList.remove('show')">
+  <div class="popup-card" onclick="event.stopPropagation()">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <strong style="font-size:28px;" id="pop-word"></strong>
+      <button type="button" class="btn-sm" onclick="document.getElementById('vocab-popup').classList.remove('show')">✕</button>
+    </div>
+    <div style="color:var(--primary);font-weight:700;margin:4px 0;" id="pop-py"></div>
+    <div style="font-weight:700;margin:6px 0;" id="pop-def"></div>
+    <div class="muted" id="pop-en"></div>
+    <div style="margin-top:10px;background:#f8fafc;padding:10px;border-radius:10px;font-size:14px;" id="pop-ex"></div>
+    <div style="margin-top:12px;display:flex;gap:8px;">
+      <button type="button" class="btn btn-primary" onclick="speakText(document.getElementById('pop-word').textContent)">🔊 唸單字</button>
+      <button type="button" class="btn" onclick="speakText(document.getElementById('pop-ex').textContent)">🔊 唸例句</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const APP_KEY = "hugo_la_20270101_dinglong";
+const AUDIO_BASE = "audio/la_20270101/";
+const AUDIO_MAP = {"一百年前的美國，有位叫丁龍的中國勞工，在市長家做工，但幾年後市長把他辭退了。": "story_01.mp3", "後來，市長家不小心著了火，市長受傷了。丁龍聽說後馬上回來照看他。": "story_02.mp3", "市長十分感動，問丁龍：「我辭退了你，你為何又回來了？」": "story_03.mp3", "丁龍說：「父親用孔子說過的話教育我，親友鄰居有難，要幫助。」": "story_04.mp3", "市長又問：「你父親讀過孔子的書，所以才這樣教你？」": "story_05.mp3", "丁龍回答：「父親是個農民，不識字。」": "story_06.mp3", "市長又問：「你爺爺一定讀過書？」": "story_07.mp3", "丁龍說：「爺爺也是農民，不識字。」": "story_08.mp3", "市長聽後，驚嘆不止。": "story_09.mp3", "丁龍又回到市長家，為市長認真地工作了一生，直到退休。": "story_10.mp3", "離開時，市長感謝他，提出要為他做一件事才讓他走。": "story_11.mp3", "於是丁龍說出了藏在心中多年的夢：他幾十年工作存下1.2萬美金。": "story_12.mp3", "希望市長能幫助他，把這筆錢捐給美國一所有名的大學，建立一個研究中國文化的系。": "story_13.mp3", "他希望美國人能學習中國文化，了解中國，了解中華文明。": "story_14.mp3", "市長接到丁龍一生的血汗錢，感動得久久不能平靜。": "story_15.mp3", "為了讓丁龍夢想成真，他自己也捐出27.5萬美元，在哥倫比亞大學建立了東亞系。它是美國最早的東亞系。": "story_16.mp3", "勞工": "vocab_01.mp3", "有位叫丁龍的中國勞工。": "vex_01.mp3", "市長": "vocab_02.mp3", "在市長家做工。": "vex_02.mp3", "辭退": "vocab_03.mp3", "幾年後市長把他辭退了。": "vex_03.mp3", "不小心": "vocab_04.mp3", "市長家不小心著了火。": "vex_04.mp3", "著火": "vocab_05.mp3", "受傷": "vocab_06.mp3", "市長受傷了。": "vex_06.mp3", "馬上": "vocab_07.mp3", "丁龍聽說後馬上回來。": "vex_07.mp3", "照看": "vocab_08.mp3", "馬上回來照看他。": "vex_08.mp3", "十分": "vocab_09.mp3", "市長十分感動。": "vex_09.mp3", "感動": "vocab_10.mp3", "為何": "vocab_11.mp3", "你為何又回來了？": "vex_11.mp3", "孔子": "vocab_12.mp3", "父親用孔子說過的話教育我。": "vex_12.mp3", "教育": "vocab_13.mp3", "父親教育我要幫助人。": "vex_13.mp3", "親友": "vocab_14.mp3", "親友鄰居有難，要幫助。": "vex_14.mp3", "鄰居": "vocab_15.mp3", "有難": "vocab_16.mp3", "幫助": "vocab_17.mp3", "希望市長能幫助他。": "vex_17.mp3", "農民": "vocab_18.mp3", "父親是個農民，不識字。": "vex_18.mp3", "不識字": "vocab_19.mp3", "爺爺也是農民，不識字。": "vex_19.mp3", "爺爺": "vocab_20.mp3", "你爺爺一定讀過書？": "vex_20.mp3", "驚嘆不止": "vocab_21.mp3", "認真": "vocab_22.mp3", "為市長認真地工作了一生。": "vex_22.mp3", "一生": "vocab_23.mp3", "認真地工作了一生。": "vex_23.mp3", "直到": "vocab_24.mp3", "直到退休。": "vex_24.mp3", "退休": "vocab_25.mp3", "離開": "vocab_26.mp3", "離開時，市長感謝他。": "vex_26.mp3", "感謝": "vocab_27.mp3", "市長感謝他。": "vex_27.mp3", "提出": "vocab_28.mp3", "提出要為他做一件事。": "vex_28.mp3", "藏在": "vocab_29.mp3", "藏在心中多年的夢。": "vex_29.mp3", "存下": "vocab_30.mp3", "存下1.2萬美金。": "vex_30.mp3", "美金": "vocab_31.mp3", "捐給": "vocab_32.mp3", "把這筆錢捐給大學。": "vex_32.mp3", "有名": "vocab_33.mp3", "一所有名的大學。": "vex_33.mp3", "建立": "vocab_34.mp3", "建立了東亞系。": "vex_34.mp3", "研究": "vocab_35.mp3", "研究中國文化的系。": "vex_35.mp3", "了解": "vocab_36.mp3", "了解中國，了解中華文明。": "vex_36.mp3", "中華文明": "vocab_37.mp3", "了解中華文明。": "vex_37.mp3", "血汗錢": "vocab_38.mp3", "丁龍一生的血汗錢。": "vex_38.mp3", "平靜": "vocab_39.mp3", "感動得久久不能平靜。": "vex_39.mp3", "夢想成真": "vocab_40.mp3", "為了讓丁龍夢想成真。": "vex_40.mp3", "東亞系": "vocab_41.mp3", "在哥倫比亞大學建立了東亞系。": "vex_41.mp3", "但幾年後市長把他辭退了。": "reorder_01.mp3", "丁龍聽說後馬上回來照看他。": "reorder_02.mp3", "丁龍為市長認真地工作了一生。": "reorder_06.mp3", "於是丁龍說出了藏在心中多年的夢。": "reorder_08.mp3", "把這筆錢捐給美國一所有名的大學。": "reorder_09.mp3", "他希望美國人能學習中國文化。": "reorder_10.mp3", "它是美國最早的東亞系。": "reorder_12.mp3", "這個故事發生在多久以前的美國？": "quiz_q_01.mp3", "課文第一句說：「一百年前的美國，有位叫丁龍的中國勞工。」": "quiz_exp_01.mp3", "丁龍原本在哪裏做工？": "quiz_q_02.mp3", "丁龍是一位中國勞工，在市長家做工。": "quiz_exp_02.mp3", "幾年後市長對丁龍做了什麼？": "quiz_q_03.mp3", "課文說：但幾年後市長把他辭退了。": "quiz_exp_03.mp3", "後來市長家發生了什麼意外？": "quiz_q_04.mp3", "後來，市長家不小心著了火，市長受傷了。": "quiz_exp_04.mp3", "丁龍聽說市長受傷後怎麼做？": "quiz_q_05.mp3", "丁龍聽說後馬上回來照看他，令市長十分感動。": "quiz_exp_05.mp3", "丁龍用誰說過的話來解釋自己為何回來？": "quiz_q_06.mp3", "孔子說過的話是什麼意思？": "quiz_q_07.mp3", "這句話教導我們在親友鄰居有困難時要伸出援手。": "quiz_exp_07.mp3", "丁龍的父親是什麼職業？": "quiz_q_08.mp3", "丁龍的爺爺識字嗎？": "quiz_q_09.mp3", "市長聽完後有什麼反應？": "quiz_q_10.mp3", "市長沒想到不識字的農民家也能代代傳承這麼好的品德，驚嘆不止。": "quiz_exp_10.mp3", "丁龍後來在市長家工作到什麼時候？": "quiz_q_11.mp3", "他為市長認真地工作了一生，直到退休。": "quiz_exp_11.mp3", "丁龍幾十年工作存下了多少美金？": "quiz_q_12.mp3", "丁龍存下了 1.2 萬美金（他一生的血汗錢）。": "quiz_exp_12.mp3", "丁龍想把這筆錢捐給什麼地方？": "quiz_q_13.mp3", "他想把錢捐給美國一所有名的大學，建立研究中國文化的系。": "quiz_exp_13.mp3", "丁龍希望美國人能了解什麼？": "quiz_q_14.mp3", "市長後來自己捐出了多少美元？": "quiz_q_15.mp3", "為了讓丁龍夢想成真，市長自己也捐出 27.5 萬美元。": "quiz_exp_15.mp3", "他們最後在哪一所大學建立了東亞系？": "quiz_q_16.mp3", "他們在「哥倫比亞大學」建立了東亞系。": "quiz_exp_16.mp3", "哥倫比亞大學的東亞系在美國有什麼特別？": "quiz_q_17.mp3", "課文最後一句說：「它是美國最早的東亞系。」": "quiz_exp_17.mp3", "丁龍為什麼不想把錢留給自己享受？": "quiz_q_18.mp3", "丁龍有藏在心中多年的夢：讓美國人學習中國文化，了解中華文明。": "quiz_exp_18.mp3", "哪個詞語形容「辛苦努力賺來的錢」？": "quiz_q_19.mp3", "「血汗錢」形容用非常辛苦的勞動賺來的錢。": "quiz_exp_19.mp3", "「辭退」是什麼意思？": "quiz_q_20.mp3", "市長起初把丁龍辭退了，後來丁龍又回來照看受傷的市長。": "quiz_exp_20.mp3", "「驚嘆不止」的意思是？": "quiz_q_21.mp3", "「止」是停止，「驚嘆不止」就是驚訝讚嘆停不下來。": "quiz_exp_21.mp3", "「照看」的近義詞是什麼？": "quiz_q_22.mp3", "「照看」就是照顧、看護別人。": "quiz_exp_22.mp3", "「不識字」是指？": "quiz_q_23.mp3", "「識」是認識，「不識字」就是不認得文字。": "quiz_exp_23.mp3", "「夢想成真」是什麼意思？": "quiz_q_24.mp3", "市長也捐款，就是為了讓丁龍的「夢想成真」。": "quiz_exp_24.mp3", "「平靜」在句子裏的意思是？": "quiz_q_25.mp3", "市長接到丁龍的血汗錢，感動得久久不能平靜。": "quiz_exp_25.mp3", "「農民」是指什麼人？": "quiz_q_26.mp3", "丁龍的父親和爺爺都是務農的「農民」。": "quiz_exp_26.mp3", "「存下」是什麼意思？": "quiz_q_27.mp3", "丁龍幾十年工作省吃儉用，存下 1.2 萬美金。": "quiz_exp_27.mp3", "「捐給」是指把錢物怎麼處理？": "quiz_q_28.mp3", "丁龍和市長都把錢「捐給」哥倫比亞大學建立東亞系。": "quiz_exp_28.mp3", "「了解」的拼音是什麼？": "quiz_q_29.mp3", "注意「了」在「了解」裏唸 liǎo！": "quiz_exp_29.mp3", "「建立」的拼音是什麼？": "quiz_q_30.mp3", "「建立」 是創辦、設立的意思。": "quiz_exp_30.mp3"};
+const STORY_PAGES = [{"text": "一百年前的美國，有位叫丁龍的中國勞工，在市長家做工，但幾年後市長把他辭退了。", "ruby": "<ruby>一<rt>yī</rt></ruby><ruby>百<rt>bǎi</rt></ruby><ruby>年<rt>nián</rt></ruby><ruby>前<rt>qián</rt></ruby><ruby>的<rt>de</rt></ruby><ruby>美<rt>měi</rt></ruby><ruby>國<rt>guó</rt></ruby>，<ruby>有<rt>yǒu</rt></ruby><ruby>位<rt>wèi</rt></ruby><ruby>叫<rt>jiào</rt></ruby><ruby>丁<rt>dīng</rt></ruby><ruby>龍<rt>lóng</rt></ruby><ruby>的<rt>de</rt></ruby><ruby>中<rt>zhōng</rt></ruby><ruby>國<rt>guó</rt></ruby><span class=\"kw\" onclick=\"showVocabPopup('勞工')\"><ruby>勞<rt>láo</rt></ruby><ruby>工<rt>gōng</rt></ruby></span>，<ruby>在<rt>zài</rt></ruby><span class=\"kw\" onclick=\"showVocabPopup('市長')\"><ruby>市<rt>shì</rt></ruby><ruby>長<rt>zhǎng</rt></ruby></span><ruby>家<rt>jiā</rt></ruby><ruby>做<rt>zuò</rt></ruby><ruby>工<rt>gōng</rt></ruby>，<ruby>但<rt>dàn</rt></ruby><ruby>幾<rt>jǐ</rt></ruby><ruby>年<rt>nián</rt></ruby><ruby>後<rt>hòu</rt></ruby><span class=\"kw\" onclick=\"showVocabPopup('市長')\"><ruby>市<rt>shì</rt></ruby><ruby>長<rt>zhǎng</rt></ruby></span><ruby>把<rt>bǎ</rt></ruby><ruby>他<rt>tā</rt></ruby><span class=\"kw\" onclick=\"showVocabPopup('辭退')\"><ruby>辭<rt>cí</rt></ruby><ruby>退<rt>tuì</rt></ruby></span><ruby>了<rt>le</rt></ruby>。", "en": "A hundred years ago in America, a Chinese laborer named Ding Long (Dean Long) worked at the mayor's house, but a few years later the mayor dismissed him.", "scene": "usa"}, {"text": "後來，市長家不小心著了火，市長受傷了。丁龍聽說後馬上回來照看他。", "ruby": "<ruby>後<rt>hòu</rt></ruby><ruby>來<rt>lái</rt></ruby>，<span class=\"kw\" onclick=\"showVocabPopup('市長')\"><ruby>市<rt>shì</rt></ruby><ruby>長<rt>zhǎng</rt></ruby></span><ruby>家<rt>jiā</rt></ruby><span class=\"kw\" onclick=\"showVocabPopup('不小心')\"><ruby>不<rt>bù</rt></ruby><ruby>小<rt>xiǎo</rt></ruby><ruby>心<rt>xīn</rt></ruby></span><ruby>著<rt>zháo</rt></ruby><ruby>了<rt>le</rt></ruby><ruby>火<rt>huǒ</rt></ruby>，<span class=\"kw\" onclick=\"showVocabPopup('市長')\"><ruby>市<rt>shì</rt></ruby><ruby>長<rt>zhǎng</rt></ruby></span><span class=\"kw\" onclick=\"showVocabPopup('受傷')\"><ruby>受<rt>shòu</rt></ruby><ruby>傷<rt>shāng</rt></ruby></span><ruby>了<rt>le</rt></ruby>。<ruby>丁<rt>dīng</rt></ruby><ruby>龍<rt>lóng</rt></ruby><ruby>聽<rt>tīng</rt></ruby><ruby>說<rt>shuō</rt></ruby><ruby>後<rt>hòu</rt></ruby><span class=\"kw\" onclick=\"showVocabPopup('馬上')\"><ruby>馬<rt>mǎ</rt></ruby><ruby>上<rt>shàng</rt></ruby></span><ruby>回<rt>huí</rt></ruby><ruby>來<rt>lái</rt></ruby><span class=\"kw\" onclick=\"showVocabPopup('照看')\"><ruby>照<rt>zhào</rt></ruby><ruby>看<rt>kàn</rt></ruby></span><ruby>他<rt>tā</rt></ruby>。", "en": "Later, the mayor's house accidentally caught fire and the mayor was injured. As soon as Ding Long heard, he came right back to care for him.", "scene": "fire"}, {"text": "市長十分感動，問丁龍：「我辭退了你，你為何又回來了？」", "ruby": "<span class=\"kw\" onclick=\"showVocabPopup('市長')\"><ruby>市<rt>shì</rt></ruby><ruby>長<rt>zhǎng</rt></ruby></span><span class=\"kw\" onclick=\"showVocabPopup('十分')\"><ruby>十<rt>shí</rt></ruby><ruby>分<rt>fēn</rt></ruby></span><span class=\"kw\" onclick=\"showVocabPopup('感動')\"><ruby>感<rt>gǎn</rt></ruby><ruby>動<rt>dòng</rt></ruby></span>，<ruby>問<rt>wèn</rt></ruby><ruby>丁<rt>dīng</rt></ruby><ruby>龍<rt>lóng</rt></ruby>：「<ruby>我<rt>wǒ</rt></ruby><span class=\"kw\" onclick=\"showVocabPopup('辭退')\"><ruby>辭<rt>cí</rt></ruby><ruby>退<rt>tuì</rt></ruby></span><ruby>了<rt>le</rt></ruby><ruby>你<rt>nǐ</rt></ruby>，<ruby>你<rt>nǐ</rt></ruby><span class=\"kw\" onclick=\"showVocabPopup('為何')\"><ruby>為<rt>wèi</rt></ruby><ruby>何<rt>hé</rt></ruby></span><ruby>又<rt>yòu</rt></ruby><ruby>回<rt>huí</rt></ruby><ruby>來<rt>lái</rt></ruby><ruby>了<rt>le</rt></ruby>？」", "en": "The mayor was deeply moved and asked Ding Long: \"I dismissed you—why did you come back?\"", "scene": "ask"}, {"text": "丁龍說：「父親用孔子說過的話教育我，親友鄰居有難，要幫助。」", "ruby": "<ruby>丁<rt>dīng</rt></ruby><ruby>龍<rt>lóng</rt></ruby><ruby>說<rt>shuō</rt></ruby>：「<ruby>父<rt>fù</rt></ruby><ruby>親<rt>qīn</rt></ruby><ruby>用<rt>yòng</rt></ruby><span class=\"kw\" onclick=\"showVocabPopup('孔子')\"><ruby>孔<rt>kǒng</rt></ruby><ruby>子<rt>zǐ</rt></ruby></span><ruby>說<rt>shuō</rt></ruby><ruby>過<rt>guò</rt></ruby><ruby>的<rt>de</rt></ruby><ruby>話<rt>huà</rt></ruby><span class=\"kw\" onclick=\"showVocabPopup('教育')\"><ruby>教<rt>jiào</rt></ruby><ruby>育<rt>yù</rt></ruby></span><ruby>我<rt>wǒ</rt></ruby>，<span class=\"kw\" onclick=\"showVocabPopup('親友')\"><ruby>親<rt>qīn</rt></ruby><ruby>友<rt>yǒu</rt></ruby></span><span class=\"kw\" onclick=\"showVocabPopup('鄰居')\"><ruby>鄰<rt>lín</rt></ruby><ruby>居<rt>jū</rt></ruby></span><span class=\"kw\" onclick=\"showVocabPopup('有難')\"><ruby>有<rt>yǒu</rt></ruby><ruby>難<rt>nàn</rt></ruby></span>，<ruby>要<rt>yào</rt></ruby><span class=\"kw\" onclick=\"showVocabPopup('幫助')\"><ruby>幫<rt>bāng</rt></ruby><ruby>助<rt>zhù</rt></ruby></span>。」", "en": "Ding Long said: \"My father taught me with Confucius's words: when relatives, friends, or neighbors are in trouble, help them.\"", "scene": "teach"}, {"text": "市長又問：「你父親讀過孔子的書，所以才這樣教你？」", "ruby": "<span class=\"kw\" onclick=\"showVocabPopup('市長')\"><ruby>市<rt>shì</rt></ruby><ruby>長<rt>zhǎng</rt></ruby></span><ruby>又<rt>yòu</rt></ruby><ruby>問<rt>wèn</rt></ruby>：「<ruby>你<rt>nǐ</rt></ruby><ruby>父<rt>fù</rt></ruby><ruby>親<rt>qīn</rt></ruby><ruby>讀<rt>dú</rt></ruby><ruby>過<rt>guò</rt></ruby><span class=\"kw\" onclick=\"showVocabPopup('孔子')\"><ruby>孔<rt>kǒng</rt></ruby><ruby>子<rt>zǐ</rt></ruby></span><ruby>的<rt>de</rt></ruby><ruby>書<rt>shū</rt></ruby>，<ruby>所<rt>suǒ</rt></ruby><ruby>以<rt>yǐ</rt></ruby><ruby>才<rt>cái</rt></ruby><ruby>這<rt>zhè</rt></ruby><ruby>樣<rt>yàng</rt></ruby><ruby>教<rt>jiāo</rt></ruby><ruby>你<rt>nǐ</rt></ruby>？」", "en": "The mayor asked again: \"Did your father read Confucius's books, and that's why he taught you this?\"", "scene": "book"}, {"text": "丁龍回答：「父親是個農民，不識字。」", "ruby": "<ruby>丁<rt>dīng</rt></ruby><ruby>龍<rt>lóng</rt></ruby><ruby>回<rt>huí</rt></ruby><ruby>答<rt>dá</rt></ruby>：「<ruby>父<rt>fù</rt></ruby><ruby>親<rt>qīn</rt></ruby><ruby>是<rt>shì</rt></ruby><ruby>個<rt>gè</rt></ruby><span class=\"kw\" onclick=\"showVocabPopup('農民')\"><ruby>農<rt>nóng</rt></ruby><ruby>民<rt>mín</rt></ruby></span>，<span class=\"kw\" onclick=\"showVocabPopup('不識字')\"><ruby>不<rt>bù</rt></ruby><ruby>識<rt>shí</rt></ruby><ruby>字<rt>zì</rt></ruby></span>。」", "en": "Ding Long replied: \"My father was a farmer; he couldn't read.\"", "scene": "farmer"}, {"text": "市長又問：「你爺爺一定讀過書？」", "ruby": "<span class=\"kw\" onclick=\"showVocabPopup('市長')\"><ruby>市<rt>shì</rt></ruby><ruby>長<rt>zhǎng</rt></ruby></span><ruby>又<rt>yòu</rt></ruby><ruby>問<rt>wèn</rt></ruby>：「<ruby>你<rt>nǐ</rt></ruby><span class=\"kw\" onclick=\"showVocabPopup('爺爺')\"><ruby>爺<rt>yé</rt></ruby><ruby>爺<rt>ye</rt></ruby></span><ruby>一<rt>yí</rt></ruby><ruby>定<rt>dìng</rt></ruby><ruby>讀<rt>dú</rt></ruby><ruby>過<rt>guò</rt></ruby><ruby>書<rt>shū</rt></ruby>？」", "en": "The mayor asked again: \"Then your grandfather must have gone to school?\"", "scene": "grandpa"}, {"text": "丁龍說：「爺爺也是農民，不識字。」", "ruby": "<ruby>丁<rt>dīng</rt></ruby><ruby>龍<rt>lóng</rt></ruby><ruby>說<rt>shuō</rt></ruby>：「<span class=\"kw\" onclick=\"showVocabPopup('爺爺')\"><ruby>爺<rt>yé</rt></ruby><ruby>爺<rt>ye</rt></ruby></span><ruby>也<rt>yě</rt></ruby><ruby>是<rt>shì</rt></ruby><span class=\"kw\" onclick=\"showVocabPopup('農民')\"><ruby>農<rt>nóng</rt></ruby><ruby>民<rt>mín</rt></ruby></span>，<span class=\"kw\" onclick=\"showVocabPopup('不識字')\"><ruby>不<rt>bù</rt></ruby><ruby>識<rt>shí</rt></ruby><ruby>字<rt>zì</rt></ruby></span>。」", "en": "Ding Long said: \"My grandfather was also a farmer who couldn't read.\"", "scene": "farmer"}, {"text": "市長聽後，驚嘆不止。", "ruby": "<span class=\"kw\" onclick=\"showVocabPopup('市長')\"><ruby>市<rt>shì</rt></ruby><ruby>長<rt>zhǎng</rt></ruby></span><ruby>聽<rt>tīng</rt></ruby><ruby>後<rt>hòu</rt></ruby>，<span class=\"kw\" onclick=\"showVocabPopup('驚嘆不止')\"><ruby>驚<rt>jīng</rt></ruby><ruby>嘆<rt>tàn</rt></ruby><ruby>不<rt>bù</rt></ruby><ruby>止<rt>zhǐ</rt></ruby></span>。", "en": "After hearing this, the mayor was amazed beyond words.", "scene": "amaze"}, {"text": "丁龍又回到市長家，為市長認真地工作了一生，直到退休。", "ruby": "<ruby>丁<rt>dīng</rt></ruby><ruby>龍<rt>lóng</rt></ruby><ruby>又<rt>yòu</rt></ruby><ruby>回<rt>huí</rt></ruby><ruby>到<rt>dào</rt></ruby><span class=\"kw\" onclick=\"showVocabPopup('市長')\"><ruby>市<rt>shì</rt></ruby><ruby>長<rt>zhǎng</rt></ruby></span><ruby>家<rt>jiā</rt></ruby>，<ruby>為<rt>wèi</rt></ruby><span class=\"kw\" onclick=\"showVocabPopup('市長')\"><ruby>市<rt>shì</rt></ruby><ruby>長<rt>zhǎng</rt></ruby></span><span class=\"kw\" onclick=\"showVocabPopup('認真')\"><ruby>認<rt>rèn</rt></ruby><ruby>真<rt>zhēn</rt></ruby></span><ruby>地<rt>de</rt></ruby><ruby>工<rt>gōng</rt></ruby><ruby>作<rt>zuò</rt></ruby><ruby>了<rt>le</rt></ruby><span class=\"kw\" onclick=\"showVocabPopup('一生')\"><ruby>一<rt>yī</rt></ruby><ruby>生<rt>shēng</rt></ruby></span>，<span class=\"kw\" onclick=\"showVocabPopup('直到')\"><ruby>直<rt>zhí</rt></ruby><ruby>到<rt>dào</rt></ruby></span><span class=\"kw\" onclick=\"showVocabPopup('退休')\"><ruby>退<rt>tuì</rt></ruby><ruby>休<rt>xiū</rt></ruby></span>。", "en": "Ding Long returned to the mayor's house and worked earnestly for him his entire life, until retirement.", "scene": "work"}, {"text": "離開時，市長感謝他，提出要為他做一件事才讓他走。", "ruby": "<span class=\"kw\" onclick=\"showVocabPopup('離開')\"><ruby>離<rt>lí</rt></ruby><ruby>開<rt>kāi</rt></ruby></span><ruby>時<rt>shí</rt></ruby>，<span class=\"kw\" onclick=\"showVocabPopup('市長')\"><ruby>市<rt>shì</rt></ruby><ruby>長<rt>zhǎng</rt></ruby></span><span class=\"kw\" onclick=\"showVocabPopup('感謝')\"><ruby>感<rt>gǎn</rt></ruby><ruby>謝<rt>xiè</rt></ruby></span><ruby>他<rt>tā</rt></ruby>，<span class=\"kw\" onclick=\"showVocabPopup('提出')\"><ruby>提<rt>tí</rt></ruby><ruby>出<rt>chū</rt></ruby></span><ruby>要<rt>yào</rt></ruby><ruby>為<rt>wèi</rt></ruby><ruby>他<rt>tā</rt></ruby><ruby>做<rt>zuò</rt></ruby><ruby>一<rt>yī</rt></ruby><ruby>件<rt>jiàn</rt></ruby><ruby>事<rt>shì</rt></ruby><ruby>才<rt>cái</rt></ruby><ruby>讓<rt>ràng</rt></ruby><ruby>他<rt>tā</rt></ruby><ruby>走<rt>zǒu</rt></ruby>。", "en": "When he left, the mayor thanked him and offered to do one thing for him before letting him go.", "scene": "gift"}, {"text": "於是丁龍說出了藏在心中多年的夢：他幾十年工作存下1.2萬美金。", "ruby": "<ruby>於<rt>yú</rt></ruby><ruby>是<rt>shì</rt></ruby><ruby>丁<rt>dīng</rt></ruby><ruby>龍<rt>lóng</rt></ruby><ruby>說<rt>shuō</rt></ruby><ruby>出<rt>chū</rt></ruby><ruby>了<rt>le</rt></ruby><span class=\"kw\" onclick=\"showVocabPopup('藏在')\"><ruby>藏<rt>cáng</rt></ruby><ruby>在<rt>zài</rt></ruby></span><ruby>心<rt>xīn</rt></ruby><ruby>中<rt>zhōng</rt></ruby><ruby>多<rt>duō</rt></ruby><ruby>年<rt>nián</rt></ruby><ruby>的<rt>de</rt></ruby><ruby>夢<rt>mèng</rt></ruby>：<ruby>他<rt>tā</rt></ruby><ruby>幾<rt>jǐ</rt></ruby><ruby>十<rt>shí</rt></ruby><ruby>年<rt>nián</rt></ruby><ruby>工<rt>gōng</rt></ruby><ruby>作<rt>zuò</rt></ruby><span class=\"kw\" onclick=\"showVocabPopup('存下')\"><ruby>存<rt>cún</rt></ruby><ruby>下<rt>xià</rt></ruby></span>1.2<ruby>萬<rt>wàn</rt></ruby><span class=\"kw\" onclick=\"showVocabPopup('美金')\"><ruby>美<rt>měi</rt></ruby><ruby>金<rt>jīn</rt></ruby></span>。", "en": "So Ding Long shared the dream hidden in his heart for many years: from decades of work, he had saved 12,000 US dollars.", "scene": "dream"}, {"text": "希望市長能幫助他，把這筆錢捐給美國一所有名的大學，建立一個研究中國文化的系。", "ruby": "<ruby>希<rt>xī</rt></ruby><ruby>望<rt>wàng</rt></ruby><span class=\"kw\" onclick=\"showVocabPopup('市長')\"><ruby>市<rt>shì</rt></ruby><ruby>長<rt>zhǎng</rt></ruby></span><ruby>能<rt>néng</rt></ruby><span class=\"kw\" onclick=\"showVocabPopup('幫助')\"><ruby>幫<rt>bāng</rt></ruby><ruby>助<rt>zhù</rt></ruby></span><ruby>他<rt>tā</rt></ruby>，<ruby>把<rt>bǎ</rt></ruby><ruby>這<rt>zhè</rt></ruby><ruby>筆<rt>bǐ</rt></ruby><ruby>錢<rt>qián</rt></ruby><span class=\"kw\" onclick=\"showVocabPopup('捐給')\"><ruby>捐<rt>juān</rt></ruby><ruby>給<rt>gěi</rt></ruby></span><ruby>美<rt>měi</rt></ruby><ruby>國<rt>guó</rt></ruby><ruby>一<rt>yī</rt></ruby><ruby>所<rt>suǒ</rt></ruby><span class=\"kw\" onclick=\"showVocabPopup('有名')\"><ruby>有<rt>yǒu</rt></ruby><ruby>名<rt>míng</rt></ruby></span><ruby>的<rt>de</rt></ruby><ruby>大<rt>dà</rt></ruby><ruby>學<rt>xué</rt></ruby>，<span class=\"kw\" onclick=\"showVocabPopup('建立')\"><ruby>建<rt>jiàn</rt></ruby><ruby>立<rt>lì</rt></ruby></span><ruby>一<rt>yī</rt></ruby><ruby>個<rt>gè</rt></ruby><span class=\"kw\" onclick=\"showVocabPopup('研究')\"><ruby>研<rt>yán</rt></ruby><ruby>究<rt>jiū</rt></ruby></span><ruby>中<rt>zhōng</rt></ruby><ruby>國<rt>guó</rt></ruby><ruby>文<rt>wén</rt></ruby><ruby>化<rt>huà</rt></ruby><ruby>的<rt>de</rt></ruby><ruby>系<rt>xì</rt></ruby>。", "en": "He hoped the mayor could help him donate this money to a famous American university to build a department studying Chinese culture.", "scene": "donate"}, {"text": "他希望美國人能學習中國文化，了解中國，了解中華文明。", "ruby": "<ruby>他<rt>tā</rt></ruby><ruby>希<rt>xī</rt></ruby><ruby>望<rt>wàng</rt></ruby><ruby>美<rt>měi</rt></ruby><ruby>國<rt>guó</rt></ruby><ruby>人<rt>rén</rt></ruby><ruby>能<rt>néng</rt></ruby><ruby>學<rt>xué</rt></ruby><ruby>習<rt>xí</rt></ruby><ruby>中<rt>zhōng</rt></ruby><ruby>國<rt>guó</rt></ruby><ruby>文<rt>wén</rt></ruby><ruby>化<rt>huà</rt></ruby>，<span class=\"kw\" onclick=\"showVocabPopup('了解')\"><ruby>了<rt>liǎo</rt></ruby><ruby>解<rt>jiě</rt></ruby></span><ruby>中<rt>zhōng</rt></ruby><ruby>國<rt>guó</rt></ruby>，<span class=\"kw\" onclick=\"showVocabPopup('了解')\"><ruby>了<rt>liǎo</rt></ruby><ruby>解<rt>jiě</rt></ruby></span><span class=\"kw\" onclick=\"showVocabPopup('中華文明')\"><ruby>中<rt>zhōng</rt></ruby><ruby>華<rt>huá</rt></ruby><ruby>文<rt>wén</rt></ruby><ruby>明<rt>míng</rt></ruby></span>。", "en": "He hoped Americans could learn Chinese culture, understand China, and understand Chinese civilization.", "scene": "culture"}, {"text": "市長接到丁龍一生的血汗錢，感動得久久不能平靜。", "ruby": "<span class=\"kw\" onclick=\"showVocabPopup('市長')\"><ruby>市<rt>shì</rt></ruby><ruby>長<rt>zhǎng</rt></ruby></span><ruby>接<rt>jiē</rt></ruby><ruby>到<rt>dào</rt></ruby><ruby>丁<rt>dīng</rt></ruby><ruby>龍<rt>lóng</rt></ruby><span class=\"kw\" onclick=\"showVocabPopup('一生')\"><ruby>一<rt>yī</rt></ruby><ruby>生<rt>shēng</rt></ruby></span><ruby>的<rt>de</rt></ruby><span class=\"kw\" onclick=\"showVocabPopup('血汗錢')\"><ruby>血<rt>xuè</rt></ruby><ruby>汗<rt>hàn</rt></ruby><ruby>錢<rt>qián</rt></ruby></span>，<span class=\"kw\" onclick=\"showVocabPopup('感動')\"><ruby>感<rt>gǎn</rt></ruby><ruby>動<rt>dòng</rt></ruby></span><ruby>得<rt>de</rt></ruby><ruby>久<rt>jiǔ</rt></ruby><ruby>久<rt>jiǔ</rt></ruby><ruby>不<rt>bù</rt></ruby><ruby>能<rt>néng</rt></ruby><span class=\"kw\" onclick=\"showVocabPopup('平靜')\"><ruby>平<rt>píng</rt></ruby><ruby>靜<rt>jìng</rt></ruby></span>。", "en": "When the mayor received Ding Long's hard-earned life savings, he was moved and couldn't calm down for a long time.", "scene": "moved"}, {"text": "為了讓丁龍夢想成真，他自己也捐出27.5萬美元，在哥倫比亞大學建立了東亞系。它是美國最早的東亞系。", "ruby": "<ruby>為<rt>wèi</rt></ruby><ruby>了<rt>le</rt></ruby><ruby>讓<rt>ràng</rt></ruby><ruby>丁<rt>dīng</rt></ruby><ruby>龍<rt>lóng</rt></ruby><span class=\"kw\" onclick=\"showVocabPopup('夢想成真')\"><ruby>夢<rt>mèng</rt></ruby><ruby>想<rt>xiǎng</rt></ruby><ruby>成<rt>chéng</rt></ruby><ruby>真<rt>zhēn</rt></ruby></span>，<ruby>他<rt>tā</rt></ruby><ruby>自<rt>zì</rt></ruby><ruby>己<rt>jǐ</rt></ruby><ruby>也<rt>yě</rt></ruby><ruby>捐<rt>juān</rt></ruby><ruby>出<rt>chū</rt></ruby>27.5<ruby>萬<rt>wàn</rt></ruby><ruby>美<rt>měi</rt></ruby><ruby>元<rt>yuán</rt></ruby>，<ruby>在<rt>zài</rt></ruby><ruby>哥<rt>gē</rt></ruby><ruby>倫<rt>lún</rt></ruby><ruby>比<rt>bǐ</rt></ruby><ruby>亞<rt>yà</rt></ruby><ruby>大<rt>dà</rt></ruby><ruby>學<rt>xué</rt></ruby><span class=\"kw\" onclick=\"showVocabPopup('建立')\"><ruby>建<rt>jiàn</rt></ruby><ruby>立<rt>lì</rt></ruby></span><ruby>了<rt>le</rt></ruby><span class=\"kw\" onclick=\"showVocabPopup('東亞系')\"><ruby>東<rt>dōng</rt></ruby><ruby>亞<rt>yà</rt></ruby><ruby>系<rt>xì</rt></ruby></span>。<ruby>它<rt>tā</rt></ruby><ruby>是<rt>shì</rt></ruby><ruby>美<rt>měi</rt></ruby><ruby>國<rt>guó</rt></ruby><ruby>最<rt>zuì</rt></ruby><ruby>早<rt>zǎo</rt></ruby><ruby>的<rt>de</rt></ruby><span class=\"kw\" onclick=\"showVocabPopup('東亞系')\"><ruby>東<rt>dōng</rt></ruby><ruby>亞<rt>yà</rt></ruby><ruby>系<rt>xì</rt></ruby></span>。", "en": "To make Ding Long's dream come true, the mayor himself donated $275,000 and founded the East Asian Department at Columbia University—the earliest one in America.", "scene": "columbia"}];
+const VOCAB_DATA = [{"word": "勞工", "pinyin": "láo gōng", "def": "靠體力工作的工人", "en": "laborer / worker", "ex": "有位叫丁龍的中國勞工。", "emoji": "👷"}, {"word": "市長", "pinyin": "shì zhǎng", "def": "管理一座城市的領導", "en": "mayor", "ex": "在市長家做工。", "emoji": "🏛️"}, {"word": "辭退", "pinyin": "cí tuì", "def": "叫員工不再工作", "en": "dismiss / fire", "ex": "幾年後市長把他辭退了。", "emoji": "📤"}, {"word": "不小心", "pinyin": "bù xiǎo xīn", "def": "沒有注意、意外", "en": "accidentally", "ex": "市長家不小心著了火。", "emoji": "⚠️"}, {"word": "著火", "pinyin": "zháo huǒ", "def": "起火燃燒", "en": "catch fire", "ex": "市長家不小心著了火。", "emoji": "🔥"}, {"word": "受傷", "pinyin": "shòu shāng", "def": "身體受了傷", "en": "get injured", "ex": "市長受傷了。", "emoji": "🩹"}, {"word": "馬上", "pinyin": "mǎ shàng", "def": "立刻、很快", "en": "immediately", "ex": "丁龍聽說後馬上回來。", "emoji": "⚡"}, {"word": "照看", "pinyin": "zhào kàn", "def": "照顧、看護", "en": "look after / care for", "ex": "馬上回來照看他。", "emoji": "🤝"}, {"word": "十分", "pinyin": "shí fēn", "def": "非常、很", "en": "very / deeply", "ex": "市長十分感動。", "emoji": "💯"}, {"word": "感動", "pinyin": "gǎn dòng", "def": "心裏受到觸動", "en": "moved / touched", "ex": "市長十分感動。", "emoji": "🥺"}, {"word": "為何", "pinyin": "wèi hé", "def": "為什麼", "en": "why", "ex": "你為何又回來了？", "emoji": "❓"}, {"word": "孔子", "pinyin": "Kǒng zǐ", "def": "中國古代偉大的思想家與教育家", "en": "Confucius", "ex": "父親用孔子說過的話教育我。", "emoji": "📜"}, {"word": "教育", "pinyin": "jiào yù", "def": "教導、培養", "en": "educate / teach", "ex": "父親教育我要幫助人。", "emoji": "📚"}, {"word": "親友", "pinyin": "qīn yǒu", "def": "親戚和朋友", "en": "relatives and friends", "ex": "親友鄰居有難，要幫助。", "emoji": "👨‍👩‍👧‍👦"}, {"word": "鄰居", "pinyin": "lín jū", "def": "住在旁邊的人", "en": "neighbor", "ex": "親友鄰居有難，要幫助。", "emoji": "🏘️"}, {"word": "有難", "pinyin": "yǒu nàn", "def": "遇到困難或危險", "en": "in trouble / difficulty", "ex": "親友鄰居有難，要幫助。", "emoji": "🆘"}, {"word": "幫助", "pinyin": "bāng zhù", "def": "協助別人", "en": "help / assist", "ex": "希望市長能幫助他。", "emoji": "🤗"}, {"word": "農民", "pinyin": "nóng mín", "def": "種田務農的人", "en": "farmer", "ex": "父親是個農民，不識字。", "emoji": "🌾"}, {"word": "不識字", "pinyin": "bù shí zì", "def": "不認得文字", "en": "illiterate / cannot read", "ex": "爺爺也是農民，不識字。", "emoji": "📖"}, {"word": "爺爺", "pinyin": "yé ye", "def": "爸爸的爸爸", "en": "grandfather", "ex": "你爺爺一定讀過書？", "emoji": "👴"}, {"word": "驚嘆不止", "pinyin": "jīng tàn bù zhǐ", "def": "一直感到驚訝和讚嘆", "en": "amazed beyond words", "ex": "市長聽後，驚嘆不止。", "emoji": "😲"}, {"word": "認真", "pinyin": "rèn zhēn", "def": "專心、盡責", "en": "earnest / serious", "ex": "為市長認真地工作了一生。", "emoji": "🎯"}, {"word": "一生", "pinyin": "yī shēng", "def": "一輩子", "en": "a whole lifetime", "ex": "認真地工作了一生。", "emoji": "⏳"}, {"word": "直到", "pinyin": "zhí dào", "def": "一直到某個時候", "en": "until", "ex": "直到退休。", "emoji": "➡️"}, {"word": "退休", "pinyin": "tuì xiū", "def": "年紀大了停止工作", "en": "retire", "ex": "直到退休。", "emoji": "🏡"}, {"word": "離開", "pinyin": "lí kāi", "def": "從某處走開", "en": "leave / depart", "ex": "離開時，市長感謝他。", "emoji": "👋"}, {"word": "感謝", "pinyin": "gǎn xiè", "def": "謝謝別人的好意或幫助", "en": "thank / appreciate", "ex": "市長感謝他。", "emoji": "🙏"}, {"word": "提出", "pinyin": "tí chū", "def": "把想法或要求說出來", "en": "propose / offer", "ex": "提出要為他做一件事。", "emoji": "💡"}, {"word": "藏在", "pinyin": "cáng zài", "def": "收在、放在不顯眼的地方", "en": "hidden in", "ex": "藏在心中多年的夢。", "emoji": "💎"}, {"word": "存下", "pinyin": "cún xià", "def": "省錢留存起來", "en": "save up (money)", "ex": "存下1.2萬美金。", "emoji": "💰"}, {"word": "美金", "pinyin": "měi jīn", "def": "美國的貨幣（美元）", "en": "US dollars", "ex": "存下1.2萬美金。", "emoji": "💵"}, {"word": "捐給", "pinyin": "juān gěi", "def": "把錢物送給公益用途", "en": "donate to", "ex": "把這筆錢捐給大學。", "emoji": "🎁"}, {"word": "有名", "pinyin": "yǒu míng", "def": "大家都知道、很出名", "en": "famous", "ex": "一所有名的大學。", "emoji": "⭐"}, {"word": "建立", "pinyin": "jiàn lì", "def": "設立、創辦", "en": "establish / found", "ex": "建立了東亞系。", "emoji": "🏫"}, {"word": "研究", "pinyin": "yán jiū", "def": "深入學習與探討", "en": "study / research", "ex": "研究中國文化的系。", "emoji": "🔍"}, {"word": "了解", "pinyin": "liǎo jiě", "def": "明白、認識", "en": "understand / learn about", "ex": "了解中國，了解中華文明。", "emoji": "🌍"}, {"word": "中華文明", "pinyin": "zhōng huá wén míng", "def": "中國悠久的文化與歷史", "en": "Chinese civilization", "ex": "了解中華文明。", "emoji": "🏮"}, {"word": "血汗錢", "pinyin": "xuè hàn qián", "def": "辛苦努力賺來的錢", "en": "hard-earned money", "ex": "丁龍一生的血汗錢。", "emoji": "💪"}, {"word": "平靜", "pinyin": "píng jìng", "def": "安寧、不再激動", "en": "calm / peaceful", "ex": "感動得久久不能平靜。", "emoji": "🕊️"}, {"word": "夢想成真", "pinyin": "mèng xiǎng chéng zhēn", "def": "希望的事情真正實現了", "en": "dream comes true", "ex": "為了讓丁龍夢想成真。", "emoji": "✨"}, {"word": "東亞系", "pinyin": "dōng yà xì", "def": "研究東亞語言與文化的學系", "en": "East Asian Department", "ex": "在哥倫比亞大學建立了東亞系。", "emoji": "🎓"}];
+const REORDER_SENTENCES = [{"en": "A few years later, the mayor dismissed him.", "chunks": ["但幾年後", "市長", "把他", "辭退了。"]}, {"en": "As soon as Ding Long heard, he came right back to care for him.", "chunks": ["丁龍聽說後", "馬上回來", "照看他。"]}, {"en": "When relatives, friends, or neighbors are in trouble, help them.", "chunks": ["親友鄰居", "有難，", "要幫助。"]}, {"en": "My father was a farmer and couldn't read.", "chunks": ["父親是個", "農民，", "不識字。"]}, {"en": "After hearing this, the mayor was amazed beyond words.", "chunks": ["市長聽後，", "驚嘆", "不止。"]}, {"en": "Ding Long worked earnestly for the mayor his whole life.", "chunks": ["丁龍為市長", "認真地", "工作了一生。"]}, {"en": "When he left, the mayor thanked him.", "chunks": ["離開時，", "市長", "感謝他。"]}, {"en": "So Ding Long shared the dream hidden in his heart.", "chunks": ["於是丁龍說出了", "藏在心中多年的", "夢。"]}, {"en": "He hoped to donate this money to a famous American university.", "chunks": ["把這筆錢捐給", "美國一所有名的", "大學。"]}, {"en": "He hoped Americans could learn Chinese culture.", "chunks": ["他希望美國人能", "學習", "中國文化。"]}, {"en": "The mayor was moved and couldn't calm down for a long time.", "chunks": ["感動得", "久久不能", "平靜。"]}, {"en": "It is the earliest East Asian Department in America.", "chunks": ["它是美國", "最早的", "東亞系。"]}];
+const BASE_QUIZ = [{"q": "這個故事發生在多久以前的美國？", "qEn": "When does this story take place?", "options": ["一百年前", "昨天", "十年前", "一千年前"], "optionsPinyin": ["yī bǎi nián qián", "zuó tiān", "shí nián qián", "yī qiān nián qián"], "optionsEn": ["100 years ago", "Yesterday", "10 years ago", "1000 years ago"], "ans": 0, "exp": "課文第一句說：「一百年前的美國，有位叫丁龍的中國勞工。」"}, {"q": "丁龍原本在哪裏做工？", "qEn": "Where did Ding Long work?", "options": ["在農場裏", "在醫院裏", "在市長家", "在學校裏"], "optionsPinyin": ["zài nóng chǎng lǐ", "zài yī yuàn lǐ", "zài shì zhǎng jiā", "zài xué xiào lǐ"], "optionsEn": ["On a farm", "At a hospital", "At the mayor's house", "At a school"], "ans": 2, "exp": "丁龍是一位中國勞工，在市長家做工。"}, {"q": "幾年後市長對丁龍做了什麼？", "qEn": "What did the mayor do a few years later?", "options": ["把他辭退了", "送給他一棟房子", "請他去旅遊", "叫他去當老師"], "optionsPinyin": ["bǎ tā cí tuì le", "sòng gěi tā yī dòng fáng zi", "qǐng tā qù lǚ yóu", "jiào tā qù dāng lǎo shī"], "optionsEn": ["Dismissed him", "Gave him a house", "Invited him to travel", "Made him a teacher"], "ans": 0, "exp": "課文說：但幾年後市長把他辭退了。"}, {"q": "後來市長家發生了什麼意外？", "qEn": "What accident happened at the mayor's house?", "options": ["不小心著了火", "發生地震了", "淹大水了", "停電了"], "optionsPinyin": ["bù xiǎo xīn zháo le huǒ", "fā shēng dì zhèn le", "yān dà shuǐ le", "tíng diàn le"], "optionsEn": ["Accidentally caught fire", "Earthquake", "Flooded", "Power outage"], "ans": 0, "exp": "後來，市長家不小心著了火，市長受傷了。"}, {"q": "丁龍聽說市長受傷後怎麼做？", "qEn": "What did Ding Long do when he heard the mayor was hurt?", "options": ["馬上回來照看他", "搬去別的國家", "寫信給警察", "假裝沒聽說"], "optionsPinyin": ["mǎ shàng huí lái zhào kàn tā", "bān qù bié de guó jiā", "xiě xìn gěi jǐng chá", "jiǎ zhuāng méi tīng shuō"], "optionsEn": ["Came right back to care for him", "Moved to another country", "Wrote to police", "Pretended not to hear"], "ans": 0, "exp": "丁龍聽說後馬上回來照看他，令市長十分感動。"}, {"q": "丁龍用誰說過的話來解釋自己為何回來？", "qEn": "Whose words did Ding Long quote?", "options": ["孟子", "孔子", "莊子", "李白"], "optionsPinyin": ["Mèng zǐ", "Kǒng zǐ", "Zhuāng zǐ", "Lǐ Bái"], "optionsEn": ["Mencius", "Confucius", "Zhuangzi", "Li Bai"], "ans": 1, "exp": "丁龍說：「父親用孔子說過的話教育我，親友鄰居有難，要幫助。」"}, {"q": "孔子說過的話是什麼意思？", "qEn": "What teaching did Ding Long's father share?", "options": ["一定要賺很多錢", "不要和別人說話", "只照顧自己就好", "親友鄰居有難，要幫助"], "optionsPinyin": ["yī dìng yào zhuàn hěn duō qián", "bù yào hé bié rén shuō huà", "zhǐ zhào gù zì jǐ jiù hǎo", "qīn yǒu lín jū yǒu nàn, yào bāng zhù"], "optionsEn": ["Always make lots of money", "Don't talk to others", "Only care for yourself", "Help relatives/friends/neighbors in trouble"], "ans": 3, "exp": "這句話教導我們在親友鄰居有困難時要伸出援手。"}, {"q": "丁龍的父親是什麼職業？", "qEn": "What was Ding Long's father's job?", "options": ["市長", "醫生", "農民", "老師"], "optionsPinyin": ["shì zhǎng", "yī shēng", "nóng mín", "lǎo shī"], "optionsEn": ["Mayor", "Doctor", "Farmer", "Teacher"], "ans": 2, "exp": "丁龍回答：「父親是個農民，不識字。」"}, {"q": "丁龍的爺爺識字嗎？", "qEn": "Could Ding Long's grandfather read?", "options": ["不識字", "很會寫詩", "他是大學教授", "他是書店老闆"], "optionsPinyin": ["bù shí zì", "hěn huì xiě shī", "tā shì dà xué jiào shòu", "tā shì shū diàn lǎo bǎn"], "optionsEn": ["No, illiterate", "Good at poetry", "University professor", "Bookstore owner"], "ans": 0, "exp": "丁龍說：「爺爺也是農民，不識字。」"}, {"q": "市長聽完後有什麼反應？", "qEn": "How did the mayor react?", "options": ["覺得很無聊", "驚嘆不止", "哈哈大笑", "生氣地趕他走"], "optionsPinyin": ["jué de hěn wú liáo", "jīng tàn bù zhǐ", "hā hā dà xiào", "shēng qì de gǎn tā zǒu"], "optionsEn": ["Felt bored", "Amazed beyond words", "Laughed loudly", "Angrily chased him away"], "ans": 1, "exp": "市長沒想到不識字的農民家也能代代傳承這麼好的品德，驚嘆不止。"}, {"q": "丁龍後來在市長家工作到什麼時候？", "qEn": "How long did Ding Long work for the mayor afterward?", "options": ["只工作一個月", "直到退休", "只工作一天", "只工作一年"], "optionsPinyin": ["zhǐ gōng zuò yī gè yuè", "zhí dào tuì xiū", "zhǐ gōng zuò yī tiān", "zhǐ gōng zuò yī nián"], "optionsEn": ["One month", "Until retirement", "One day", "One year"], "ans": 1, "exp": "他為市長認真地工作了一生，直到退休。"}, {"q": "丁龍幾十年工作存下了多少美金？", "qEn": "How much money did Ding Long save?", "options": ["100萬美金", "1.2萬美金", "1,000美金", "27.5萬美金"], "optionsPinyin": ["100 wàn měi jīn", "1.2 wàn měi jīn", "1,000 měi jīn", "27.5 wàn měi jīn"], "optionsEn": ["$1,000,000 USD", "$12,000 USD", "$1,000 USD", "$275,000 USD"], "ans": 1, "exp": "丁龍存下了 1.2 萬美金（他一生的血汗錢）。"}, {"q": "丁龍想把這筆錢捐給什麼地方？", "qEn": "Where did Ding Long want to donate the money?", "options": ["一座公園", "美國一所有名的大學", "一家餐廳", "一家大銀行"], "optionsPinyin": ["yī zuò gōng yuán", "měi guó yī suǒ yǒu míng de dà xué", "yī jiā cān tīng", "yī jiā dà yín háng"], "optionsEn": ["A park", "A famous US university", "A restaurant", "A big bank"], "ans": 1, "exp": "他想把錢捐給美國一所有名的大學，建立研究中國文化的系。"}, {"q": "丁龍希望美國人能了解什麼？", "qEn": "What did Ding Long hope Americans would learn?", "options": ["怎麼做菜", "怎麼當市長", "怎麼種水稻", "中國文化與中華文明"], "optionsPinyin": ["zěn me zuò cài", "zěn me dāng shì zhǎng", "zěn me zhòng shuǐ dào", "zhōng guó wén huà yǔ zhōng huá wén míng"], "optionsEn": ["How to cook", "How to be mayor", "How to grow rice", "Chinese culture & civilization"], "ans": 3, "exp": "他希望美國人能學習中國文化，了解中國，了解中華文明。"}, {"q": "市長後來自己捐出了多少美元？", "qEn": "How much did the mayor donate himself?", "options": ["5萬美元", "1.2萬美元", "27.5萬美元", "100美元"], "optionsPinyin": ["5 wàn měi yuán", "1.2 wàn měi yuán", "27.5 wàn měi yuán", "100 měi yuán"], "optionsEn": ["$50,000 USD", "$12,000 USD", "$275,000 USD", "$100 USD"], "ans": 2, "exp": "為了讓丁龍夢想成真，市長自己也捐出 27.5 萬美元。"}, {"q": "他們最後在哪一所大學建立了東亞系？", "qEn": "Which university opened the East Asian Department?", "options": ["史丹佛大學", "哈佛大學", "哥倫比亞大學", "牛津大學"], "optionsPinyin": ["Shǐ dān fó dà xué", "Hā fó dà xué", "Gē lún bǐ yà dà xué", "Niú jīn dà xué"], "optionsEn": ["Stanford University", "Harvard University", "Columbia University", "Oxford University"], "ans": 2, "exp": "他們在「哥倫比亞大學」建立了東亞系。"}, {"q": "哥倫比亞大學的東亞系在美國有什麼特別？", "qEn": "What is special about this East Asian Department?", "options": ["只在暑假開課", "是美國最早的東亞系", "是美國最小的系", "只教數學"], "optionsPinyin": ["zhǐ zài shǔ jià kāi kè", "shì měi guó zuì zǎo de dōng yà xì", "shì měi guó zuì xiǎo de xì", "zhǐ jiāo shù xué"], "optionsEn": ["Summer only", "Earliest East Asian Dept in the US", "Smallest dept", "Only teaches math"], "ans": 1, "exp": "課文最後一句說：「它是美國最早的東亞系。」"}, {"q": "丁龍為什麼不想把錢留給自己享受？", "qEn": "What best describes Ding Long's wish?", "options": ["想讓世界了解中國文化", "市長強迫他捐款", "他忘記錢放哪裏", "他不喜歡買東西"], "optionsPinyin": ["xiǎng ràng shì jiè liǎo jiě zhōng guó wén huà", "shì zhǎng qiáng pò tā juān kuǎn", "tā wàng jì qián fàng nǎ lǐ", "tā bù xǐ huan mǎi dōng xī"], "optionsEn": ["Share Chinese culture with the world", "Mayor forced him", "Forgot where he hid it", "Disliked shopping"], "ans": 0, "exp": "丁龍有藏在心中多年的夢：讓美國人學習中國文化，了解中華文明。"}, {"q": "哪個詞語形容「辛苦努力賺來的錢」？", "qEn": "Which word means 'hard-earned money'?", "options": ["零用錢", "血汗錢", "壓歲錢", "玩具錢"], "optionsPinyin": ["líng yòng qián", "xuè hàn qián", "yā suì qián", "wán jù qián"], "optionsEn": ["pocket money", "hard-earned money", "Lunar New Year money", "toy money"], "ans": 1, "exp": "「血汗錢」形容用非常辛苦的勞動賺來的錢。"}, {"q": "「辭退」是什麼意思？", "qEn": "What does 辭退 mean?", "options": ["請員工吃大餐", "幫員工加薪", "讚美員工", "叫員工不要再做了"], "optionsPinyin": ["qǐng yuán gōng chī dà cān", "bāng yuán gōng jiā xīn", "zàn měi yuán gōng", "jiào yuán gōng bù yào zài zuò le"], "optionsEn": ["treat to dinner", "give a raise", "praise", "dismiss / fire"], "ans": 3, "exp": "市長起初把丁龍辭退了，後來丁龍又回來照看受傷的市長。"}, {"q": "「驚嘆不止」的意思是？", "qEn": "What does 驚嘆不止 mean?", "options": ["一直驚訝讚嘆", "很快睡著", "非常生氣", "一直哭泣"], "optionsPinyin": ["yī zhí jīng yà zàn tàn", "hěn kuài shuì zháo", "fēi cháng shēng qì", "yī zhí kū qì"], "optionsEn": ["amazed beyond words", "fall asleep fast", "very angry", "keep crying"], "ans": 0, "exp": "「止」是停止，「驚嘆不止」就是驚訝讚嘆停不下來。"}, {"q": "「照看」的近義詞是什麼？", "qEn": "Which is closest in meaning to 照看?", "options": ["離開", "忘記", "照顧", "受傷"], "optionsPinyin": ["lí kāi", "wàng jì", "zhào gù", "shòu shāng"], "optionsEn": ["leave", "forget", "care for / look after", "get injured"], "ans": 2, "exp": "「照看」就是照顧、看護別人。"}, {"q": "「不識字」是指？", "qEn": "What does 不識字 mean?", "options": ["讀很多書", "不認得字", "寫字非常快", "很會畫畫"], "optionsPinyin": ["dú hěn duō shū", "bù rèn de zì", "xiě zì fēi cháng kuài", "hěn huì huà huà"], "optionsEn": ["reads many books", "cannot read", "writes very fast", "good at drawing"], "ans": 1, "exp": "「識」是認識，「不識字」就是不認得文字。"}, {"q": "「夢想成真」是什麼意思？", "qEn": "What does 夢想成真 mean?", "options": ["做了一場惡夢", "忘記自己的夢", "希望的事情實現了", "正在睡覺"], "optionsPinyin": ["zuò le yī chǎng è mèng", "wàng jì zì jǐ de mèng", "xī wàng de shì qíng shí xiàn le", "zhèng zài shuì jiào"], "optionsEn": ["had a nightmare", "forgot a dream", "a dream came true", "sleeping"], "ans": 2, "exp": "市長也捐款，就是為了讓丁龍的「夢想成真」。"}, {"q": "「平靜」在句子裏的意思是？", "qEn": "What does 平靜 mean?", "options": ["安靜、不再激動", "跑得很快", "非常餓", "很吵鬧"], "optionsPinyin": ["ān jìng, bù zài jī dòng", "pǎo de hěn kuài", "fēi cháng è", "hěn chǎo nào"], "optionsEn": ["calm / peaceful", "running fast", "very hungry", "very noisy"], "ans": 0, "exp": "市長接到丁龍的血汗錢，感動得久久不能平靜。"}, {"q": "「農民」是指什麼人？", "qEn": "Who is a 農民?", "options": ["在銀行上班的人", "開飛機的人", "種田務農的人", "畫漫畫的人"], "optionsPinyin": ["zài yín háng shàng bān de rén", "kāi fēi jī de rén", "zhòng tián wù nóng de rén", "huà màn huà de rén"], "optionsEn": ["bank worker", "pilot", "farmer", "comic artist"], "ans": 2, "exp": "丁龍的父親和爺爺都是務農的「農民」。"}, {"q": "「存下」是什麼意思？", "qEn": "What does 存下 mean?", "options": ["把錢弄丟", "跟別人借錢", "花光所有錢", "省錢留下來"], "optionsPinyin": ["bǎ qián nòng diū", "gēn bié rén jiè qián", "huā guāng suǒ yǒu qián", "shěng qián liú xià lái"], "optionsEn": ["lose money", "borrow money", "spend all money", "save up"], "ans": 3, "exp": "丁龍幾十年工作省吃儉用，存下 1.2 萬美金。"}, {"q": "「捐給」是指把錢物怎麼處理？", "qEn": "What does 捐給 mean?", "options": ["全部買糖果", "藏在床底下", "退回商店", "送給公益或學校"], "optionsPinyin": ["quán bù mǎi táng guǒ", "cáng zài chuáng dǐ xià", "tuì huí shāng diàn", "sòng gěi gōng yì huò xué xiào"], "optionsEn": ["buy all candy", "hide under bed", "return to store", "donate to charity/school"], "ans": 3, "exp": "丁龍和市長都把錢「捐給」哥倫比亞大學建立東亞系。"}, {"q": "「了解」的拼音是什麼？", "qEn": "What is the Pinyin of 了解?", "options": ["gǎn dòng", "tuì xiū", "píng jìng", "liǎo jiě"], "optionsPinyin": ["gǎn dòng", "tuì xiū", "píng jìng", "liǎo jiě"], "optionsEn": ["moved", "retire", "calm", "understand"], "ans": 3, "exp": "注意「了」在「了解」裏唸 liǎo！"}, {"q": "「建立」的拼音是什麼？", "qEn": "What is the Pinyin of 建立?", "options": ["cí tuì", "jīng tàn", "zhào kàn", "jiàn lì"], "optionsPinyin": ["cí tuì", "jīng tàn", "zhào kàn", "jiàn lì"], "optionsEn": ["dismiss", "amazed", "care for", "establish / build"], "ans": 3, "exp": "「建立」(jiàn lì) 是創辦、設立的意思。"}];
+
+const SCENES = {
+  usa: ["🇺🇸", "一百年前的美國", "#dbeafe"],
+  fire: ["🔥", "市長家著火了", "#fee2e2"],
+  ask: ["🥺", "市長十分感動", "#fef3c7"],
+  teach: ["📜", "孔子的教導", "#ede9fe"],
+  book: ["📚", "讀過孔子的書？", "#e0f2fe"],
+  farmer: ["🌾", "農民，不識字", "#fef9c3"],
+  grandpa: ["👴", "爺爺讀過書嗎？", "#e2e8f0"],
+  amaze: ["😲", "驚嘆不止", "#fce7f3"],
+  work: ["💪", "認真工作一生", "#dcfce7"],
+  gift: ["🎁", "臨別感謝", "#dbeafe"],
+  dream: ["💰", "1.2萬美金的夢", "#fef3c7"],
+  donate: ["🏫", "捐給有名的大學", "#e0e7ff"],
+  culture: ["🏮", "了解中華文明", "#ffedd5"],
+  moved: ["😭", "一生的血汗錢", "#fee2e2"],
+  columbia: ["🎓", "哥倫比亞大學東亞系", "#dbeafe"],
+};
+
+function sceneSVG(k) {
+  const s = SCENES[k] || ["📖", "丁龍", "#eff6ff"];
+  return `<svg viewBox="0 0 360 120" width="100%" height="100%" style="max-width:420px;">
+    <rect x="8" y="8" width="344" height="104" rx="18" fill="${s[2]}" opacity="0.65"/>
+    <circle cx="84" cy="60" r="34" fill="#fff"/>
+    <text x="84" y="72" font-size="36" text-anchor="middle">${s[0]}</text>
+    <text x="142" y="56" font-size="20" font-weight="800" fill="#1e293b">${s[1]}</text>
+    <text x="142" y="80" font-size="13" fill="#475569">丁龍 · 哥倫比亞大學東亞系</text>
+  </svg>`;
+}
+
+// === AUDIO ENGINE (Option 1 WaveNet MP3 + macOS-safe SpeechSynthesis fallback) ===
+let currentAudio = null, currentAudioRate = 0.9, selectedVoiceURI = "", autoPlaying = false, storyIdx = 0;
+function sanitizeSpeech(text) {
+  return String(text || "")
+    .replace(/[（(][^）)]*[a-zA-Zāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ][^）)]*[）)]/g, "")
+    .replace(/……/g, "，").replace(/___+|＿＿+/g, "，")
+    .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, "").replace(/\s+/g, " ").trim();
+}
+function stopAllAudio() {
+  if (currentAudio) { try { currentAudio.pause(); } catch (e) {} currentAudio = null; }
+  if ("speechSynthesis" in window) { try { window.speechSynthesis.cancel(); } catch (e) {} }
+}
+function updateAudioStatus(msg) { const el = document.getElementById("audio-status"); if (el) el.textContent = msg; }
+function speakWithBrowser(clean, onDone) {
+  if (!("speechSynthesis" in window)) { if (onDone) onDone(); return; }
+  window.speechSynthesis.cancel();
+  setTimeout(() => {
+    try {
+      if (window.speechSynthesis.resume) window.speechSynthesis.resume();
+      const u = new SpeechSynthesisUtterance(clean); u.lang = "zh-CN"; u.rate = currentAudioRate;
+      const vs = window.speechSynthesis.getVoices();
+      const picked = vs.find(v => v.voiceURI === selectedVoiceURI) || vs.find(v => v.lang.toLowerCase().startsWith("zh"));
+      if (picked) u.voice = picked;
+      let done = false;
+      const fin = () => { if (!done) { done = true; if (onDone) onDone(); } };
+      u.onend = fin; u.onerror = fin; setTimeout(fin, Math.max(2500, clean.length * 420));
+      window.speechSynthesis.speak(u);
+      updateAudioStatus("Audio: Browser voice fallback" + (picked ? " (" + picked.name + ")" : ""));
+    } catch (e) { if (onDone) onDone(); }
+  }, 40);
+}
+function speakText(raw, onDone) {
+  stopAllAudio();
+  const clean = sanitizeSpeech(raw);
+  if (!clean) { if (onDone) onDone(); return; }
+  const mp3File = AUDIO_MAP[clean];
+  if (mp3File) {
+    const a = new Audio(AUDIO_BASE + mp3File); a.playbackRate = currentAudioRate; currentAudio = a;
+    let fell = false;
+    const fb = () => { if (fell) return; fell = true; currentAudio = null; speakWithBrowser(clean, onDone); };
+    a.onplaying = () => updateAudioStatus("Audio: WaveNet MP3 (cmn-CN-Wavenet-C) · " + currentAudioRate + "x");
+    a.onended = () => { if (!fell) { currentAudio = null; if (onDone) onDone(); } };
+    a.onerror = fb;
+    const p = a.play(); if (p && typeof p.catch === "function") p.catch(fb);
+    return;
+  }
+  speakWithBrowser(clean, onDone);
+}
+function populateVoices() {
+  const sel = document.getElementById("voice-select"); if (!sel || !("speechSynthesis" in window)) return;
+  const zh = window.speechSynthesis.getVoices().filter(v => v.lang.toLowerCase().startsWith("zh"));
+  sel.innerHTML = zh.length ? zh.slice(0, 8).map(v => `<option value="${v.voiceURI}">${v.name}</option>`).join("") : `<option value="">WaveNet MP3</option>`;
+  const pref = zh.find(v => /tingting|meijia|google/i.test(v.name)) || zh[0];
+  if (pref) { selectedVoiceURI = pref.voiceURI; sel.value = pref.voiceURI; }
+}
+document.getElementById("voice-select").addEventListener("change", e => selectedVoiceURI = e.target.value);
+document.getElementById("rate-select").addEventListener("change", e => currentAudioRate = parseFloat(e.target.value) || 0.9);
+if ("speechSynthesis" in window) { populateVoices(); window.speechSynthesis.onvoiceschanged = populateVoices; }
+
+function showTab(name, btn) {
+  stopAllAudio(); autoPlaying = false; document.getElementById("btn-auto").textContent = "▶ 連續朗讀";
+  document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+  document.getElementById("tab-" + name).classList.add("active");
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+  if (btn) btn.classList.add("active");
+  if (name === "missed") renderMissed();
+}
+
+// === STORY ===
+let showEn = false, showFull = false;
+function renderStory(autoSpeak) {
+  const sp = STORY_PAGES[storyIdx];
+  document.getElementById("story-meta").textContent = `第 ${storyIdx+1} / ${STORY_PAGES.length} 頁`;
+  document.getElementById("story-scene").innerHTML = sceneSVG(sp.scene);
+  document.getElementById("story-ruby").innerHTML = sp.ruby;
+  const enEl = document.getElementById("story-en"); enEl.textContent = sp.en; enEl.style.display = showEn ? "block" : "none";
+  if (autoSpeak) speakText(sp.text);
+}
+function moveStory(d) { const n = storyIdx + d; if (n >= 0 && n < STORY_PAGES.length) { storyIdx = n; renderStory(true); } }
+function toggleStoryEn() { showEn = !showEn; document.getElementById("btn-en").textContent = showEn ? "隱藏英文" : "顯示英文"; renderStory(false); }
+function toggleFullText() {
+  showFull = !showFull;
+  document.getElementById("story-single").style.display = showFull ? "none" : "block";
+  const f = document.getElementById("story-full"); f.style.display = showFull ? "block" : "none";
+  document.getElementById("btn-full").textContent = showFull ? "📖 分頁閱讀" : "📜 全文總覽";
+  if (showFull) f.innerHTML = STORY_PAGES.map((sp, i) => `<div style="border-bottom:1px solid var(--border);padding:8px 0;">
+    <button type="button" class="btn-sm" onclick="speakText(STORY_PAGES[${i}].text)">🔊</button>
+    <div style="font-size:20px;line-height:2.2;">${sp.ruby}</div><div class="muted">${sp.en}</div></div>`).join("");
+}
+function toggleAutoPlay() {
+  autoPlaying = !autoPlaying; document.getElementById("btn-auto").textContent = autoPlaying ? "⏹ 停止朗讀" : "▶ 連續朗讀";
+  if (!autoPlaying) { stopAllAudio(); return; }
+  const step = () => {
+    if (!autoPlaying) return; renderStory(false);
+    speakText(STORY_PAGES[storyIdx].text, () => {
+      if (!autoPlaying) return;
+      if (storyIdx < STORY_PAGES.length - 1) { storyIdx++; setTimeout(step, 450); }
+      else { autoPlaying = false; document.getElementById("btn-auto").textContent = "▶ 連續朗讀"; }
+    });
+  }; step();
+}
+function showVocabPopup(w) {
+  const v = VOCAB_DATA.find(x => x.word === w); if (!v) return;
+  document.getElementById("pop-word").textContent = v.word;
+  document.getElementById("pop-py").textContent = v.pinyin;
+  document.getElementById("pop-def").textContent = v.def;
+  document.getElementById("pop-en").textContent = v.en;
+  document.getElementById("pop-ex").textContent = v.ex;
+  document.getElementById("vocab-popup").classList.add("show"); speakText(v.word);
+}
+
+// === VOCAB ===
+let cardOrder = [...VOCAB_DATA], fcIdx = 0;
+function showVocabSub(sub, btn) {
+  document.querySelectorAll(".sub-btn").forEach(b => b.classList.remove("active"));
+  if (btn) btn.classList.add("active");
+  ["fc", "list", "vq"].forEach(k => document.getElementById("vsub-" + k).style.display = k === sub ? "block" : "none");
+  if (sub === "vq" && !vqQuestions.length) initVocabQuiz(false);
+  if (sub === "vq") renderVq();
+}
+function renderCard() {
+  const v = cardOrder[fcIdx];
+  document.getElementById("fc-card").classList.remove("flipped");
+  document.getElementById("fc-counter").textContent = `${fcIdx+1} / ${cardOrder.length}`;
+  document.getElementById("fc-emoji").textContent = v.emoji;
+  document.getElementById("fc-word").textContent = v.word;
+  document.getElementById("fc-py").textContent = v.pinyin;
+  document.getElementById("fc-def").textContent = v.def;
+  document.getElementById("fc-en").textContent = v.en;
+  document.getElementById("fc-ex").textContent = v.ex;
+}
+function moveCard(d) { fcIdx = (fcIdx + d + cardOrder.length) % cardOrder.length; renderCard(); speakText(cardOrder[fcIdx].word); }
+function shuffleCards() { cardOrder.sort(() => Math.random() - 0.5); fcIdx = 0; renderCard(); }
+function renderVocabList() {
+  document.getElementById("vocab-grid").innerHTML = VOCAB_DATA.map(v => `
+    <div class="v-card" onclick="showVocabPopup('${v.word.replace(/'/g, "\\'")}')">
+      <div style="font-size:22px;font-weight:900;">${v.emoji} ${v.word}</div>
+      <div style="font-size:13px;color:var(--primary);font-weight:700;">${v.pinyin}</div>
+      <div class="muted">${v.en}</div>
+    </div>`).join("");
+}
+let vqQuestions = [], vqRound = 0, vqIdx = 0, vqAnswered = {};
+function shuffleArr(a) { const x = [...a]; for (let i = x.length-1; i > 0; i--) { const j = Math.floor(Math.random()*(i+1)); [x[i], x[j]] = [x[j], x[i]]; } return x; }
+function initVocabQuiz(force) {
+  const samp = shuffleArr(VOCAB_DATA).slice(0, 30);
+  const wA = [], wB = [];
+  const tA = ["sound_to_word", "pinyin_to_word", "meaning_to_word"], tB = ["word_to_meaning", "word_to_pinyin"];
+  samp.forEach((v, i) => {
+    const p1 = shuffleArr([v, ...shuffleArr(VOCAB_DATA.filter(x => x.word !== v.word)).slice(0, 3)]);
+    wA.push({ type: tA[i % 3], target: v, pool: p1, ans: p1.indexOf(v) });
+    const p2 = shuffleArr([v, ...shuffleArr(VOCAB_DATA.filter(x => x.word !== v.word)).slice(0, 3)]);
+    wB.push({ type: tB[i % 2], target: v, pool: p2, ans: p2.indexOf(v) });
+  });
+  vqQuestions = [...shuffleArr(wA), ...shuffleArr(wB)]; vqRound = 0; vqIdx = 0; vqAnswered = {};
+  if (force) renderVq();
+}
+function playVqAudio() { const q = vqQuestions[vqRound*20 + vqIdx]; if (q) speakText(q.target.word); }
+function renderVq() {
+  const g = vqRound*20 + vqIdx, q = vqQuestions[g];
+  document.getElementById("vq-rounds").innerHTML = [0,1,2].map(r => `<button type="button" class="btn-sm ${vqRound===r?'btn-primary':''}" onclick="vqRound=${r};vqIdx=0;renderVq();">第${r+1}輪</button>`).join("");
+  document.getElementById("vq-progress").textContent = `第 ${vqRound+1} 輪 · 第 ${vqIdx+1}/20 題 ｜ 總進度 ${Object.keys(vqAnswered).length}/60`;
+  document.getElementById("vq-prompt").textContent = q.type==="sound_to_word" ? "🔊 聽音選詞" : q.type==="pinyin_to_word" ? q.target.pinyin : q.type==="meaning_to_word" ? q.target.en : q.target.word;
+  const rec = vqAnswered[g];
+  document.getElementById("vq-opts").innerHTML = q.pool.map((opt, idx) => {
+    let cls = "opt-btn"; if (rec) cls += idx===q.ans ? " ok" : idx===rec.pick ? " bad" : "";
+    const lbl = q.type==="word_to_meaning" ? opt.en : q.type==="word_to_pinyin" ? opt.pinyin : opt.word;
+    const extra = rec ? `<div class="opt-py">${opt.pinyin}</div><div class="opt-en">${opt.en}</div>` : "";
+    return `<button type="button" class="${cls}" ${rec?"disabled":""} onclick="pickVq(${idx})"><div>${lbl}</div>${extra}</button>`;
+  }).join("");
+  document.getElementById("vq-feedback").innerHTML = rec ? `<div class="feedback ${rec.ok?'ok':'bad'}"><strong>${rec.ok?"答對了！✅":"再加油！❌ 正確答案："+q.target.word}</strong><button type="button" class="btn btn-primary" style="margin-top:8px;" onclick="nextVq()">下一題 Next →</button></div>` : "";
+  if (!rec && q.type === "sound_to_word") speakText(q.target.word);
+}
+function pickVq(i) { const g = vqRound*20 + vqIdx; if (vqAnswered[g]) return; const q = vqQuestions[g]; const ok = i === q.ans; vqAnswered[g] = { pick: i, ok }; if (!ok) addMissed("詞彙快測", q.target.word, q.pool[i].word, q.target.word, q.target.pinyin + " — " + q.target.en); renderVq(); speakText(q.target.word); }
+function nextVq() { if (vqIdx < 19) vqIdx++; else if (vqRound < 2) { vqRound++; vqIdx = 0; } renderVq(); }
+
+// === REORDER ===
+let roIdx = 0, roBank = [], roTray = [];
+function loadReorder() {
+  const item = REORDER_SENTENCES[roIdx];
+  document.getElementById("ro-meta").textContent = `第 ${roIdx+1} / ${REORDER_SENTENCES.length} 題`;
+  document.getElementById("ro-en").textContent = item.en;
+  roBank = shuffleArr(item.chunks.map((t, i) => ({ id: i, text: t }))); roTray = [];
+  document.getElementById("ro-next-btn").style.display = "none"; document.getElementById("ro-feedback").innerHTML = "";
+  renderReorder();
+}
+function renderReorder() {
+  document.getElementById("ro-tray").innerHTML = roTray.map((c, i) => `<button type="button" class="tile placed" onclick="unplaceChunk(${i})">${c.text}</button>`).join("") || `<span class="muted">點擊詞塊排成句子…</span>`;
+  document.getElementById("ro-bank").innerHTML = roBank.map((c, i) => `<button type="button" class="tile" onclick="placeChunk(${i})">${c.text}</button>`).join("");
+}
+function placeChunk(i) { const c = roBank.splice(i, 1)[0]; roTray.push(c); speakText(c.text); renderReorder(); }
+function unplaceChunk(i) { const c = roTray.splice(i, 1)[0]; roBank.push(c); renderReorder(); }
+function checkReorder() {
+  const target = REORDER_SENTENCES[roIdx].chunks.join(""), user = roTray.map(c => c.text).join(""), ok = user === target;
+  document.getElementById("ro-next-btn").style.display = "inline-block";
+  document.getElementById("ro-feedback").innerHTML = `<div class="feedback ${ok?'ok':'bad'}"><strong>${ok?"完全正確！✅":"順序不太對喔 ❌"}</strong><div>正確：<strong>${target}</strong></div></div>`;
+  if (!ok) addMissed("重組句子", REORDER_SENTENCES[roIdx].en, user || "(空白)", target, "多聽一次句子節奏！");
+  speakText(target);
+}
+function nextReorder() { roIdx = (roIdx + 1) % REORDER_SENTENCES.length; loadReorder(); }
+
+// === QUIZ (30Q, no emojis on Hugo's options) ===
+let quizList = [...BASE_QUIZ], qRound = 0, qIdx = 0, qAnswered = {};
+function reshuffleQuiz() { quizList = shuffleArr(BASE_QUIZ); qRound = 0; qIdx = 0; qAnswered = {}; renderQuiz(true); }
+function speakQuizFull() { const q = quizList[qRound*10 + qIdx]; speakText(q.q + "。" + q.options.map((o, i) => ["A","B","C","D"][i] + "，" + o).join("。")); }
+function renderQuiz(autoSpeak) {
+  const g = qRound*10 + qIdx, q = quizList[g];
+  document.getElementById("q-rounds").innerHTML = [0,1,2].map(r => `<button type="button" class="btn-sm ${qRound===r?'btn-primary':''}" onclick="qRound=${r};qIdx=0;renderQuiz(true);">第${r+1}輪</button>`).join("");
+  const done = Object.keys(qAnswered).length, score = Object.values(qAnswered).filter(x => x.ok).length;
+  document.getElementById("q-progress").textContent = `總進度: ${done} / 30 題 ｜ 第 ${qRound+1} 輪 第 ${qIdx+1}/10 題`;
+  document.getElementById("q-score").textContent = `得分: ${score}`;
+  document.getElementById("q-reshuffle").style.display = done >= 30 ? "inline-block" : "none";
+  document.getElementById("q-text").textContent = q.q;
+  const rec = qAnswered[g];
+  const qEn = document.getElementById("q-en"); qEn.textContent = q.qEn; qEn.style.display = rec ? "block" : "none";
+  const shortAll = q.options.every(o => o.length <= 4);
+  document.getElementById("q-opts").innerHTML = q.options.map((opt, idx) => {
+    let cls = "opt-btn" + (shortAll ? " big-chars" : ""); if (rec) cls += idx===q.ans ? " ok" : idx===rec.pick ? " bad" : "";
+    const rev = rec ? `<div class="opt-py">${q.optionsPinyin[idx]}</div><div class="opt-en">${q.optionsEn[idx]}</div>` : "";
+    return `<button type="button" class="${cls}" ${rec?"disabled":""} onclick="pickQuiz(${idx})"><div>${opt}</div>${rev}</button>`;
+  }).join("");
+  document.getElementById("q-feedback").innerHTML = rec ? `<div class="feedback ${rec.ok?'ok':'bad'}"><strong>${rec.ok?"答對了！✅":"答錯了 ❌ 正解："+q.options[q.ans]}</strong><div style="margin-top:6px;">${q.exp}</div><button type="button" class="btn btn-primary" style="margin-top:10px;" onclick="nextQuiz()">下一題 Next →</button></div>` : "";
+  if (!rec && autoSpeak) speakQuizFull();
+}
+function pickQuiz(i) { const g = qRound*10 + qIdx; if (qAnswered[g]) return; const q = quizList[g]; const ok = i === q.ans; qAnswered[g] = { pick: i, ok }; if (!ok) addMissed("課文測驗", q.q, q.options[i], q.options[q.ans], q.exp); renderQuiz(false); speakText(q.exp); }
+function nextQuiz() { if (qIdx < 9) qIdx++; else if (qRound < 2) { qRound++; qIdx = 0; } renderQuiz(true); }
+
+// === MISSED & SHARING ===
+let missedItems = []; try { missedItems = JSON.parse(localStorage.getItem(APP_KEY + "_missed") || "[]"); } catch (e) {}
+function saveMissed() { localStorage.setItem(APP_KEY + "_missed", JSON.stringify(missedItems)); document.getElementById("missed-count").textContent = missedItems.length; }
+function addMissed(mode, q, yours, right, exp) { missedItems.unshift({ mode, q, yours, right, exp }); if (missedItems.length > 80) missedItems = missedItems.slice(0, 80); saveMissed(); }
+function removeMissed(i) { missedItems.splice(i, 1); saveMissed(); renderMissed(); }
+function clearAllMissed() { missedItems = []; saveMissed(); renderMissed(); }
+function renderMissed() {
+  const el = document.getElementById("missed-list");
+  if (!missedItems.length) { el.innerHTML = `<div class="muted" style="padding:18px;text-align:center;">太棒了！目前沒有錯題 🎉</div>`; return; }
+  el.innerHTML = missedItems.map((m, i) => `<div class="missed-item">
+    <div style="display:flex;justify-content:space-between;align-items:center;"><strong>[${m.mode}] ${m.q}</strong>
+    <div><button type="button" class="btn-sm" onclick="speakText('${m.right.replace(/'/g, "\\'")}')">🔊</button>
+    <button type="button" class="btn-sm" onclick="removeMissed(${i})">✓ 已掌握</button></div></div>
+    <div class="muted">你答：${m.yours} ｜ 正解：<strong style="color:var(--green);">${m.right}</strong></div>
+    <div class="muted">${m.exp}</div></div>`).join("");
+}
+function buildReport() {
+  const qOk = Object.values(qAnswered).filter(x => x.ok).length, qDone = Object.keys(qAnswered).length;
+  const vOk = Object.values(vqAnswered).filter(x => x.ok).length, vDone = Object.keys(vqAnswered).length;
+  let t = `Hugo 中文學習報告 — 《丁龍》\n課文測驗: ${qOk}/${qDone} (共30題)\n詞彙快測: ${vOk}/${vDone} (共60題)\n錯題: ${missedItems.length}\n`;
+  missedItems.slice(0, 20).forEach((m, i) => t += `${i+1}. [${m.mode}] ${m.q} | 你答:${m.yours} | 正解:${m.right}\n`);
+  return t;
+}
+function copyMissed() { const t = buildReport(); if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(() => alert("已複製報告！")).catch(() => prompt("複製：", t)); else prompt("複製：", t); }
+function shareMissed() { const t = buildReport(); if (navigator.share) navigator.share({ title: "Hugo 中文學習報告", text: t }).catch(() => {}); else copyMissed(); }
+
+saveMissed();
+renderStory(false);
+renderCard();
+renderVocabList();
+loadReorder();
+renderQuiz(false);
+</script>
+</body>
+</html>
