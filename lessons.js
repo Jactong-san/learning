@@ -58,6 +58,13 @@ window.CURRICULUM_TREE = {
     ],
     mandarin: [
        {
+        date: '2026.12.28',
+        title: '👩‍🏫 丁龍先生 (Mr Ding Lung)',
+        subtitle: 'How did he influence people around him?',
+        badge: '✨ 最新 New',
+        url: 'Hugo/Hugo_LA_20261228_DingLung.html'
+      },      
+      {
         date: '2026.12.27',
         title: '👩‍🏫 奧特曼老師 (Teacher Ultraman)',
         subtitle: 'First day of Primary SChool',
