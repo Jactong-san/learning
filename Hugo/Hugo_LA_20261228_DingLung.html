@@ -308,9 +308,34 @@ function sceneSVG(k) {
 
 // === AUDIO ENGINE (Option 1 WaveNet MP3 + macOS-safe SpeechSynthesis fallback) ===
 let currentAudio = null, currentAudioRate = 0.9, selectedVoiceURI = "", autoPlaying = false, storyIdx = 0;
+const NOVELTY_VOICES = /eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley|whisper|albert|bells|boing|bubbles|cellos|jester|superstar|trinoids|wobble|zarvox|compact|espeak|festival|eloquence/i;
+function voiceRank(v) {
+  const n = (v.name || "").toLowerCase();
+  const l = (v.lang || "").toLowerCase();
+  if (/google.*(國語|taiwan|zh-tw|繁體)/i.test(n) || (n.includes("google") && l.includes("tw"))) return 0;
+  if (/google.*(普通話|mandarin|zh-cn)/i.test(n) || (n.includes("google") && l.includes("cn"))) return 1;
+  if (/meijia|美佳/i.test(n)) return 2;
+  if (/tingting|ting-ting|婷婷/i.test(n)) return 3;
+  if (/sinji|sin-ji|yating|雅婷/i.test(n)) return 4;
+  if (/enhanced|premium|natural|neural/i.test(n)) return 5;
+  if (l.startsWith("zh-tw") || l.startsWith("zh-hant")) return 6;
+  if (l.startsWith("zh-cn") || l.startsWith("zh-hans")) return 7;
+  return 8;
+}
+function getGoodZhVoices() {
+  if (!("speechSynthesis" in window)) return [];
+  const all = window.speechSynthesis.getVoices() || [];
+  const zh = all.filter(v => {
+    const lang = (v.lang || "").toLowerCase();
+    return (lang.startsWith("zh") || lang.startsWith("cmn")) && !NOVELTY_VOICES.test(v.name || "");
+  });
+  zh.sort((a, b) => voiceRank(a) - voiceRank(b) || (a.name || "").localeCompare(b.name || ""));
+  return zh.slice(0, 12);
+}
 function sanitizeSpeech(text) {
   return String(text || "")
     .replace(/[（(][^）)]*[a-zA-Zāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ][^）)]*[）)]/g, "")
+    .replace(/[a-zA-Zāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ]+/g, " ")
     .replace(/……/g, "，").replace(/___+|＿＿+/g, "，")
     .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, "").replace(/\s+/g, " ").trim();
 }
@@ -325,15 +350,17 @@ function speakWithBrowser(clean, onDone) {
   setTimeout(() => {
     try {
       if (window.speechSynthesis.resume) window.speechSynthesis.resume();
-      const u = new SpeechSynthesisUtterance(clean); u.lang = "zh-CN"; u.rate = currentAudioRate;
-      const vs = window.speechSynthesis.getVoices();
-      const picked = vs.find(v => v.voiceURI === selectedVoiceURI) || vs.find(v => v.lang.toLowerCase().startsWith("zh"));
-      if (picked) u.voice = picked;
+      const u = new SpeechSynthesisUtterance(clean);
+      const good = getGoodZhVoices();
+      const picked = good.find(v => v.voiceURI === selectedVoiceURI) || good[0];
+      if (picked) { u.voice = picked; u.lang = picked.lang || "zh-TW"; }
+      else { u.lang = "zh-TW"; }
+      u.rate = currentAudioRate;
       let done = false;
       const fin = () => { if (!done) { done = true; if (onDone) onDone(); } };
       u.onend = fin; u.onerror = fin; setTimeout(fin, Math.max(2500, clean.length * 420));
       window.speechSynthesis.speak(u);
-      updateAudioStatus("Audio: Browser voice fallback" + (picked ? " (" + picked.name + ")" : ""));
+      updateAudioStatus("Audio: Browser voice" + (picked ? " (" + picked.name + " · " + picked.lang + ")" : ""));
     } catch (e) { if (onDone) onDone(); }
   }, 40);
 }
@@ -356,12 +383,16 @@ function speakText(raw, onDone) {
 }
 function populateVoices() {
   const sel = document.getElementById("voice-select"); if (!sel || !("speechSynthesis" in window)) return;
-  const zh = window.speechSynthesis.getVoices().filter(v => v.lang.toLowerCase().startsWith("zh"));
-  sel.innerHTML = zh.length ? zh.slice(0, 8).map(v => `<option value="${v.voiceURI}">${v.name}</option>`).join("") : `<option value="">WaveNet MP3</option>`;
-  const pref = zh.find(v => /tingting|meijia|google/i.test(v.name)) || zh[0];
+  const zh = getGoodZhVoices();
+  sel.innerHTML = zh.length ? zh.map(v => `<option value="${v.voiceURI}">${v.name} (${v.lang})</option>`).join("") : `<option value="">WaveNet MP3</option>`;
+  let saved = ""; try { saved = localStorage.getItem(APP_KEY + "_voice") || ""; } catch (e) {}
+  const pref = zh.find(v => v.voiceURI === saved) || zh[0];
   if (pref) { selectedVoiceURI = pref.voiceURI; sel.value = pref.voiceURI; }
 }
-document.getElementById("voice-select").addEventListener("change", e => selectedVoiceURI = e.target.value);
+document.getElementById("voice-select").addEventListener("change", e => {
+  selectedVoiceURI = e.target.value;
+  try { localStorage.setItem(APP_KEY + "_voice", selectedVoiceURI); } catch (err) {}
+});
 document.getElementById("rate-select").addEventListener("change", e => currentAudioRate = parseFloat(e.target.value) || 0.9);
 if ("speechSynthesis" in window) { populateVoices(); window.speechSynthesis.onvoiceschanged = populateVoices; }
 
@@ -509,7 +540,12 @@ function nextReorder() { roIdx = (roIdx + 1) % REORDER_SENTENCES.length; loadReo
 // === QUIZ (30Q, no emojis on Hugo's options) ===
 let quizList = [...BASE_QUIZ], qRound = 0, qIdx = 0, qAnswered = {};
 function reshuffleQuiz() { quizList = shuffleArr(BASE_QUIZ); qRound = 0; qIdx = 0; qAnswered = {}; renderQuiz(true); }
-function speakQuizFull() { const q = quizList[qRound*10 + qIdx]; speakText(q.q + "。" + q.options.map((o, i) => ["A","B","C","D"][i] + "，" + o).join("。")); }
+function speakQuizFull() {
+  const q = quizList[qRound*10 + qIdx];
+  const hasZhOpts = q.options.some(o => /[\u4e00-\u9fff]/.test(o));
+  const msg = hasZhOpts ? q.q + "。" + q.options.map((o, i) => ["第一項","第二項","第三項","第四項"][i] + "，" + o).join("。") : q.q;
+  speakText(msg);
+}
 function renderQuiz(autoSpeak) {
   const g = qRound*10 + qIdx, q = quizList[g];
   document.getElementById("q-rounds").innerHTML = [0,1,2].map(r => `<button type="button" class="btn-sm ${qRound===r?'btn-primary':''}" onclick="qRound=${r};qIdx=0;renderQuiz(true);">第${r+1}輪</button>`).join("");
